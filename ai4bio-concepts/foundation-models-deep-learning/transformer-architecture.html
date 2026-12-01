@@ -670,6 +670,7 @@
                     <tr><td><strong>scGPT</strong></td><td>Gene name + expression bin</td><td>Cell generation, perturbation</td><td>Uses condition tokens; despite name, some tasks use bidirectional pretraining</td></tr>
                     <tr><td><strong>TranscriptFormer</strong></td><td>Gene ID (rank-ordered)</td><td>Trajectory simulation</td><td>RoPE positional; trained on 112M cells</td></tr>
                     <tr><td><strong>Cell2Sentence</strong></td><td>Gene name as word</td><td>Chat-style cell queries</td><td>Converts expression to English-like sentences</td></tr>
+                    <tr><td><strong>CellGemma</strong></td><td>Dedicated per-gene token (+19,881 added to a Gemma 4 vocabulary)</td><td>Perturbation response as a signed gene sequence</td><td>Repurposed general-purpose LLM; 5:1 local/global attention, RoPE + p-RoPE, 16K context</td></tr>
                     <tr><td><strong>Evo 2</strong></td><td>Single nucleotide</td><td>Whole-genome generation</td><td>SSM-based (not strictly attention decoder); 1M+ context</td></tr>
                 </tbody>
             </table>
@@ -677,6 +678,33 @@
                 <img src="figures/lego-decoder-variant-mapping.webp" width="1312" height="1199" loading="lazy" decoding="async" alt="Three-column table comparing four decoder-only variants through a LEGO Power Unit lens: scGPT places one gene-brick at a time with a condition-tag brick steering direction; TranscriptFormer builds along a rail with a rotating dial (RoPE) under each brick; Cell2Sentence uses bricks printed with English gene-name words; Evo 2 replaces the motor and gears with a continuous conveyor-belt drive (state space model) for very long nucleotide sequences">
                 <figcaption><strong>Same motor, four builds.</strong> 马达怎么造车 (How the Motor Builds) vs Decoder Variant vs 作用与特点 (Role &amp; Intuition) — scGPT, TranscriptFormer, Cell2Sentence, and Evo 2, side by side.</figcaption>
             </figure>
+            <div class="highlight-box" style="margin-top:16px;">
+                <h4>&#x1F9EC; Case study: CellGemma borrows a language-model backbone whole</h4>
+                <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
+                    Every decoder above was built for biology. <strong>CellGemma</strong> (Google DeepMind/UPenn 2026)
+                    inverts the question: take <strong>Gemma 4 E4B</strong> &mdash; a general-purpose text LLM, 4.5B
+                    effective parameters, with interleaved local sliding-window and global attention in a 5:1 ratio,
+                    RoPE on local layers and p-RoPE on global ones, RMSNorm pre- and post-norm, QKNorm &mdash; and change
+                    nothing structural. The adaptation is entirely at the <em>vocabulary</em> and <em>objective</em>
+                    layers: 19,881 dedicated gene tokens bolted onto the 262,144-token text vocabulary, and a training
+                    target redefined as a residual.
+                </p>
+                <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
+                    The architectural payoff is context budget. One gene per token instead of 3&ndash;4 sub-word
+                    fragments gives up to 5&times; compression, so a 16,384-token window holds a 1,000-gene source cell,
+                    a 1,000-gene mean-shift reference cell, a SMILES string or serialised STRING interaction graph,
+                    and the generated response &mdash; all in one prompt. Conditioning that other architectures hard-wire
+                    into the network (one-hot perturbation embeddings, graph message-passing layers) becomes <em>text in
+                    the prompt</em>, which is why CellGemma can express perturbations it never saw in training while
+                    one-hot models structurally cannot.
+                </p>
+                <p style="font-size:.9rem; color:#475569; margin:0;">
+                    <strong>LEGO version:</strong> the other builds machine custom bricks for biology. CellGemma takes the
+                    off-the-shelf Power Unit unmodified and prints new labels on the studs &mdash; same motor, same gears,
+                    a vocabulary that now says <code>CD274</code> instead of <code>C</code>, <code>D</code>, <code>2</code>,
+                    <code>7</code>, <code>4</code>.
+                </p>
+            </div>
         </div>
 
         <!-- CONCEPT 4: ENCODER-DECODER -->
@@ -931,6 +959,7 @@
                 <tr><td><strong>STACK</strong> (Dong et al. 2026, bioRxiv, Arc Institute)</td><td><span class="tag tag-encdec">Tabular Encoder-Decoder</span></td><td>Rectangular gene masking across a cell set; bidirectional intra-/inter-cell attention + reconstruction decoder</td><td>149M cells (scBaseCount)</td><td>In-context counterfactual perturbation/donor prediction; built <em>Perturb Sapiens</em> atlas</td></tr>
                 <tr><td><strong>Nicheformer</strong> (2025, Nat Methods)</td><td><span class="tag tag-encoder">Encoder</span></td><td>MLM + spatial masking</td><td>Large spatial + scRNA</td><td>Spatial transcriptomics; niche-aware embeddings</td></tr>
                 <tr><td><strong>UCE</strong> (Rosen/Roohani et al. 2026, Nature)</td><td><span class="tag tag-encoder">Encoder</span></td><td>Masked "was gene expressed?" on ESM2 protein-embedding tokens</td><td>36M cells, 8 species</td><td>Zero-shot cross-species embedding; Integrated Mega-scale Atlas</td></tr>
+                <tr><td><strong>CellGemma</strong> (Wang, Mahmoudieh et al. 2026)</td><td><span class="tag tag-decoder">Decoder</span></td><td>Cell-sentence CPT, then SFT on residual perturbation responses</td><td>564M cells; 4.5B effective params</td><td>Chemical/genetic/cytokine/clinical perturbation prediction; virtual screens</td></tr>
                 <tr><td><strong>scPRINT-2</strong> (Kalfon et al. 2026, bioRxiv)</td><td><span class="tag tag-hybrid">Encoder + gen. decoder</span></td><td>Denoising (ZiNB) + cell-label + gene-network multitask</td><td>350M cells, 16 organisms</td><td>Expression imputation, counterfactual generation, GRN inference</td></tr>
             </tbody>
         </table>

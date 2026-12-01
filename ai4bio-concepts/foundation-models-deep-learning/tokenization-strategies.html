@@ -669,11 +669,11 @@
 
             <div class="stats-bar">
                 <div class="stat-item">
-                    <span class="stat-number">11</span>
+                    <span class="stat-number">12</span>
                     <div class="stat-label">Tokenization Strategies</div>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number">23</span>
+                    <span class="stat-number">24</span>
                     <div class="stat-label">Curated Papers</div>
                 </div>
                 <div class="stat-item">
@@ -1388,6 +1388,17 @@
                             <tr><td><strong>Cell2Sentence</strong></td><td>&#10003; (repetition count)</td><td>&#10007; (absolute counts used)</td><td><strong>&#8811;</strong> (high-expression genes repeat many times)</td><td>&#10003;&#10003; (plain text, any LLM)</td><td>Natural language Q&amp;A about cells; leverage GPT/LLaMA directly</td></tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <div style="background:#fff; border-left:4px solid #7c3aed; border-radius:0 12px 12px 0; padding:22px 26px; margin:8px 0 32px; box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+                        <h4 style="color:#6d28d9; margin:0 0 8px; font-size:1.15em;"><i class="fas fa-tag"></i> The Vocabulary Fix: Gene-Native Tokens</h4>
+                        <p style="color:#555; margin:0 0 12px;">A fifth option sits underneath the four above, and it is about the <em>vocabulary</em> rather than how expression is encoded. When you hand a gene symbol to a general-purpose LLM tokenizer, it shatters: Gemma 4's BPE splits <code>CD274</code> into <code>CD</code>, <code>2</code>, <code>7</code>, <code>4</code>. The model never sees a gene &mdash; it sees four fragments, and <code>CD274</code> looks superficially like <code>CD273</code>.</p>
+                        <p style="color:#555; margin:0 0 12px;"><strong>CellGemma</strong> (2026) extends Gemma 4's 262,144-token vocabulary with <strong>19,881 dedicated gene tokens</strong>, one per canonical HGNC protein-coding gene, initialized randomly and learned during pretraining. Two consequences:</p>
+                        <ul style="color:#555; margin:0 0 12px; padding-left:22px;">
+                            <li><strong>Semantic integrity.</strong> One gene = one embedding. Gene identity is no longer an emergent property of sub-word fragments.</li>
+                            <li><strong>Compression.</strong> 3&ndash;4 tokens per gene drops to 1 &mdash; up to 5&times; shorter sequences. A 1,000-gene cell sentence that would need ~3,500 tokens fits in 1,000, which is why CellGemma can hold both a source cell <em>and</em> a mean-shift reference cell in one 16,384-token context window.</li>
+                        </ul>
+                        <p style="color:#555; margin:0;"><strong>The trade-off:</strong> the vocabulary is fixed at build time and species-specific. Those 19,881 tokens are human HGNC symbols; mouse data must be mapped through orthologs first, losing genes without one-to-one matches. Contrast with the <a href="#concept-macrogene" style="color:#6d28d9;">macrogene</a> and protein-embedding approaches (UCE, SATURN), which derive gene tokens from protein sequence and therefore cross species without a fixed symbol list.</p>
                     </div>
 
                     <h3 style="margin-top:10px;"><i class="fas fa-dna"></i> Genomic DNA Strategies</h3>
@@ -2376,6 +2387,28 @@
                         </div>
                     </div>
 
+                    <!-- CellGemma -->
+                    <div class="paper-card">
+                        <h4>CellGemma: Gene-Native Tokenization at LLM Scale</h4>
+                        <div class="meta">Wang, Mahmoudieh et al. | Google DeepMind &amp; UPenn 2026</div>
+                        <div class="tags">
+                            <span class="tag data-type">scRNA-seq</span>
+                            <span class="tag architecture">Decoder-only LLM</span>
+                            <span class="tag strategy">Gene-native vocabulary</span>
+                        </div>
+                        <div class="summary">
+                            Extends a general-purpose LLM vocabulary with one dedicated token per protein-coding gene, removing sub-word fragmentation of gene symbols and compressing cell sentences up to 5&times;.
+                        </div>
+                        <div class="innovation-box">
+                            <h5>Tokenization Strategy</h5>
+                            <p>Rank-ordered cell sentence (top 1,000 expressed genes, depth-invariant) over a vocabulary of 262,144 Gemma 4 tokens + 19,881 HGNC gene tokens. Output is a <em>signed, alternating residual sequence</em> (<code>+CD274 -MYC +GDF15 &hellip;</code>) interleaving up- and down-regulated genes ranked by residual magnitude &mdash; the token sequence itself encodes both direction and rank.</p>
+                        </div>
+                        <p><strong>Scale:</strong> 564M cells / 500B tokens | <strong>Context:</strong> 16,384 | <strong>Params:</strong> 4.5B effective</p>
+                        <div class="links">
+                            <a href="https://huggingface.co/google/cellgemma-e4b" target="_blank">&#129303; Hugging Face</a>
+                        </div>
+                    </div>
+
                     <!-- ProGen2 -->
                     <div class="paper-card">
                         <h4>ProGen2: Protein Language Model Scaling</h4>
@@ -2763,6 +2796,13 @@
                             <td>Compatible with standard LLMs, enables NL queries</td>
                             <td>Long sequences from repetition encoding</td>
                             <td>C2S-Scale</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gene-Native Vocabulary</strong></td>
+                            <td>scRNA-seq</td>
+                            <td>One token per gene: keeps gene identity intact, up to 5&times; sequence compression</td>
+                            <td>Fixed species-specific vocabulary; +19,881 embeddings to train from scratch</td>
+                            <td>CellGemma</td>
                         </tr>
                         <tr>
                             <td><strong>Macrogene</strong></td>

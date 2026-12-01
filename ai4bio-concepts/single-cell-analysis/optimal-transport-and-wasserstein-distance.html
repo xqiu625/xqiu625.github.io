@@ -1474,6 +1474,39 @@
                         </a>
                     </div>
                 </article>
+
+                <!-- CellGemma Card -->
+                <article class="paper-card">
+                    <h4>CellGemma: OT as Data Preparation, Not as the Model</h4>
+                    <div class="paper-meta">
+                        <span class="meta-badge year-badge">2026</span>
+                        <span class="meta-badge journal-badge">Google DeepMind / UPenn</span>
+                        <span class="meta-badge type-badge">Sinkhorn Pairing</span>
+                    </div>
+                    <p class="paper-description">
+                        A 4.5B-parameter autoregressive LLM for perturbation response prediction. OT plays no part
+                        in the model itself &mdash; it is used upstream, to decide which control cell each perturbed
+                        cell should be compared against when building training targets.
+                    </p>
+                    <div class="ot-application">
+                        <h5>&#128300; How Optimal Transport is Applied:</h5>
+                        <p><strong>The problem it solves:</strong> training on <em>residuals</em> (perturbed minus baseline) requires each perturbed profile to have a matched control. Pairing at random mixes real perturbation effects with nuisance cell-state variation, so the target becomes partly noise.</p>
+                        <p><strong>Entropic Kantorovich OT (&epsilon; = 0.05 &middot; C&#772;):</strong> Solved with Sinkhorn in 50-dimensional PCA space, cost matrix C<sub>ij</sub> = &#8214;y<sub>i</sub> &minus; x<sub>j</sub>&#8214;&sup2;<sub>2</sub>, between perturbed and control pseudobulks after resampling both sides to equal cardinality.</p>
+                        <p><strong>Discrete 1-to-1 extraction:</strong> Linear sum assignment on the negative transport plan turns the soft Sinkhorn plan into a bijective pairing &mdash; the entropic solution is used as a scoring matrix, then hardened, avoiding the blur bias of using Sinkhorn cost directly.</p>
+                        <p><strong>No test-set leakage:</strong> inference sees only control profiles and training-derived priors, and all metrics compare unordered condition-level populations rather than cell-level pairs, so OT never touches the evaluation path.</p>
+                    </div>
+                    <ul class="key-contributions">
+                        <li>Illustrates a common production role for OT: a <em>preprocessing matcher</em> that makes a downstream supervised target well-defined, rather than a model of the perturbation itself</li>
+                        <li><strong>Honest negative result:</strong> an ablation replacing OT pairing with random pairing yielded <em>similar</em> held-out accuracy. Worth internalising &mdash; when downstream targets are pseudobulked and metrics are population-level, careful cell-level matching can wash out</li>
+                        <li>Contrast with <strong>CellOT</strong> above, where OT <em>is</em> the model: CellOT learns the transport map as its prediction, while CellGemma uses OT only to build training pairs and predicts with an LLM</li>
+                        <li>Also uses 1-Wasserstein distance (at k = 20 and 100 DEGs) and MMD as evaluation metrics for distributional fidelity</li>
+                    </ul>
+                    <div class="paper-links">
+                        <a href="https://huggingface.co/google/cellgemma-e4b">
+                            <i class="fas fa-file-alt"></i> Model card
+                        </a>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1539,6 +1572,14 @@
                         <td>Perturbation Prediction</td>
                         <td>ICNN-parameterized transport maps</td>
                         <td>~50K cells</td>
+                    </tr>
+                    <tr>
+                        <td>CellGemma</td>
+                        <td>2026</td>
+                        <td>Entropic (Sinkhorn)</td>
+                        <td>Control&ndash;perturbation pairing</td>
+                        <td>OT as preprocessing for an LLM; random pairing ablates to similar accuracy</td>
+                        <td>564M cells pretrain</td>
                     </tr>
                     <tr>
                         <td>TIGON</td>
