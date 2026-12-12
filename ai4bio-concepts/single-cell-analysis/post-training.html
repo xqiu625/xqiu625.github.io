@@ -412,7 +412,7 @@
             <ul>
                 <li><strong>1 · Supervised fine-tuning (SFT) / domain adaptation.</strong> Update some (or all) base weights on labeled task data. The dominant 2023–2024 pattern: scGPT-Protocol (99.5% F1 retinal annotation), CodonFM continued pretraining, TIME-LLM reprogramming, DANCE dual-modality adaptation.</li>
                 <li><strong>2 · Parameter-efficient fine-tuning (PEFT).</strong> Freeze the base, train &lt;1–5% of parameters via LoRA, prefix tokens, or autoencoders. scPEFT: 96–99.95% parameter reduction with gains over full FT; PEFT-Proteomics: within 10–15% of full FT at 240–395× fewer params.</li>
-                <li><strong>3 · RL elicitation of reasoning.</strong> R1-style: reward verifiable reasoning chains. Cell-o1 (o1 distillation + GRPO, +73% on CellPuzzles), Gene-R1 (3-stage pipeline, +133.1% ROUGE-L and +257.3% ROUGE-2 over base), ProteinRL (prior-regularised policy gradient), C2S-Scale (GRPO + BioBERTScore).</li>
+                <li><strong>3 · RL elicitation of reasoning.</strong> R1-style: reward verifiable reasoning chains. Cell-o1 (o1 distillation + GRPO, +73% on CellPuzzles), Gene-R1 (3-stage pipeline, 108–257% ROUGE-L over base), ProteinRL (prior-regularised policy gradient), C2S-Scale (GRPO + BioBERTScore).</li>
                 <li><strong>4 · Multi-agent verification.</strong> Wrap the base model in structured workflows with database lookups, self-critique, and confidence scoring — "post-training without gradient updates". GeneAgent (44% → 19% hallucination), CASSIA, CyteType, SpatialAgent, SPARK, AMIE.</li>
                 <li><strong>5 · Memory and active learning.</strong> Long-running deployments need a memory layer (Mem0: −91% p95 latency, &gt;90% token-cost reduction) and/or an experimental feedback loop (DeMeo: closed-loop ARL, 17×/13× hit-rate over random).</li>
                 <li><strong>6 · Quantization &amp; compression.</strong> Trade precision for speed and memory. Geneformer-Scaling 4-bit NF4 + double quantization preserves contextual embeddings at r=0.998; in-silico KO screen cost drops $25k → &lt;$5k.</li>
@@ -452,7 +452,7 @@
             </ol>
             <figure class="module-figure">
                 <img src="figures/posttraining/posttrain_fig11_capability_timeline.svg" alt="Capability-accumulation timeline 2017–2026, from PPO to clinical RCTs and agentic discovery" loading="lazy">
-                <figcaption><strong>Post-training timeline — capability accumulation across a decade.</strong> 14 of 22 surveyed papers landed in 2025 — the year post-training went from isolated recipes to a full composable stack.</figcaption>
+                <figcaption><strong>Post-training timeline — capability accumulation across a decade.</strong> 12 of 22 surveyed papers landed in 2025 — the year post-training went from isolated recipes to a full composable stack.</figcaption>
             </figure>
         </section>
 
@@ -471,8 +471,8 @@
                     <h4>PPO / ProteinRL</h4>
                     <div class="sbs-sub">online RL with explicit reward model</div>
                     <div class="sbs-step">
-                        <strong>Define reward (+ reference prior)</strong>
-                        <code>Bradley–Terry RM on (chosen, rejected) pairs; or computable property rewards with a fixed prior PLM log-prob as the regularization prior (ProteinRL)</code>
+                        <strong>Train a reward model</strong>
+                        <code>Bradley–Terry on (chosen, rejected) pairs; or a fixed prior PLM log-prob (ProteinRL)</code>
                     </div>
                     <div class="sbs-step">
                         <strong>Online rollout + advantage</strong>
@@ -756,7 +756,7 @@
                     </div>
                     <p class="paper-description">Systematises bio-domain R1-style post-training as a three-module pipeline on Llama-1B/3B/8B: <strong>Knowledge Warm-up</strong> (244,754 instances from GO, UniProtKB, CTD, Reactome, and more) → <strong>Reasoning Activation</strong> (9,873 sets, GPT-o1-distilled reasoning chains filtered at &gt;0.7 similarity) → <strong>Task Alignment</strong> via GRPO with dual semantic + exact-match reward.</p>
                     <ul class="key-contributions">
-                        <li>+133.1% ROUGE-L and +257.3% ROUGE-2 improvement over baseline Llama3 in-distribution; semantic-sim +5.9–18.3% vs Llama3, +2.9–8.4% vs GPT</li>
+                        <li>ROUGE-L improvement 133.1–257.3% over baseline Llama3 in-distribution; semantic-sim +5.9–18.3% vs Llama3, +2.9–8.4% vs GPT</li>
                         <li>Gene-R1 (8B) matches or exceeds GPT-4 and GPT-o1 on semantic similarity — open-source closes the gap to proprietary reasoners</li>
                         <li>Hallucination fix: base model called GHRHR an "ERAD regulator"; post-training correctly identifies growth-hormone signalling</li>
                         <li>OOD (NeST, MSigDB): no significant difference (p&gt;0.05) vs GPT-4 / Llama3-70B — generalises across gene-set sources</li>
@@ -1005,7 +1005,7 @@
                     <tr><td>LoRA (rank 4–256)</td><td>0.05–5% of base</td><td>32GB GPU</td><td>Multiclass / imbalanced / rare-class task with &lt;100K labels; forgetting-sensitive base</td><td><a href="#paper-scpeft">scPEFT (Nat Mach Intell 2025)</a></td></tr>
                     <tr><td>4-bit QLoRA (NF4 + DQ)</td><td>0.1–3% adapters</td><td>24GB consumer GPU</td><td>Base is 300M+ params; need full-precision-equivalent embeddings on cheap hardware</td><td><a href="#paper-gf-scaling">Geneformer-Scaling (Nat Comput Sci 2026)</a></td></tr>
                     <tr><td>Reprogramming (input/output head only)</td><td>~1% of base</td><td>Single A100</td><td>Cross-modality transfer (time-series → text, image → text); base is a general-purpose LLM</td><td><a href="#paper-timellm">TIME-LLM (ICLR 2024)</a></td></tr>
-                    <tr><td>Inference-time scaling (multistep + web search + self-critique; no FT)</td><td>0 base params</td><td>Inference-only</td><td>Closed base model (Gemini, GPT-4); need clinical-grade reliability; have a verified rubric</td><td><a href="#paper-amie">AMIE (Nat Med 2026)</a></td></tr>
+                    <tr><td>Instruction tuning + RLHF (no FT)</td><td>0 base params</td><td>Inference-only</td><td>Closed base model (Gemini, GPT-4); need clinical-grade reliability; have a verified rubric</td><td><a href="#paper-amie">AMIE (Nat Med 2026)</a></td></tr>
                     <tr><td>SFT distillation + GRPO</td><td>0.1–5% via LoRA</td><td>1–4× A100</td><td>Strong teacher (o1, GPT-4) + a verifiable reward (one-to-one, exact-match, computable property)</td><td><a href="#paper-cello1">Cell-o1 (arXiv 2025)</a>, <a href="#paper-gener1">Gene-R1 (arXiv 2025)</a></td></tr>
                     <tr><td>Prior-regularised policy gradient</td><td>100% of agent</td><td>2–3× A6000</td><td>Generative task with computable property scores (charge, pLDDT, identity); want to avoid catastrophic forgetting</td><td><a href="#paper-proteinrl">ProteinRL (NeurIPS 2023)</a></td></tr>
                     <tr><td>Multi-agent verification loop</td><td>0 base params</td><td>API calls only</td><td>Hallucination is the bottleneck; authoritative DBs to verify against; cost &lt; wet-lab</td><td><a href="#paper-geneagent">GeneAgent (Nat Methods 2025)</a>, <a href="#paper-cassia">CASSIA (Nat Commun 2025)</a></td></tr>
@@ -1090,7 +1090,7 @@
             <pre><code># create a clean env first (Python 3.10+)
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 pip install transformers==4.45.0 datasets peft accelerate
-pip install "trl&gt;=0.14.0"         # SFTTrainer, DPOTrainer, GRPOTrainer, PPOTrainer
+pip install trl==0.11.4           # SFTTrainer, DPOTrainer, GRPOTrainer, PPOTrainer
 pip install deepspeed             # multi-GPU ZeRO-2/3 for larger runs
 pip install vllm                  # fast rollout engine for online RL (PPO/GRPO)</code></pre>
             <p><strong>Hardware.</strong> DPO on a 7B model with LoRA (rank 64) fits comfortably on a single 40 GB A100 or two 24 GB consumer GPUs with <code>accelerate</code>; full-parameter DPO needs 2–4× A100 80 GB. GRPO with vllm rollouts requires a separate GPU for the rollout engine (8+ GB) alongside the training GPU.</p>

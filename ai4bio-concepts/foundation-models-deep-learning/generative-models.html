@@ -483,7 +483,7 @@
                     <!-- Perturbation arithmetic -->
                     <rect x="12" y="158" width="590" height="42" rx="8" fill="rgba(5,150,105,0.07)" stroke="rgba(5,150,105,0.25)"/>
                     <text x="307" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Zero-shot perturbation: encode control cell → change condition c → decode</text>
-                    <text x="307" y="192" text-anchor="middle" font-size="9" fill="#475569">cVAE: decode(z_control, c_perturb)  |  scGen (latent arithmetic): decode(z_control + Δz)</text>
+                    <text x="307" y="192" text-anchor="middle" font-size="9" fill="#475569">z_control + (z̄_perturbed − z̄_control) → decode with c_perturb → predicted perturbed cell</text>
                 </svg>
             </div>
             <p class="concept-text">
@@ -506,7 +506,7 @@
                 <thead><tr><th>Model</th><th>Condition type</th><th>Key insight</th><th>Limitation</th></tr></thead>
                 <tbody>
                     <tr><td><strong>scGen</strong> (Lotfollahi 2019)</td><td>Perturbation label</td><td>Perturbation vector arithmetic in latent space</td><td>Single perturbation at a time; no combinatorial</td></tr>
-                    <tr><td><strong>CPA</strong> (Lotfollahi 2023, Mol Syst Biol)</td><td>Drug + dose + cell type</td><td>Disentangles drug, cell type, batch embeddings additively</td><td>Requires seen cell types and drugs at training</td></tr>
+                    <tr><td><strong>CPA</strong> (Lotfollahi 2023, Nat Methods)</td><td>Drug + dose + cell type</td><td>Disentangles drug, cell type, batch embeddings additively</td><td>Requires seen cell types and drugs at training</td></tr>
                     <tr><td><strong>SAMS-VAE</strong></td><td>Structured perturbation</td><td>Sparse additive mechanism; identifies which genes each perturbation acts on</td><td>Slow training; sensitive to hyperparameters</td></tr>
                     <tr><td><strong>scVI + covariates</strong></td><td>Batch / donor</td><td>Latent factorization of biological vs technical variation</td><td>Linear condition assumption</td></tr>
                 </tbody>
@@ -667,10 +667,10 @@
             <table class="subtype-table">
                 <thead><tr><th>Variant</th><th>Key property</th><th>Biology models</th><th>Biological use case</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>Conditional FM</strong> (Lipman 2022)</td><td>Condition on individual data pairs; easily scalable</td><td>GENOT (entropic OT-FM), FoldFlow</td><td>Cell-to-cell transport; drug response prediction</td></tr>
-                    <tr><td><strong>OT-CFM</strong> (Tong 2023)</td><td>Adds OT coupling; straighter paths; fewer NFE</td><td>OT-CFM / MIOFlow (related: CellOT uses ICNN neural OT; PRESCIENT uses a neural SDE / Sinkhorn potential)</td><td>Trajectory prediction, single-cell time series</td></tr>
+                    <tr><td><strong>Conditional FM</strong> (Lipman 2022)</td><td>Condition on individual data pairs; easily scalable</td><td>CellOT, GENOT</td><td>Cell-to-cell transport; drug response prediction</td></tr>
+                    <tr><td><strong>OT-CFM</strong> (Tong 2023)</td><td>Adds OT coupling; straighter paths; fewer NFE</td><td>CellOT (OT variant), PRESCIENT</td><td>Trajectory prediction, single-cell time series</td></tr>
                     <tr><td><strong>Rectified Flow</strong> (Liu 2022)</td><td>Reflow to further straighten trajectories</td><td>Research tools</td><td>One-step generation after reflow distillation</td></tr>
-                    <tr><td><strong>SE(3) Flow Matching</strong> (Yim 2024)</td><td>Flow matching on SE(3) protein frames (note: FrameDiff, ICML 2023, is an SE(3) diffusion model; FrameFlow is its flow-matching successor)</td><td>FrameFlow, FoldFlow</td><td>Protein backbone generation in 3D</td></tr>
+                    <tr><td><strong>FrameDiff</strong> (Yim 2023)</td><td>Flow matching on SE(3) protein frames</td><td>FrameDiff (ICML 2023)</td><td>Protein backbone generation in 3D</td></tr>
                 </tbody>
             </table>
         </div>
@@ -747,8 +747,7 @@
                 <tbody>
                     <tr><td><strong>GCN</strong></td><td>Mean of neighbor features</td><td>Basic graph analyses</td><td>Simple regulatory network encoding</td></tr>
                     <tr><td><strong>GAT</strong></td><td>Attention-weighted neighbor aggregation</td><td>Many bio GNNs</td><td>Heterogeneous edge weights; protein interaction networks</td></tr>
-                    <tr><td><strong>Simplified Graph Convolution (SGConv) GNN</strong></td><td>Efficient multi-hop neighborhood propagation on gene graphs</td><td>GEARS</td><td>Combinatorial perturbation prediction</td></tr>
-                    <tr><td><strong>Graph Transformer</strong></td><td>Full transformer on node features + edge features</td><td>Uni-Mol</td><td>Molecular property prediction</td></tr>
+                    <tr><td><strong>Graph Transformer</strong></td><td>Full transformer on node features + edge features</td><td>GEARS, Uni-Mol</td><td>Combinatorial perturbation; molecular property prediction</td></tr>
                     <tr><td><strong>Message Passing NN</strong></td><td>Learned edge and node functions</td><td>AlphaFold2 (Evoformer rows), SchNet</td><td>Protein structure; molecular energy prediction</td></tr>
                 </tbody>
             </table>
@@ -865,22 +864,22 @@
                 </div>
             </div>
             <div class="paper-card">
-                <h4>CPA: Predicting cellular responses to complex perturbations in high-throughput screens</h4>
-                <div class="meta">Lotfollahi et al. | Molecular Systems Biology 2023</div>
+                <h4>CPA: Predicting Cellular Responses with Combinatorial Perturbations</h4>
+                <div class="meta">Lotfollahi et al. | Nature Methods 2023</div>
                 <div class="tags"><span class="tag tag-vae">cVAE</span></div>
                 <div class="summary">Compositional Perturbation Autoencoder disentangles drug, dose, and cell-type embeddings additively in a cVAE framework, enabling combinatorial drug response prediction.</div>
                 <div class="links">
-                    <a href="https://doi.org/10.15252/msb.202211517" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
+                    <a href="https://doi.org/10.1038/s41592-023-01774-8" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                     <a href="https://github.com/facebookresearch/CPA" target="_blank"><i class="fab fa-github"></i> Code</a>
                 </div>
             </div>
             <div class="paper-card">
-                <h4>SAMS-VAE: Modelling Cellular Perturbations with the Sparse Additive Mechanism Shift Variational Autoencoder</h4>
-                <div class="meta">Bereket &amp; Karaletsos | NeurIPS 2023</div>
+                <h4>SAMS-VAE: A Structured Additive Mechanism VAE</h4>
+                <div class="meta">Bereket &amp; Karaletsos | ICML 2023</div>
                 <div class="tags"><span class="tag tag-vae">cVAE (structured)</span></div>
                 <div class="summary">Introduces sparse additive mechanisms in the latent space — each perturbation activates a sparse subset of latent dimensions, enabling mechanistic interpretability of which genes each perturbation acts on.</div>
                 <div class="links">
-                    <a href="https://arxiv.org/abs/2311.02794" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
+                    <a href="https://proceedings.mlr.press/v202/bereket23a.html" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                 </div>
             </div>
         </div>
@@ -912,52 +911,52 @@
                 <div class="tags"><span class="tag tag-diff">Latent Diffusion (scRNA)</span></div>
                 <div class="summary">Applies latent diffusion to scRNA-seq: a VAE encodes cells into a latent space where a diffusion model generates new samples. Conditioned on cell type or disease state for controlled scRNA data augmentation.</div>
                 <div class="links">
-                    <a href="https://doi.org/10.1093/bioinformatics/btae518" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
+                    <a href="https://doi.org/10.1093/bioinformatics/btae099" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                     <a href="https://github.com/EperLuo/scDiffusion" target="_blank"><i class="fab fa-github"></i> Code</a>
                 </div>
             </div>
         </div>
 
-        <h3 style="margin-top:28px;">Flow Matching &amp; Neural Optimal Transport</h3>
+        <h3 style="margin-top:28px;">Flow Matching</h3>
         <div class="papers-grid">
             <div class="paper-card">
-                <h4>Learning single-cell perturbation responses using neural optimal transport (CellOT)</h4>
+                <h4>Modeling Single-Cell Dynamics with Optimal Transport Flow Matching (CellOT)</h4>
                 <div class="meta">Bunne et al. | Nature Methods 2023</div>
-                <div class="tags"><span class="tag tag-flow">Neural OT (ICNN)</span></div>
-                <div class="summary">Uses Input Convex Neural Networks (ICNNs) to learn neural optimal transport maps between cell distributions — predicts how a population of cells changes under a drug or perturbation, preserving biological structure via OT coupling.</div>
+                <div class="tags"><span class="tag tag-flow">Flow Matching (OT)</span></div>
+                <div class="summary">Uses OT-based flow matching to learn transport maps between cell distributions — predicts how a population of cells changes under a drug or perturbation, preserving biological structure via the OT coupling.</div>
                 <div class="links">
                     <a href="https://doi.org/10.1038/s41592-023-01969-x" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
-                    <a href="https://github.com/bunnech/cellot" target="_blank"><i class="fab fa-github"></i> Code</a>
+                    <a href="https://github.com/theislab/cellot" target="_blank"><i class="fab fa-github"></i> Code</a>
                 </div>
             </div>
             <div class="paper-card">
-                <h4>SE(3) diffusion model with application to protein backbone generation (FrameDiff)</h4>
+                <h4>FrameDiff: SE(3)-Equivariant Diffusion via Flow Matching for Protein Design</h4>
                 <div class="meta">Yim et al. | ICML 2023</div>
-                <div class="tags"><span class="tag tag-diff">SE(3) Diffusion</span></div>
-                <div class="summary">Applies SE(3)-equivariant diffusion on protein backbone frames to generate diverse de novo protein structures (its flow-matching successor, FrameFlow, replaces diffusion with SE(3) conditional flow matching for faster sampling).</div>
+                <div class="tags"><span class="tag tag-flow">Flow Matching (SE3)</span></div>
+                <div class="summary">Applies conditional flow matching on SE(3) protein backbone frames, enabling rapid sampling of diverse protein structures. Simpler to train than diffusion-based protein design with competitive quality.</div>
                 <div class="links">
                     <a href="https://arxiv.org/abs/2302.02277" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                     <a href="https://github.com/jasonkyuyim/se3_diffusion" target="_blank"><i class="fab fa-github"></i> Code</a>
                 </div>
             </div>
             <div class="paper-card">
-                <h4>GENOT: Entropic (Gromov) Wasserstein Flow Matching with Applications to Single-Cell Genomics</h4>
-                <div class="meta">Klein, Uscidda, Theis &amp; Cuturi | NeurIPS 2024</div>
-                <div class="tags"><span class="tag tag-flow">Flow Matching (OT)</span></div>
-                <div class="summary">Combines entropic (Gromov-)Wasserstein optimal transport couplings with conditional flow matching — handles balanced, unbalanced, and cross-modality single-cell transport tasks including perturbation and trajectory modeling.</div>
+                <h4>GENOT: Generalized Optimal Transport for Single-Cell Perturbation Modeling</h4>
+                <div class="meta">Bunne et al. | NeurIPS 2023</div>
+                <div class="tags"><span class="tag tag-flow">Flow (GENOT)</span></div>
+                <div class="summary">Extends CellOT to the generalized (unbalanced) OT regime — handles perturbations that change cell population sizes or involve cell death. Applicable to CRISPR screens and drug cytotoxicity prediction.</div>
                 <div class="links">
-                    <a href="https://arxiv.org/abs/2310.09254" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
+                    <a href="https://arxiv.org/abs/2310.09940" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                 </div>
             </div>
         </div>
 
-        <h3 style="margin-top:28px;">Graph Neural Networks &amp; Regulatory Propagation</h3>
+        <h3 style="margin-top:28px;">Graph Neural Networks</h3>
         <div class="papers-grid">
             <div class="paper-card">
                 <h4>GEARS: Predicting Transcriptional Outcomes of Novel Multigene Perturbations</h4>
                 <div class="meta">Roohani et al. | Nature Biotechnology 2024</div>
-                <div class="tags"><span class="tag tag-gnn">SGConv GNN</span></div>
-                <div class="summary">Combines a gene knowledge graph (co-expression, GO, regulatory links) with a Simplified Graph Convolution (SGConv) GNN to predict gene expression responses to unseen combinatorial CRISPR perturbations, including two- and three-gene knockouts.</div>
+                <div class="tags"><span class="tag tag-gnn">Graph Transformer</span></div>
+                <div class="summary">Combines a gene knowledge graph (co-expression, GO, regulatory links) with a Graph Transformer to predict gene expression responses to unseen combinatorial CRISPR perturbations, including two- and three-gene knockouts.</div>
                 <div class="links">
                     <a href="https://doi.org/10.1038/s41587-023-01905-6" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                     <a href="https://github.com/snap-stanford/GEARS" target="_blank"><i class="fab fa-github"></i> Code</a>
@@ -969,14 +968,14 @@
                 <div class="tags"><span class="tag tag-gnn">GNN</span><span class="tag tag-gan">GAN</span></div>
                 <div class="summary">Combines a GAN generator with a GRN-derived causal controller — a GNN that enforces biologically plausible regulatory constraints during cell generation. Unique in combining adversarial training with graph-based biological priors.</div>
                 <div class="links">
-                    <a href="https://doi.org/10.1038/s41467-024-48516-6" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
+                    <a href="https://doi.org/10.1038/s41467-024-48176-6" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                 </div>
             </div>
             <div class="paper-card">
                 <h4>CellOracle: Dissecting Cell Identity via Network Inference and In Silico Gene Perturbation</h4>
                 <div class="meta">Kamimoto et al. | Nature 2023</div>
-                <div class="tags"><span class="tag tag-gnn">GRN (Bagging Ridge, non-GNN)</span></div>
-                <div class="summary">Infers cell-type-specific gene regulatory networks from scATAC-seq and scRNA-seq using Bagging Ridge linear regression (not a GNN), then simulates transcription factor perturbations via linear GRN signal propagation.</div>
+                <div class="tags"><span class="tag tag-gnn">GNN (regulatory)</span></div>
+                <div class="summary">Infers cell-type-specific gene regulatory networks from scATAC-seq and scRNA-seq, then uses these GRN graphs to simulate transcription factor perturbations via graph-based signal propagation.</div>
                 <div class="links">
                     <a href="https://doi.org/10.1038/s41586-022-05688-9" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                     <a href="https://github.com/morris-lab/CellOracle" target="_blank"><i class="fab fa-github"></i> Code</a>
@@ -1019,7 +1018,7 @@
             <div class="guide-step-num">1</div>
             <div class="guide-step-content">
                 <h4>Do you have known graph structure (regulatory network, molecular graph)?</h4>
-                <p>Yes → <strong>GNN</strong> (GEARS) or <strong>GRN linear propagation</strong> (CellOracle, which uses scATAC-seq + Bagging Ridge regression rather than a GNN). The topology is your strongest inductive bias — use it. If you also need generation, combine GNN with a VAE or GAN/diffusion decoder (GRouNdGAN pattern).</p>
+                <p>Yes → <strong>GNN</strong> (GEARS, CellOracle). The topology is your strongest inductive bias — use it. If you also need generation, combine GNN with a VAE or diffusion decoder (GRouNdGAN pattern).</p>
             </div>
         </div>
         <div class="guide-step">
@@ -1033,14 +1032,14 @@
             <div class="guide-step-num">3</div>
             <div class="guide-step-content">
                 <h4>Do you need to model a continuous trajectory between two cell populations?</h4>
-                <p>Yes → <strong>Flow Matching / OT-CFM</strong> (GENOT) or <strong>Neural OT</strong> (CellOT, ICNN-based). The OT coupling gives you the most biologically meaningful transport plan — not just "cell A becomes cell B" but "which specific cell A is most likely to become which specific cell B."</p>
+                <p>Yes → <strong>Flow Matching / OT-CFM</strong> (CellOT, GENOT). The OT coupling gives you the most biologically meaningful transport plan — not just "cell A becomes cell B" but "which specific cell A is most likely to become which specific cell B."</p>
             </div>
         </div>
         <div class="guide-step">
             <div class="guide-step-num">4</div>
             <div class="guide-step-content">
                 <h4>Is the task protein or molecular structure design?</h4>
-                <p>Yes → <strong>Diffusion</strong> (RFdiffusion and FrameDiff for SE(3) backbones, Chroma for full protein) or <strong>Flow Matching</strong> (FrameFlow — the flow-matching successor to FrameDiff — or FoldFlow). Diffusion gives the highest quality; flow matching is faster to sample from. For small molecules, try diffusion (DiffSBDD, TargetDiff).</p>
+                <p>Yes → <strong>Diffusion</strong> (RFdiffusion for backbone, Chroma for full protein) or <strong>Flow Matching</strong> (FrameDiff, ESM3-based sampling). Diffusion gives the highest quality; flow matching is faster to sample from. For small molecules, try diffusion (DiffSBDD, TargetDiff).</p>
             </div>
         </div>
         <div class="guide-step">
@@ -1072,9 +1071,9 @@
                 <a href="https://github.com/snap-stanford/GEARS" target="_blank" rel="noopener" style="color:var(--primary); font-size:.85rem; font-weight:700;">github.com/snap-stanford/GEARS ↗</a>
             </div>
             <div class="highlight-box">
-                <h4><i class="fas fa-code"></i> CellOT (Neural Optimal Transport)</h4>
-                <p style="font-size:.88rem; color:#475569; margin:0 0 10px;">ICNN-based neural optimal transport for single-cell perturbation response — maps control cells to perturbed distribution.</p>
-                <a href="https://github.com/bunnech/cellot" target="_blank" rel="noopener" style="color:var(--primary); font-size:.85rem; font-weight:700;">github.com/bunnech/cellot ↗</a>
+                <h4><i class="fas fa-code"></i> CellOT (Flow Matching)</h4>
+                <p style="font-size:.88rem; color:#475569; margin:0 0 10px;">OT-based flow matching for single-cell perturbation response — maps control cells to perturbed distribution.</p>
+                <a href="https://github.com/theislab/cellot" target="_blank" rel="noopener" style="color:var(--primary); font-size:.85rem; font-weight:700;">github.com/theislab/cellot ↗</a>
             </div>
         </div>
     </section>
@@ -1087,19 +1086,19 @@
                 <h4><i class="fas fa-drafting-compass"></i> Transformer Architecture</h4>
                 <p>Encoder, decoder, and encoder-decoder backbones — the transformer components that generative models are often built on.</p>
             </a>
-            <a href="../single-cell-analysis/optimal-transport-and-wasserstein-distance.html" class="related-card">
+            <a href="optimal-transport-and-wasserstein-distance.html" class="related-card">
                 <h4><i class="fas fa-exchange-alt"></i> Optimal Transport</h4>
                 <p>The mathematical foundation of flow matching and CellOT — Wasserstein distance and OT couplings.</p>
             </a>
-            <a href="../single-cell-analysis/perturbation-prediction_modeling.html" class="related-card">
+            <a href="perturbation-prediction_modeling.html" class="related-card">
                 <h4><i class="fas fa-vial"></i> Perturbation Prediction</h4>
-                <p>cVAE (CPA, scGen), GNN (GEARS), neural OT (CellOT), and flow matching (GENOT) applied specifically to perturbation biology.</p>
+                <p>cVAE (CPA, scGen), GNN (GEARS), and flow matching (CellOT) applied specifically to perturbation biology.</p>
             </a>
-            <a href="../single-cell-analysis/causal-inference.html" class="related-card">
+            <a href="causal-inference.html" class="related-card">
                 <h4><i class="fas fa-project-diagram"></i> Causal Inference</h4>
                 <p>DAG discovery and interventional models — the causal complement to generative modeling for biology.</p>
             </a>
-            <a href="contrastive-learning.html" class="related-card">
+            <a href="contrastive.html" class="related-card">
                 <h4><i class="fas fa-compress-arrows-alt"></i> Contrastive Learning</h4>
                 <p>Self-supervised representation learning that is often combined with VAE encoders for biological embeddings.</p>
             </a>

@@ -229,13 +229,13 @@
             <h1>Pretraining &amp;<br>Foundation Models</h1>
             <div class="subtitle">From masked-gene encoders to billion-parameter cell-as-sentence LLMs — how foundation models are built for biology.</div>
             <p class="description">
-32 curated papers on the pretraining recipes behind biological foundation models. Spans rank-value masked LMs (Geneformer), contrastive teacher–student (Concerto), cell-as-sentence decoder LLMs (C2S-Scale, CellGemma), discrete diffusion for proteins (DPLM), masked-LM protein foundation models trained at metagenomic scale (ESM Cambrian, 2.806B sequences), genomic transformers (Nucleotide Transformer, CodonFM, Evo 2), cross-species/multimodal models (UCE, Nicheformer, scTranslator), and the data + benchmarking infrastructure (scBaseCount, the Nat Mach Intell SSL benchmark) that makes scale possible.
+29 curated papers on the pretraining recipes behind biological foundation models. Spans rank-value masked LMs (Geneformer), contrastive teacher–student (Concerto), cell-as-sentence decoder LLMs (C2S-Scale), discrete diffusion for proteins (DPLM), masked-LM protein foundation models trained at metagenomic scale (ESM Cambrian, 2.806B sequences), genomic transformers (Nucleotide Transformer, CodonFM, Evo 2), cross-species/multimodal models (UCE, Nicheformer, scTranslator), and the data + benchmarking infrastructure (scBaseCount, the Nat Mach Intell SSL benchmark) that makes scale possible.
             </p>
         </header>
 
         <div class="stats-bar">
             <div class="stat-item">
-                <span class="stat-number">32</span>
+                <span class="stat-number">29</span>
                 <span class="stat-label">Papers Covered</span>
             </div>
             <div class="stat-item">
@@ -303,7 +303,7 @@
                     <div class="book-meta">Scene 5 · 同款练习换套装</div>
                     <h4>Same drill, new kit</h4>
                     <p class="plot">A builder who mastered the bulk bin opens a brand-new set — and the covered-brick guess works there too, after only a few pages of new instructions.</p>
-                    <p class="echo"><strong>Transfer &amp; fine-tuning.</strong> Pretrain once, adapt cheaply — the representation from the pile transfers to every downstream kit. <a href="#practical">See adaptation ↓</a></p>
+                    <p class="echo"><strong>Transfer &amp; fine-tuning.</strong> Pretrain once, adapt cheaply — the representation from the pile transfers to every downstream kit. <a href="#practice">See adaptation ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Scene 6 · 零件标准化</div>
@@ -389,9 +389,9 @@
 
             <h3>The four design axes</h3>
             <ul>
-                <li><strong>Tokenisation.</strong> Rank-value tokens (Geneformer), continuous counts (scHyena, AIDO), bag-of-RNA gene tokens (UCE), cell sentences (C2S-Scale), gene-native vocabulary extension (CellGemma, +19,881 dedicated HGNC tokens), discrete VQ codes (CellVQ). The choice is upstream of every downstream property.</li>
-                <li><strong>Objective.</strong> Masked LM (Geneformer, scBERT, NT, UCE), contrastive (Concerto), discrete diffusion (DPLM), autoregressive next-token (C2S-Scale, CellGemma, TranscriptFormer — with a paired gene-identity + zero-truncated-Poisson count head), denoising (scPRINT-2), in-context learning (STACK).</li>
-                <li><strong>Scale.</strong> 5.7M cells (C2S-Scale) → 22M (scTab) → 50M (AIDO) → 110M (Nicheformer) → 230M (scBaseCount) → 350M (scPRINT-2). Genomic LMs run 850 genomes (NT) to 9.3 trillion bp (Evo 2). Protein LMs reach 2.806B sequences (ESM Cambrian) — ~56× ESM-2's UniRef50 corpus once metagenomic databases (SPIRE, MGnify, JGI/IMG) are added; contact-precision then improves log-linearly with FLOPs up to 6B parameters (R²=0.99) without plateau.</li>
+                <li><strong>Tokenisation.</strong> Rank-value tokens (Geneformer), continuous counts (scHyena, AIDO), bag-of-RNA gene tokens (UCE), cell sentences (C2S-Scale), discrete VQ codes (CellVQ). The choice is upstream of every downstream property.</li>
+                <li><strong>Objective.</strong> Masked LM (Geneformer, scBERT, NT, UCE), contrastive (Concerto), discrete diffusion (DPLM), autoregressive next-token (C2S-Scale, TranscriptFormer — with a paired gene-identity + zero-truncated-Poisson count head), denoising (scPRINT-2), in-context learning (STACK).</li>
+                <li><strong>Scale.</strong> 5.7M cells (C2S-Scale) → 22M (scTab) → 50M (AIDO) → 110M (Nicheformer) → 230M (scBaseCount) → 350M (scPRINT-2). Genomic LMs run 850 genomes (NT) to 9.3 trillion bp (Evo). Protein LMs reach 2.806B sequences (ESM Cambrian) — ~56× ESM-2's UniRef50 corpus once metagenomic databases (SPIRE, MGnify, JGI/IMG) are added; contact-precision then improves log-linearly with FLOPs up to 6B parameters (R²=0.99) without plateau.</li>
                 <li><strong>Downstream coverage.</strong> Single-task fine-tune (most scFMs), zero-shot (UCE, scCello), in-context learning (STACK), natural-language interface (C2S-Scale, MedMPT).</li>
             </ul>
 
@@ -422,7 +422,7 @@
                 </div>
                 <div class="timeline-item">
                     <h3>2026 — Resource efficiency, in-context learning, and generative cross-species</h3>
-                    <p>Geneformer-scaling (Nat Comput Sci) brings 4-bit QLoRA to scFMs while preserving perturbation fidelity at r=0.998. STACK introduces true in-context learning for single-cell biology. CellVQ uses VQ discretisation for interpretable cell codes. TranscriptFormer (Science) makes the leap from masked encoders to <em>autoregressive generative</em> pretraining — predicting gene identity and count sequentially across 12 species and 1.53 billion years of evolution. On the protein side, ESM Cambrian (EvolutionaryScale) re-baselines masked-LM pretraining at metagenomic scale: 2.806B sequences (~56× ESM-2's corpus), 300M / 600M / 6B parameter trio, and the first clean log-linear contact-precision scaling law for proteins (R²=0.99) — the field's evidence that the "ESM-2 plateau" was a data ceiling, not a model ceiling. On the DNA side, <strong>Evo 2</strong> (Arc Institute, Nature) scales single-nucleotide genomic pretraining to 9.3 trillion base pairs and 128,000+ species via a StripedHyena 2 hybrid SSM/sparse-attention backbone, reaching a 1M-token context without quadratic attention cost. GenBio AI's <strong>AIDO</strong> perspective (Nat Med) reframes single-modality scFMs as one layer of a larger AI-Driven Digital Organism — a differentiable DNA→RNA→protein→whole-cell stack — with AIDO.Cell as its first open-sourced module. On the perturbation side, <strong>CellGemma</strong> (Google DeepMind/UPenn) shows what a pretrained general-purpose LLM backbone buys once the vocabulary is made gene-native: a Gemma 4 decoder extended with 19,881 dedicated gene tokens, continued-pretrained on 445M cell sentences (CZ CELLxGENE/HCA 45%, scBaseCount 45%, WikiCrow gene summaries 10%), then fine-tuned to predict <em>residuals</em> from the population-mean perturbation shift. Its data-scaling study is the pointed result for pretraining practice: at matched compute, <em>breadth</em> (distinct perturbations and contexts) matters far more than <em>depth</em> (more cells per condition), and breadth-restricted runs reach lower training loss while generalising worse &mdash; narrower data is easier to fit, not more informative. Meanwhile <strong>Dimitrov et al.'s</strong> field-wide review (Nat Rev Genet) delivers the year's most systematic audit of scFM benchmarking practice: linear baselines still match scGPT and Geneformer once evaluation sets are kept independent of the pretraining corpus.</p>
+                    <p>Geneformer-scaling (Nat Comput Sci) brings 4-bit QLoRA to scFMs while preserving perturbation fidelity at r=0.998. STACK introduces true in-context learning for single-cell biology. CellVQ uses VQ discretisation for interpretable cell codes. TranscriptFormer (Science) makes the leap from masked encoders to <em>autoregressive generative</em> pretraining — predicting gene identity and count sequentially across 12 species and 1.53 billion years of evolution. On the protein side, ESM Cambrian (EvolutionaryScale) re-baselines masked-LM pretraining at metagenomic scale: 2.806B sequences (~56× ESM-2's corpus), 300M / 600M / 6B parameter trio, and the first clean log-linear contact-precision scaling law for proteins (R²=0.99) — the field's evidence that the "ESM-2 plateau" was a data ceiling, not a model ceiling. On the DNA side, <strong>Evo 2</strong> (Arc Institute, Nature) scales single-nucleotide genomic pretraining to 9.3 trillion base pairs and 128,000+ species via a StripedHyena 2 hybrid SSM/sparse-attention backbone, reaching a 1M-token context without quadratic attention cost. GenBio AI's <strong>AIDO</strong> perspective (Nat Med) reframes single-modality scFMs as one layer of a larger AI-Driven Digital Organism — a differentiable DNA→RNA→protein→whole-cell stack — with AIDO.Cell as its first open-sourced module. Meanwhile <strong>Dimitrov et al.'s</strong> field-wide review (Nat Rev Genet) delivers the year's most systematic audit of scFM benchmarking practice: linear baselines still match scGPT and Geneformer once evaluation sets are kept independent of the pretraining corpus.</p>
                 </div>
             </div>
         </section>
@@ -503,12 +503,12 @@
                 <figcaption><strong>Figure 4</strong><span class="fig-title">Model landscape — scale vs downstream flexibility.</span> Pretraining scale on the x-axis, downstream usage mode on the y-axis. Bigger doesn't always mean more flexible — architecture and objective decide vertical position. A 27B C2S-Scale and a 149M STACK reach different downstream regimes than a 316M Geneformer of similar size.</figcaption>
             </figure>
 
-            <h3>scRNA Foundation Models (14)</h3>
+            <h3>scRNA Foundation Models (13)</h3>
             <p>BERT-style and decoder-only LMs pretrained on tens to hundreds of millions of single cells. Tokenisation is the key design axis — rank values, masked counts, or cell sentences.</p>
 
             <figure class="module-figure">
-                <img src="figures/pretraining/bio_fig07_tokenisation_zoo.svg" alt="Five-panel diagram showing one source cell tokenised five different ways: rank-value tokens (Geneformer), continuous counts (scHyena/AIDO), bag-of-RNA with ESM2 embeddings (UCE), cell-as-sentence with rank-ordered unique gene names (C2S-Scale), and discrete VQ codes (CellVQ). Each tokenisation keeps and discards different information.">
-                <figcaption><strong>Figure 5</strong><span class="fig-title">The tokenisation zoo — one cell, five representations.</span> Same source cell, five tokenisation choices, very different things kept and discarded. The transformer downstream is the same; what reaches it is decided here. Rank-value drops magnitude; bag-of-RNA drops order; VQ codes drop continuity; cell-sentence encodes each expressed gene once as rank-ordered plain-text gene names (high → low), trading exact counts and BPE subword length for direct compatibility with general-purpose LLMs.</figcaption>
+                <img src="figures/pretraining/bio_fig07_tokenisation_zoo.svg" alt="Five-panel diagram showing one source cell tokenised five different ways: rank-value tokens (Geneformer), continuous counts (scHyena/AIDO), bag-of-RNA with ESM2 embeddings (UCE), cell-as-sentence with repeated gene names (C2S-Scale), and discrete VQ codes (CellVQ). Each tokenisation keeps and discards different information.">
+                <figcaption><strong>Figure 5</strong><span class="fig-title">The tokenisation zoo — one cell, five representations.</span> Same source cell, five tokenisation choices, very different things kept and discarded. The transformer downstream is the same; what reaches it is decided here. Rank-value drops magnitude; bag-of-RNA drops order; VQ codes drop continuity; cell-sentence preserves both magnitude (via repetition) and order but pays in sequence length.</figcaption>
             </figure>
 
             <figure class="module-figure">
@@ -605,7 +605,7 @@
                     <p class="paper-description">AIDO.Cell scales dense transformers (3M–650M parameters) on 50M cells, processing entire 19.3K-gene transcriptomes via FlashAttention-2 and read-depth-aware pretraining. Targets zero-shot clustering, cell-type classification, and perturbation prediction without truncating transcriptomes.</p>
                     <ul class="key-contributions">
                         <li>First dense transformer using full transcriptome; zero-shot clustering NMI 0.80 vs scFoundation 0.79, scVI 0.70</li>
-                        <li>Cell-type classification F1 0.761 (100M) &gt; scFoundation 0.736 &gt; CellTypist 0.725 &gt; scBERT 0.67</li>
+                        <li>Cell-type classification F1 0.761 (100M) &gt; scFoundation 0.736 &gt; scBERT 0.67 &gt; CellTypist 0.725</li>
                         <li>Systematic 3M–650M scaling study; perturbation modelling with GEARs reaches MSE 0.187 (1 unseen)</li>
                     </ul>
                     <div class="paper-links">
@@ -678,24 +678,6 @@
                 </article>
 
                 <article class="paper-card">
-                    <h4>CellGemma: Residual Perturbation Modelling on a General-Purpose LLM Backbone</h4>
-                    <div class="paper-meta">
-                        <span class="meta-badge year-badge">2026</span> <span class="meta-badge journal-badge">Google DeepMind / UPenn</span> <span class="meta-badge type-badge">Autoregressive LLM</span>
-                    </div>
-                    <p class="paper-description">CellGemma takes a Gemma 4 E4B backbone (4.5B effective parameters) and adapts it to transcriptomics with two changes: a gene-native vocabulary (+19,881 HGNC tokens, up to 5&times; sequence compression) and a residual training target. Two-stage curriculum &mdash; continued pretraining on 445M cell sentences (CZ CELLxGENE &amp; HCA 45%, scBaseCount 45%, WikiCrow gene summaries 10%) across 10 biological tasks, then supervised fine-tuning on 118M profiles covering 15,905 perturbations across 235 cell lines.</p>
-                    <ul class="key-contributions">
-                        <li><strong>Residual objective.</strong> Instead of generating the post-perturbation transcriptome, it generates the deviation from an empirical population-mean shift supplied in the prompt &mdash; the baseline most scFMs fail to beat is given away rather than re-learned, so capacity goes to context-specific biology</li>
-                        <li><strong>Prompt-level conditioning replaces architectural conditioning.</strong> Perturbations enter as text (SMILES for compounds; serialised STRING interaction triples for genes and cytokines), so unseen targets are expressible &mdash; one-hot perturbation encodings in STATE-ST or Tx1-3B cannot be. Removing the STRING sentences drops Pearson &Delta; from 0.444 to 0.429 on genetic/cytokine settings</li>
-                        <li><strong>Breadth &gt; depth at matched compute.</strong> 5% of the training mixture sampled at random reaches 0.453 Normalized Recovery &mdash; above every baseline trained on 100%. A 20&times; data increase adds only 0.036. But dropping whole perturbations instead costs much more (0.416 at 5%), and breadth-restricted runs reach <em>lower</em> loss while generalising worse</li>
-                        <li>Recovers 48.9% of achievable signal across 32 held-out settings vs 32.7% for the mean shift; the strongest published generalist (TxPert) reaches 30.8%</li>
-                        <li><strong>Scope:</strong> human-only vocabulary; fine-tuning data concentrated in cancer cell lines and immune cells. The multi-species half of the pretraining corpus is not evaluated cross-species</li>
-                    </ul>
-                    <div class="paper-links">
-                        <a href="https://huggingface.co/google/cellgemma-e4b" target="_blank"><i class="fas fa-file-alt"></i> Model card</a>
-                    </div>
-                </article>
-
-                <article class="paper-card">
                     <h4>STACK: In-Context Learning of Single-Cell Biology</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2026</span> <span class="meta-badge journal-badge">bioRxiv</span> <span class="meta-badge type-badge">Tabular ICL transformer</span>
@@ -762,7 +744,7 @@
                     <ul class="key-contributions">
                         <li>NT-v2 250M reaches best score (MCC 0.769) across 18 tasks: histone marks, enhancers, promoters, splice sites</li>
                         <li>Multispecies 2.5B model (850 genomes) matches/exceeds BPNet on 14/18 tasks; zero-shot AUC 0.7–0.8 for functional variants</li>
-                        <li>NT-v2 50M matches NT-v1 500M via rotary + SwiGLU; 10× parameter reduction with context extended 6kb → 12kb</li>
+                        <li>NT-v2 50M matches NT-v1 500M via rotary + SwiGLU; 50× parameter reduction with context extended 6kb → 12kb</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41592-024-02523-z" target="_blank"><i class="fas fa-file-alt"></i> Paper</a> <a href="https://github.com/instadeepai/nucleotide-transformer" target="_blank"><i class="fab fa-github"></i> Code</a>
@@ -777,7 +759,7 @@
                     <p class="paper-description">CodonFM introduces EnCodon, a family of codon-level transformer encoders (80M–1B params) trained on 130M+ coding sequences from 22K species using codon-frequency-weighted masking. Targets synonymous-variant pathogenicity, missense effect prediction, and mRNA design.</p>
                     <ul class="key-contributions">
                         <li>ClinVar synonymous variant pathogenicity −log10 p=3.2 vs mRNA-FM 1.5</li>
-                        <li>Strong missense variant effect enrichment on DDD (−log10 p=35) alongside competitive ClinVar pathogenic/benign discrimination</li>
+                        <li>Missense effect prediction −log10 p=35 (DDD) vs scGPT 25</li>
                         <li>Zero-shot mRNA design: R²=0.50 for translation efficiency; ρ=0.70 for protein expression</li>
                     </ul>
                     <div class="paper-links">
@@ -1019,7 +1001,7 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span> <span class="meta-badge journal-badge">Nature</span> <span class="meta-badge type-badge">Review</span>
                     </div>
-                    <p class="paper-description">News-style Nature review of genomic AI tools for decoding non-coding DNA. Covers supervised seq-to-function models (DeepSEA, Enformer, ChromBPNet, Borzoi) alongside unsupervised gLMs (Evo 2 on 9.3 trillion bp, regLM, AlphaGenome) — variant impact, regulatory element discovery, synthetic sequence design.</p>
+                    <p class="paper-description">News-style Nature review of genomic AI tools for decoding non-coding DNA. Covers supervised seq-to-function models (DeepSEA, Enformer, ChromBPNet, Borzoi) alongside unsupervised gLMs (Evo on 9.3 trillion bp, regLM, AlphaGenome) — variant impact, regulatory element discovery, synthetic sequence design.</p>
                     <ul class="key-contributions">
                         <li>Surveys 20+ genomic LMs across CNN, transformer, and SSM architectures</li>
                         <li>Frames the 95%-of-GWAS-variants-non-coding gap as the motivator for regulatory AI</li>
@@ -1106,7 +1088,6 @@
                     <tr><td>STACK</td><td>scRNA ICL</td><td>149M cells</td><td>Zero-shot perturbation transfer</td><td>True in-context learning</td></tr>
                     <tr><td>Geneformer-scaling 2026</td><td>QLoRA scFM</td><td>316M params, 4-bit</td><td>Resource-efficient virtual screens</td><td>QLoRA preserves embeddings</td></tr>
                     <tr><td>TranscriptFormer</td><td>Cross-species generative</td><td>112M cells, 12 species</td><td>Zero-shot expression generation, cross-species transfer</td><td>ESM2 gene tokens + autoregressive</td></tr>
-                    <tr><td>CellGemma</td><td>Perturbation LLM</td><td>564M cells, 500B tokens</td><td>Small-molecule / genetic / cytokine / clinical response prediction</td><td>Gene-native vocabulary + residual modelling</td></tr>
                     <tr><td>Evo 2</td><td>Genomic LM</td><td>9.3T bp, 7B–40B params</td><td>SNV effect, CRISPR/genome design, megabase context</td><td>StripedHyena 2 SSM + sparse attn, 1M-token context</td></tr>
                 </tbody>
             </table>
@@ -1218,8 +1199,7 @@ pip install datasketch xxhash zstandard   # MinHash dedup, hashing, compressed r
     </ul>
     <h3>Minimal code walkthrough</h3>
     <p>Stream a public text corpus (swap <code>wikitext</code> for your biological corpus), tokenise and group into fixed-length blocks, then run a few MLM pretraining steps with <code>Trainer</code> — the same skeleton works for causal LM by setting <code>mlm=False</code> and swapping <code>BertForMaskedLM</code> for <code>GPT2LMHeadModel</code>.</p>
-    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>import torch
-from datasets import load_dataset
+    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>from datasets import load_dataset
 from transformers import (
     AutoTokenizer, BertConfig, BertForMaskedLM,
     DataCollatorForLanguageModeling, Trainer, TrainingArguments,
@@ -1243,7 +1223,7 @@ def group_into_blocks(examples):
     return {"input_ids": [ids[i:i+BLOCK] for i in range(0, total, BLOCK)]}
 
 tokenised = raw.map(tokenise, batched=True, remove_columns=["text"])
-blocked   = tokenised.map(group_into_blocks, batched=True, remove_columns=tokenised.column_names)
+blocked   = tokenised.map(group_into_blocks, batched=True)
 
 # 3. Model (BERT-base scale: 110M params)
 cfg   = BertConfig(vocab_size=tok.vocab_size, hidden_size=768,
@@ -1263,7 +1243,7 @@ args = TrainingArguments(
     learning_rate=1e-4,
     lr_scheduler_type="cosine",
     warmup_steps=50,
-    fp16=torch.cuda.is_available(),
+    fp16=True,
     logging_steps=50,
     save_steps=250,
     save_total_limit=2,
@@ -1276,7 +1256,7 @@ trainer.train()   # add resume_from_checkpoint="./pretrain_ckpt/checkpoint-250" 
     <ul>
         <li><strong>Data quality and deduplication.</strong> Duplicate documents inflate apparent perplexity gains and contaminate downstream eval sets. Run MinHash LSH deduplication (e.g., <code>datasketch.MinHashLSH</code>) before pretraining — ESM Cambrian's data-scale lesson is partly a data-cleaning lesson.</li>
         <li><strong>Tokenizer domain mismatch.</strong> Reusing a general-text BPE tokenizer on gene symbols or DNA k-mers fragments tokens arbitrarily. Train a fresh tokenizer on your corpus with <code>tokenizers</code> BPE trainer; expect 20–40% efficiency gain in tokens-per-document.</li>
-        <li><strong>Sequence packing and attention masking.</strong> When packing multiple documents into one block, preventing cross-document attention requires a 2D block-diagonal attention mask or FlashAttention varlen <code>cu_seqlens</code> (a 1D <code>attention_mask</code> cannot isolate adjacent packed documents without masking out tokens completely), or else accepting a small amount of cross-contamination which is common in practice for large corpora.</li>
+        <li><strong>Sequence packing and attention masking.</strong> When packing multiple documents into one block, use an attention mask that prevents cross-document attention (pass <code>attention_mask</code> with zeros at document boundaries), or accept a small amount of cross-contamination which is common in practice for large corpora.</li>
         <li><strong>Learning-rate warmup and schedule.</strong> Skipping warmup with a large LR causes loss spikes early in training that compound. Use at least 1% of total steps for linear warmup followed by cosine or polynomial decay; the Geneformer recipe uses a linear warmup then linear decay.</li>
         <li><strong>Compute-optimal token budget (Chinchilla).</strong> For a 110M-parameter model, Chinchilla optimal is ~2.2B tokens. Training on far fewer makes the model data-hungry at fine-tune time; training on far more past the optimal point yields diminishing perplexity returns for the same compute budget.</li>
         <li><strong>Checkpoint, resume, and reproducibility.</strong> Always set <code>seed</code> in <code>TrainingArguments</code> and log the exact data order (or fix the streaming shuffle seed). A run that cannot be resumed from a checkpoint is not reproducible — use <code>resume_from_checkpoint</code> and version-control your config, not just your model weights.</li>
