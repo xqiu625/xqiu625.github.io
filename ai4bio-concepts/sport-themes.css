@@ -29,6 +29,11 @@ body[data-sport="kickboxing"] {
   --sport-primary:#145DA0; --sport-secondary:#2EC4B6; --sport-dark:#102A43;
   --sport-pale:#dcebf7; --sport-soft:#e3f8f5; --sport-on-primary:#fff;
 }
+body[data-sport="design"],
+body[data-sport="golf"] {
+  --sport-primary:#F27867; --sport-secondary:#FFD93D; --sport-dark:#8F3A2A;
+  --sport-pale:#fff0df; --sport-soft:#FFF8F1; --sport-on-primary:#fff;
+}
 
 body[data-sport] {
   --primary-color:var(--sport-primary);
@@ -216,4 +221,41 @@ body[data-sport] .stat-number, body[data-sport] .stat-card .number { color:var(-
   background: linear-gradient(135deg,
     color-mix(in srgb, var(--sport-primary) 38%, #0d1117),
     color-mix(in srgb, var(--sport-primary) 18%, #1c2128)) !important;
+}
+
+/* ==========================================================================
+   Shared component layout (all sport phases).
+   The per-page heads only carry colors for these components; the geometry
+   lives here so every module page renders glossary cards and code blocks
+   identically. Colors come from the sport palette variables.
+   ========================================================================== */
+body[data-sport] .glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px; margin: 24px 0;
+}
+body[data-sport] .concept-card {
+  background: #fff; border: 1px solid var(--sport-pale);
+  border-top: 4px solid var(--sport-primary); border-radius: 12px; padding: 20px;
+}
+body[data-sport] .concept-card h4 { margin: 8px 0 10px; color: var(--sport-dark); font-size: 1.05em; }
+body[data-sport] .concept-card p { font-size: .93em; color: #444; line-height: 1.6; margin: 0 0 8px; }
+body[data-sport] .concept-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: .72em; text-transform: uppercase; letter-spacing: .06em;
+}
+body[data-sport] .concept-card .seen-in { font-size: .8em; color: #8a8a8a; font-style: italic; }
+body[data-sport] pre {
+  background: #1f2937; color: #e5e7eb; padding: 18px 20px; border-radius: 10px;
+  overflow-x: auto; font-size: .88em; line-height: 1.55;
+}
+body[data-sport] pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: none; padding: 0; color: inherit; }
+body[data-sport] p code, body[data-sport] li code, body[data-sport] td code {
+  background: var(--sport-soft); color: var(--sport-dark);
+  padding: 2px 6px; border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em;
+}
+[data-theme="dark"] body[data-sport] .concept-card { background: rgba(255,255,255,.05); }
+[data-theme="dark"] body[data-sport] .concept-card p { color: #c9d1d9; }
+[data-theme="dark"] body[data-sport] p code, [data-theme="dark"] body[data-sport] li code, [data-theme="dark"] body[data-sport] td code {
+  background: rgba(255,255,255,.1); color: #e6edf3;
 }
