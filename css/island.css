@@ -72,6 +72,7 @@ dialog a {font-weight:700}
 .profile-portrait-wrap {position:relative;max-width:225px;margin:0 auto 35px}
 .profile-image {object-position:50% 64%;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid white;box-shadow:0 5px 30px #31201118}
 .profile-mascot {position:absolute;left:-28%;bottom:-4%;width:48%;height:auto;pointer-events:none}
+.profile-links svg {width:1.15em;height:1em;vertical-align:-.13em;margin-right:.55em;fill:currentColor}
 .profile-links {padding:0;list-style:none;line-height:2.15}
 h2 {font:normal 2.1em/1.15 Georgia,serif;letter-spacing:-.04em;color:#174967}
 .name {font-size:clamp(38px,5vw,72px);margin:20px 0 6px}
