@@ -1,0 +1,228 @@
+* {box-sizing:border-box}
+body {margin:0;background:#fffaf0;color:#253954;font:17px/1.65 system-ui,sans-serif}
+a {color:#135983;text-underline-offset:.22em}
+button {font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible {outline:3px solid #ffbb32;outline-offset:5px}
+[hidden] {display:none!important}
+.sky {
+  position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:580px;
+  background:#167cd7;color:#fffdf0;text-shadow:0 2px 9px #133d8070;
+}
+.sky::before {content:"";position:absolute;inset:0;z-index:-1;background:url(../images/island-sky.webp) center/cover;transition:transform 1.2s}
+[data-theme=dark] .sky::before {filter:brightness(.65) hue-rotate(15deg)}
+.sky a {text-decoration:none;color:inherit;font-weight:650}
+nav {position:relative;z-index:4;display:flex;align-items:center;gap:clamp(16px,2.7vw,52px);padding:20px 4vw;font-size:15px}
+nav a:hover,.skip:hover,.controls button:hover {text-decoration:underline}
+.brand {margin-right:auto;display:flex;align-items:center;gap:9px;font: bold 26px Georgia,serif;letter-spacing:-1px}
+.brand svg {width:40px}
+#connect {border:1px solid #ffffffad;border-radius:40px;padding:6px 19px}
+.intro {position:absolute;top:14%;left:4%;transition:opacity .4s,transform .6s;z-index:1;pointer-events:none}
+.sky h1 {font:normal clamp(58px,min(7.3vw,12vh),150px)/1 Georgia,serif;color:#fffbea!important;letter-spacing:-.07em;margin:0}
+sup {font:600 .18em system-ui;letter-spacing:.03em;margin-left:.6em;vertical-align:top;display:inline-block;margin-top:.8em}
+.intro p {margin:12px 0 0 5px;font-size:clamp(14px,1.22vw,21px);font-weight:500;letter-spacing:.03em}
+.intro span {color:#ffde87}
+.world {
+  position:absolute;left:50%;top:50%;width:min(65svh,52vw);aspect-ratio:1;
+  transform:translate(-50%,-50%);transition:width 1s cubic-bezier(.23,.8,.25,1),top 1s;
+}
+.land {width:100%;height:auto;display:block;filter:drop-shadow(0 30px 22px #12397747)}
+.sky:not(.inside) .land {animation:float 6s ease-in-out infinite;cursor:pointer}
+@keyframes float {50% {transform:translateY(-1.4%)}}
+.sky .pill,.house span,.controls button {
+  color:#413122;text-shadow:none;background:#fff8e4;border-radius:60px;box-shadow:0 4px 0 #dfb477,0 8px 18px #37251338;
+  font-weight:750;white-space:nowrap;
+}
+.sky .pill {position:absolute;bottom:6%;left:50%;transform:translateX(-50%);padding:.7em 1.65em;display:flex;align-items:center;gap:24px}
+.pill span {font:26px Georgia}
+.sky .pill:hover,.controls button:hover {background:#ffe7a6}
+.skip,.controls {position:absolute;left:4vw;bottom:30px;font-size:14px}
+.controls {display:flex;gap:15px;align-items:center;z-index:2}
+.controls button {padding:9px 18px}
+.controls span {background:#123564cc;color:white;padding:6px 14px;border-radius:22px}
+.inside .intro,.inside .skip,.inside .pill {visibility:hidden;opacity:0;transform:translateY(-25px)}
+.inside::before {transform:scale(1.18)}
+.inside .world {width:min(110svh,96vw);top:60%}
+.stops {position:absolute;inset:0;animation:arrive .55s .45s both}
+@keyframes arrive {from {opacity:0}to {opacity:1}}
+.house {position:absolute;display:grid;place-items:center;width:30%;height:21%;transform:translate(-50%,-50%);min-height:44px;z-index:1}
+.house span {font-size:clamp(13px,1.25vw,19px);padding:.36em 1.1em;border:2px solid #755333;border-radius:9px;transition:transform .2s}
+.house:focus-visible {outline:0}
+.house:focus-visible span {outline:3px solid white;outline-offset:2px}
+.house:hover span,.house:focus-visible span,.house.active span {transform:translateY(-5px);background:#ffdf84}
+.lab {left:27%;top:17%}
+.observatory {left:71%;top:17%}
+.cottage {left:16%;top:49%}
+.school {left:82%;top:49%}
+.bridge {left:50%;top:44%;height:11%;width:23%}
+.guide {position:absolute;width:10%;left:49%;top:78%;transform:translate(-50%,-100%);pointer-events:none;z-index:2}
+.guide img {display:block;width:100%;height:auto;filter:drop-shadow(0 5px 3px #442b2180)}
+.guide.left {transform:translate(-50%,-100%) scaleX(-1)}
+.walking img {animation:step .22s ease-in-out infinite}
+@keyframes step {50% {translate:0 -5%}}
+dialog {width:min(430px,90vw);border:3px solid #fff9e3;border-radius:26px;padding:36px;background:#fffaea;color:#333e48;box-shadow:0 8px 0 #dcb478,0 22px 80px #1c27487a}
+dialog::backdrop {background:#12234161;backdrop-filter:blur(4px)}
+dialog form {position:absolute;right:12px;top:12px}
+dialog button {background:#efe4c5;color:#442c24;border-radius:50%;width:40px;height:40px;font-size:25px;line-height:1}
+dialog h2 {margin:0 24px 12px 0}
+dialog a {font-weight:700}
+.portrait {object-position:50% 64%;width:92px;height:92px;object-fit:cover;border-radius:50%}
+[data-theme=dark] dialog {background:#202c40;color:white;border-color:#53607c}
+.container {max-width:1160px;margin:auto;padding:clamp(32px,6vw,90px) 6%}
+.profile-container {display:grid;grid-template-columns:24% 1fr;gap:8%}
+.profile-portrait-wrap {position:relative;max-width:225px;margin:0 auto 35px}
+.profile-image {object-position:50% 64%;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid white;box-shadow:0 5px 30px #31201118}
+.profile-mascot {position:absolute;left:-28%;bottom:-4%;width:48%;height:auto;pointer-events:none}
+.profile-links {padding:0;list-style:none;line-height:2.15}
+h2 {font:normal 2.1em/1.15 Georgia,serif;letter-spacing:-.04em;color:#174967}
+.name {font-size:clamp(38px,5vw,72px);margin:20px 0 6px}
+h3,h4 {margin:0 0 14px}
+footer {text-align:center;font-size:14px;border-top:1px solid #809abe70}
+footer .container {padding-block:30px}
+@media(max-aspect-ratio: 3/2) {
+  .intro {top:11%;left:0;width:100%;text-align:center}
+  .sky h1 {font-size:min(8svh,14vw)}
+  .intro p {margin:4px 0}
+  .world {top:55%;width:min(55svh,88vw)}
+  .inside .world {top:56%;width:min(108svh,98vw)}
+}
+@media(max-width:760px) {
+  nav {gap:0;justify-content:space-between;padding:14px 4vw;font-size:13px;flex-wrap:wrap}
+  .brand {margin:0;font-size:0;gap:0}
+  .brand svg {width:29px}
+  #connect {padding:4px 8px}
+  .sky::before {background-image:url(../images/island-portrait.webp);background-size:100% 100%}
+  .world {top:53%;width:min(55svh,93vw)}
+  .intro {top:13%;left:0;width:100%;text-align:center}
+  .sky h1 {font-size:min(9svh,15vw)}
+  .sky .pill {bottom:12%;font-size:16px}
+  .skip,.controls {left:50%;transform:translateX(-50%);white-space:nowrap;bottom:4%}
+  .controls {flex-direction:column-reverse;gap:16px}
+  .controls span {font-size:0}
+  .controls span::after {content:"Tap a sign to explore";font-size:13px}
+  .house span {padding:.25em .6em;font-size:12px}
+  .inside .world {top:48%;width:min(85svh,100vw)}
+  .profile-container {display:block}
+  .profile-links {display:flex;flex-wrap:wrap;gap:5px 15px;justify-content:center;margin-bottom:36px}
+  .profile-portrait-wrap {width:54%}
+  .intro p {font-size:14px}
+  .theme-toggle {right:12px;bottom:12px;width:40px;height:40px}
+}
+@media(max-width:410px) {nav {font-size:11px} .brand svg {width:22px} #connect {padding:4px}}
+@media(prefers-reduced-motion:reduce) {
+  .sky *,.sky::before {animation:none!important;transition:none!important}
+}
+/* Keep the shared night theme's opaque panel backgrounds off the scenery. */
+[data-theme=dark] .sky div {background:transparent!important}
+[data-theme=dark] .sky .house span,
+[data-theme=dark] .sky .pill span {color:#413122!important}
+[data-theme=dark] .sky h1 {color:#fffbea!important}
+
+/* The six felt objects share a 3 × 2 transparent sheet. */
+#journey {
+  --thread:#4386bc; --ink:#164674; --sky:#e3f5ff;
+  background:linear-gradient(#caeaff,#f6fcff 85%);color:var(--ink);
+  text-align:center;padding:clamp(38px,5vw,80px) 4vw;
+}
+[data-theme=dark] #journey {
+  --thread:#85c6ed; --ink:#eaf7ff; --sky:#1a3653;
+  background:linear-gradient(#183c61,#122035)!important;
+}
+.journey header p {margin:0 0 10px;text-transform:uppercase;letter-spacing:.22em;font-size:13px;font-weight:750}
+.journey h2 {color:inherit;font-size:clamp(34px,4.4vw,76px);margin:0}
+.journey h2 i {color:#206cbb}
+.journey ol {
+  list-style:none;display:grid;grid-template-columns:repeat(5,1fr);
+  max-width:1480px;margin:3em auto 0;padding:0;
+}
+.journey li {position:relative;padding:0 10px}
+.journey li::before,.journey aside::before {
+  content:"";display:block;aspect-ratio:1;width:min(12vw,176px);margin:auto;
+  background:url(../images/journey-plush.webp) var(--object,0 0)/300% 200% no-repeat;
+  filter:drop-shadow(0 8px 5px #17456d22);
+}
+.journey li:nth-child(2) {--object:50% 0}
+.journey li:nth-child(3) {--object:100% 0}
+.journey li:nth-child(4) {--object:0 100%}
+.journey li:nth-child(5) {--object:100% 100%}
+.journey li:not(:last-child)::after {
+  content:"";position:absolute;top:calc(min(12vw,176px) + 24px);left:50%;width:100%;
+  border-top:3px dashed var(--thread);
+}
+.journey b {position:relative;display:block;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.journey b::before {
+  content:"";display:block;position:relative;z-index:1;width:13px;height:13px;
+  margin:15px auto;border-radius:50%;border:4px solid white;background:var(--thread);box-shadow:0 2px 6px #18395633;
+}
+.journey h3 {font:600 clamp(18px,1.5vw,24px)/1.25 Georgia,serif;margin:8px 0}
+.journey li p {font-size:15px;line-height:1.45;max-width:26ch;margin:8px auto}
+.journey summary {cursor:pointer;font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:9px 0}
+.journey summary:hover {color:var(--thread)}
+.journey aside {
+  --object:50% 100%;font-size:14px;font-weight:700;margin:16px auto 0;max-width:230px;
+  padding:12px;border:2px dashed var(--thread);border-radius:22px;background:var(--sky);
+}
+.journey aside::before {width:70px}
+.journey small {display:block;font-size:13px;line-height:1.4;font-weight:400}
+@media(max-width:960px) {
+  .journey ol {display:block;text-align:left;max-width:510px;margin-top:32px}
+  .journey li {padding:0 0 32px 38%;min-height:160px}
+  .journey li::before {position:absolute;left:0;top:0;width:26%}
+  .journey li:not(:last-child)::after {top:12px;left:31%;width:0;height:100%;border:0;border-left:3px dashed var(--thread)}
+  .journey b {position:static}
+  .journey b::before {position:absolute;top:2px;left:calc(31% - 9px);margin:0}
+  .journey li p,.journey aside {margin:6px 0;max-width:none}
+  .journey aside::before {float:left;margin:0 10px 4px 0;width:48px}
+  .journey aside {display:flow-root}
+  .journey li:last-child {padding-bottom:0}
+}
+[data-theme=dark] #journey :is(details,summary) {background:transparent!important}
+@media(min-width:961px) {
+  .journey h3 {min-height:2.5em;display:grid;align-items:center}
+  .journey li > p {min-height:2.9em}
+}
+
+/* Leave a clear area for the research statement beside the planet. */
+.intro .mission {font-size:clamp(16px,1.36vw,22px);font-weight:400;letter-spacing:0;line-height:1.5;max-width:39ch}
+.world {transition-property:width,top,left}
+@media(min-width:901px) {
+  .sky:not(.inside) .world {left:71%;top:51%;width:min(74svh,48vw)}
+  .sky .intro {top:31%;left:6%;width:39%;text-align:left}
+  .sky .intro p {margin:16px 0 0}
+  .sky .intro h1 {font-size:min(7.6vw,12svh)}
+  .sky .pill {left:6%;transform:none;bottom:15%}
+  .sky .skip {left:6%}
+  .sky::before {background-image:linear-gradient(90deg,#003eacb8,transparent 65%),url(../images/island-sky.webp)}
+}
+@media(max-width:900px) {
+  .sky {min-height:720px}
+  .sky .intro {top:11%;width:100%;left:0;text-align:center}
+  .sky .intro p {margin:6px auto;width:92%;font-size:clamp(13px,3.7vw,17px)}
+  .sky .intro .mission {font-size:clamp(14px,3.7vw,16px);max-width:46ch;text-wrap:balance}
+  .sky:not(.inside) .world {top:58%;width:min(45svh,90vw)}
+  .sky .pill {bottom:9%}
+  .skip {bottom:2%}
+}
+#work {padding:clamp(48px,6vw,95px) 5%;text-align:center;background:linear-gradient(#fffaf0 65%,#caeaff)}
+#work h2 {font-size:clamp(38px,4.4vw,76px);margin:0}
+#work ol {list-style:none;margin:36px auto;display:grid;grid-template-columns:repeat(3,1fr);max-width:1260px;padding:0}
+#work li {position:relative;padding:0 7%;--size:clamp(110px,12vw,160px)}
+#work li::before {content:"";display:block;width:var(--size);aspect-ratio:1;margin:0 auto 20px;background:url(../images/research-plush.webp) 0 0/300% 100% no-repeat}
+#work li:nth-child(2)::before {background-position:50% 0}
+#work li:last-child::before {background-position:100% 0}
+#work li:not(:last-child)::after {
+  content:"";position:absolute;left:calc(50% + var(--size)/2 + 10px);top:calc(var(--size)/2);
+  width:calc(100% - var(--size) - 20px);height:4px;
+  background:linear-gradient(90deg,#3683b8 9px,transparent 9px) 0 0/16px 100%;
+  animation:stitch 1.2s linear infinite;
+}
+@keyframes stitch {to {background-position:16px 0}}
+#work h3 {font:600 clamp(22px,2vw,30px) Georgia,serif;color:#164674}
+#work p {margin:0 auto;max-width:36ch;font-size:16px}
+#work a {font-weight:650}
+[data-theme=dark] #work {background:linear-gradient(#0d1117,#183c61)}
+@media(max-width:760px) {
+  #work ol {grid-template-columns:1fr;gap:48px}
+  #work li {padding:0}
+  #work li:not(:last-child)::after {top:calc(100% + 8px);left:50%;width:32px;transform:rotate(90deg);transform-origin:0 50%}
+}
+@media(prefers-reduced-motion:reduce) {#work li::after {animation:none!important}}

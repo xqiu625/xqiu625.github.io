@@ -384,7 +384,10 @@
     .coordinate-phase { --phase-bg: #e5f2e9; --phase-accent: #0D6938; }
     .monitor-phase { --phase-bg: #fff5d1; --phase-accent: #D52E37; }
     .readout-phase { --phase-bg: #f2e8eb; --phase-accent: #AD8B91; }
-    .update-phase { --phase-bg: #e6f5f7; --phase-accent: #145DA0; }
+    .update-phase { --phase-bg: #fff0df; --phase-accent: #a33e00; --shinhwa-orange: #ff7900; }
+    .update-phase .phase-number { color: var(--shinhwa-orange); }
+    .update-phase .phase-sports a { background: var(--shinhwa-orange); border-color: transparent; }
+    .update-phase .section-kicker { color: var(--phase-accent); }
 
     .sport-section {
       --accent: var(--coral);
@@ -427,7 +430,7 @@
       font: 500 .58rem "DM Mono", monospace;
       letter-spacing: .06em;
     }
-    .sport-section.training { --accent: #145DA0; background: #e6f5f7; }
+    .sport-section.training { --accent: var(--shinhwa-orange); background: var(--phase-bg); }
     .sport-section.strategy .concept-poster {
       background:
         linear-gradient(135deg, #fbf3dc, #f4ecfa 76%),
@@ -440,10 +443,33 @@
         linear-gradient(135deg, #eef8ff, #f8ecff 72%),
         repeating-linear-gradient(90deg, transparent 0 22px, rgba(20,93,160,.13) 23px 24px);
     }
-    .field-lines {
-      position: absolute; inset: 0; pointer-events: none; opacity: .18;
-      background: repeating-linear-gradient(110deg, transparent 0 80px, var(--accent) 81px 83px);
+    .stage-trail {
+      position: absolute; width: 122%; height: auto; pointer-events: none;
+      color: var(--accent); fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
+    .stage-trail g { opacity: .22; }
+    .stage-trail use {
+      stroke-width: 5; stroke-dasharray: 5 95; opacity: .65;
+      animation: trace 6s linear infinite;
+    }
+    .f1 .stage-trail use { animation-duration: 2.6s; }
+    .training .stage-trail use { animation-duration: 3.2s; }
+    .training .story-poster img { animation-duration: 1.6s; }
+    .training .sport-icon { color: var(--accent); animation: rotate 8s linear infinite; }
+    .football .story-poster { height: auto; min-width: 0; filter: drop-shadow(0 .6rem .6rem rgba(32,52,59,.14)); }
+    .football .stage-trail use { stroke: #bb252b; }
+    .sport-section:not(.training) .sport-icon { top: -1rem; }
+    .football .sport-icon { border: 2px solid #d5aa50; animation: rotate 12s linear infinite; }
+    .detective .sport-icon { animation: inspect 5s ease-in-out infinite; }
+    .strategy .sport-icon { animation: stack 4s ease-in-out infinite; }
+    .rally .sport-icon { animation: bounce 2.8s ease-in-out infinite; }
+    .f1 .sport-icon { animation: sprint 4s ease-in-out infinite; }
+    @keyframes trace { to { stroke-dashoffset: -100; } }
+    @keyframes inspect { 40% { transform: translate(-24px, 8px) rotate(-18deg); } 75% { transform: translate(-10px,-10px); } }
+    @keyframes stack { 45% { transform: translateY(-16px) rotate(-12deg); } 65% { transform: translateY(3px); } }
+    @keyframes bounce { 50% { transform: translateY(-20px) rotate(50deg); } }
+    @keyframes sprint { 20% { transform: translateX(-24px); } 55% { transform: translateX(0); } }
     .sport-art {
       position: sticky;
       top: 6.25rem;
@@ -550,18 +576,33 @@
       filter: drop-shadow(0 1rem 2rem rgba(32,52,59,.12));
       animation: poseFloat 4.8s ease-in-out infinite;
     }
+    /* Each pair of cuts follows the transparent gaps between the three poses. */
+    .detective { --cut-a: 32.35%; --cut-b: 67%; }
+    .strategy { --cut-b: 62.5%; }
+    .track { --cut-a: 32%; --cut-b: 64.1%; }
+    .f1 { --cut-b: 63.3%; }
+    .rally { --cut-a: 33%; --cut-b: 66.4%; }
     .story-poster img:nth-of-type(1) {
-      clip-path: inset(0 66.2% 0 0);
+      clip-path: inset(0 calc(100% - var(--cut-a)) 0 0);
       animation-delay: .05s;
     }
     .story-poster img:nth-of-type(2) {
-      clip-path: inset(0 33.1% 0 33.1%);
+      clip-path: inset(0 calc(100% - var(--cut-b)) 0 var(--cut-a));
       animation-delay: .42s;
     }
     .story-poster img:nth-of-type(3) {
-      clip-path: inset(0 0 0 66.2%);
+      clip-path: inset(0 0 0 var(--cut-b));
       animation-delay: .79s;
     }
+    /* Follow the slanted edges of the sorting tray and the race car. */
+    .strategy .story-poster img:nth-of-type(1) { clip-path: polygon(0 0, 31.85% 0, 31.85% 73%, 30% 82%, 30% 100%, 0 100%); }
+    .strategy .story-poster img:nth-of-type(2) { clip-path: polygon(31.85% 0, 62.5% 0, 62.5% 100%, 30% 100%, 30% 82%, 31.85% 73%); }
+    .f1 .story-poster img:nth-of-type(1) { clip-path: polygon(0 0, 32% 0, 32% 63%, 30.5% 65%, 29.2% 70%, 26.5% 76%, 26.5% 100%, 0 100%); }
+    .f1 .story-poster img:nth-of-type(2) { clip-path: polygon(32% 0, 63.3% 0, 63.3% 100%, 26.5% 100%, 26.5% 76%, 29.2% 70%, 30.5% 65%, 32% 63%); }
+    /* Follow the gap between the rehearsal mirror and the raised ear. */
+    .training .story-poster img:nth-of-type(1) { clip-path: inset(0 67.6% 0 0); }
+    .training .story-poster img:nth-of-type(2) { clip-path: polygon(32.4% 0, 65% 0, 65% 31%, 66.45% 36%, 66.45% 100%, 32.4% 100%); }
+    .training .story-poster img:nth-of-type(3) { clip-path: polygon(65% 0, 100% 0, 100% 100%, 66.45% 100%, 66.45% 36%, 65% 31%); }
     .sport-copy {
       position: relative;
       z-index: 2;
@@ -738,6 +779,9 @@
       .lw-3, .lw-6, .lw-8 { display: none; }
     }
     @media (max-width: 560px) {
+      .sport-section .sport-art { min-height: clamp(16rem, 66vw, 23rem); }
+      .sport-icon { width: 3rem; height: 3rem; font-size: 1.55rem; top: 0; right: 0; }
+      .stage-trail { width: 106%; }
       .nav { padding: .8rem 1rem; }
       .brand span:last-child { display: none; }
       .hero { padding-inline: 1rem; }
@@ -840,13 +884,19 @@
         </div>
       </header>
       <section class="sport-section detective" id="casework">
-        <div class="field-lines" aria-hidden="true"></div>
         <div class="sport-art reveal">
+          <svg class="stage-trail" viewBox="0 0 600 338" aria-hidden="true">
+            <g>
+              <path id="trail-clue" pathLength="100" d="M30 264 C-10 126 220 164 183 76 S310 50 365 71 S565 5 570 158 Q570 305 416 301"/>
+              <circle cx="183" cy="76" r="12"/><circle cx="183" cy="76" r="21"/><circle cx="416" cy="301" r="7"/>
+            </g>
+            <use href="#trail-clue"/>
+          </svg>
           <span class="sport-number">01</span>
           <div class="story-poster" aria-label="Healshu detective story poses: puzzled, searching, scanning, discovery, reasoning, answer found">
-            <img src="animations/rive-assets/stage-themes-v5/01-measure-agatha-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/01-measure-agatha-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/01-measure-agatha-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/01-measure-agatha-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/01-measure-agatha-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/01-measure-agatha-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <span class="sport-icon" aria-hidden="true">🔍</span>
         </div>
@@ -874,13 +924,19 @@
         </div>
       </header>
       <section class="sport-section strategy" id="modeling">
-        <div class="field-lines" aria-hidden="true"></div>
         <div class="sport-art reveal">
+          <svg class="stage-trail" viewBox="0 0 600 338" aria-hidden="true">
+            <g>
+              <path id="trail-build" pathLength="100" d="M20 272 H92 V202 H162 V128 H233 V54 H368 V128 H438 V202 H508 V272 H580"/>
+              <path d="M195 128v-12h18v12m48-74V42h20v12m36 0V42h20v12m50 74v-12h18v12M92 272h416M162 202h276M233 128h135"/>
+            </g>
+            <use href="#trail-build"/>
+          </svg>
           <span class="sport-number">02</span>
           <div class="story-poster" aria-label="Three Healshu LEGO poses for parts planning and system modeling">
-            <img src="animations/rive-assets/stage-themes-v5/lego-master-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/lego-master-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/lego-master-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/02-model-bricks-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/02-model-bricks-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/02-model-bricks-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <span class="sport-icon" aria-hidden="true">🧱</span>
         </div>
@@ -909,13 +965,19 @@
         </div>
       </header>
       <section class="sport-section track" id="golf-design">
-        <div class="field-lines" aria-hidden="true"></div>
         <div class="sport-art reveal">
+          <svg class="stage-trail" viewBox="0 0 600 338" aria-hidden="true">
+            <g>
+              <path id="trail-drive" pathLength="100" d="M37 282 Q252 -193 499 269 Q530 213 557 269"/>
+              <ellipse cx="300" cy="277" rx="280" ry="36"/><path d="M557 269v-94l-37 13 37 11"/><circle cx="37" cy="282" r="6"/>
+            </g>
+            <use href="#trail-drive"/>
+          </svg>
           <span class="sport-number">03</span>
           <div class="story-poster" aria-label="Three Healshu golf design poses for experiment selection">
-            <img src="animations/rive-assets/stage-themes-v5/03-design-golf-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/03-design-golf-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/03-design-golf-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/03-design-golf-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/03-design-golf-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/03-design-golf-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <span class="sport-icon" aria-hidden="true">⛳</span>
         </div>
@@ -942,14 +1004,16 @@
         </div>
       </header>
       <section class="sport-section football" id="football-coordinate">
-        <div class="field-lines" aria-hidden="true"></div>
-        <div class="sport-art reveal">
+        <div class="sport-art">
+          <svg class="stage-trail" viewBox="0 0 600 338" aria-hidden="true">
+            <g>
+              <path id="trail-pass" pathLength="100" d="M45 236 L169 75 L302 135 L421 58 L559 215 L300 287 Z"/>
+              <rect x="33" y="42" width="534" height="258" rx="6"/><circle cx="300" cy="171" r="56"/><path d="M300 42v258M33 109h65v124H33m534 0h-65V109h65"/>
+            </g>
+            <use href="#trail-pass"/>
+          </svg>
           <span class="sport-number">04</span>
-          <div class="story-poster" aria-label="Three Healshu football coordination poses for experimental systems">
-            <img src="animations/rive-assets/stage-themes-v5/04-coordinate-football-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/04-coordinate-football-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/04-coordinate-football-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-          </div>
+          <img class="story-poster" src="animations/rive-assets/stage-themes-v5/04-coordinate-football-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Healshu in Portugal’s red number 7 shirt and gold captain’s armband, explaining tactics, preparing for a free kick and striking Cristiano Ronaldo’s SIUUU celebration pose.">
           <span class="sport-icon" aria-hidden="true">⚽</span>
         </div>
         <div class="sport-copy reveal">
@@ -976,13 +1040,19 @@
         </div>
       </header>
       <section class="sport-section f1" id="f1-monitor">
-        <div class="field-lines" aria-hidden="true"></div>
         <div class="sport-art reveal">
+          <svg class="stage-trail" viewBox="0 0 600 338" aria-hidden="true">
+            <g>
+              <path id="trail-speed" pathLength="100" d="M10 100 H100 L148 54 H207 L232 92 L258 16 L281 109 L327 64 H412 L457 95 H590"/>
+              <path d="M20 272h560M60 291h360M130 310h165M10 118h580" stroke-dasharray="12 9"/>
+            </g>
+            <use href="#trail-speed"/>
+          </svg>
           <span class="sport-number">05</span>
           <div class="story-poster" aria-label="Three Healshu telemetry poses for monitoring lab execution">
-            <img src="animations/rive-assets/stage-themes-v5/05-monitor-formula-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/05-monitor-formula-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/05-monitor-formula-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/05-monitor-formula-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/05-monitor-formula-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/05-monitor-formula-plush.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <span class="sport-icon" aria-hidden="true">🏎️</span>
         </div>
@@ -1009,13 +1079,19 @@
         </div>
       </header>
       <section class="sport-section rally" id="tennis-readout">
-        <div class="field-lines" aria-hidden="true"></div>
         <div class="sport-art reveal">
+          <svg class="stage-trail" viewBox="0 0 600 338" aria-hidden="true">
+            <g>
+              <path id="trail-return" pathLength="100" d="M19 91 Q93 91 155 276 Q285 -165 447 276 Q511 75 580 71"/>
+              <path d="M15 276h570M300 276V119M280 119h40"/><circle cx="155" cy="276" r="8"/><circle cx="447" cy="276" r="8"/>
+            </g>
+            <use href="#trail-return"/>
+          </svg>
           <span class="sport-number">06</span>
           <div class="story-poster" aria-label="Three Healshu tennis readout poses for experimental returns">
-            <img src="animations/rive-assets/stage-themes-v5/06-readout-tennis-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/06-readout-tennis-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/06-readout-tennis-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/06-readout-tennis-plush-lavender.webp" width="1671" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/06-readout-tennis-plush-lavender.webp" width="1671" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/06-readout-tennis-plush-lavender.webp" width="1671" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <span class="sport-icon" aria-hidden="true">🎾</span>
         </div>
@@ -1043,13 +1119,19 @@
         </div>
       </header>
       <section class="sport-section training" id="training-loop">
-        <div class="field-lines" aria-hidden="true"></div>
         <div class="sport-art reveal">
+          <svg class="stage-trail" viewBox="0 0 600 338" aria-hidden="true">
+            <g>
+              <path id="trail-beat" pathLength="100" d="M18 86 H110 l10 -14 10 28 10 -14 H207 l14 -33 14 66 14 -33 H270 l15 -57 15 103 15 -103 15 57 H351 l14 -33 14 66 14 -33 H460 l10 -14 10 28 10 -14 H582"/>
+              <ellipse cx="300" cy="281" rx="267" ry="27"/><ellipse cx="300" cy="281" rx="220" ry="16"/><path d="M108 16L18 279M108 16l117 265M492 16l90 263M492 16L375 281"/>
+            </g>
+            <use href="#trail-beat"/>
+          </svg>
           <span class="sport-number">07</span>
-          <div class="story-poster" aria-label="Three Healshu training poses for feedback and iteration">
-            <img src="animations/rive-assets/stage-themes-v5/07-update-training-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/07-update-training-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <img src="animations/rive-assets/stage-themes-v5/07-update-training-three-poses.webp" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+          <div class="story-poster" aria-label="Healshu in black leather jackets reviewing feedback, rehearsing and celebrating">
+            <img src="animations/rive-assets/stage-themes-v5/07-update-training-plush.webp" width="1671" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/07-update-training-plush.webp" width="1671" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img src="animations/rive-assets/stage-themes-v5/07-update-training-plush.webp" width="1671" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
           <span class="sport-icon" aria-hidden="true">↻</span>
         </div>
