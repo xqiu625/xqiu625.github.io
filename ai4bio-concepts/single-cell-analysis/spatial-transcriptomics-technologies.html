@@ -1849,14 +1849,14 @@ res.summary()
                 <span class="meta-badge journal-badge">Nat Methods</span>
             </div>
             <p class="paper-description">
-                Sui et al. - Advances 3D imaging into thicker tissues more cheaply, and introduces "translatomics"—mapping actively translating ribosomes, not just total mRNA.
+                Sui et al. - Advances 3D imaging into thicker tissues (60&ndash;200 &mu;m) more cheaply via Deep-STARmap and Deep-RIBOmap, extending spatial translatomics (originally introduced by RIBOmap, Zeng et al., <em>Science</em> 2023) to thick 3D tissue blocks.
             </p>
             <div class="paper-highlights">
                 <strong>Key Innovations:</strong>
                 <ul>
                     <li>Scalable 3D profiling in thick blocks (up to 200 um)</li>
                     <li>Significant cost reduction via CNVK photocrosslinking</li>
-                    <li>First spatial translatomics method (RIBOmap)</li>
+                    <li>Extends spatial translatomics (RIBOmap, <em>Science</em> 2023) to thick 3D tissues (60&ndash;200 &mu;m)</li>
                 </ul>
             </div>
             <div class="paper-links">
@@ -2179,8 +2179,13 @@ import numpy as np
 
 # 1. Load data. The bundled demo (mouse brain, Visium H&amp;E) ships coordinates,
 #    the H&amp;E image, and scale factors already wired into AnnData.
+#    NOTE: sq.datasets.visium_hne_adata() already stores log-normalized values
+#    in adata.X and raw counts in adata.raw — extract raw counts first before
+#    QC, normalize_total, and log1p so you do not double-normalize or double-log.
 adata = sq.datasets.visium_hne_adata()
-#    For your own SpaceRanger output instead:
+if adata.raw is not None:
+    adata = adata.raw.to_adata()
+#    For your own SpaceRanger output instead (already raw counts):
 #    adata = sc.read_visium("outs/")          # expects filtered_feature_bc_matrix.h5
 #    adata.var_names_make_unique()
 #    For Xenium / MERFISH, read via spatialdata_io and pull out the cell table:
@@ -2204,9 +2209,9 @@ sq.pl.spatial_scatter(adata, color="total_counts", img_alpha=0.5)
 adata = adata[adata.obs["total_counts"] &gt; 500].copy()
 sc.pp.filter_genes(adata, min_cells=10)
 
-# 3. Normalize + log1p. Keep raw counts around: deconvolution (cell2location,
-#    RCTD) and most spatially-variable-gene models require raw integers.
-adata.layers["counts"] = adata.X.copy()
+# 3. Normalize + log1p on raw counts. Keep raw counts around: deconvolution
+#    (cell2location, RCTD) and most spatially-variable-gene models require raw integers.
+adata.layers["counts"] = adata.X.copy()       # raw integer counts
 sc.pp.normalize_total(adata, inplace=True)
 sc.pp.log1p(adata)
 sc.pp.highly_variable_genes(adata, n_top_genes=2000)
@@ -2238,7 +2243,7 @@ print(adata.obsp["spatial_connectivities"].shape)
 sq.gr.spatial_autocorr(adata, mode="moran", genes=adata.var_names[adata.var.highly_variable],
                        n_perms=100, n_jobs=4)
 svg = adata.uns["moranI"].sort_values("I", ascending=False)
-print(svg.head(10)[["I", "pval_norm_fdr_bh"]])
+print(svg.head(10)[["I", "pval_sim_fdr_bh"]])
 sq.pl.spatial_scatter(adata, color=list(svg.index[:4]), img_alpha=0.4)
 
 # 8. Neighborhood enrichment: which cluster pairs are adjacent more (or less)

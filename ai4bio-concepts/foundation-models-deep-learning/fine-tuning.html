@@ -313,7 +313,7 @@
         <div class="story-box">
             <h3>Pretraining teaches a model to "understand" biology — but that's not a task</h3>
             <p>
-                A foundation model pretrained on 30 million single cells (like scFoundation) has learned
+                A foundation model pretrained on 50 million single cells (like scFoundation) has learned
                 a rich internal representation of gene expression patterns. But it cannot answer your
                 biology question out of the box: it doesn't know you want to predict cell type, it doesn't
                 know the labels in your dataset, and it wasn't optimized for your specific tissue or disease context.
@@ -432,7 +432,7 @@
                     <tr><td><strong>Standard Full FT</strong></td><td>Single LR for all layers</td><td>Geneformer cell type classification</td><td>Large labeled dataset (&gt;50k cells)</td></tr>
                     <tr><td><strong>LLRD</strong></td><td>Smaller LR for early layers, larger for late</td><td>DNA-BERT variant effect; ESM2 tasks</td><td>Medium data; want to preserve low-level features</td></tr>
                     <tr><td><strong>Gradual unfreezing</strong></td><td>Unfreeze layers one at a time from top down</td><td>ULMFiT-style genomics FT</td><td>Small data; maximum forgetting mitigation</td></tr>
-                    <tr><td><strong>Domain-adaptive FT</strong></td><td>First unsupervised FT on domain text, then task FT</td><td>BioMedBERT; PubMedBERT</td><td>Domain shift from pretraining data to task domain</td></tr>
+                    <tr><td><strong>Domain-adaptive FT</strong></td><td>First unsupervised FT on domain text, then task FT</td><td>BioBERT; BioClinicalBERT</td><td>Domain shift from pretraining data to task domain</td></tr>
                 </tbody>
             </table>
         </div>
@@ -880,7 +880,7 @@
                 <p><strong>Input:</strong> All residue token embeddings from ESM2.<br>
                 <strong>Head:</strong> Contact prediction: outer product → 2D map → ResNet. Or ESMFold full structure module.<br>
                 <strong>Loss:</strong> FAPE (frame-aligned point error) / contact BCE.<br>
-                <strong>Examples:</strong> ESMFold, SaProt, ProteinMPNN.</p>
+                <strong>Examples:</strong> ESMFold (structure head on ESM2), SaProt (note: ProteinMPNN is inverse folding, not structure prediction).</p>
             </div>
         </div>
         <div class="decision-box" style="margin-top:20px;">
@@ -913,7 +913,7 @@
                 </div>
             </div>
             <div class="paper-card">
-                <h4>Adapter-Based Extension of BERT for Multi-Task NLP</h4>
+                <h4>Parameter-Efficient Transfer Learning for NLP</h4>
                 <div class="meta">Houlsby et al. | ICML 2019</div>
                 <div class="tags"><span class="tag tag-peft">Adapter</span></div>
                 <div class="summary">Proposes the bottleneck adapter module inserted per transformer layer. Achieves near-full fine-tuning performance with ~3.6% additional parameters. Foundational for all adapter-based biology transfer approaches.</div>
@@ -968,7 +968,7 @@
                 <h4>ESMFold: Language Models of Protein Sequences at the Scale of the Known Universe</h4>
                 <div class="meta">Lin et al. | Science 2023</div>
                 <div class="tags"><span class="tag tag-bio">Protein</span><span class="tag tag-full">Full FT (structure module)</span></div>
-                <div class="summary">Attaches a full structure prediction module (Evoformer-inspired) to a frozen ESM2 backbone as a task head. The backbone is largely frozen; the structure module (trained from scratch) constitutes the "fine-tuning." Predicts 3D structure in ~0.5s without MSA.</div>
+                <div class="summary">Attaches a full structure prediction module (Evoformer-inspired) to a frozen ESM2 backbone as a task head. The backbone is largely frozen; the structure module (trained from scratch) constitutes the "fine-tuning." Predicts 3D structure in ~14s on a V100 for a 384-aa protein (~60× faster than AlphaFold2) without MSA.</div>
                 <div class="links">
                     <a href="https://doi.org/10.1126/science.ade2574" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                     <a href="https://github.com/facebookresearch/esm" target="_blank"><i class="fab fa-github"></i> Code</a>
@@ -986,9 +986,9 @@
             </div>
             <div class="paper-card">
                 <h4>STACK: In-Context Learning for Single-Cell Perturbation Prediction</h4>
-                <div class="meta">Arc Institute | bioRxiv 2026</div>
+                <div class="meta">Dong et al. (Arc Institute) | bioRxiv 2026</div>
                 <div class="tags"><span class="tag tag-zero">Zero-Shot / ICL</span><span class="tag tag-bio">scRNA</span></div>
-                <div class="summary">Treats each cell as a row in a tabular context window and uses true in-context learning (no gradient, no fine-tuning) for perturbation response prediction. Pretrained on Perturb-Sapiens (149M cells); outperforms supervised models on zero-shot combinatorial perturbations.</div>
+                <div class="summary">Treats each cell as a row in a tabular context window and uses true in-context learning (no gradient, no fine-tuning) for perturbation response prediction. Pretrained on 149M cells from scBaseCount (and releases the ~514K-cell Perturb-Sapiens atlas); outperforms supervised models on zero-shot perturbation transfer.</div>
                 <div class="links">
                     <a href="https://doi.org/10.64898/2026.01.09.698608v1" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                 </div>
@@ -1126,7 +1126,7 @@
                 <h4><i class="fas fa-puzzle-piece"></i> Tokenization Strategies</h4>
                 <p>How biological data (gene expression, sequences) is converted to tokens before entering the pretrained model.</p>
             </a>
-            <a href="perturbation-prediction_modeling.html" class="related-card">
+            <a href="../single-cell-analysis/perturbation-prediction_modeling.html" class="related-card">
                 <h4><i class="fas fa-vial"></i> Perturbation Prediction</h4>
                 <p>A key downstream task that foundation models are fine-tuned for — connecting adaptation methods to a concrete biology outcome.</p>
             </a>

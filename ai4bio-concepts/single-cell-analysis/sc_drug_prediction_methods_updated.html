@@ -584,7 +584,7 @@
     </div>
     <img src="figures/The_Method_Landscape___Taxonomy_by_Learning_Paradigm.jpeg" alt="The Method Landscape - Taxonomy by Learning Paradigm">
     <div class="figure-caption">
-        <strong>Navigate the field at a glance:</strong> A hierarchical organization of all 19 methods by their underlying ML paradigm — 
+        <strong>Navigate the field at a glance:</strong> A hierarchical organization of core methods by their underlying ML paradigm — 
         <span style="color: #8B4162; font-weight: bold;">Discriminative</span> (predict labels/scores), 
         <span style="color: #8DB6D8; font-weight: bold;">Generative</span> (predict post-treatment states), 
         <span style="color: #D9B9DC; font-weight: bold;">Multi-modal</span> (integrate modalities), and 
@@ -674,7 +674,7 @@
                         </p>
                         <div class="paper-links">
                             <a href="https://doi.org/10.1038/s43588-025-00887-6" class="paper-link" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
-                            <a href="https://github.com/LiuLab/CRISP" class="paper-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://github.com/ml4bio/CRISP" class="paper-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                         </div>
                     </div>
 
@@ -710,15 +710,15 @@
                         </div>
                     </div>
 
-                    <!-- TransCDR (formerly TransDRP) -->
+                    <!-- TransCDR -->
                     <div class="paper-card">
                         <h4>TransCDR</h4>
                         <div class="paper-meta">
                             <span class="meta-badge year-badge">2024</span>
-                            <span class="meta-badge transfer-badge">Domain Adaptation</span>
+                            <span class="meta-badge transfer-badge">Bulk Multi-Omics</span>
                         </div>
                         <p class="paper-description">
-                            A deep learning model for cancer drug response prediction that transfers knowledge from bulk RNA-seq cell line data to single-cell patient data.
+                            A deep learning model for bulk multi-omics cancer drug response prediction (GDSC/CCLE/TCGA) that fuses drug chemical representations with bulk cell-line and tumor omics via cross-attention, rather than bulk-to-single-cell domain adaptation.
                         </p>
                         <div class="paper-links">
                             <a href="https://bmcbiol.biomedcentral.com/articles/10.1186/s12915-024-02023-8" class="paper-link" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
@@ -895,7 +895,7 @@
                         <h4>scDrug+</h4>
                         <div class="paper-meta">
                             <span class="meta-badge year-badge">2024</span>
-                            <span class="meta-badge mech-badge">GRN</span>
+                            <span class="meta-badge mech-badge">Matrix Factorization / SVM</span>
                         </div>
                         <p class="paper-description">
                             Matrix factorization and SVM with molecular fingerprints show superior performance. Published in <em>Biomedicine & Pharmacotherapy</em>.
@@ -1137,7 +1137,7 @@
                             <span class="meta-badge journal-badge">bioRxiv</span>
                         </div>
                         <p class="paper-description">
-                            The largest single-cell perturbation atlas to date (95.6M cells). Profiles 379 drugs across 47 cancer cell lines with 1,138 drug-dose conditions. The "ImageNet" of perturbation biology.
+                            The largest single-cell perturbation atlas to date (95.6M cells). Profiles 379 drugs across 50 cancer cell lines with 1,138 drug-dose conditions. The "ImageNet" of perturbation biology.
                         </p>
                         <div class="paper-links">
                             <a href="https://doi.org/10.1101/2025.02.20.639398" class="paper-link" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
@@ -1322,7 +1322,7 @@
 conda create -n scdrug python=3.10 -y
 conda activate scdrug
 
-pip install scanpy anndata decoupler
+pip install scanpy anndata "decoupler&gt;=2.0"
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # or a CUDA wheel
 
 # optional: beyondcell (R/Seurat) for native SSc + PSc signature collections
@@ -1336,7 +1336,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu   # or a CUDA
                     <li><strong>Bulk expression matrix (source domain)</strong> — GDSC or CCLE cell lines × genes, typically log<sub>2</sub> TPM or RMA-normalised microarray. A few hundred to ~1,000 rows only, which is why overfitting is a real risk.</li>
                     <li><strong>Drug response table</strong> — one row per (cell line, drug) pair with <code>LN_IC50</code> and/or <code>AUC</code>. Binarising at the per-drug median gives the sensitive/resistant labels used for classification; keeping ln(IC<sub>50</sub>) continuous turns it into regression.</li>
                     <li><strong>Drug signature collection</strong> — long-format table of <code>drug, gene, weight</code>. beyondcell's <em>SSc</em> signatures are built from genes that separate sensitive from resistant cell lines; its <em>PSc</em> signatures are the transcriptional changes caused by the drug itself (LINCS L1000 / CMap). <code>decoupler</code> consumes exactly this long format as its <code>net</code>.</li>
-                    <li><strong>Score matrix (BCS-equivalent)</strong> — cells × drugs enrichment scores, stored in <code>adata.obsm["mlm_estimate"]</code>; ranking cells within a drug, or drugs within a cell, is the usual downstream move.</li>
+                    <li><strong>Score matrix (BCS-equivalent)</strong> — cells × drugs enrichment scores, stored in <code>adata.obsm["score_mlm"]</code> (decoupler v2); ranking cells within a drug, or drugs within a cell, is the usual downstream move.</li>
                     <li><strong>Model artefacts</strong> — the shared gene list, the per-domain scaling parameters, and the encoder weights must be saved together. Re-applying a model without the exact gene order and scaler it was trained with silently produces garbage.</li>
                 </ul>
 
@@ -1365,13 +1365,13 @@ sc.pp.log1p(adata)
 #    Restrict to genes actually measured in this dataset, or the scores
 #    are diluted by signature members that can never be detected.
 sig = pd.read_csv("lincs_drug_signatures.tsv", sep="\t")   # drug, gene, weight
-sig = sig[sig["gene"].isin(adata.var_names)]
-sig = sig.groupby("drug").filter(lambda g: len(g) &gt;= 15)   # drop thin signatures
+sig = sig.rename(columns={"drug": "source", "gene": "target"})
+sig = sig[sig["target"].isin(adata.var_names)]
+sig = sig.groupby("source").filter(lambda g: len(g) &gt;= 15)   # drop thin signatures
 
-# 3. Score every cell against every drug signature.
-dc.run_mlm(mat=adata, net=sig, source="drug", target="gene",
-           weight="weight", use_raw=False, verbose=True)
-bcs = adata.obsm["mlm_estimate"]            # cells x drugs, the BCS analogue
+# 3. Score every cell against every drug signature (decoupler v2 API).
+dc.mt.mlm(data=adata, net=sig, verbose=True)
+bcs = adata.obsm["score_mlm"]               # cells x drugs, the BCS analogue
 adata.obs["bortezomib_sig"] = bcs["bortezomib"].values
 
 # 4. Immediately ask whether a "resistant-looking" group is real biology.
@@ -1391,29 +1391,35 @@ resp = pd.read_csv("GDSC_ic50.tsv", sep="\t", index_col=0)["Bortezomib"]
 
 lines = expr.index.intersection(resp.dropna().index)
 genes = expr.columns.intersection(adata.var_names)                 # shared features
-Xb = expr.loc[lines, genes].to_numpy("float32")
-yb = (resp.loc[lines] &lt; resp.loc[lines].median()).to_numpy("float32")  # 1 = sensitive
+Xb_raw = expr.loc[lines, genes].to_numpy("float32")
+ic50   = resp.loc[lines].to_numpy("float32")
 
-# 6. TARGET domain: the single cells, same gene order, zero labels.
-Xs = adata[:, genes].X
-Xs = np.asarray(Xs.todense() if hasattr(Xs, "todense") else Xs, dtype="float32")
+# 6. Held-out split ON THE SOURCE domain FIRST — before computing the
+#    binarisation threshold or feature mean/std — so zero test-set information
+#    leaks into training. Split by cell line: never let the same line appear
+#    in both halves.
+rng = np.random.default_rng(0)
+perm = rng.permutation(len(Xb_raw))
+cut = int(0.8 * len(Xb_raw))
+tr, te = perm[:cut], perm[cut:]
 
-# 7. WHY DOMAIN ADAPTATION IS NOT OPTIONAL. Bulk RNA-seq of a cell line and
+# Compute median threshold strictly on the TRAINING split (1 = sensitive)
+yb = (ic50 &lt; np.median(ic50[tr])).astype("float32")
+
+# 7. TARGET domain: the single cells, same gene order, zero labels.
+Xs_raw = adata[:, genes].X
+Xs_raw = np.asarray(Xs_raw.todense() if hasattr(Xs_raw, "todense") else Xs_raw, dtype="float32")
+
+# 8. WHY DOMAIN ADAPTATION IS NOT OPTIONAL. Bulk RNA-seq of a cell line and
 #    a single-cell profile of a tumour cell do not share a distribution:
 #    scRNA has heavy dropout (most genes read as exact zeros), 10-100x lower
 #    effective depth, and a compressed dynamic range. A model fit on bulk and
 #    applied naively is evaluated far off its training manifold. Per-domain
-#    standardisation is the MINIMUM, and is not sufficient on its own.
-Xb = (Xb - Xb.mean(0)) / (Xb.std(0) + 1e-6)
-Xs = (Xs - Xs.mean(0)) / (Xs.std(0) + 1e-6)
-
-# 8. Held-out split ON THE SOURCE domain, so the bulk model's own skill is
-#    measurable before anything is transferred. Split by cell line - never
-#    let the same line appear in both halves.
-rng = np.random.default_rng(0)
-perm = rng.permutation(len(Xb))
-cut = int(0.8 * len(Xb))
-tr, te = perm[:cut], perm[cut:]
+#    standardisation is the MINIMUM (fit bulk mean/std on training lines only),
+#    and is not sufficient on its own.
+mu_b, sd_b = Xb_raw[tr].mean(0), Xb_raw[tr].std(0) + 1e-6
+Xb = (Xb_raw - mu_b) / sd_b
+Xs = (Xs_raw - Xs_raw.mean(0)) / (Xs_raw.std(0) + 1e-6)
 
 # 9. Shared encoder + sensitivity head. The adaptation term forces the encoder
 #    to produce features whose bulk and single-cell distributions overlap.
@@ -1539,7 +1545,7 @@ sc.pl.umap(adata, color=["pred_sensitivity", "bortezomib_sig", "leiden"])</code>
                     id: i,
                     control: { x: controlX, y: controlY, color: '#ccc' },
                     drugA:   { x: drugAX, y: drugAY, color: '#8FC50E' },
-                    drugB:   { x: drugBX, y: drugBY, color: '#FF6B6B' }
+                    drugB:   { x: drugBX, y: drugBY, color: isResistant ? '#FF6B6B' : '#8FC50E' }
                 };
                 
                 cells.push(cellData);

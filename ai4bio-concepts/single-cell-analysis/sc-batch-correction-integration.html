@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive methods repository for single-cell batch correction and integration — from MNN and Harmony to scVI and foundation models">
+    <title>Single-Cell Batch Correction & Integration - Single-Cell &amp; AI Notes</title>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSMFMG4TD5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-KSMFMG4TD5');
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE STYLES ===== */
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #f0f8f2 0%, #dcefe2 50%, #c9e7d4 100%);
+            line-height: 1.7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e7e7e7;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-nav {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar-nav li {
+            margin: 5px 15px;
+        }
+
+        .navbar-nav a {
+            color: #666666;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav a:hover {
+            color: #0D6938;
+        }
+
+        .home-link {
+            color: #0d7a40 !important;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #849E58 0%, #46670A 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(132, 158, 88, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header:before {
+            content: "∫ ∂ ∇ ∑ ∞ ∈ ⊂ ≤ ≥ ∀ ∃ ⟨ ⟩";
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            font-size: 4em;
+            opacity: 0.08;
+            letter-spacing: 30px;
+            font-family: 'Times New Roman', serif;
+            pointer-events: none;
+        }
+
+        .header h1 {
+            margin: 0 0 15px 0;
+            font-size: 2.8em;
+            font-weight: 300;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .header .description {
+            font-size: 1.05em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ===== STATISTICS BAR ===== */
+        .stats-bar {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            box-shadow: 0 4px 20px rgba(30, 60, 114, 0.15);
+            border: 1px solid rgba(66, 109, 180, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border-left: 4px solid #0D6938;
+            background: white;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(66, 109, 180, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: 300;
+            color: #0a4d28;
+            display: block;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            color: #0d7a40;
+            font-size: 0.95em;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* ===== CONTENT SECTIONS ===== */
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #0D6938;
+        }
+
+        .content-section h2 {
+            color: #0a4d28;
+            border-bottom: 2px solid #0D6938;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 1.9em;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .content-section h2:before {
+            content: "▸";
+            position: absolute;
+            left: -25px;
+            color: #0D6938;
+            font-size: 1.2em;
+        }
+
+        .content-section h3 {
+            color: #0d7a40;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 500;
+            border-left: 4px solid #0D6938;
+            padding-left: 15px;
+        }
+
+        .content-section ul {
+            line-height: 2;
+        }
+
+        /* Mathematical notation styling */
+        .math-inline {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            color: #0d7a40;
+            font-size: 1.05em;
+        }
+
+        .theorem-box {
+            background: linear-gradient(135deg, #eef9f1 0%, #e0f3e7 100%);
+            border-left: 5px solid #0D6938;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .theorem-box h4 {
+            color: #0a4d28;
+            margin-top: 0;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* ===== PAPER CARDS ===== */
+        .paper-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .paper-card {
+            border: 1px solid #c9e7d4;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ffffff 0%, #f4faf6 100%);
+            position: relative;
+            border-top: 4px solid #0D6938;
+        }
+
+        .paper-card:hover {
+            border-color: #0D6938;
+            box-shadow: 0 8px 25px rgba(66, 109, 180, 0.25);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #ffffff 0%, #eef9f1 100%);
+        }
+
+        .paper-card h4 {
+            color: #0a4d28;
+            margin-top: 0;
+            font-size: 1.15em;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .year-badge {
+            background: #0D6938;
+            color: white;
+        }
+
+        .journal-badge {
+            background: #dcefe2;
+            color: #2e6b4a;
+        }
+
+        .type-badge {
+            background: #2e6b4a;
+            color: white;
+        }
+
+        .paper-description {
+            color: #555;
+            line-height: 1.6;
+            margin: 12px 0;
+            font-size: 0.95em;
+        }
+
+        .ot-application {
+            background: linear-gradient(135deg, #eef9f1 0%, #e2f4e8 100%);
+            border-left: 4px solid #0D6938;
+            padding: 15px 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+
+        .ot-application h5 {
+            color: #0a4d28;
+            margin: 0 0 12px 0;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        .ot-application p {
+            margin: 8px 0;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .ot-application strong {
+            color: #0d7a40;
+            font-weight: 600;
+        }
+
+        .key-contributions {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .key-contributions li {
+            padding-left: 22px;
+            position: relative;
+            margin: 8px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .key-contributions li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .paper-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .paper-links a {
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #0D6938, #2e6b4a);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .paper-links a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 109, 180, 0.3);
+        }
+
+        /* ===== HIGHLIGHT BOXES ===== */
+        .highlight-box {
+            background: linear-gradient(135deg, #f4faf6 0%, #e8f0ff 100%);
+            border: 2px solid #0D6938;
+            border-left: 6px solid #0D6938;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(66, 109, 180, 0.1);
+        }
+
+        .highlight-box h4 {
+            color: #0a4d28;
+            margin-top: 0;
+            font-size: 1.4em;
+            font-weight: 500;
+            border-bottom: 2px solid #0D6938;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fffaf0 0%, #fff5e6 100%);
+            border: 2px solid #ffa726;
+            border-left: 6px solid #f57c00;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(255, 167, 38, 0.1);
+        }
+
+        .warning-box h4 {
+            color: #e65100;
+            margin-top: 0;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box h4:before {
+            content: "⚠";
+            font-size: 1.3em;
+        }
+
+        /* ===== TABLES ===== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #0D6938, #2e6b4a);
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: bold;
+            color: #0D6938;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            background: white;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        footer a {
+            color: #0D6938;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== CASEWORK BANNER + STORY (football build-up, 04 Coordinate) ===== */
+        .casework-banner { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 30px; align-items: center; background: linear-gradient(135deg,#0a2e18 0%,#0D6938 60%,#14532a 100%); border-radius: 16px; padding: 34px 38px; margin: 0 0 25px; box-shadow: 0 8px 30px rgba(10,46,24,.35); }
+        .casework-banner img { width: 100%; height: auto; display: block; filter: drop-shadow(0 1rem 2rem rgba(0,0,0,.3)); }
+        .casework-banner .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74em; letter-spacing: .14em; text-transform: uppercase; color: #d5efe0; }
+        .casework-banner h2 { color: #fff; font-size: clamp(1.5rem,3vw,2.15rem); line-height: 1.16; margin: 12px 0 14px; font-weight: 700; border: 0; padding: 0; }
+        .casework-banner p { color: #e2f4e8; line-height: 1.75; margin: 0; font-size: .98em; }
+        .story-section { background: #f4faf5; border: 1.5px solid #d5ecd9; }
+        .story-quote { font-size: 1.15em; font-weight: 700; color: #0a4d28; border-left: 4px solid #0D6938; padding-left: 16px; margin: 6px 0 14px; }
+        .story-intro { max-width: 82ch; line-height: 1.75; }
+        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 24px 0 6px; }
+        .library-card { background: #fff; border: 1px solid #d5ecd9; border-left: 5px solid #0D6938; border-radius: 8px; padding: 20px; box-shadow: 2px 2px 0 rgba(10,77,40,.10); transition: transform .25s ease, box-shadow .25s ease; }
+        .library-card:hover { transform: translateY(-4px); box-shadow: 4px 6px 0 rgba(10,77,40,.15); }
+        .library-card .book-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72em; letter-spacing: .1em; text-transform: uppercase; color: #0D6938; }
+        .library-card h4 { color: #0a4d28; font-style: italic; margin: 6px 0 10px; font-size: 1.08em; }
+        .library-card .plot { font-size: .9em; line-height: 1.65; margin: 0 0 10px; }
+        .library-card .echo { font-size: .88em; line-height: 1.6; color: #0a4d28; background: #e9f6ec; border: 1px dashed #a8d5b8; border-radius: 8px; padding: 10px 12px; margin: 0; }
+        .library-card .echo a { color: #0d7a40; font-weight: 700; text-decoration: none; }
+        .library-card .echo a:hover { text-decoration: underline; }
+        .library-footnote { margin: 18px 0 0; font-style: italic; color: #0D6938; font-size: .95em; clear: both; }
+        .story-hero { float: right; width: min(240px,32vw); margin: 4px 0 14px 22px; border-radius: 14px; overflow: hidden; border: 2px solid #d5ecd9; box-shadow: 0 10px 28px rgba(10,77,40,.22); }
+        .story-hero img { width: 100%; height: auto; display: block; }
+        @media (max-width:900px) { .casework-banner { grid-template-columns: 1fr; padding: 26px 24px; } }
+        [data-theme="dark"] .story-section { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); }
+        [data-theme="dark"] .story-quote { color: #e6edf3; }
+        [data-theme="dark"] .library-card { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); border-left-color: #8fd0aa; box-shadow: none; }
+        [data-theme="dark"] .library-card h4 { color: #a9dfbe; }
+        [data-theme="dark"] .library-card .plot { color: #c9d1d9; }
+        [data-theme="dark"] .library-card .echo { color: #e6edf3; background: rgba(13,105,56,.18); border-color: rgba(143,208,170,.3); }
+        [data-theme="dark"] .library-card .book-meta { color: #8fd0aa; }
+        [data-theme="dark"] .library-footnote { color: #8fd0aa; }
+        [data-theme="dark"] .story-hero { border-color: rgba(255,255,255,.16); }
+        .content-figure { margin: 24px 0; clear: both; }
+        .content-figure.comic-figure { max-width: 560px; margin-left: auto; margin-right: auto; }
+        .content-figure img { width: 100%; height: auto; display: block; border-radius: 12px; background: #fff; border: 1px solid #d5ecd9; }
+        .content-figure figcaption { margin-top: 10px; font-size: 0.9em; line-height: 1.55; color: #50665a; text-align: center; }
+        [data-theme="dark"] .content-figure figcaption { color: #9fb3a7; }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .story-hero { float: none; width: min(320px, 82%); margin: 0 auto 18px; }
+
+            .paper-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.85em;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px 8px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header .subtitle {
+                font-size: 1.1em;
+            }
+        }
+
+        /* square comic panels: cap the width so they do not fill the viewport */
+        .comic-figure { max-width: 560px; margin: 26px auto; }
+        .comic-figure img { width: 100%; height: auto; display: block; border-radius: 12px;
+            background: #fff; border: 1px solid rgba(66, 109, 180, 0.22); }
+        .comic-figure figcaption { margin-top: 10px; font-size: 0.9em; line-height: 1.55;
+            color: #5a6b7c; text-align: center; }
+
+        /* mobile fit: keep layout inside small viewports */
+        @media (max-width: 768px) {
+            .navbar-nav { flex-wrap: wrap; row-gap: 2px; justify-content: center; }
+            .navbar-nav li { margin: 3px 7px; }
+            .navbar-nav a { font-size: 12.5px; }
+            .container { padding-left: 12px; padding-right: 12px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../theme.css" data-theme-asset="css">
+    <script src="../../theme.js" data-theme-asset="js"></script>
+    <link rel="stylesheet" href="../sport-themes.css">
+</head>
+
+<body data-sport="coordinate">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar-nav">
+                <li><a href="https://xqiu625.github.io/ai4bio-concepts/" class="home-link"><i class="fas fa-book"></i> Back to Learning Hub</a></li>
+                <li><a href="https://xqiu625.github.io/"><i class="fas fa-home"></i> Homepage</a></li>
+                <li><a href="#away-games">⚽ Story</a></li>
+                <li><a href="#visual-glossary"><i class="fas fa-eye"></i> Glossary</a></li>
+                <li><a href="#families"><i class="fas fa-layer-group"></i> Methods</a></li>
+                <li><a href="#compare"><i class="fas fa-code-compare"></i> Compare</a></li>
+                <li><a href="#selection"><i class="fas fa-compass"></i> Guide</a></li>
+                <li><a href="#related"><i class="fas fa-link"></i> Related</a></li>
+                <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 18px;">Single-Cell &amp; AI Notes · Field Guide</div>
+            <h1>Single-Cell Batch Correction &amp; Integration</h1>
+            <div class="subtitle">
+                A Comprehensive Methods Repository (2007–2026)
+            </div>
+            <p class="description">
+                From classical empirical Bayes methods to modern foundation models, explore the evolution of
+                computational approaches for removing technical artifacts while preserving biological signal in
+                single-cell data. Whether you need to integrate datasets across labs, species, or modalities,
+                find the right tool for your analysis.
+            </p>
+        </header>
+
+        <!-- Statistics Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">35</span>
+                <span class="stat-label">Curated Methods</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">19</span>
+                <span class="stat-label">Years (2007–2026)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100M+</span>
+                <span class="stat-label">Cells in Largest Atlas</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">12</span>
+                <span class="stat-label">Glossary Concepts</span>
+            </div>
+        </div>
+
+        <p class="curation-note">Last reviewed: September 2026 · Inclusion: established, benchmarked, or field-defining integration methods for single-cell data · Found an issue? <a href="https://github.com/xqiu625" target="_blank" rel="noopener noreferrer">Suggest a fix on GitHub</a></p>
+
+        <!-- CASEWORK BANNER (Coordinate · Football away-games lens) -->
+        <section class="casework-banner" aria-label="Football away games inspired batch correction casework">
+            <div class="casework-art">
+                <img src="../animations/rive-assets/stage-themes-v5/away-games-three-poses.webp" width="1672" height="941" loading="eager" decoding="async" alt="Healshu as an away football player in three poses: walking into an unfamiliar stadium tunnel, shaking hands with an opposing player, and standing at midfield with a fair-play flag">
+            </div>
+            <div class="casework-copy">
+                <div class="kicker">Football lens · away games</div>
+                <h2>把每个客场都踢成中立场，但别把主队的风格踢没了。</h2>
+                <p>Same game, different stadiums: every dataset is a team playing away — different pitch, weather, crowd. Batch correction is the neutral-venue referee: 校正场地差异（技术噪声），保留球队风格（生物差异）。过度校正会像为了公平把两队换成同一批人——球是公平了，比赛没了。</p>
+            </div>
+        </section>
+
+        <!-- STORY LINE: away games -->
+        <section class="content-section story-section" id="away-games">
+            <figure class="story-hero">
+                <img src="../animations/rive-assets/stage-themes-v5/away-games-hero.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Healshu football player in a white and green away kit standing at the center circle of an unfamiliar stadium, with red and blue home crowds, a neutral scales banner, and pitch conditions split between dry grass and wet mud">
+            </figure>
+            <h2>The Away-Game Season: Batch Correction in Six Matches</h2>
+            <p class="story-quote">「校正场地差异，保留球队风格。」</p>
+            <p class="story-intro">Every dataset is a team playing an away game: same sport, different stadium, different conditions. Batch correction is the season-long discipline of making results comparable across venues — without confusing the venue for the team. Six matches from the season, re-read as integration methods.</p>
+            <div class="library-grid">
+                <div class="library-card">
+                    <div class="book-meta">Match 1 · 同一场比赛，不同的球场</div>
+                    <h4>Batch effects</h4>
+                    <p class="plot">Rain in Manchester, altitude in Madrid, a hard pitch in Turin. The scoreboard changes, but nobody believes the team itself changed overnight.</p>
+                    <p class="echo"><strong>Technical variation vs biology.</strong> Batch effects are systematic differences from processing time, technician, reagent lot — they can obscure true biological signal. Integration removes batch-driven variation while preserving biological heterogeneity. <a href="#core-concepts">The concept ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Match 2 · 中立场裁判 The neutral-venue referee</div>
+                    <h4>The correction tightrope</h4>
+                    <p class="plot">Move the fixture to a neutral venue and the referee's real job starts: keep the game fair without flattening it. Over-police the match and both teams stop playing their own football.</p>
+                    <p class="echo"><strong>Under-correct vs over-correct.</strong> Under-correction leaves cells clustered by batch; over-correction collapses real biology into one mass. The sweet spot mixes batches <em>within</em> cell-type clusters. <a href="#visual-glossary">The tradeoff ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Match 3 · 找两队都认识的球员</div>
+                    <h4>MNN anchors</h4>
+                    <p class="plot">Every squad has a few veterans who played for both clubs. Find them first — they are the only people who can tell you how the two teams truly line up.</p>
+                    <p class="echo"><strong>Mutual nearest neighbors.</strong> Cells in Batch A whose nearest neighbor in Batch B also picks them back are likely the same cell type — anchor pairs used to align the rest (Scanorama, Seurat anchors). <a href="#visual-glossary">MNN ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Match 4 · 按位置换人，不按队徽换人</div>
+                    <h4>Batch-balanced neighbors</h4>
+                    <p class="plot">A scouting report that only watches one club mistakes jersey color for position. Force the report to cover every squad evenly, and the real shape of the league appears.</p>
+                    <p class="echo"><strong>BBKNN.</strong> A vanilla k-NN graph picks neighbors mostly from the same batch, baking in the artifact. Batch-balanced k-NN forces every cell to draw a fixed quota of neighbors from <em>each batch</em>. <a href="#visual-glossary">BBKNN ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Match 5 · 客队更衣室的情报 The away locker-room briefing</div>
+                    <h4>A shared language for every venue</h4>
+                    <p class="plot">In the locker room the coach strips the venue out of the debrief: what was the play, not the weather. Only at the press conference does the venue go back into the story.</p>
+                    <p class="echo"><strong>Latent spaces (scVI).</strong> The encoder compresses each cell into a batch-free latent z; the batch label returns only at the decoder. Biology is learned in the shared language; venue is added back at the end — never during. <a href="#compare">Harmony vs scVI ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Match 6 · 别为了赢球换球队 Don't swap teams to win</div>
+                    <h4>Confounded design</h4>
+                    <p class="plot">Schedule every home game for one team and every away game for the other, and no referee can tell home advantage from team quality. The fixture list decided the result before kickoff.</p>
+                    <p class="echo"><strong>Confounding by design.</strong> If all treated samples are in one batch and all controls in another, batch and biology are inseparable — no method can rescue it. Randomize conditions across batches at the bench. <a href="#selection">Pitfalls ↓</a></p>
+                </div>
+            </div>
+            <figure class="content-figure comic-figure">
+                <img src="figures/away-games-four-panel-comic.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="Four-panel away-games comic: two stadiums with different weather and pitch hosting the same fixture; two players from different squads shaking hands with a linking line; a neutral venue where one team plays passing football and the other counters, both distinct; and a player having his jersey swapped while the referee blows the whistle">
+                <figcaption><strong>The season in four matches.</strong> Same game, different stadiums (batch effects) · players both squads know (MNN anchors) · neutral venue, same styles (correct, don't erase) · don't swap teams to win (confounded design).</figcaption>
+            </figure>
+            <p class="library-footnote">「把客场踢成中立场，把风格留在更衣室。」</p>
+        </section>
+
+        <!-- Core Concepts -->
+        <section class="content-section" id="core-concepts">
+            <h2>Concept: What is Batch Effect Correction?</h2>
+            <p>
+                Batch effects are systematic technical differences between groups of samples processed at different
+                times, by different technicians, or with different reagent lots. These artifacts can obscure true
+                biological signals. Modern integration methods aim to <strong>remove batch-driven variation</strong>
+                while <strong>preserving biological heterogeneity</strong>.
+            </p>
+            <div class="highlight-box">
+                <h4>🎯 Key Challenge</h4>
+                <p>The fundamental tension in batch correction: <strong>remove batch effects</strong> (technical variation) while <strong>preserving biological variation</strong> (cell types, disease states, developmental trajectories). Over-correction can erase real biology; under-correction leaves batch artifacts.</p>
+            </div>
+        </section>
+
+        <!-- Visual Glossary -->
+        <section class="content-section" id="visual-glossary">
+            <h2>Visual Glossary: Hard Concepts at a Glance</h2>
+            <p>A pictorial cheat sheet for the trickier ideas behind the methods below. Each card is the <em>intuition</em>, not the math.</p>
+            <div class="glossary-grid">
+                <div class="concept-card">
+                    <span class="concept-tag">The Tradeoff</span>
+                    <h4>Under-correct vs. Over-correct</h4>
+                    <p>Under-correction leaves cells clustered by batch (color). Over-correction collapses real biology into one mass. The sweet spot mixes batches <em>within</em> cell-type clusters.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Statistics</span>
+                    <h4>Empirical Bayes: borrowing strength</h4>
+                    <p>With few samples, each gene's batch effect is noisy. Empirical Bayes <strong>pools information across genes</strong>, pulling extreme estimates toward a global prior — much more stable.</p>
+                    <p class="seen-in">Seen in: ComBat</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Graph Alignment</span>
+                    <h4>Mutual Nearest Neighbors (MNN)</h4>
+                    <p>Find cells in Batch A whose nearest neighbor in Batch B also picks them back. These <strong>mutual pairs</strong> are likely the same cell type — anchors used to align the rest.</p>
+                    <p class="seen-in">Seen in: Scanorama, Seurat anchors</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Graph Surgery</span>
+                    <h4>Batch-Balanced k-NN graph</h4>
+                    <p>A vanilla k-NN graph picks neighbors mostly from the <em>same batch</em>, baking in the artifact. BBKNN forces every cell to draw a fixed quota of neighbors from <strong>each batch</strong>.</p>
+                    <p class="seen-in">Seen in: BBKNN</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Deep Generative Model</span>
+                    <h4>Variational Autoencoder (VAE)</h4>
+                    <p>Squash a cell's high-dim counts into a low-dim Gaussian <strong>z</strong>, then reconstruct. Feed the batch label only to the <em>decoder</em> — the latent <strong>z</strong> is forced to capture biology, not batch.</p>
+                    <p class="seen-in">Seen in: scVI, MultiVI, SIMVI, FCR</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Self-Supervision</span>
+                    <h4>Contrastive Learning</h4>
+                    <p>Pull two augmented views of the <strong>same cell</strong> together; push <strong>other cells</strong> apart. Augmentations that scramble batch information force the embedding to be batch-invariant — no labels needed.</p>
+                    <p class="seen-in">Seen in: Concerto</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Foundation Models</span>
+                    <h4>Genes as tokens, attention as context</h4>
+                    <p>A foundation model treats each expressed gene as a token. Self-attention learns <strong>which genes inform which</strong>, building a context-aware cell embedding that transfers across batches and tissues.</p>
+                    <p class="seen-in">Seen in: scGPT, UCE, AIDO.Cell, CellPLM</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Cross-Species</span>
+                    <h4>Aligning genes via protein embeddings</h4>
+                    <p>Instead of matching gene names across species, encode each gene's <strong>protein sequence</strong> with a language model. Homologous proteins land near each other — even without one-to-one orthologs.</p>
+                    <p class="seen-in">Seen in: SATURN, UCE</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Multi-modal</span>
+                    <h4>Weighted Nearest Neighbors (WNN)</h4>
+                    <p>Instead of fixing how much to trust RNA vs. ATAC vs. protein, WNN learns <strong>per-cell weights</strong>. Cells with informative RNA lean on RNA; others lean on chromatin or protein.</p>
+                    <p class="seen-in">Seen in: Seurat v4 WNN</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Matrix Factorization</span>
+                    <h4>NMF: cells × genes ≈ programs</h4>
+                    <p>Decompose the cells × genes matrix into <strong>cells × programs</strong> (W) and <strong>programs × genes</strong> (H). Programs are interpretable gene modules; W gives each cell its mix of those modules.</p>
+                    <p class="seen-in">Seen in: CellMentor, Dictionary Learning (Bridge)</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Causal Modeling</span>
+                    <h4>Disentangling state, treatment, batch</h4>
+                    <p>If cell state, treatment, and batch live on <strong>separate latent axes</strong>, you can ask counterfactuals: "what would this cell look like if treated with drug X?" — without re-running the experiment.</p>
+                    <p class="seen-in">Seen in: FCR, IMPA</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">Experimental Method</span>
+                    <h4>Perturb-seq: pooled CRISPR + scRNA</h4>
+                    <p>Knock out a different gene in every cell with a CRISPR guide library, then read out each cell's full transcriptome <em>and</em> which guide it carried — thousands of perturbations measured in one experiment.</p>
+                    <p class="seen-in">Seen in: Mixscale, FiCS, Tahoe-100M</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Side-by-Side -->
+        <section class="content-section" id="compare">
+            <h2>Side-by-Side: Embedding Correction (Harmony) vs Deep Generative Model (scVI)</h2>
+            <p>
+                Harmony and scVI are the two workhorse methods in modern single-cell integration — Harmony corrects
+                batch in an existing PCA embedding (counts never change), while scVI learns a probabilistic latent
+                space directly from raw counts, removing batch through the generative model itself. The same raw count
+                matrix is transformed in completely different ways.
+            </p>
+            <div class="sbs-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="sbs-col col-a">
+                    <h4>Harmony</h4>
+                    <div class="sbs-sub">iterative clustering · PCA-space correction</div>
+                    <div class="sbs-step">
+                        <strong>Normalize → HVG → PCA</strong>
+                        <code>log-normalize counts; select ~3k HVGs; compute top 50 PCs (linear)</code>
+                    </div>
+                    <div class="sbs-step">
+                        <strong>Iterative soft clustering</strong>
+                        <code>assigns each cell to soft clusters; regresses out per-cluster batch centroid offsets in PC space</code>
+                    </div>
+                    <div class="sbs-chips"><span>X_pca_harmony</span><span>k-NN graph</span></div>
+                    <div class="sbs-foot">corrects embedding only, not counts · no generative model · fast CPU (minutes at 500k cells) · linear assumption</div>
+                </div>
+                <div class="sbs-col col-b">
+                    <h4>scVI</h4>
+                    <div class="sbs-sub">VAE · negative-binomial generative model</div>
+                    <div class="sbs-step">
+                        <strong>Raw counts → encoder (MLP)</strong>
+                        <code>raw integer counts fed directly; encoder outputs μ and σ of a Gaussian; batch label concatenated as a covariate</code>
+                    </div>
+                    <div class="sbs-step">
+                        <strong>Decoder with NB likelihood</strong>
+                        <code>z sampled batch-free; decoder + batch covariate reconstructs per-gene NB parameters; ELBO trained end-to-end</code>
+                    </div>
+                    <div class="sbs-chips"><span>X_scVI (latent z)</span><span>normalized expr.</span></div>
+                    <div class="sbs-foot">learns from raw counts · probabilistic latent space · GPU recommended (&gt;200k cells) · enables scANVI label transfer</div>
+                </div>
+            </div>
+            <p>
+                The split traces back to one root decision: <em>where</em> batch is removed. Harmony subtracts batch
+                offsets inside a pre-built linear PCA space — fast and interpretable, but blind to nonlinear
+                count-level variation. scVI removes batch at the generative model level, encoding only batch-free
+                biology into <strong>z</strong> and routing batch back in only at the decoder — enabling richer
+                representations, imputation, and semi-supervised label transfer (scANVI), at the cost of longer
+                training and a black-box encoder.
+            </p>
+        </section>
+
+        <!-- Method Families -->
+        <section class="content-section" id="families">
+            <h2>Method Families</h2>
+
+            <h3>1 · Classical &amp; Statistical Methods</h3>
+            <p><em>Goal: robust, interpretable batch correction with established statistical foundations.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>ComBat</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2007</span><span class="meta-badge journal-badge">Empirical Bayes</span><span class="meta-badge type-badge">Biostatistics</span></div>
+                    <p class="paper-description">The foundational batch correction method using empirical Bayes. Borrows information across genes to robustly estimate batch effects, working effectively even with small sample sizes (&lt;10 per batch). Over 20,000 citations.</p>
+                    <div class="paper-links"><a href="https://academic.oup.com/biostatistics/article/8/1/118/252073" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://bioconductor.org/packages/sva/" target="_blank" rel="noopener noreferrer"><i class="fas fa-cube"></i> sva Package</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>MMD-ResNet</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2017</span><span class="meta-badge journal-badge">Deep Learning</span><span class="meta-badge type-badge">Bioinformatics</span></div>
+                    <p class="paper-description">Early deep learning approach using residual neural networks with Maximum Mean Discrepancy loss for batch correction, bridging classical statistics with modern deep learning.</p>
+                    <div class="paper-links"><a href="https://academic.oup.com/bioinformatics" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Scanorama</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2019</span><span class="meta-badge journal-badge">Panorama Stitching</span><span class="meta-badge type-badge">Nature Biotech</span></div>
+                    <p class="paper-description">Panorama-stitching approach using mutual nearest neighbors across all dataset pairs. Scales to 1M+ cells in hours, avoids overcorrection when datasets lack shared cell types.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41587-019-0113-3" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/brianhie/scanorama" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Conos</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2019</span><span class="meta-badge journal-badge">Graph-Based</span><span class="meta-badge type-badge">Nature Methods</span></div>
+                    <p class="paper-description">Graph-based integration building joint graphs from multiple plausible inter-sample mappings. Excels at heterogeneous collections where samples may lack shared cell types. Demonstrated on 127 datasets.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41592-019-0466-z" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/hms-dbmi/conos" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>BBKNN</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2020</span><span class="meta-badge journal-badge">k-NN Graph</span><span class="meta-badge type-badge">Bioinformatics</span></div>
+                    <p class="paper-description">Batch Balanced k-Nearest Neighbors. Simple and fast approach that modifies the k-NN graph to ensure balanced representation across batches. Integrates seamlessly with Scanpy workflows.</p>
+                    <div class="paper-links"><a href="https://academic.oup.com/bioinformatics" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/Teichlab/bbknn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Harmony &mdash; fast iterative batch correction in PCA space</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2019</span><span class="meta-badge journal-badge">Nature Methods</span><span class="meta-badge type-badge">PCA Correction</span></div>
+                    <p class="paper-description">Korsunsky et al. correct batch effects by iterative soft-clustering in an existing PCA embedding: cells are assigned to fuzzy clusters, per-cluster batch centroid offsets are regressed out, and the process repeats until convergence. The corrected embedding (<code>X_pca_harmony</code>) replaces the original PCs for all downstream steps. Over 15,000 citations; native Scanpy and Seurat integration.</p>
+                    <ul class="key-contributions">
+                        <li>Runs entirely on CPU; handles 500K cells in minutes without GPU — the go-to method for exploratory integration at moderate scale</li>
+                        <li><strong>Corrects the embedding only, not raw counts.</strong> <code>X_pca_harmony</code> cannot be used for differential expression or imputation; pass it only to <code>sc.pp.neighbors(use_rep="X_pca_harmony")</code></li>
+                        <li>Handles multiple batch covariates simultaneously: <code>harmony_integrate(adata, key=["donor","site"])</code> — critical for nested experimental designs</li>
+                        <li>Linear correction assumption: if batch effect is nonlinear or count-level, scVI provides a stronger generative alternative</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41592-019-0619-0" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/immunogenomics/harmony" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+            </div>
+
+            <h3>2 · Variational Autoencoders &amp; Deep Learning</h3>
+            <p><em>Goal: probabilistic modeling with principled uncertainty quantification and latent space representations.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>MultiVI</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2023</span><span class="meta-badge journal-badge">Multimodal VAE</span><span class="meta-badge type-badge">Nature Methods</span></div>
+                    <p class="paper-description">Probabilistic model for joint analysis of multi-modal single-cell data (RNA + ATAC). Handles missing modalities and integrates across experiments with different feature sets.</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s41592-023-01909-9" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://scvi-tools.org/" target="_blank" rel="noopener noreferrer"><i class="fas fa-cube"></i> scvi-tools</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>SIMVI</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">Spatial VAE</span><span class="meta-badge type-badge">Nature Comm</span></div>
+                    <p class="paper-description">Variational inference framework for spatial transcriptomics integration. Preserves spatial context while enabling cross-slide batch correction and multi-resolution analysis.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41467-025-58089-7" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>iSEEEK</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2022</span><span class="meta-badge journal-badge">Deep Learning</span><span class="meta-badge type-badge">Brief Bioinform</span></div>
+                    <p class="paper-description">Deep learning framework for batch effect correction using iterative self-expression embeddings. Combines autoencoder architecture with self-expression learning.</p>
+                    <div class="paper-links"><a href="https://academic.oup.com/bib" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Concerto</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2022</span><span class="meta-badge journal-badge">Contrastive</span><span class="meta-badge type-badge">Nat Mach Intel</span></div>
+                    <p class="paper-description">Contrastive learning framework for single-cell analysis. Uses data augmentation and contrastive objectives to learn batch-invariant representations without explicit batch labels.</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s42256-022-00518-z" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>scMODAL</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">Multi-omics</span><span class="meta-badge type-badge">Nature Comm</span></div>
+                    <p class="paper-description">Multi-omics data alignment framework for single-cell analysis. Integrates RNA, ATAC, and protein modalities with automatic feature alignment and batch correction.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41467-025-60333-z" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>DANCE</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">Multi-omics</span><span class="meta-badge type-badge">NeurIPS</span></div>
+                    <p class="paper-description">Deep learning framework for multi-omics integration with domain adaptation. Handles batch effects across different omics modalities and experimental platforms.</p>
+                    <div class="paper-links"><a href="https://proceedings.neurips.cc/" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>scVI &mdash; probabilistic generative model for single-cell RNA</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2018</span><span class="meta-badge journal-badge">Nature Methods</span><span class="meta-badge type-badge">VAE + NB</span></div>
+                    <p class="paper-description">Lopez et al. model raw UMI counts directly with a variational autoencoder (VAE) whose decoder uses a negative binomial likelihood. The batch label enters only the decoder, forcing the latent <strong>z</strong> to encode biology without batch. Foundation of the scvi-tools ecosystem: scANVI (label-guided transfer), totalVI (RNA + protein), MultiVI (RNA + ATAC) all inherit this architecture.</p>
+                    <ul class="key-contributions">
+                        <li>Raw integer counts as input — no log-normalization; the NB generative model is explicitly designed for UMI overdispersion</li>
+                        <li>Enables downstream operations unavailable to embedding-only methods: gene expression imputation, Bayesian differential expression on latent parameters, semi-supervised label transfer via scANVI</li>
+                        <li>GPU recommended for &gt;200K cells (A10/A100); scANVI requires GPU for practical training speeds at atlas scale</li>
+                        <li><strong>scvi-tools ecosystem:</strong> totalVI for CITE-seq, MultiVI for paired ATAC+RNA, scANVI for query-to-reference mapping — all callable via <code>scvi.model.*</code></li>
+                    </ul>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41592-018-0229-2" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://scvi-tools.org/" target="_blank" rel="noopener noreferrer"><i class="fas fa-cube"></i> scvi-tools</a></div>
+                </div>
+            </div>
+
+            <h3>3 · Foundation Models &amp; Large-Scale Pre-training</h3>
+            <p><em>Goal: leverage pre-trained representations from millions of cells for zero-shot or fine-tuned analysis.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>scGPT</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">33M Cells</span><span class="meta-badge type-badge">Nature Methods</span></div>
+                    <p class="paper-description">Transformer-based foundation model pre-trained on 33 million human cells. Excels at cell type annotation, perturbation prediction, batch integration, and gene network inference through fine-tuning.</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s41592-024-02201-0" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/bowang-lab/scGPT" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>UCE (Universal Cell Embeddings)</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2023</span><span class="meta-badge journal-badge">36M Cells</span><span class="meta-badge type-badge">bioRxiv</span></div>
+                    <p class="paper-description">Universal Cell Embeddings using a 33-layer transformer with protein language model (ESM2) for gene representation. Enables zero-shot cross-species cell type annotation without homolog mapping.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1101/2023.11.28.568918" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/snap-stanford/uce" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>CellPLM</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">10M+ Cells</span><span class="meta-badge type-badge">ICLR</span></div>
+                    <p class="paper-description">Cell-centric language model treating cells (not genes) as tokens. First to incorporate spatial transcriptomics in pre-training, using a Gaussian mixture latent space for batch-aware decoding.</p>
+                    <div class="paper-links"><a href="https://openreview.net/forum?id=BKXvPDekud" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/OmicsML/CellPLM" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>AIDO.Cell</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">650M Params</span><span class="meta-badge type-badge">NeurIPS</span></div>
+                    <p class="paper-description">Dense Transformer processing the entire 20K-gene transcriptome without truncation via FlashAttention-2. Trained on 50M cells with a read-depth-aware objective for robust batch handling.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1101/2024.11.28.625303" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/genbio-ai/AIDO" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>C2S-Scale</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">LLM</span><span class="meta-badge type-badge">bioRxiv</span></div>
+                    <p class="paper-description">Large language model approach for single-cell analysis scaling to massive datasets. Leverages LLM architectures for improved generalization across tissues and conditions.</p>
+                    <div class="paper-links"><a href="https://www.biorxiv.org/" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>SIGnature</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2026</span><span class="meta-badge journal-badge">XAI Attributions</span><span class="meta-badge type-badge">Nature Biotech</span></div>
+                    <p class="paper-description">Applies gradient-based explainable-AI attributions (Integrated Gradients, Input×Gradient, DeepLIFT) to scRNA-seq foundation models. Each gene receives a score equal to its contribution to the cell's FM embedding — replacing raw expression values with attribution scores robust to library-size artifacts and dropout noise.</p>
+                    <ul class="key-contributions">
+                        <li>Cross-study NMF without retraining: Treg factor with FOXP3 top in 98% of attribution configs vs 4% for expression-based NMF</li>
+                        <li>Batch-robust gene rankings: top marker genes 93% stable under 50% dropout</li>
+                        <li>Best-in-class signature scoring: top F1 in 23/32 tasks vs ANS, Scanpy, UCell, JASMINE, mean expression</li>
+                        <li>Scale: queried the ~100-gene MS1 monocyte signature across ~22M cells / 412 human studies in minutes</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41587-026-03112-5" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+            </div>
+
+            <h3>4 · Multi-modal &amp; Cross-Species Integration</h3>
+            <p><em>Goal: integrate data across different modalities (RNA, ATAC, protein) or species.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>SATURN</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">Cross-Species</span><span class="meta-badge type-badge">Nature Methods</span></div>
+                    <p class="paper-description">Cross-species single-cell integration using protein embeddings to map non-orthologous genes. Enables comparative analysis across evolutionarily distant species without one-to-one gene mapping.</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s41592-024-02191-z" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>WNN (Seurat v4)</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2021</span><span class="meta-badge journal-badge">Multimodal</span><span class="meta-badge type-badge">Cell</span></div>
+                    <p class="paper-description">Weighted Nearest Neighbor analysis for multimodal integration. Learns cell-specific weights for each modality, enabling joint analysis of CITE-seq (RNA + protein) and other multimodal data.</p>
+                    <div class="paper-links"><a href="https://www.cell.com/cell/fulltext/S0092-8674(21)00583-3" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://satijalab.org/seurat/" target="_blank" rel="noopener noreferrer"><i class="fas fa-cube"></i> Seurat</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Dictionary Learning (Bridge)</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">Bridge</span><span class="meta-badge type-badge">Nature Biotech</span></div>
+                    <p class="paper-description">Dictionary learning approach for bridging integration. Uses a shared "dictionary" of gene programs to align unpaired multi-omic measurements (e.g., separate RNA and ATAC experiments).</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s41587-023-01767-y" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>SIMBA</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">Graph</span><span class="meta-badge type-badge">Nature Methods</span></div>
+                    <p class="paper-description">Single-cell embedding using a graph-based approach. Embeds cells, genes, and peaks in a shared latent space for multi-modal analysis and batch-corrected visualization.</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s41592-023-01899-8" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/pinellolab/simba" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>ADTnorm</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">CITE-seq</span><span class="meta-badge type-badge">Nature Comm</span></div>
+                    <p class="paper-description">Normalization and integration method specifically for ADT (antibody-derived tags) in CITE-seq data. Handles protein abundance measurements with batch correction across experiments.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41467-025-61023-6" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>CellMentor</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">Supervised NMF</span><span class="meta-badge type-badge">Nature Comm</span></div>
+                    <p class="paper-description">Supervised non-negative matrix factorization integrating cell type labels into dimensionality reduction. Superior batch correction with rare cell detection and cross-platform robustness.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41467-025-67088-7" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/petrenkokate/CellMentor" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>GLUE &mdash; graph-linked unified embedding for unpaired multi-omics</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2022</span><span class="meta-badge journal-badge">Nat Biotechnol</span><span class="meta-badge type-badge">Cross-Modal</span></div>
+                    <p class="paper-description">Cao &amp; Gao encode a biological prior graph (gene regulatory network, chromosome adjacency, or user-supplied links) alongside a VAE to jointly embed unpaired RNA and ATAC data measured from different cells. The graph forces feature-level cross-modal coherence that pure data-driven methods miss. Underpins the GLUE+SCENIC+ regulatory inference workflow.</p>
+                    <ul class="key-contributions">
+                        <li>No paired measurements required: RNA and ATAC can come from entirely separate experiments (different cells, different batches) — critical for integrating public datasets</li>
+                        <li>Biological prior graph guides cross-modal alignment; gene regulatory networks or chromatin proximity can be used as the graph structure</li>
+                        <li>Outputs a shared cell embedding that aligns RNA and ATAC modalities while preserving the regulatory signal for downstream TF activity inference</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41587-022-01284-4" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/gao-lab/GLUE" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+            </div>
+
+            <h3>5 · Perturbation Modeling &amp; Generative Approaches</h3>
+            <p><em>Goal: predict or generate cellular responses to perturbations while handling batch effects.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>FCR (Factorized Causal Representations)</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">Causal VAE</span><span class="meta-badge type-badge">NeurIPS</span></div>
+                    <p class="paper-description">Learns identifiable, disentangled latent variables for cell covariates, treatments, and their interactions. Enables counterfactual prediction of drug responses.</p>
+                    <div class="paper-links"><a href="https://openreview.net/forum?id=AhlaBDHMQh" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/Genentech/fcr" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>IMPA</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">Generative</span><span class="meta-badge type-badge">Nature Comm</span></div>
+                    <p class="paper-description">Generative model for morphological perturbations. Uses style transfer to predict how cell shape and structure change under chemical or genetic perturbation from microscopy images.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41467-024-55707-8" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/theislab/IMPA" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Mixscale</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">Perturb-seq</span><span class="meta-badge type-badge">Nat Cell Biol</span></div>
+                    <p class="paper-description">Scalable framework for analyzing Perturb-seq screens with varying perturbation strengths. Handles mixed-scale perturbations and batch effects across large-scale CRISPR screens.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41556-025-01622-z" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>FiCS</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">Platform</span><span class="meta-badge type-badge">bioRxiv</span></div>
+                    <p class="paper-description">Perturb-seq platform for systematic functional interrogation of cellular states. Combines experimental design with computational batch correction for reproducible perturbation screens.</p>
+                    <div class="paper-links"><a href="https://www.biorxiv.org/" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+            </div>
+
+            <h3>6 · Atlases, Benchmarks &amp; Reviews</h3>
+            <p><em>Goal: large-scale reference data or benchmarking integration methods.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>Tahoe-100M</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">95.6M Cells</span><span class="meta-badge type-badge">bioRxiv</span></div>
+                    <p class="paper-description">The largest single-cell perturbation atlas: 95.6M cells profiling 1,100 small-molecule perturbations across 50 cancer cell lines. The "ImageNet" of perturbation biology for foundation model training.</p>
+                    <div class="paper-links"><a href="https://doi.org/10.1101/2025.02.20.639398" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>SSL Benchmark Study</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">Benchmark</span><span class="meta-badge type-badge">Nat Mach Intel</span></div>
+                    <p class="paper-description">Comprehensive benchmark of self-supervised learning methods for single-cell analysis. Evaluates foundation models on batch integration, cell type annotation, and other downstream tasks.</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s42256-024-00788-1" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Zero-shot Evaluation Report</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2025</span><span class="meta-badge journal-badge">Evaluation</span><span class="meta-badge type-badge">Genome Biol</span></div>
+                    <p class="paper-description">Critical evaluation of zero-shot capabilities in single-cell foundation models. Tests generalization to unseen cell types and conditions, revealing limitations in current approaches.</p>
+                    <div class="paper-links"><a href="https://genomebiology.biomedcentral.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Integrated Single-Cell Atlases Review</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2024</span><span class="meta-badge journal-badge">Review</span><span class="meta-badge type-badge">Nature Methods</span></div>
+                    <p class="paper-description">Comprehensive review of methods and best practices for building integrated single-cell atlases. Covers batch correction, annotation transfer, and atlas construction workflows.</p>
+                    <div class="paper-links"><a href="https://www.nature.com/articles/s41592-024-02532-9" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>scib (Luecken et al.) &mdash; definitive integration benchmark</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2022</span><span class="meta-badge journal-badge">Nature Methods</span><span class="meta-badge type-badge">Benchmark</span></div>
+                    <p class="paper-description">Luecken et al. benchmark 16 integration methods (Harmony, Scanorama, scVI, BBKNN, ComBat, Seurat anchors, &hellip;) across 13 heterogeneous datasets using 14 metrics spanning both batch correction and biological conservation. The methodological reference point for all subsequent integration papers: every new method now reports scib scores as table one.</p>
+                    <ul class="key-contributions">
+                        <li>Defines the Pareto frontier: no single method simultaneously maximizes both batch-mixing (kBET, iLISI) and bio-conservation (ARI, NMI, cLISI) — method choice depends on which dimension matters more for your question</li>
+                        <li>scVI and Scanorama dominate the overall ranking; Harmony ranks highly for speed vs quality tradeoff; ComBat shows degraded performance on heterogeneous collections</li>
+                        <li><strong><code>scib</code> &amp; <code>scib-metrics</code> Python packages:</strong> classic <code>scib.metrics.metrics(adata_raw, adata, batch_key="batch", label_key="cell_type")</code> returns a DataFrame indexed by metric name; the newer GPU-accelerated <code>scib_metrics.benchmark.Benchmarker</code> evaluates multiple embeddings side by side</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/s41592-021-01336-8" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://github.com/theislab/scib" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PERTURB-SEQ × BATCH CORRECTION -->
+        <section class="content-section" id="perturbseq-integration">
+            <h2>Perturb-seq × Batch Correction — What Changes with CRISPR Screens</h2>
+            <p class="story-intro">Standard batch correction pipelines assume the batch variable is purely technical. In Perturb-seq, this assumption breaks: <code>guide_id</code> is a <em>biological</em> variable (the perturbation identity) that correlates strongly with cell state — but still must not be treated as the batch key. Handling this correctly requires deliberate divergences from the standard Harmony / scVI workflow.</p>
+
+            <div class="theorem-box">
+                <h4>The Core Rule: batch key ≠ guide_id</h4>
+                <p><strong>Correct batch key:</strong> <code>gem_group</code>, <code>plate_id</code>, or <code>10x_lane</code> — the well or lane that physically processed a set of cells together.<br>
+                <strong>Wrong batch key:</strong> <code>guide_id</code> or <code>perturbation</code>. Treating guide identity as a batch variable will erase the perturbation effect you are trying to measure.</p>
+            </div>
+
+            <h3>Five Practical Rules for Perturb-seq Integration</h3>
+            <div class="highlight-box">
+                <h4>1 · NT cells are the integration anchor</h4>
+                <p>Non-targeting (NT) control cells are the only cells whose transcriptome reflects the unperturbed baseline. For the cleanest integration, fit the model on NT cells first, then project guide-expressing cells onto the NT-anchored embedding. Harmony or scVI applied to the full dataset simultaneously can over-correct by treating guide-driven variance as batch variance.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>2 · Library-size confounding is amplified in Perturb-seq</h4>
+                <p>CRISPR perturbation imposes a metabolic cost; many perturbations (especially essential genes) lower total UMI counts compared to NT. Standard <code>normalize_total(target_sum=1e4)</code> partly compensates, but if library size correlates with <code>guide_id</code> <em>and</em> batch (e.g. one plate has lower transduction efficiency), naive normalization creates false biology. Always inspect <code>adata.obs.groupby(["gem_group", "guide_id"])["total_counts"].median()</code> before integration.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>3 · Fit HVGs on NT cells, then apply to the full dataset</h4>
+                <p>Highly variable gene selection on the full dataset selects genes that vary <em>because of perturbation</em> (strong guides dominate HVG ranks). Select HVGs on NT cells only — or with <code>batch_key</code> but restricted to NT — then restrict the full AnnData to those HVGs before integration. This prevents HVG selection from importing biological signal into a nominally batch-only step.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>4 · Do not supply guide_id as a covariate to scVI</h4>
+                <p>If you pass <code>guide_id</code> as a covariate alongside <code>batch_id</code>, the VAE removes guide-driven variation from the latent space — exactly the signal you came to measure. Only technical covariates (plate, GEM group, sequencing run) belong in <code>batch_key</code>. Perturbation identity is the biology, not the noise.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>5 · Mixscape before integration; pseudobulk DE after</h4>
+                <p>Run Mixscape (or equivalent guide-efficiency filtering) to remove cells that carry a guide but show no perturbation effect <em>before</em> integration — unperturbed guide-carrier cells dilute perturbation signal and mislead batch correction. After integration and clustering, use pseudobulk aggregation (sum raw counts per guide × replicate) for differential expression; never run DE on Harmony PCs or scVI latent <strong>z</strong> directly.</p>
+            </div>
+
+            <h3>Correct vs Incorrect Batch Key — Code</h3>
+            <pre><code># ── CORRECT: use the technical batch variable, not guide identity ─────────────────────────
+# gem_group is the 10x lane or plate well; one value per physical batch
+scvi.model.SCVI.setup_anndata(
+    adata_nt_anchored,        # fit on NT cells first; project guides onto this
+    batch_key="gem_group",    # ✓ technical; one per 10x lane / plate well
+    # guide_id intentionally NOT included as batch_key
+)
+
+# ── WRONG: erases the perturbation biology ────────────────────────────────────────────
+# scvi.model.SCVI.setup_anndata(adata, batch_key="guide_id")  # ✗ destroys biology
+
+# ── STEP 0: inspect library-size confounding first ─────────────────────────────
+lib_check = adata.obs.groupby(["gem_group", "guide_id"])["total_counts"].median()
+print(lib_check.unstack().head(10))  # rows=gem_group, cols=guide_id
+
+# ── HVG selection on NT cells only, then restrict full data ─────────────────────
+nt_mask = adata.obs["guide_id"] == "non-targeting"
+adata_nt = adata[nt_mask].copy()
+sc.pp.highly_variable_genes(adata_nt, n_top_genes=3000,
+                             batch_key="gem_group", flavor="seurat_v3")
+adata.var["highly_variable"] = adata_nt.var["highly_variable"]
+adata = adata[:, adata.var["highly_variable"]].copy()   # apply NT-selected HVGs to full dataset</code></pre>
+
+            <div class="warning-box">
+                <h4>Common Pitfalls — Perturb-seq Specific</h4>
+                <ul>
+                    <li><strong>guide_id as batch_key in Harmony or scVI.</strong> Removes perturbation signal from the embedding. Only pass technical covariates (plate, GEM group, lane).</li>
+                    <li><strong>Skipping Mixscape / guide-efficiency filtering.</strong> Unperturbed guide-carrier cells dilute perturbation signal and pull guide clusters toward the NT baseline, confounding integration.</li>
+                    <li><strong>HVG selection on the full perturbed dataset.</strong> Strong guides dominate HVG ranks; NT-anchored HVG selection prevents biology from leaking into batch-correction feature selection.</li>
+                    <li><strong>DE on corrected values.</strong> Never run differential expression on Harmony PCs or scVI latent <strong>z</strong>. Use pseudobulk (raw counts aggregated per guide × replicate) with DESeq2 or edgeR.</li>
+                    <li><strong>Confounded screen design.</strong> If all cells for guide X are in batch A and all cells for guide Y are in batch B, no method can disentangle guide effect from batch. Randomize guide libraries across plates at the bench.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Selection Guide -->
+        <section class="content-section" id="selection">
+            <h2>Method Selection Guide</h2>
+            <div class="highlight-box">
+                <h4>When to Use Each Approach</h4>
+                <ul>
+                    <li><strong>Small batches (&lt;10 samples/batch):</strong> ComBat (robust empirical Bayes)</li>
+                    <li><strong>Large-scale integration (100K+ cells):</strong> Scanorama, Conos, or foundation models</li>
+                    <li><strong>Multi-modal data (RNA + ATAC/protein):</strong> MultiVI, WNN, scMODAL</li>
+                    <li><strong>Cross-species analysis:</strong> SATURN, UCE</li>
+                    <li><strong>Zero-shot / transfer learning:</strong> scGPT, AIDO.Cell, UCE</li>
+                    <li><strong>Perturbation screens:</strong> FCR, Mixscale</li>
+                    <li><strong>Quick exploratory analysis:</strong> BBKNN (fast, Scanpy-native)</li>
+                    <li><strong>Probabilistic modeling:</strong> scVI ecosystem (MultiVI, SIMVI)</li>
+                </ul>
+            </div>
+            <div class="warning-box">
+                <h4>Common Pitfalls</h4>
+                <ul>
+                    <li><strong>Over-correction:</strong> Can merge distinct biological populations — always validate with known markers</li>
+                    <li><strong>Confounded design:</strong> Cannot separate batch from biology if all treated samples are in one batch</li>
+                    <li><strong>Using corrected values for DE:</strong> Many methods recommend aggregated pseudo-bulk for differential expression</li>
+                    <li><strong>Assuming all batches share cell types:</strong> Use methods like Scanorama/Conos for heterogeneous collections</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Hands-on -->
+        <section class="content-section" id="hands-on">
+            <h2>Hands-On Practice</h2>
+            <p>The best way to internalize batch correction is to run it yourself on real multi-batch data. Below is a self-contained walkthrough using Harmony — the go-to method for moderate-scale integration — with pointers to scVI for larger or more complex scenarios.</p>
+
+            <h3>Environment &amp; packages</h3>
+            <p>A single conda environment covers the core Python stack. GPU is optional for Harmony but strongly recommended if you switch to scVI on large atlases (&gt;200K cells).</p>
+            <pre><code># create env (Python 3.10 works well for all packages below)
+conda create -n sc_integration python=3.10 -y
+conda activate sc_integration
+
+# core
+pip install scanpy anndata harmonypy scvi-tools scanorama bbknn
+
+# benchmarking
+pip install scib scib-metrics
+
+# optional but handy
+pip install matplotlib seaborn leidenalg</code></pre>
+            <p><strong>Hardware.</strong> Harmony runs on CPU in minutes for &lt;500K cells; scVI benefits from a GPU (A10/A100) for datasets above 200K cells and is required for scANVI (semi-supervised label transfer).</p>
+
+            <h3>Data structures &amp; formats</h3>
+            <ul>
+                <li><code>adata</code> — <strong>AnnData</strong> object (<code>anndata</code> package); rows = cells, columns = genes</li>
+                <li><code>adata.obs["batch"]</code> — categorical column storing the batch label for each cell</li>
+                <li><code>adata.obsm["X_pca"]</code> — PCA embedding (input to Harmony)</li>
+                <li><code>adata.obsm["X_pca_harmony"]</code> — Harmony-corrected PC embedding (use for neighbors/UMAP)</li>
+                <li><code>adata.obsm["X_scVI"]</code> — scVI latent representation (alternative corrected embedding)</li>
+                <li><code>adata.obsp["connectivities"]</code> — k-NN graph built on the corrected embedding</li>
+                <li><strong>scib metric outputs</strong> — dict of floats: <code>kBET</code>, <code>iLISI</code> (batch mixing) and <code>ARI</code>, <code>NMI</code>, <code>cLISI</code> (bio conservation)</li>
+            </ul>
+
+            <h3>Minimal code walkthrough</h3>
+            <p>Load two (or more) AnnData objects, concatenate with a batch key, run standard preprocessing, apply Harmony on the PCA, build a neighbor graph on the corrected embedding, and visualize with UMAP.</p>
+            <pre><code>import scanpy as sc
+import anndata as ad
+
+# ── 1. Load & concatenate batches ──────────────────────────────────────────
+b1 = sc.read_h5ad("batch1.h5ad")
+b2 = sc.read_h5ad("batch2.h5ad")
+adata = ad.concat([b1, b2], label="batch", keys=["B1", "B2"])
+adata.obs_names_make_unique()
+
+# ── 2. Standard preprocessing ─────────────────────────────────────────────
+sc.pp.filter_cells(adata, min_genes=200)
+sc.pp.filter_genes(adata, min_cells=3)
+adata.layers["counts"] = adata.X.copy()  # keep raw counts for seurat_v3 / scVI / scib
+adata_raw = adata.copy()
+
+# HVG selection: run seurat_v3 on raw counts per batch to avoid batch-biased features
+sc.pp.highly_variable_genes(adata, n_top_genes=3000,
+                            batch_key="batch", flavor="seurat_v3",
+                            layer="counts")
+
+sc.pp.normalize_total(adata, target_sum=1e4)
+sc.pp.log1p(adata)
+adata = adata[:, adata.var["highly_variable"]].copy()
+
+sc.pp.scale(adata, max_value=10)
+sc.tl.pca(adata, svd_solver="arpack")
+
+# ── 3. Harmony integration ─────────────────────────────────────────────────
+# Writes corrected PCs to adata.obsm["X_pca_harmony"]
+sc.external.pp.harmony_integrate(adata, key="batch")
+
+# ── 4. Build graph & UMAP on corrected embedding ───────────────────────────
+sc.pp.neighbors(adata, use_rep="X_pca_harmony", n_neighbors=30)
+sc.tl.umap(adata)
+sc.tl.leiden(adata, resolution=0.5)
+sc.pl.umap(adata, color=["batch", "leiden"], ncols=2)
+
+# ── 5. (Optional) scVI as a stronger alternative ───────────────────────────
+# import scvi
+# scvi.model.SCVI.setup_anndata(adata_raw, batch_key="batch")
+# model = scvi.model.SCVI(adata_raw, n_layers=2, n_latent=30)
+# model.train(max_epochs=400, early_stopping=True)
+# adata_raw.obsm["X_scVI"] = model.get_latent_representation()
+# sc.pp.neighbors(adata_raw, use_rep="X_scVI")
+
+# ── 6. Benchmark with scib (or scib-metrics) ───────────────────────────────
+# Option A: classic scib (returns metrics in the row index)
+# import scib
+# results = scib.metrics.metrics(adata_raw, adata, batch_key="batch",
+#                                label_key="cell_type",
+#                                kBET_=True, ilisi_=True, ari_=True, nmi_=True)
+# print(results.loc[["kBET", "iLISI_graph", "ARI_cluster/label", "NMI_cluster/label"]])
+#
+# Option B: scib-metrics Benchmarker (fast, embedding-based comparison)
+# from scib_metrics.benchmark import Benchmarker
+# bm = Benchmarker(adata, batch_key="batch", label_key="cell_type",
+#                  embedding_obsm_keys=["X_pca", "X_pca_harmony"])
+# bm.benchmark()
+# print(bm.get_results(min_max_scale=False))</code></pre>
+
+            <h3>Common pitfalls &amp; tips</h3>
+            <ul>
+                <li><strong>Over-correction erases real biology.</strong> Always compute both batch-mixing metrics (kBET, iLISI) <em>and</em> bio-conservation metrics (ARI, NMI, cLISI) with <code>scib</code>; a high kBET with a collapsed ARI means you over-corrected.</li>
+                <li><strong>Run HVG selection with <code>batch_key</code>.</strong> Without it, highly variable genes reflect batch differences rather than biology, and every downstream step inherits that bias.</li>
+                <li><strong>Correct on PCA, not raw counts.</strong> Harmony and BBKNN operate on <code>adata.obsm["X_pca"]</code>; feeding raw or log-normalised counts directly leads to poor alignment.</li>
+                <li><strong>Nested batch structure (donor × site).</strong> If you have a hierarchy (e.g., 3 donors × 2 sites), include all relevant covariates: <code>harmony_integrate(adata, key=["donor","site"])</code>.</li>
+                <li><strong>Don't integrate a single-batch dataset.</strong> Running Harmony with one batch key still perturbs the embedding; check <code>adata.obs["batch"].nunique() &gt; 1</code> before calling integration.</li>
+                <li><strong>Method choice scales with dataset size.</strong> For &lt;100K cells Harmony is fast and accurate; for &gt;500K cells or when you need a generative model (label transfer, imputation), prefer scVI/scANVI.</li>
+            </ul>
+        </section>
+
+        <!-- Related Modules -->
+        <section class="content-section" id="related">
+            <h2>Related Modules in This Hub</h2>
+            <ul>
+                <li><a href="https://xqiu625.github.io/ai4bio-concepts/single-cell-analysis/single-cell-multiomics-integration.html">Single-Cell Multi-Omics Integration</a> — the Leicester City page: integration &gt; any single modality, the football formation view of modalities.</li>
+                <li><a href="https://xqiu625.github.io/ai4bio-concepts/single-cell-analysis/cell-annotation_type-identification.html">Cell Annotation &amp; Type Identification</a> — labeling cell identities on the integrated embedding via reference mapping, marker scoring, and LLM agents.</li>
+                <li><a href="https://xqiu625.github.io/ai4bio-concepts/single-cell-analysis/sc-quality-control-preprocessing.html">QC &amp; Preprocessing</a> — the upstream discipline: remove low-quality samples, doublets, and contamination before any integration.</li>
+                <li><a href="https://xqiu625.github.io/ai4bio-concepts/single-cell-analysis/perturbation-prediction_modeling.html">Perturbation Modeling &amp; Prediction</a> — the downstream use of corrected data: perturbation screens where batch = regime diagnosis.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align: center;">
+        <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
+        <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
+        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated September 2026</p>
+        <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
+    </footer>
+</body>
+</html>

@@ -1362,7 +1362,7 @@
                                         <td><strong>Multi-Modal</strong></td>
                                         <td>RNA tokens ⇄ ATAC / protein tokens</td>
                                         <td>O(N<sub>rna</sub>·N<sub>atac</sub>)</td>
-                                        <td><strong>MultiVI</strong> (scRNA ↔ scATAC), <strong>totalVI</strong> (CITE-seq RNA ↔ protein)</td>
+                                        <td>Cross-modal transformers (e.g. <strong>Flamingo</strong>, <strong>Perceiver</strong>, <strong>scMoFormer</strong>; note: MultiVI and totalVI are MLP-based VAEs, not cross-attention)</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Latent / Perceiver-style</strong></td>
@@ -1374,7 +1374,7 @@
                                         <td><strong>Conditioning</strong></td>
                                         <td>Sequence tokens → condition embedding (text / drug)</td>
                                         <td>O(N·C), C = condition length</td>
-                                        <td><strong>GET</strong> (chromatin regions → cell-type condition); drug-conditioned scFMs</td>
+                                        <td>Text-/drug-conditioned bio-transformers &amp; latent diffusion UNets (note: GET uses stacked multi-head self-attention, not cross-attention)</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -1687,21 +1687,21 @@
                                     <tr>
                                         <th>Variant</th>
                                         <th>Update rule</th>
-                                        <th>Memory cost</th>
+                                        <th>Compute / Memory cost</th>
                                         <th>Models</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
                                         <td><strong>Triangle Attention</strong></td>
-                                        <td>Pair (i,j) updated via triangle: sum over k of (i,k)·(k,j)</td>
-                                        <td>O(N²·d) pairs + O(N²) attn</td>
+                                        <td>Row/column self-attention on pair matrix (i,j) attending to (i,k) or (k,j) with pair bias — distinct from Triangle Multiplication</td>
+                                        <td>O(N³) compute; O(N²·d) pair state</td>
                                         <td><strong>AlphaFold2 Evoformer</strong>, <strong>AlphaFold3 Pairformer</strong></td>
                                     </tr>
                                     <tr>
                                         <td><strong>Triangle Multiplication</strong></td>
-                                        <td>Incoming / outgoing edge products enforce triangle inequality</td>
-                                        <td>O(N²·d)</td>
+                                        <td>Pair (i,j) updated via gated sum over k of (i,k)·(k,j) (incoming / outgoing edges)</td>
+                                        <td>O(N³) compute; O(N²·d) memory</td>
                                         <td>AlphaFold2/3 (runs before triangle attention in each block)</td>
                                     </tr>
                                     <tr>
@@ -1714,7 +1714,7 @@
                                         <td><strong>Outer Product Mean</strong></td>
                                         <td>Pair(i,j) ← mean(token_i ⊗ token_j) — implicit, no true pair attn</td>
                                         <td>O(N²·d) build; no pair attn pass</td>
-                                        <td><strong>ESMFold</strong> — approximates pair representation without full triangle attention</td>
+                                        <td><strong>AlphaFold2 Evoformer</strong> (projects MSA into pair matrix); note: <strong>ESMFold</strong> omits the MSA stack, NOT triangle attention (its 48-block folding trunk runs full triangular updates and triangle attention)</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Distance-Biased Pair</strong></td>
@@ -1788,10 +1788,10 @@
                             <td>SE trained on 167M cells, ST on 100M+ perturbed cells; &gt;30% improvement in discriminating perturbation effects; identifies strong perturbations in cellular contexts unseen during training</td>
                         </tr>
                         <tr>
-                            <td><strong>STACK</strong> (Brixi et al., Arc Institute, 2026)</td>
+                            <td><strong>STACK</strong> (Dong et al., Arc Institute, 2026)</td>
                             <td>Zero-shot perturbation prediction via in-context learning</td>
                             <td>Tabular attention &mdash; within-cell (across genes) + cross-cell (across rows); no fine-tuning at inference</td>
-                            <td>Pretrained on 149M cells (Perturb Sapiens atlas); generalizes to unseen perturbations, donors, and tissues without weight updates by reading labeled context cells as table rows</td>
+                            <td>Pretrained on scBaseCount (149M cells; used to generate the ~514K-cell Perturb Sapiens atlas); generalizes to unseen perturbations, donors, and tissues without weight updates by reading labeled context cells as table rows</td>
                         </tr>
                         <tr>
                             <td><strong>Sigmoid Attention for scFMs</strong> (2026)</td>
@@ -1845,7 +1845,7 @@
                             <td><strong>HyenaDNA</strong> (Nguyen et al., NeurIPS 2023)</td>
                             <td>Genomic function prediction</td>
                             <td>Up to 1M nucleotides, single-nucleotide resolution</td>
-                            <td>Hyena state-space operator (not attention) — no k-mer tokenization, full global context per layer at O(N) cost; SOTA on 12/18 Nucleotide Transformer benchmarks with far fewer parameters</td>
+                            <td>Hyena long-convolution operator (not attention) — no k-mer tokenization, full global context per layer at O(N log N) cost (via FFT long convolutions); SOTA on 12/18 Nucleotide Transformer benchmarks with far fewer parameters</td>
                         </tr>
                         <tr>
                             <td><strong>Evo 2</strong> (Brixi et al., Arc Institute, 2025)</td>
@@ -1896,7 +1896,7 @@
                             <td>State-of-the-art at publication (Dauparas et al., Science 2022) for fixed backbone design</td>
                         </tr>
                         <tr>
-                            <td><strong>LigandMPNN</strong> (Dauparas et al., preprint 2023 / Nat Methods 2026)</td>
+                            <td><strong>LigandMPNN</strong> (Dauparas et al., preprint 2023 / Nat Methods 2025)</td>
                             <td>Sequence design for ligand/nucleotide/metal-binding contexts</td>
                             <td>Message passing extended with explicit nonprotein-atom context</td>
                             <td>ProteinMPNN successor: outperforms it on native sequence recovery at small-molecule (63.3% vs 50.5%), nucleotide (50.5% vs 34.0%), and metal (77.5% vs 40.6%) interfaces; 100+ experimentally validated binders, 4 X-ray-confirmed structures</td>
@@ -1977,7 +1977,7 @@
                             <td>O(N)</td>
                             <td>O(N) but sequential</td>
                             <td>O(N²) for self-attention, O(E) for graph attention (E = edges, sparse when avg. degree ≪ N)</td>
-                            <td>O(N) time and memory</td>
+                            <td>O(N) for Mamba; O(N log N) for Hyena (FFT long convolutions)</td>
                         </tr>
                         <tr>
                             <td><strong>Parallelization</strong></td>
@@ -2031,7 +2031,7 @@
                     </div>
                     <div class="key-point">
                         <h4>State Space Models: When O(N) Matters More Than Global Context</h4>
-                        <p>Mamba (Gu &amp; Dao, 2024), Hyena (2023), and S4-family models replace attention entirely for very long sequences: O(N) time <em>and</em> memory, no N&times;N matrix. Power scHyena (single-cell), HyenaDNA (genomic, single-nucleotide), and Evo (single-nucleotide, 1M+ token context). Trade-off: no exact all-pairs global attention in one step — context is compressed into a fixed-size running state. Rule of thumb: reach for attention when global all-pairs dependencies matter; reach for an SSM when the sequence is too long for O(N²) and mostly-local dependency suffices.</p>
+                        <p>Mamba (Gu &amp; Dao, 2024), Hyena (2023), and S4-family models replace quadratic attention for very long sequences: O(N) time and memory for Mamba, and O(N log N) for Hyena (via FFT long convolutions), with no N&times;N matrix. Power scHyena (single-cell), HyenaDNA (genomic, single-nucleotide), and Evo (single-nucleotide, 1M+ token context). Trade-off: no exact all-pairs global attention in one step — context is compressed into a fixed-size running state or implicit convolution filter. Rule of thumb: reach for attention when global all-pairs dependencies matter; reach for an SSM/Hyena model when the sequence is too long for O(N²) and mostly-local or structured long-range dependency suffices.</p>
                     </div>
                 </div>
             </div>
@@ -2097,7 +2097,7 @@
             <!-- Side-by-Side Comparison -->
             <div class="content-section" id="compare">
     <h2>⚖️ Side-by-Side: Who Attends to Whom — Global Self-Attention vs Graph-Based Attention</h2>
-    <p>Two of the four attention types above sit at opposite ends of one axis: <em>how many</em> other tokens each token is allowed to look at. Global self-attention lets every token attend to every other token; graph-based attention restricts each token to its neighbors in a biological graph — a protein&ndash;protein network, a spatial neighborhood, a gene-regulatory graph.</p>
+    <p>Two of the five attention types above sit at opposite ends of one axis: <em>how many</em> other tokens each token is allowed to look at. Global self-attention lets every token attend to every other token; graph-based attention restricts each token to its neighbors in a biological graph — a protein&ndash;protein network, a spatial neighborhood, a gene-regulatory graph.</p>
 
     <div style="background:#15181b;border:1px solid #2a2e33;border-radius:14px;padding:26px 22px;margin:24px 0;font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;color:#e7e7f2;">
         <p style="font-size:14.5px;line-height:1.55;margin:0 0 22px;color:#c6cbd0;">The same set of tokens produces two very different attention patterns depending on who is allowed to attend to whom:</p>
@@ -2153,14 +2153,14 @@
                 <div style="color:#8a9098;font-size:11.5px;text-align:center;margin-top:14px;line-height:1.5;">local context &middot; edges only &middot; O(E) &middot; needs a graph &middot; GAT / graph transformers</div>
             </div>
         </div>
-        <p style="font-size:14.5px;line-height:1.55;margin:24px 0 0;color:#c6cbd0;">The root decision is <strong style="color:#5ec2a8;">attend to everything</strong> vs <strong style="color:#d6a44f;">attend along a known biological graph</strong>. Global attention is flexible and can learn any dependency, but it is quadratic and structure-agnostic; graph attention is sparse, scales to large systems, and bakes in prior structure &mdash; but is capped by the quality of the graph. Multi-head and cross-attention (the other two types above) are orthogonal choices layered on top of either; the global-vs-graph axis is what sets both the compute cost and the inductive bias.</p>
+        <p style="font-size:14.5px;line-height:1.55;margin:24px 0 0;color:#c6cbd0;">The root decision is <strong style="color:#5ec2a8;">attend to everything</strong> vs <strong style="color:#d6a44f;">attend along a known biological graph</strong>. Global attention is flexible and can learn any dependency, but it is quadratic and structure-agnostic; graph attention is sparse, scales to large systems, and bakes in prior structure &mdash; but is capped by the quality of the graph. Multi-head, cross-attention, and pair/structural attention (the other three of the five types above) are orthogonal choices layered on top of either; the global-vs-graph axis is what sets both the compute cost and the inductive bias.</p>
     </div>
 </div>
 
             <!-- Hands-On Practice -->
             <div class="content-section" id="hands-on">
                 <h2>🛠️ Hands-On Practice</h2>
-                <p>The steps below implement the engine inside every one of the four types above — <strong>scaled dot-product attention</strong> — from scratch in NumPy, then show the PyTorch multi-head and graph-attention equivalents. Seeing the raw matrix math makes the "who attends to whom" idea concrete.</p>
+                <p>The steps below implement the engine inside every one of the five types above — <strong>scaled dot-product attention</strong> — from scratch in NumPy, then show the PyTorch multi-head and graph-attention equivalents. Seeing the raw matrix math makes the "who attends to whom" idea concrete.</p>
                 <h3>Environment &amp; packages</h3>
                 <p><code>numpy</code> is enough for the core mechanism; <code>torch</code> provides the production multi-head module, and <code>torch-geometric</code> the graph-restricted variant.</p>
                 <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>conda create -n attn python=3.10 -y
@@ -2189,7 +2189,7 @@ def softmax(x, axis=-1):
 
 def attention(Q, K, V, mask=None):
     d_k = Q.shape[-1]
-    scores = Q @ K.transpose(-1, -2) / np.sqrt(d_k)   # 1/sqrt(d_k) scaling MATTERS
+    scores = Q @ np.swapaxes(K, -1, -2) / np.sqrt(d_k)   # 1/sqrt(d_k) scaling MATTERS
     if mask is not None:
         scores = np.where(mask, scores, -1e9)         # block disallowed pairs BEFORE softmax
     weights = softmax(scores, axis=-1)                # each row sums to 1
@@ -2208,7 +2208,7 @@ print("output shape:", out.shape)                    # (4, 8)</code></pre>
 # Global multi-head self-attention (query = key = value = x)
 mha = nn.MultiheadAttention(embed_dim=8, num_heads=2, batch_first=True)
 x = torch.randn(1, 4, 8)              # (batch, tokens, dim)
-out, w = mha(x, x, x)                 # w: per-head attention weights
+out, w = mha(x, x, x, average_attn_weights=False)  # w: per-head attention weights
 
 # Graph-restricted attention: attend ONLY along edges, not all-pairs
 # from torch_geometric.nn import GATConv

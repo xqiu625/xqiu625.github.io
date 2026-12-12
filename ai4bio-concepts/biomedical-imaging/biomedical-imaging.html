@@ -249,7 +249,7 @@
             <h1>Biomedical Imaging &amp;<br>Computer Vision</h1>
             <div class="subtitle">From Cellpose and StarDist cell segmentation to H&amp;E&rarr;spatial expression prediction, multiplexed tissue imaging, pathology foundation models, and agentic cancer pathology &mdash; how AI is reading tissues, cells, and CT scans at scale.</div>
             <p class="description">
-                31 curated papers spanning 2020&ndash;2026 on biological computer vision. Covers per-pixel cell and organelle segmentation (Cellpose, StarDist, Baysor, CellSAM, ESPRESSO, cellAdmix, Classpose), H&amp;E&rarr;spatial molecular bridges (ST-Net, Hist2ST, GHIST, OmiCLIP, SpatialEx, HEX), multiplexed tissue platforms and software (DSP, CosMx, DBiTplus, Squidpy, BANKSY, CellNEST, Xenium-Visium-scFFPE), pathology &amp; spatial foundation models (UNI, CONCH, GigaPath, PLIP, Novae, plus CellSAM and OmiCLIP elsewhere), cell-painting and high-content screening (CellPaint-POSH, MolPhenix, IMPA), whole-slide-imaging MIL (PaSCient), and multimodal/agentic diagnosis (MedMPT chest CT, SPARK agentic pathology). The full pipeline from raw pixel to clinical inference.
+                31 curated papers spanning 2020&ndash;2026 on biological computer vision. Covers per-pixel cell and organelle segmentation (Cellpose, StarDist, Baysor, CellSAM, ESPRESSO, cellAdmix, Classpose), H&amp;E&rarr;spatial molecular bridges (ST-Net, Hist2ST, GHIST, OmiCLIP, SpatialEx, HEX), multiplexed tissue platforms and software (DSP, CosMx, DBiTplus, Squidpy, BANKSY, CellNEST, Xenium-Visium-scFFPE), pathology &amp; spatial foundation models (UNI, CONCH, GigaPath, PLIP, Novae, plus CellSAM and OmiCLIP elsewhere), cell-painting and high-content screening (CellPaint-POSH, MolPhenix, IMPA), patient-level single-cell MIL (PaSCient), and multimodal/agentic diagnosis (MedMPT chest CT, SPARK agentic pathology). The full pipeline from raw pixel to clinical inference.
             </p>
         </header>
 
@@ -263,7 +263,7 @@
         <!-- CASEWORK BANNER (Measure · Agatha Christie lens) -->
         <section class="casework-banner" aria-label="Agatha Christie ABC Murders inspired biomedical imaging casework">
             <div class="casework-art">
-                <!-- TODO: IP asset pending — insert ../animations/rive-assets/stage-themes-v5/abc-murders-three-poses.webp (1672x941) once generated (brief: AI4Bio-Concepts-Handbook/briefs/abc-murders-biomedical-imaging.md) -->
+                <img src="../animations/rive-assets/stage-themes-v5/abc-murders-three-poses.webp" width="1672" height="941" loading="eager" decoding="async" alt="Healshu as a traveling detective reading a railway map, comparing scene photographs with matching guidebooks, and walking a small street with a briefcase">
             </div>
             <div class="casework-copy">
                 <div class="kicker">Agatha Christie lens · The ABC Murders</div>
@@ -274,11 +274,9 @@
 
         <!-- STORY LINE: The ABC Murders -->
         <section class="content-section story-section" id="abc-murders">
-            <!-- TODO: IP asset pending — uncomment and insert ../animations/rive-assets/stage-themes-v5/abc-murders-hero.webp (1400x1400) once generated
             <figure class="story-hero">
                 <img src="../animations/rive-assets/stage-themes-v5/abc-murders-hero.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Healshu as a traveling detective in a wool coat and bowler hat, studying a railway map of England with three pinned scene photographs, each showing the same thin guidebook on the table">
             </figure>
-            -->
             <h2>🔍 The ABC Murders: Reading Tissues in Six Scenes</h2>
             <p class="story-quote">「每个现场都看，但只信重复出现的线索。」</p>
             <p class="story-intro">In <em>The ABC Murders</em> (1936), Poirot faces a killer who signs every scene with the same guidebook — and a trail of surface resemblances that mislead everyone else. Reading a whole-slide image is the same discipline: thousands of tiles, most of them innocent, a few carrying the repeating signature. Six scenes from the casebook, re-read as biomedical imaging. <em>(Classic-novel spoilers inside.)</em></p>
@@ -293,7 +291,7 @@
                     <div class="book-meta">Scene 2 · 全国地图到街道</div>
                     <h4>The magnification pyramid</h4>
                     <p class="plot">Poirot starts with the railway map of England, narrows to one county, then walks one street. You cannot solve it at any single scale.</p>
-                    <p class="echo"><strong>WSI pyramids.</strong> 0.25× for tissue architecture, 40× for nuclear morphology — MIL and multi-resolution models (PaSCient, GigaPath) read a gigapixel slide the same way: map first, street last. <a href="#families">See MIL ↓</a></p>
+                    <p class="echo"><strong>WSI pyramids.</strong> 0.25× for tissue architecture, 40× for nuclear morphology — MIL and multi-resolution slide models (Prov-GigaPath, CLAM/HIPT pipelines) read a gigapixel slide the same way: map first, street last. <a href="#families">See MIL ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Scene 3 · 表面相似全是误导</div>
@@ -321,10 +319,8 @@
                 </div>
             </div>
             <figure class="content-figure comic-figure">
-                <!-- TODO: IP asset pending — insert figures/abc-murders-four-panel-comic.webp (1600x1600) once generated (brief: AI4Bio-Concepts-Handbook/briefs/abc-murders-biomedical-imaging.md)
                 <img src="figures/abc-murders-four-panel-comic.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="Four-panel ABC Murders comic: three scene tables each with the same thin guidebook; a detective studying a big railway map then zooming a magnifier onto one street; a flashy glowing decoy clue beside a plain small book; and three town photographs pinned with the same pattern marked on each">
                 <figcaption><strong>The casebook in four scenes.</strong> A guidebook at every scene (the repeating signature) · map first, street last (the magnification pyramid) · the loud clue is the decoy (artifacts) · same pattern, third town (cross-cohort validation).</figcaption>
-                -->
             </figure>
             <p class="library-footnote">「热闹的线索多是误导，重复的线索才是证据。」</p>
         </section>
@@ -333,10 +329,10 @@
             <h2>Core Concepts</h2>
             <h3>What "biomedical imaging" covers (microscopy &rarr; histology &rarr; CT &rarr; MRI)</h3>
             <p>
-                "Biomedical imaging" in this module spans five physical modalities that share almost nothing except that the input is pixels and the output is biology. Fluorescence microscopy of cultured cells (Cellpose, Cell Painting), confocal hyperspectral live imaging (ESPRESSO), H&amp;E-stained tissue sections at 20&ndash;40&times; magnification (ST-Net, GHIST, HEX, PaSCient, SPARK), multiplexed in&nbsp;situ imaging of RNA and protein at subcellular resolution (CosMx, Xenium, DBiTplus, CODEX), and volumetric clinical scans (MedMPT chest CT). Each modality has its own physics, its own typical image size (224<sup>2</sup> patches up to 100,000<sup>2</sup>-pixel whole-slide images), and its own labelling regime.
+                "Biomedical imaging" in this module spans five physical modalities that share almost nothing except that the input is pixels and the output is biology. Fluorescence microscopy of cultured cells (Cellpose, Cell Painting), confocal hyperspectral live imaging (ESPRESSO), H&amp;E-stained tissue sections at 20&ndash;40&times; magnification (ST-Net, GHIST, HEX, UNI, GigaPath, SPARK), multiplexed in&nbsp;situ imaging of RNA and protein at subcellular resolution (CosMx, Xenium, DBiTplus, CODEX), and volumetric clinical scans (MedMPT chest CT) — alongside related patient-level MIL bag models over single-cell transcriptomes (PaSCient). Each modality has its own physics, its own typical image size (224<sup>2</sup> patches up to 100,000<sup>2</sup>-pixel whole-slide images), and its own labelling regime.
             </p>
             <p>
-                What unifies them is the AI task pipeline: <strong>segment</strong> objects (cells, nuclei, organelles, lesions) &rarr; <strong>classify</strong> them (cell type, disease state, grade) &rarr; <strong>predict</strong> something molecular or clinical that the image alone doesn't directly measure (gene expression, protein level, survival, drug response). Cross-link to spatial-transcriptomics.html and <a href="../single-cell-analysis/spatial-transcriptomics-technologies.html">spatial-transcriptomics-technologies.html</a> for the molecular substrate that many of these models predict or consume.
+                What unifies them is the AI task pipeline: <strong>segment</strong> objects (cells, nuclei, organelles, lesions) &rarr; <strong>classify</strong> them (cell type, disease state, grade) &rarr; <strong>predict</strong> something molecular or clinical that the image alone doesn't directly measure (gene expression, protein level, survival, drug response). See <a href="../single-cell-analysis/spatial-transcriptomics-technologies.html">Spatial Transcriptomics Technologies</a> for the molecular substrate that many of these models predict or consume.
             </p>
 
             <h3>The five image-AI sub-tasks (segment / classify / predict modality / generate / multi-agent diagnose)</h3>
@@ -344,8 +340,8 @@
                 <li><strong>Segment.</strong> Per-pixel labelling. Cellpose (gradient flows, AP<sub>0.5</sub> = 0.91), StarDist (star-convex polygons, mPQ = 0.5013 on CoNIC), CellSAM (SAM + CellFinder, F1-error 0.40 zero-shot on LIVECell), Baysor (Bayesian + MRF over transcripts, 2&times; more cells than DAPI-based), ESPRESSO (organelle-level with hyperspectral phasor unmixing). The substrate every other task builds on.</li>
                 <li><strong>Classify.</strong> Single-cell or whole-slide labelling. StarDist with classification head (6 cell types, 1st place CoNIC 2022), Classpose (8% PQ improvement over Semantic CP-SAM across 6 datasets), PaSCient (135 disease states from 24.3M cells &times; 5,000 patients, weighted F1 = 0.70).</li>
                 <li><strong>Predict modality.</strong> Map H&amp;E pixels &rarr; molecular readout. ST-Net (DenseNet-121 &rarr; 250 genes, RMSE 0.31), Hist2ST (Convmixer + Transformer + GNN, +9% PCC vs HisToGene), GHIST (multi-task UNet 3+ &rarr; single-cell SGE, PCC 0.7&ndash;0.84), OmiCLIP (CLIP-style, 2.2M H&amp;E&ndash;ST pairs), SpatialEx (UNI + hypergraph), HEX (MUSK foundation model &rarr; 40 proteins at Pearson r 0.73&ndash;0.79).</li>
-                <li><strong>Generate.</strong> Synthesise perturbed cells or modality-translated images. IMPA (StarGAN-style perturbation prediction, FID +17% over StarGANv2), MolPhenix (CLIP-style retrieval of molecule given image, top-1% recall 77.3% vs 5.1% for CLOOME). See perturbation-modeling.html.</li>
-                <li><strong>Multi-agent diagnose.</strong> LLM agents that orchestrate analytical pipelines over images. SPARK (1,115 verified parameters from H&amp;E across 5 cancer types and 5,400+ patients, MSI AUROC 0.933). See ai-agents.html.</li>
+                <li><strong>Generate.</strong> Synthesise perturbed cells or modality-translated images. IMPA (StarGAN-style perturbation prediction, FID +17% over StarGANv2), MolPhenix (CLIP-style retrieval of molecule given image, top-1% recall 77.3% vs 5.1% for CLOOME). See <a href="../single-cell-analysis/perturbation-prediction_modeling.html">Perturbation Prediction Modeling</a>.</li>
+                <li><strong>Multi-agent diagnose.</strong> LLM agents that orchestrate analytical pipelines over images. SPARK (1,115 verified parameters from H&amp;E across 5 cancer types and 5,400+ patients, MSI AUROC 0.933).</li>
             </ul>
 
             <figure class="module-figure">
@@ -356,13 +352,13 @@
             <h3>Why biological images are harder than ImageNet (resolution, batch effects, low labels)</h3>
             <ul>
                 <li><strong>Resolution mismatch.</strong> ImageNet is 224&times;224 of a single object. A whole-slide H&amp;E image is 100,000&times;100,000 pixels with 50,000+ cells; a Xenium FOV may contain ~700K transcripts. Patch-based pipelines are mandatory, which means downstream models inherit the patch's locality bias (ST-Net's 100&micro;m spots average over tens of cells; HEX uses 224&times;224 tiles for 40 protein channels).</li>
-                <li><strong>Batch effects dominate.</strong> Cell painting plates, microscope channels, scanner colour profiles, and staining protocols all leak signal that swamps biology if not controlled. Spatial transcriptomics across slides has the same problem (Novae explicitly bakes optimal-transport batch correction into pretraining). CellPaint-POSH's CP-DINO needed defocus + coarse-dropout augmentation to handle this; cross-link to sc_batch_correction_integration.html.</li>
-                <li><strong>Labels are weak.</strong> Pixel-level masks are expensive (Cellpose's 70K+ annotations were a community effort over years). WSI labels are patient-level, not patch-level &mdash; that's why PaSCient uses MIL. Spatial-transcriptomics ground truth has only ~3,400 counts per spot in the original ST data; ST-Net trains on 23 patients total. The signal-to-noise is closer to medical imaging than to web data.</li>
+                <li><strong>Batch effects dominate.</strong> Cell painting plates, microscope channels, scanner colour profiles, and staining protocols all leak signal that swamps biology if not controlled. Spatial transcriptomics across slides has the same problem (Novae explicitly bakes optimal-transport batch correction into pretraining). CellPaint-POSH's CP-DINO needed defocus + coarse-dropout augmentation to handle this; see <a href="../single-cell-analysis/sc-batch-correction-integration.html">Batch Correction &amp; Integration</a>.</li>
+                <li><strong>Labels are weak.</strong> Pixel-level masks are expensive (Cellpose's 70K+ annotations were a community effort over years). Clinical and cohort labels are patient-level rather than patch- or cell-level &mdash; which is why both H&amp;E whole-slide models (Prov-GigaPath, CLAM) and single-cell patient models (PaSCient on CELLxGENE scRNA-seq cell bags) rely on Multiple Instance Learning (MIL). Spatial-transcriptomics ground truth has only ~3,400 counts per spot in the original ST data; ST-Net trains on 23 patients total. The signal-to-noise is closer to medical imaging than to web data.</li>
                 <li><strong>Segmentation errors compound.</strong> cellAdmix (Nat&nbsp;Genet 2026) showed every state-of-the-art segmenter (Baysor, BIDCell, ProSeg, 10x Multimodal) leaves cells contaminated with foreign transcripts, and that this contamination drives ~25% of published DIALOGUE/scITD factors and inflated ligand-receptor calls. A 5% segmentation error becomes a fundamentally wrong biological conclusion downstream.</li>
             </ul>
 
             <figure class="module-figure">
-                <img src="figures/biomed-image/image_fig02_imagenet_vs_bio.svg" alt="Three-axis comparison of ImageNet vs biomedical images. Axis 1 (Size): ImageNet 224×224 of a single object; biomedical 100,000² WSIs, ~700K transcripts per Xenium FOV — patch-based pipelines mandatory. Axis 2 (Noise): ImageNet uses curated web photos; biomedical pixels carry plate effects, scanner colour profiles, staining variability, microscope channel differences — batch effects dominate. Axis 3 (Labels): ImageNet 1.2M class labels from MTurk; biomedical pixel-level masks need expert annotation (Cellpose's 70K+ took years), WSI labels are patient-level (PaSCient uses MIL), ST ground truth has only ~3,400 counts per spot. Three reasons general-purpose vision models fail on biology without domain adaptation.">
+                <img src="figures/biomed-image/image_fig02_imagenet_vs_bio.svg" alt="Three-axis comparison of ImageNet vs biomedical images. Axis 1 (Size): ImageNet 224×224 of a single object; biomedical 100,000² WSIs, ~700K transcripts per Xenium FOV — patch-based pipelines mandatory. Axis 2 (Noise): ImageNet uses curated web photos; biomedical pixels carry plate effects, scanner colour profiles, staining variability, microscope channel differences — batch effects dominate. Axis 3 (Labels): ImageNet 1.2M class labels from MTurk; biomedical pixel-level masks need expert annotation (Cellpose's 70K+ took years), WSI and patient cohort labels are bag-level (requiring MIL, as in Prov-GigaPath for WSIs or PaSCient for scRNA-seq cell bags), ST ground truth has only ~3,400 counts per spot. Three reasons general-purpose vision models fail on biology without domain adaptation.">
                 <figcaption><strong>Figure 2</strong><span class="fig-title">ImageNet vs biomedical images — three axes of difficulty.</span> Different size, different noise, different labels. General-purpose vision models fail on biology without domain adaptation — and these are the reasons why. Every method in this module is doing something to handle at least one of these three axes; the strongest methods (Cellpose, CellSAM, Novae) handle all three.</figcaption>
             </figure>
         </section>
@@ -387,8 +383,8 @@
                     <p>10x's serial-section study (Nat Commun) combines scFFPE-seq + Visium CytAssist + Xenium on the same breast cancer tissue, discovering rare "boundary cells" and a triple-positive region only detectable when 86% of Xenium cells are matched to scFFPE cell types.</p>
                 </div>
                 <div class="timeline-item">
-                    <h3>2024 &mdash; Spatial clustering at scale + cell-painting goes contrastive + patient-level WSI</h3>
-                    <p>BANKSY (Nat Genet) unifies cell typing and tissue-domain segmentation by augmenting expression with neighborhood features and Gabor filters; processes 2M cells, 10&ndash;1000&times; faster than competitors. MolPhenix (NeurIPS) introduces contrastive PhenoMolecular Retrieval (top-1% recall 77.3%, 8.1&times; over CLOOME). PaSCient (bioRxiv) shows patient-level disease classification from 24.3M cells across 135 disease states.</p>
+                    <h3>2024 &mdash; Spatial clustering at scale + cell-painting goes contrastive + patient-level MIL</h3>
+                    <p>BANKSY (Nat Genet) unifies cell typing and tissue-domain segmentation by augmenting expression with neighborhood features and Gabor filters; processes 2M cells, 10&ndash;1000&times; faster than competitors. MolPhenix (NeurIPS) introduces contrastive PhenoMolecular Retrieval (top-1% recall 77.33% vs 5.06% for CLOOME, &approx;15.3&times;). PaSCient (bioRxiv) shows patient-level disease classification via attention-based MIL over 24.3M scRNA-seq cells (CELLxGENE) across 135 disease states.</p>
                 </div>
                 <div class="timeline-item">
                     <h3>2025 &mdash; Foundation models, generative perturbation, agentic platforms</h3>
@@ -479,7 +475,7 @@
                     <ul class="key-contributions">
                         <li>AP<sub>0.5</sub> = 0.91 specialised, 0.77 generalised &mdash; vs StarDist 0.76/0.61 and Mask R-CNN 0.80/0.61</li>
                         <li>485/521 ground-truth ROIs correctly matched with only 18 false positives on specialised data</li>
-                        <li>3D segmentation of 190&micro;m<sup>3</sup> mouse cortex: 172 cells predicted vs 183 ground truth, 17 FPs at IoU=0.5</li>
+                        <li>3D segmentation of (190 &micro;m)<sup>3</sup> mouse cortex: 172 cells predicted vs 183 ground truth, 17 FPs at IoU=0.5</li>
                         <li>Adding non-biological images (rocks, jellyfish, fruits) to training improves generalisation &mdash; the model learns object-ness, not cell-ness</li>
                     </ul>
                     <div class="paper-links">
@@ -820,7 +816,7 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span> <span class="meta-badge journal-badge">Nat Methods</span> <span class="meta-badge type-badge">GAT + Deep Graph Infomax</span>
                     </div>
-                    <p class="paper-description">CellNEST is the first deep learning method to detect single-cell-resolution multi-hop relay LR networks (Cell A &rarr; ligand &rarr; Cell B receptor &rarr; ligand &rarr; Cell C) in spatial transcriptomics. Multi-edge graph where edges encode [distance, L-R coexpression, L-R pair ID]; GAT encoder with Tanh activation; Deep Graph Infomax contrastive learning (Jensen-Shannon divergence) overcomes lack of CCC ground truth; 5-run ensemble with rank-product aggregation. Cross-link to sc_cell_cell_communication_methods.html.</p>
+                    <p class="paper-description">CellNEST is the first deep learning method to detect single-cell-resolution multi-hop relay LR networks (Cell A &rarr; ligand &rarr; Cell B receptor &rarr; ligand &rarr; Cell C) in spatial transcriptomics. Multi-edge graph where edges encode [distance, L-R coexpression, L-R pair ID]; GAT encoder with Tanh activation; Deep Graph Infomax contrastive learning (Jensen-Shannon divergence) overcomes lack of CCC ground truth; 5-run ensemble with rank-product aggregation. See <a href="../single-cell-analysis/cell-cell-communication.html">Cell-Cell Communication</a>.</p>
                     <ul class="key-contributions">
                         <li>Balanced accuracy 0.8&ndash;1.0 across 21 synthetic benchmarks vs 0.2&ndash;0.6 for 6 competitors (NICHES, COMMOT, CellChat, Giotto, CytoSignal, NicheCompass, TWCOM)</li>
                         <li>CCL19&ndash;CCR7 T-cell homing in human lymph nodes: Fisher's P = 9.16&times;10<sup>&minus;224</sup>; detects relay to CCL21&ndash;CXCR4</li>
@@ -851,7 +847,7 @@
             </div>
 
             <h3>4. Pathology &amp; Spatial Foundation Models (5)</h3>
-            <p>Pretrained encoders trained on massive paired image-omics or image-only datasets that transfer zero-shot to new tissues, panels, and cancer types. CellSAM (Family 1), OmiCLIP (Family 2) are also foundation models; this section features the general-purpose histopathology encoders (UNI, CONCH, GigaPath, PLIP) that most 2024&ndash;2026 downstream work &mdash; including SpatialEx and HEX elsewhere in this module &mdash; builds on, plus Novae, the graph-based spatial-transcriptomics FM. Cross-link to sc-foundation-models.html and <a href="../foundation-models-deep-learning/pretraining.html">pretraining.html</a>.</p>
+            <p>Pretrained encoders trained on massive paired image-omics or image-only datasets that transfer zero-shot to new tissues, panels, and cancer types. CellSAM (Family 1), OmiCLIP (Family 2) are also foundation models; this section features the general-purpose histopathology encoders (UNI, CONCH, GigaPath, PLIP) that most 2024&ndash;2026 downstream work &mdash; including SpatialEx and HEX elsewhere in this module &mdash; builds on, plus Novae, the graph-based spatial-transcriptomics FM. See also <a href="../foundation-models-deep-learning/pretraining.html">Pretraining &amp; Foundation Models</a> and <a href="../foundation-models-deep-learning/fine-tuning.html">Fine-Tuning &amp; Adaptation</a>.</p>
             <div class="paper-grid">
                 <article class="paper-card">
                     <h4>UNI: a general-purpose self-supervised model for pathology</h4>
@@ -936,7 +932,7 @@
             </div>
 
             <h3>5. Cell Painting &amp; High-Content Screening (3)</h3>
-            <p>Image-based phenotypic profiling at compound or genetic-perturbation scale. CellPaint-POSH (DINO-ViT on 5-channel + ISS-based CRISPR readout, 1,640-gene druggable genome), MolPhenix (CLIP-style molecule&harr;image retrieval), IMPA (generative perturbation imagery via StarGAN). Cross-link to perturbation-modeling.html and <a href="../foundation-models-deep-learning/contrastive-learning.html">contrastive-learning.html</a>.</p>
+            <p>Image-based phenotypic profiling at compound or genetic-perturbation scale. CellPaint-POSH (DINO-ViT on 5-channel + ISS-based CRISPR readout, 1,640-gene druggable genome), MolPhenix (CLIP-style molecule&harr;image retrieval), IMPA (generative perturbation imagery via StarGAN). See also <a href="../single-cell-analysis/perturbation-prediction_modeling.html">Perturbation Prediction Modeling</a> and <a href="../foundation-models-deep-learning/contrastive-learning.html">Contrastive Learning</a>.</p>
             <div class="paper-grid">
                 <article class="paper-card">
                     <h4>How Molecules Impact Cells: Contrastive PhenoMolecular Retrieval (MolPhenix)</h4>
@@ -945,7 +941,7 @@
                     </div>
                     <p class="paper-description">MolPhenix introduces zero-shot Contrastive PhenoMolecular Retrieval: given a Cell Painting phenomic image, retrieve the correct molecular structure. Embeds both modalities in a joint latent space using Phenom1 (masked autoencoder for phenomics) + MolGPS (GNN for molecules), with a novel Soft-weighted Sigmoid Locked (S2L) loss combining SigLIP label-noise robustness and CWCL inter-sample similarity. Explicit (log/sigmoid/one-hot) and implicit concentration encoding handle dosage-dependent effects.</p>
                     <ul class="key-contributions">
-                        <li>Top-1% retrieval recall 77.33% on active molecules vs CLOOME 5.06% &mdash; 8.1&times; improvement</li>
+                        <li>Top-1% retrieval recall 77.33% on active molecules vs CLOOME 5.06% (&approx;15.3&times; improvement)</li>
                         <li>Unseen dataset (RXRX3) recall: MolPhenix 58.6% vs CLOOME 2.07%</li>
                         <li>S2L loss outperforms CLIP, InfoLOOB, CWCL, SigLIP across all cumulative and held-out tasks</li>
                         <li>Zero-shot perturbation matching infers gene knockout&harr;drug relationships; KNN on embeddings beats standalone fingerprints on TDC and Polaris property prediction</li>
@@ -995,15 +991,15 @@
                 <figcaption><strong>Figure 8</strong><span class="fig-title">Cell Painting pipeline — image to gene function.</span> 5 fluorescent channels per well. Learned features beat hand-crafted ones. CP-DINO's defocus + coarse-dropout augmentation is what makes 768-d embeddings beat CellProfiler. The augmentation choice is doing real biological work — it teaches the encoder to be invariant to optical artifacts (defocus) and partial-cell occlusion (coarse-dropout), both of which plague Cell Painting plates.</figcaption>
             </figure>
 
-            <h3>6. Histopathology &amp; Whole-Slide Imaging (1)</h3>
-            <p>WSI-scale analysis. Patient-level disease state from millions of cells across 5,000+ patients via Multi-Instance Learning. HEX (Family 2) and Classpose (Family 1) are also WSI methods; SPARK (Family 7) operates at WSI scale via agents. Cross-link to transfer-learning.html and embedding-strategies.html.</p>
+            <h3>6. Patient-Level MIL &amp; Slide/Bag Foundation Models (1)</h3>
+            <p>Patient-level prediction from weak bag-level labels via Multiple Instance Learning (MIL). Note the modality distinction: H&amp;E whole-slide models like <strong>UNI</strong>, <strong>CONCH</strong>, and <strong>Prov-GigaPath</strong> (Family 4), <strong>HEX</strong> (Family 2), <strong>Classpose</strong> (Family 1), and <strong>SPARK</strong> (Family 7) operate on histopathology image tiles, whereas <strong>PaSCient</strong> below applies the same attention-based MIL bag paradigm to <strong>scRNA-seq cell bags</strong> (24.3M cells from CELLxGENE across 5,000+ patients) rather than H&amp;E slides. See also <a href="../foundation-models-deep-learning/fine-tuning.html">Fine-Tuning &amp; Adaptation</a> and <a href="../foundation-models-deep-learning/pretraining.html">Pretraining &amp; Foundation Models</a>.</p>
             <div class="paper-grid">
                 <article class="paper-card">
                     <h4>PaSCient: Multi-cellular representations for patient-level disease states</h4>
                     <div class="paper-meta">
-                        <span class="meta-badge year-badge">2024</span> <span class="meta-badge journal-badge">bioRxiv</span> <span class="meta-badge type-badge">Multi-Instance Learning</span>
+                        <span class="meta-badge year-badge">2024</span> <span class="meta-badge journal-badge">bioRxiv</span> <span class="meta-badge type-badge">scRNA-seq MIL</span>
                     </div>
-                    <p class="paper-description">PaSCient is a DeepSet-inspired patient-level model with a cell embedder (R<sup>d_g</sup> &rarr; R<sup>d_h</sup>), attention aggregator (w_i = softmax(a_&theta;(Z_i)), e_i = w_i<sup>T</sup>Z_i), and disease classifier MLP. Trained end-to-end on 24.3M cells from CELLxGENE across 135 unique disease states, 5,000+ patients, 189 tissues, 413 studies, with disease + tissue oversampling for class balance. Multi-level splits ensure no study leakage between train/val/test. Integrated gradients enable cell, gene, and cell-type-specific interpretability.</p>
+                    <p class="paper-description">PaSCient is a DeepSet-inspired patient-level MIL model operating on <strong>scRNA-seq cell bags</strong> (not H&amp;E/WSI) with a cell embedder (R<sup>d_g</sup> &rarr; R<sup>d_h</sup>), attention aggregator (w_i = softmax(a_&theta;(Z_i)), e_i = w_i<sup>T</sup>Z_i), and disease classifier MLP. Trained end-to-end on 24.3M single cells from CELLxGENE across 135 unique disease states, 5,000+ patients, 189 tissues, 413 studies, with disease + tissue oversampling for class balance. Multi-level splits ensure no study leakage between train/val/test. Integrated gradients enable cell, gene, and cell-type-specific interpretability.</p>
                     <ul class="key-contributions">
                         <li>Weighted F1 = 0.70 for 135-class disease classification (vs 0.60 for best baseline)</li>
                         <li>COVID-19 severity: 88% accuracy vs 79% for pseudo-bulk; beats CellPLM, SCimilarity, ScRAT</li>
@@ -1017,12 +1013,12 @@
             </div>
 
             <figure class="module-figure">
-                <img src="figures/biomed-image/image_fig10_pascient_mil.svg" alt="Why Multiple Instance Learning (MIL) for whole-slide images. Top row: a WSI is labelled 'cancer' at the patient level — but only ~20% of patches actually contain tumour; the other 80% are normal stroma, fat, or muscle. Bottom row: a naive per-patch CNN trained to predict the patient label on every patch teaches the model to recognise stains, scanner colour profiles, and slide-prep artifacts (which are uniform across the slide) — not disease (which is in 20% of patches). The MIL solution: attention-pooled bag-of-patches with bag-level loss. Each WSI is a bag; per-patch attention weights (w_i = softmax(a_θ(Z_i))) are learned to focus on tumour-containing patches; the bag-level prediction is computed only after aggregation. PaSCient applies this to 24.3M cells × 5,000 patients × 135 disease states.">
-                <figcaption><strong>Figure 9</strong><span class="fig-title">Why MIL — patient-level labels, patch-level data.</span> A WSI is labelled "cancer", but only 20% of patches contain tumour. Training a CNN to predict the patient label per patch teaches it the stains, not the disease. MIL with attention pooling is the load-bearing architecture for any patient-level prediction from WSIs — PaSCient is the cell-level version; classic Camelyon17-style WSI work is the patch-level version. The general lesson: align label granularity with prediction granularity, or pay an interpretability tax forever.</figcaption>
+                <img src="figures/biomed-image/image_fig10_pascient_mil.svg" alt="Why Multiple Instance Learning (MIL) for patient-level bags (WSI tiles or scRNA-seq cells). Top row: a patient sample is labelled 'disease' at the patient level — but only a subset of tiles or cells carry the disease signature; the rest are normal background. Bottom row: training a naive per-instance classifier to predict the patient label on every instance teaches the model batch/stain artifacts instead of disease. The MIL solution: attention-pooled bag with bag-level loss. Per-instance attention weights (w_i = softmax(a_θ(Z_i))) focus on informative instances before bag-level prediction — used on H&E WSI tiles (CLAM, Prov-GigaPath) and adapted by PaSCient to scRNA-seq cell bags (24.3M cells × 5,000 patients × 135 disease states in CELLxGENE).">
+                <figcaption><strong>Figure 9</strong><span class="fig-title">Why MIL — patient-level labels, bag-level data.</span> In H&amp;E whole-slide imaging, a slide is labelled "cancer", yet only ~20% of tiles contain tumour; training a CNN per patch teaches it stains rather than disease. Attention-based MIL solves this by aggregating variable-sized bags before computing the patient-level loss — whether a bag of H&amp;E WSI patches (as in CLAM or Prov-GigaPath) or a bag of scRNA-seq cells from a patient (as in <strong>PaSCient</strong> on CELLxGENE). The general lesson: align label granularity with prediction granularity, or pay an interpretability tax forever.</figcaption>
             </figure>
 
             <h3>7. Multimodal &amp; Agentic Diagnosis (2)</h3>
-            <p>Image + text + workflow. From paired chest-CT-report vision-language pretraining at clinical scale (MedMPT) to multi-agent LLM systems that autonomously generate, code, and verify analytical hypotheses across cancer cohorts (SPARK). The clinical-deployment edge of biomedical imaging. Cross-link to ai-agents.html, <a href="../foundation-models-deep-learning/attention-mechanisms.html">attention-mechanisms.html</a>, retrieval-augmented-generation-bio.html, and reasoning-llms-biology.html.</p>
+            <p>Image + text + workflow. From paired chest-CT-report vision-language pretraining at clinical scale (MedMPT) to multi-agent LLM systems that autonomously generate, code, and verify analytical hypotheses across cancer cohorts (SPARK). The clinical-deployment edge of biomedical imaging. See also <a href="../foundation-models-deep-learning/attention-mechanisms.html">Attention Mechanisms</a>.</p>
             <div class="paper-grid">
                 <article class="paper-card">
                     <h4>MedMPT: vision-language pretrained transformer for respiratory disease</h4>
@@ -1043,8 +1039,8 @@
             </div>
 
             <figure class="module-figure">
-                <img src="figures/biomed-image/image_fig08_medmpt.svg" alt="MedMPT four-objective self-supervised pretraining on 154K curated CT-report pairs. Objective 1 (intra-modal contrastive, image side): two augmented slices from the same CT scan are positive pairs; slices from different CTs are negatives. Slice + scan momentum encoder (m=0.996). Objective 2 (intra-modal contrastive, text side): same recipe on the radiology reports. Objective 3 (inter-modal contrastive): CT ↔ matched report are positive pairs; CT ↔ wrong report are negatives. Objective 4 (masked image reconstruction): 20% of image patches are masked; the model predicts them, enforcing a generative pixel-level signal alongside the contrastive ones. The four objectives are trained simultaneously. 154 K curated pairs beat BiomedCLIP's 15 M+ web pairs on clinical tasks — curation quality dominates corpus size when labels are clinical and noise is structured.">
-                <figcaption><strong>Figure 10</strong><span class="fig-title">MedMPT — four self-supervised objectives, trained simultaneously.</span> Two intra-modal + two inter-modal. 154 K curated CT–report pairs. Quality beats BiomedCLIP's 15 M+ web pairs. This is the same MedMPT lesson that appears in the pretraining module's "curated vs massive" pitfall — when labels are clinical and noise is structured, curated data wins.</figcaption>
+                <img src="figures/biomed-image/image_fig08_medmpt.svg" alt="MedMPT four-objective self-supervised pretraining on 154K curated CT-report pairs. Objective 1 (intra-modal contrastive, image side): slice + scan contrastive learning with a momentum encoder (m=0.996). Objective 2 (masked image reconstruction): 20% of image patches are masked and reconstructed to enforce fine-grained pixel-level structure. Objective 3 (inter-modal contrastive): CT ↔ matched radiology report are positive pairs; mismatched reports are negatives. Objective 4 (cross-modal generation): CT-conditioned report generation linking volumetric visual features to clinical text. The four objectives (two intra-modal + two cross-modal) are trained simultaneously. 154 K curated pairs beat BiomedCLIP's 15 M+ web pairs on clinical tasks — curation quality dominates corpus size when labels are clinical and noise is structured.">
+                <figcaption><strong>Figure 10</strong><span class="fig-title">MedMPT — four self-supervised objectives, trained simultaneously.</span> Two intra-modal (slice/scan contrastive + 20% masked image reconstruction) + two cross-modal (CT&harr;report contrastive + cross-modal generation). 154 K curated CT–report pairs. Quality beats BiomedCLIP's 15 M+ web pairs. This is the same MedMPT lesson that appears in the pretraining module's "curated vs massive" pitfall — when labels are clinical and noise is structured, curated data wins.</figcaption>
             </figure>
 
             <div class="paper-grid">
@@ -1077,7 +1073,7 @@
             <p>Quick reference: which imaging recipe to reach for given your task, modality, and label budget.</p>
 
             <figure class="module-figure">
-                <img src="figures/biomed-image/image_fig12_decision_tree.svg" alt="Top-down decision tree for picking a biomedical imaging method by what's on the slide. Root: what's the input? Branch A (fluorescence microscopy, cultured cells): Cellpose for general segmentation, CellSAM for promptable / mixed-modality, ESPRESSO for organelle-level. Branch B (H&E histology): StarDist for nuclei + classification, Classpose for WSI phenotyping, ST-Net or GHIST for H&E → gene expression, HEX for H&E → protein, PaSCient for patient-level disease classification, SPARK for autonomous biomarker discovery. Branch C (multiplexed in-situ / spatial transcriptomics): Baysor for transcript-based segmentation, cellAdmix for post-segmentation cleanup (always), BANKSY for spatial clustering, CellNEST for relay LR networks. Branch D (cell painting / high-content screening): CP-DINO embeddings, IMPA for perturbation generation, MolPhenix for molecule→image retrieval. Branch E (clinical volumetric scans): MedMPT for CT VLM. Pick branch by modality; pick leaf by goal.">
+                <img src="figures/biomed-image/image_fig12_decision_tree.svg" alt="Top-down decision tree for picking a biomedical imaging method by what's on the slide. Root: what's the input? Branch A (fluorescence microscopy, cultured cells): Cellpose for general segmentation, CellSAM for promptable / mixed-modality, ESPRESSO for organelle-level. Branch B (H&E histology): StarDist for nuclei + classification, Classpose for WSI phenotyping, ST-Net or GHIST for H&E → gene expression, HEX for H&E → protein, Prov-GigaPath / UNI + MIL for whole-slide disease classification, SPARK for autonomous biomarker discovery (and PaSCient for patient-level MIL over scRNA-seq cell bags). Branch C (multiplexed in-situ / spatial transcriptomics): Baysor for transcript-based segmentation, cellAdmix for post-segmentation cleanup (always), BANKSY for spatial clustering, CellNEST for relay LR networks. Branch D (cell painting / high-content screening): CP-DINO embeddings, IMPA for perturbation generation, MolPhenix for molecule→image retrieval. Branch E (clinical volumetric scans): MedMPT for CT VLM. Pick branch by modality; pick leaf by goal.">
                 <figcaption><strong>Figure 12</strong><span class="fig-title">Which imaging method for which question?</span> Top-down by what's on the slide. Pick the branch by your input modality; pick the leaf by your goal. The most common mistake in this literature is reaching for the trendiest method (CellSAM, OmiCLIP, SPARK) before checking whether the leaf-level method for your specific task already exists and works.</figcaption>
             </figure>
 
@@ -1095,9 +1091,9 @@
                     <tr><td>CLIP dual-encoder</td><td>Image&harr;omics retrieval</td><td>H&amp;E + ST sentences</td><td>OmiCLIP</td><td>2.2M pairs, 32 organs, F1 up to 0.96</td></tr>
                     <tr><td>Foundation-model regression</td><td>H&amp;E &rarr; virtual proteomics</td><td>H&amp;E + CODEX</td><td>HEX</td><td>40 proteins at Pearson r 0.73&ndash;0.79</td></tr>
                     <tr><td>StarGAN cGAN</td><td>Image generation for perturbations</td><td>Cell Painting</td><td>IMPA</td><td>FID +17% vs StarGANv2; chemical interpolation</td></tr>
-                    <tr><td>CLIP-style retrieval</td><td>Phenotype&harr;molecule</td><td>Cell Painting + SMILES</td><td>MolPhenix</td><td>Top-1% recall 77.3% (8.1&times; over CLOOME)</td></tr>
+                    <tr><td>CLIP-style retrieval</td><td>Phenotype&harr;molecule</td><td>Cell Painting + SMILES</td><td>MolPhenix</td><td>Top-1% recall 77.33% vs 5.06% (&approx;15.3&times; over CLOOME)</td></tr>
                     <tr><td>DINO ViT on Cell Painting</td><td>Image-based CRISPR screening</td><td>5-channel + ISS barcodes</td><td>CellPaint-POSH</td><td>1,640 genes; StringDB TPR 0.70 on POC held-out</td></tr>
-                    <tr><td>Attention-based MIL</td><td>WSI patient-level classification</td><td>scRNA-seq cell bags</td><td>PaSCient</td><td>F1 0.70 across 135 diseases, 5K patients</td></tr>
+                    <tr><td>Attention-based MIL</td><td>Patient-level disease classification</td><td>scRNA-seq cell bags (CELLxGENE)</td><td>PaSCient</td><td>F1 0.70 across 135 diseases, 5K patients</td></tr>
                     <tr><td>Graph FM + SwAV</td><td>Zero-shot spatial domain ID</td><td>Xenium, MERSCOPE, CosMx</td><td>Novae</td><td>29M cells, native OT batch correction</td></tr>
                     <tr><td>DINOv2 ViT-L</td><td>General-purpose tile embedding</td><td>H&amp;E WSI</td><td>UNI</td><td>Mass-100K, 34 downstream tasks</td></tr>
                     <tr><td>CoCa vision-language</td><td>Zero-shot classification + retrieval</td><td>H&amp;E + captions</td><td>CONCH</td><td>1.17M image&ndash;caption pairs, 14 tasks</td></tr>
@@ -1153,7 +1149,7 @@
             </div>
             <div class="highlight-box">
                 <h4>If your goal is multiplexed tissue analysis</h4>
-                <p>Pick a platform: <strong>DSP</strong> for archival FFPE with whole-transcriptome ROIs, <strong>CosMx SMI</strong> or <strong>Xenium</strong> for subcellular RNA + protein, <strong>DBiTplus</strong> if you need spatial transcriptomics + multiplexed protein on the same section. For analysis, use <strong>Squidpy</strong> as the spine, <strong>BANKSY</strong> for cell typing + domain segmentation at scale (millions of cells), <strong>Novae</strong> for zero-shot domain identification across slides/panels, and <strong>CellNEST</strong> for ligand-receptor relay networks. Always validate against the Xenium-Visium-scFFPE breast cancer benchmark study before trusting cell-type assignments. Cross-link to spatial-transcriptomics.html.</p>
+                <p>Pick a platform: <strong>DSP</strong> for archival FFPE with whole-transcriptome ROIs, <strong>CosMx SMI</strong> or <strong>Xenium</strong> for subcellular RNA + protein, <strong>DBiTplus</strong> if you need spatial transcriptomics + multiplexed protein on the same section. For analysis, use <strong>Squidpy</strong> as the spine, <strong>BANKSY</strong> for cell typing + domain segmentation at scale (millions of cells), <strong>Novae</strong> for zero-shot domain identification across slides/panels, and <strong>CellNEST</strong> for ligand-receptor relay networks. Always validate against the Xenium-Visium-scFFPE breast cancer benchmark study before trusting cell-type assignments. See <a href="../single-cell-analysis/spatial-transcriptomics-technologies.html">Spatial Transcriptomics Technologies</a>.</p>
             </div>
             <div class="highlight-box">
                 <h4>If your goal is high-content / cell-painting screening</h4>
@@ -1164,7 +1160,7 @@
                 <h4>Common Pitfalls</h4>
                 <ul>
                     <li><strong>Cell painting batch effects dominate biological signal.</strong> Microscope, plate, well position, and stain lot effects routinely swamp gene-knockout signals in Cell Painting. CellPaint-POSH needed defocus + coarse-dropout + dropout augmentation in DINO training to make CP-DINO work; IMPA needed an explicit batch-correction module. Always check that PCA on your control wells separates by batch before you trust any gene-level signal.</li>
-                    <li><strong>WSI labels are weak &mdash; patient-level, not patch-level.</strong> A diagnosis label applies to the entire slide, but only some patches contain the diagnostic feature. Standard patch-level training will memorise noise. Use Multi-Instance Learning (PaSCient-style attention aggregation) or hierarchical foundation models; never train a patch-level classifier on patient-level labels and then evaluate at the patient level &mdash; you will hide the leakage.</li>
+                    <li><strong>WSI labels are weak &mdash; patient-level, not patch-level.</strong> A diagnosis label applies to the entire slide, but only some patches contain the diagnostic feature. Standard patch-level training will memorise noise. Use Multi-Instance Learning (attention-pooled MIL, such as CLAM/ABMIL for H&amp;E tiles or PaSCient for scRNA-seq cell bags) or hierarchical whole-slide foundation models (Prov-GigaPath); never train a patch-level classifier on patient-level labels and then evaluate at the patient level &mdash; you will hide the leakage.</li>
                     <li><strong>H&amp;E&rarr;spatial expression only works at low-resolution Visium scale.</strong> ST-Net and Hist2ST work because 100&micro;m spots contain tens of cells &mdash; the model is really predicting niche composition. At true single-cell Xenium resolution, only GHIST and HEX (which leverages a pathology foundation model and the same-section CODEX ground truth) work, and HEX explicitly notes that prior H&amp;E&rarr;ST methods reached Pearson ~0.2 on protein prediction while HEX reaches 0.73&ndash;0.79. Don't expect Visium-scale recipes to transfer.</li>
                     <li><strong>Pathology FMs trained on TCGA fail on rare cancers.</strong> Foundation models inherit pretraining-corpus bias. MUSK, CONCH, UNI are all heavy on common cancers (BRCA, LUAD, CRC, prostate). On rare entities (NUT carcinoma, mesothelioma subtypes), zero-shot performance drops sharply. Always validate on a held-out cohort containing your target tumor type before deploying clinically; this is one reason SPARK explicitly verifies parameters per cancer type.</li>
                     <li><strong>Segmentation errors compound through downstream pipelines.</strong> The cellAdmix paper is the single most important caveat in this module: even state-of-the-art segmenters (Baysor, BIDCell, ProSeg, 10x Multimodal) leave cells contaminated. Tumor-zone fibroblast DE picks up malignant markers (KRT19, KRT8) that are just neighbor admixture. ~25% of top DIALOGUE/scITD multicellular factors are admixture artifacts. Run cellAdmix or an equivalent post-segmentation cleanup before any spatial DE, ligand-receptor, or multicellular-program analysis.</li>
@@ -1183,7 +1179,7 @@
             <p>Install into a fresh Python 3.10 environment. MONAI covers clinical volumetric imaging; <code>cellpose</code> handles fluorescence/H&amp;E cell segmentation; <code>tiatoolbox</code> is the recommended WSI pipeline; <code>SimpleITK</code> and <code>nibabel</code> cover DICOM and NIfTI I/O respectively.</p>
             <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># conda create -n bioimaging python=3.10 && conda activate bioimaging
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-pip install monai cellpose stardist scikit-image nibabel SimpleITK pydicom
+pip install monai "cellpose<4.0" stardist scikit-image nibabel SimpleITK pydicom
 pip install tiatoolbox openslide-python          # WSI (Homebrew: brew install openslide)
 pip install numpy matplotlib tqdm</code></pre>
             <p><strong>Hardware.</strong> Cellpose and StarDist run comfortably on CPU for small images (&lt;1024&times;1024). For MONAI 3-D models or WSI tile inference, a GPU with &ge;8 GB VRAM is strongly recommended; use <code>torch.cuda.is_available()</code> to verify before starting.</p>
@@ -1211,11 +1207,11 @@ img = io.imread("cells_DAPI.tif")          # uint16 or uint8 fluorescence TIFF
 
 # 2. Normalise to [0, 1] using 1st–99th percentile clip (avoid outlier saturation)
 p1, p99 = np.percentile(img, (1, 99))
-img_norm = exposure.rescale_intensity(img, in_range=(p1, p99))
+img_norm = exposure.rescale_intensity(img, in_range=(p1, p99), out_range=(0, 1))
 
 # 3. Cellpose segmentation — "nuclei" model for DAPI; set diameter to measured nucleus size in px
-model = models.Cellpose(gpu=True, model_type="nuclei")
-masks, flows, styles, diams = model.eval(
+model = models.CellposeModel(gpu=True, model_type="nuclei")
+masks, flows, styles = model.eval(
     img_norm,
     diameter=30,        # estimate from scale bar or CellProfiler "MeasureObjectSizeShape"
     channels=[0, 0],    # grayscale: [chan_of_interest, chan_for_nucleus_or_0]
@@ -1240,7 +1236,7 @@ print(f"Cells passing QC: {len(df)}")</code></pre>
 
             <h3>Common pitfalls &amp; tips</h3>
             <ul>
-                <li><strong>Always read pixel spacing / voxel size metadata.</strong> DICOM <code>PixelSpacing</code> and NIfTI affine matrices encode physical scale. Skipping them means your area, diameter, and volume measurements are in pixel units — meaningless across scanners or magnifications. Use <code>SimpleITK.GetSpacing()</code> or <code>nibabel.load().header.get_zooms()</code> to extract it before any morphology measurement.</li>
+                <li><strong>Always read pixel spacing / voxel size metadata.</strong> DICOM <code>PixelSpacing</code> and NIfTI affine matrices encode physical scale. Skipping them means your area, diameter, and volume measurements are in pixel units — meaningless across scanners or magnifications. Use <code>img.GetSpacing()</code> (on a <code>SimpleITK.Image</code>) or <code>nibabel.load().header.get_zooms()</code> to extract it before any morphology measurement.</li>
                 <li><strong>Set Cellpose <code>diameter</code> correctly or let it estimate.</strong> Leaving <code>diameter=None</code> triggers auto-estimation but adds ~20 s per image; too-small values over-segment, too-large values merge nuclei. Measure 10–20 representative cells with ImageJ/FIJI first, then fix the diameter for reproducibility across a batch.</li>
                 <li><strong>Tile WSIs at the right magnification and with overlap.</strong> In <code>tiatoolbox</code>, always request tiles at a named magnification (e.g., <code>power=20</code>) rather than a pyramid level. Use at least 64 px overlap on each edge and stitch predictions with weighted blending or Gaussian feathering — hard-edge tiling produces grid artefacts in both segmentation masks and feature maps.</li>
                 <li><strong>Normalise H&amp;E stain before deep models.</strong> Macenko or Vahadane stain normalisation (available in <code>tiatoolbox.tools.stainnorm</code>) reduces scanner-to-scanner colour variation by ~40% on CoNIC-style benchmarks; without it, a model trained on one scanner fails on another. Apply normalisation before any patch extraction step.</li>

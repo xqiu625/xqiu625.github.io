@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The measurement layer beneath every dataset — 10x chemistry, sequencing physics, probe bias, SPR, flow cytometry, ELISA, CRISPR screening, and the noise models that shape what AI can learn">
+    <title>Experimental Assays &amp; Measurement Systems - Single-Cell &amp; AI Notes</title>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSMFMG4TD5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-KSMFMG4TD5');
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE STYLES ===== */
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #FFF8F1 0%, #FFE4D2 50%, #FFD9C7 100%);
+            line-height: 1.7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e7e7e7;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-nav {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar-nav li {
+            margin: 5px 15px;
+        }
+
+        .navbar-nav a {
+            color: #666666;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav a:hover {
+            color: #F27867;
+        }
+
+        .home-link {
+            color: #C74A36 !important;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #F27867 0%, #C74A36 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(132, 158, 88, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header:before {
+            content: "∫ ∂ ∇ ∑ ∞ ∈ ⊂ ≤ ≥ ∀ ∃ ⟨ ⟩";
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            font-size: 4em;
+            opacity: 0.08;
+            letter-spacing: 30px;
+            font-family: 'Times New Roman', serif;
+            pointer-events: none;
+        }
+
+        .header h1 {
+            margin: 0 0 15px 0;
+            font-size: 2.8em;
+            font-weight: 300;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .header .description {
+            font-size: 1.05em;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ===== STATISTICS BAR ===== */
+        .stats-bar {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            box-shadow: 0 4px 20px rgba(30, 60, 114, 0.15);
+            border: 1px solid rgba(66, 109, 180, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border-left: 4px solid #F27867;
+            background: white;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(66, 109, 180, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: 300;
+            color: #8F3A2A;
+            display: block;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            color: #C74A36;
+            font-size: 0.95em;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* ===== CONTENT SECTIONS ===== */
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #F27867;
+        }
+
+        .content-section h2 {
+            color: #8F3A2A;
+            border-bottom: 2px solid #F27867;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 1.9em;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .content-section h2:before {
+            content: "▸";
+            position: absolute;
+            left: -25px;
+            color: #F27867;
+            font-size: 1.2em;
+        }
+
+        .content-section h3 {
+            color: #C74A36;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 500;
+            border-left: 4px solid #F27867;
+            padding-left: 15px;
+        }
+
+        .content-section ul {
+            line-height: 2;
+        }
+
+        /* Mathematical notation styling */
+        .math-inline {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            color: #C74A36;
+            font-size: 1.05em;
+        }
+
+        .theorem-box {
+            background: linear-gradient(135deg, #FFF3E6 0%, #FFE4D2 100%);
+            border-left: 5px solid #F27867;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .theorem-box h4 {
+            color: #8F3A2A;
+            margin-top: 0;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* ===== PAPER CARDS ===== */
+        .paper-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .paper-card {
+            border: 1px solid #FFD9C7;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ffffff 0%, #FFF8F1 100%);
+            position: relative;
+            border-top: 4px solid #F27867;
+        }
+
+        .paper-card:hover {
+            border-color: #F27867;
+            box-shadow: 0 8px 25px rgba(66, 109, 180, 0.25);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #ffffff 0%, #FFF3E6 100%);
+        }
+
+        .paper-card h4 {
+            color: #8F3A2A;
+            margin-top: 0;
+            font-size: 1.15em;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .year-badge {
+            background: #F27867;
+            color: white;
+        }
+
+        .journal-badge {
+            background: #FFE4D2;
+            color: #A8432F;
+        }
+
+        .type-badge {
+            background: #A8432F;
+            color: white;
+        }
+
+        .paper-description {
+            color: #555;
+            line-height: 1.6;
+            margin: 12px 0;
+            font-size: 0.95em;
+        }
+
+        .ot-application {
+            background: linear-gradient(135deg, #FFF3E6 0%, #FFE7D6 100%);
+            border-left: 4px solid #F27867;
+            padding: 15px 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+
+        .ot-application h5 {
+            color: #8F3A2A;
+            margin: 0 0 12px 0;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        .ot-application p {
+            margin: 8px 0;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .ot-application strong {
+            color: #C74A36;
+            font-weight: 600;
+        }
+
+        .key-contributions {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .key-contributions li {
+            padding-left: 22px;
+            position: relative;
+            margin: 8px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .key-contributions li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #F27867;
+            font-weight: bold;
+        }
+
+        .paper-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .paper-links a {
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #F27867, #A8432F);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .paper-links a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 109, 180, 0.3);
+        }
+
+        /* ===== HIGHLIGHT BOXES ===== */
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF8F1 0%, #FFE4D2 100%);
+            border: 2px solid #F27867;
+            border-left: 6px solid #F27867;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(66, 109, 180, 0.1);
+        }
+
+        .highlight-box h4 {
+            color: #8F3A2A;
+            margin-top: 0;
+            font-size: 1.4em;
+            font-weight: 500;
+            border-bottom: 2px solid #F27867;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fffaf0 0%, #fff5e6 100%);
+            border: 2px solid #ffa726;
+            border-left: 6px solid #f57c00;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(255, 167, 38, 0.1);
+        }
+
+        .warning-box h4 {
+            color: #e65100;
+            margin-top: 0;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box h4:before {
+            content: "⚠";
+            font-size: 1.3em;
+        }
+
+        /* ===== TABLES ===== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #F27867, #A8432F);
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: bold;
+            color: #F27867;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            background: white;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        footer a {
+            color: #F27867;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== CASEWORK BANNER + STORY (golf club selection, 03 Design) ===== */
+        .casework-banner { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 30px; align-items: center; background: linear-gradient(135deg,#5C2417 0%,#F27867 60%,#B0442F 100%); border-radius: 16px; padding: 34px 38px; margin: 0 0 25px; box-shadow: 0 8px 30px rgba(10,46,24,.35); }
+        .casework-banner img { width: 100%; height: auto; display: block; filter: drop-shadow(0 1rem 2rem rgba(0,0,0,.3)); }
+        .casework-banner .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74em; letter-spacing: .14em; text-transform: uppercase; color: #FFD9C4; }
+        .casework-banner h2 { color: #fff; font-size: clamp(1.5rem,3vw,2.15rem); line-height: 1.16; margin: 12px 0 14px; font-weight: 700; border: 0; padding: 0; }
+        .casework-banner p { color: #FFE7D6; line-height: 1.75; margin: 0; font-size: .98em; }
+        .story-section { background: #FFF8F1; border: 1.5px solid #FFDFCB; }
+        .story-quote { font-size: 1.15em; font-weight: 700; color: #8F3A2A; border-left: 4px solid #F27867; padding-left: 16px; margin: 6px 0 14px; }
+        .story-intro { max-width: 82ch; line-height: 1.75; }
+        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 24px 0 6px; }
+        .library-card { background: #fff; border: 1px solid #FFDFCB; border-left: 5px solid #F27867; border-radius: 8px; padding: 20px; box-shadow: 2px 2px 0 rgba(10,77,40,.10); transition: transform .25s ease, box-shadow .25s ease; }
+        .library-card:hover { transform: translateY(-4px); box-shadow: 4px 6px 0 rgba(10,77,40,.15); }
+        .library-card .book-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72em; letter-spacing: .1em; text-transform: uppercase; color: #F27867; }
+        .library-card h4 { color: #8F3A2A; font-style: italic; margin: 6px 0 10px; font-size: 1.08em; }
+        .library-card .plot { font-size: .9em; line-height: 1.65; margin: 0 0 10px; }
+        .library-card .echo { font-size: .88em; line-height: 1.6; color: #8F3A2A; background: #FFEDE0; border: 1px dashed #F0AB93; border-radius: 8px; padding: 10px 12px; margin: 0; }
+        .library-card .echo a { color: #C74A36; font-weight: 700; text-decoration: none; }
+        .library-card .echo a:hover { text-decoration: underline; }
+        .library-footnote { margin: 18px 0 0; font-style: italic; color: #F27867; font-size: .95em; clear: both; }
+        .story-hero { float: right; width: min(240px,32vw); margin: 4px 0 14px 22px; border-radius: 14px; overflow: hidden; border: 2px solid #FFDFCB; box-shadow: 0 10px 28px rgba(10,77,40,.22); }
+        .story-hero img { width: 100%; height: auto; display: block; }
+        @media (max-width:900px) { .casework-banner { grid-template-columns: 1fr; padding: 26px 24px; } }
+        [data-theme="dark"] .story-section { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); }
+        [data-theme="dark"] .story-quote { color: #e6edf3; }
+        [data-theme="dark"] .library-card { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); border-left-color: #F0A491; box-shadow: none; }
+        [data-theme="dark"] .library-card h4 { color: #F5B8A6; }
+        [data-theme="dark"] .library-card .plot { color: #c9d1d9; }
+        [data-theme="dark"] .library-card .echo { color: #e6edf3; background: rgba(13,105,56,.18); border-color: rgba(143,208,170,.3); }
+        [data-theme="dark"] .library-card .book-meta { color: #F0A491; }
+        [data-theme="dark"] .library-footnote { color: #F0A491; }
+        [data-theme="dark"] .story-hero { border-color: rgba(255,255,255,.16); }
+        .content-figure { margin: 24px 0; clear: both; }
+        .content-figure.comic-figure { max-width: 560px; margin-left: auto; margin-right: auto; }
+        .content-figure img { width: 100%; height: auto; display: block; border-radius: 12px; background: #fff; border: 1px solid #FFDFCB; }
+        .content-figure figcaption { margin-top: 10px; font-size: 0.9em; line-height: 1.55; color: #8A6A5E; text-align: center; }
+        [data-theme="dark"] .content-figure figcaption { color: #9fb3a7; }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .story-hero { float: none; width: min(320px, 82%); margin: 0 auto 18px; }
+
+            .paper-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.85em;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px 8px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header .subtitle {
+                font-size: 1.1em;
+            }
+        }
+
+        /* square comic panels: cap the width so they do not fill the viewport */
+        .comic-figure { max-width: 560px; margin: 26px auto; }
+        .comic-figure img { width: 100%; height: auto; display: block; border-radius: 12px;
+            background: #fff; border: 1px solid rgba(66, 109, 180, 0.22); }
+        .comic-figure figcaption { margin-top: 10px; font-size: 0.9em; line-height: 1.55;
+            color: #5a6b7c; text-align: center; }
+
+        /* mobile fit: keep layout inside small viewports */
+        @media (max-width: 768px) {
+            .navbar-nav { flex-wrap: wrap; row-gap: 2px; justify-content: center; }
+            .navbar-nav li { margin: 3px 7px; }
+            .navbar-nav a { font-size: 12.5px; }
+            .container { padding-left: 12px; padding-right: 12px; }
+        }
+    
+        /* ===== P3: assay figure (ported SVG) ===== */
+        .concept-svg { width: 100%; height: auto; margin: 4px 0 12px; background: #fff; border: 1px solid #FFDFCB; border-radius: 12px; padding: 12px; }
+        svg.concept-svg .paper { fill: #ffffff; stroke: #E8C9B5; }
+        svg.concept-svg .paper-2 { fill: #FFF3E6; stroke: #E8C9B5; }
+        svg.concept-svg .rule, svg.concept-svg path.rule, svg.concept-svg polyline.rule { stroke: #D9BBA3; fill: none; }
+        svg.concept-svg .accent { stroke: #F27867; fill: none; }
+        svg.concept-svg circle.accent, svg.concept-svg text.accent, svg.concept-svg ellipse.accent { fill: #F27867; stroke: none; }
+        svg.concept-svg .accent-tint, svg.concept-svg .node { fill: #FFE4D2; }
+        svg.concept-svg .node-label { fill: #333; }
+        svg.concept-svg .fig-label { fill: #8A6A5E; }
+        svg.concept-svg .mono { fill: #333; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+    <link rel="stylesheet" href="../../theme.css" data-theme-asset="css">
+    <script src="../../theme.js" data-theme-asset="js"></script>
+    <link rel="stylesheet" href="../sport-themes.css">
+</head>
+
+<body data-sport="design">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar-nav">
+                <li><a href="https://xqiu625.github.io/ai4bio-concepts/" class="home-link"><i class="fas fa-book"></i> Back to Learning Hub</a></li>
+                <li><a href="https://xqiu625.github.io/"><i class="fas fa-home"></i> Homepage</a></li>
+                <li><a href="#club-selection">⛳ Story</a></li>
+                <li><a href="#core-concepts"><i class="fas fa-flask"></i> Concepts</a></li>
+                <li><a href="#timeline"><i class="fas fa-clock"></i> Timeline</a></li>
+                <li><a href="#families"><i class="fas fa-layer-group"></i> Assays</a></li>
+                <li><a href="#table"><i class="fas fa-table"></i> Artifact map</a></li>
+                <li><a href="#compare"><i class="fas fa-code-compare"></i> Compare</a></li>
+                <li><a href="#reading-order"><i class="fas fa-book-open"></i> Reading</a></li>
+                <li><a href="#practical"><i class="fas fa-lightbulb"></i> Practical</a></li>
+                <li><a href="#related"><i class="fas fa-link"></i> Related</a></li>
+                <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 18px;">Single-Cell &amp; AI Notes · Field Guide</div>
+            <h1>Experimental Assays &amp; Measurement Systems</h1>
+            <div class="subtitle">
+                The measurement layer beneath every dataset
+            </div>
+            <p class="description">
+                Before a single cell, gene, or binding constant reaches a model, it is filtered through chemistry, optics, and amplification. Droplet chemistry, sequencing-by-synthesis physics, probe hybridization, surface plasmon resonance, cytometer optics, and immunoassay capture each leave a fingerprint on the data: UMIs and dropout, ambient RNA, amplification and probe-capture bias, index hopping, spillover, and batch structure. Understanding the assay physics is the most reliable way to predict — and correct — the artifacts downstream models must handle.
+            </p>
+        </header>
+
+        <!-- Statistics Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">19</span>
+                <span class="stat-label">Assays &amp; tools · 5 families</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">NB</span>
+                <span class="stat-label">Canonical count noise model</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">~10k</span>
+                <span class="stat-label">GEMs per 10x channel</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">12</span>
+                <span class="stat-label">Rows in the artifact map</span>
+            </div>
+        </div>
+
+        <p class="curation-note">Last reviewed: September 2026 · Scope: the assays that produce single-cell, binding, and perturbation data, and the noise model each one imprints · Found an issue? <a href="https://github.com/xqiu625" target="_blank" rel="noopener noreferrer">Suggest a fix on GitHub</a></p>
+
+        <!-- CASEWORK BANNER (Design · Golf club-selection lens) -->
+        <section class="casework-banner" aria-label="Golf club-selection inspired assay casework">
+            <div class="casework-art">
+                <img src="../animations/rive-assets/stage-themes-v5/club-selection-three-poses.webp" width="1672" height="941" loading="eager" decoding="async" alt="Healshu as a golf caddie in three poses: selecting a club from the golf bag, measuring distance with a rangefinder, and recording symbols on a scorecard">
+            </div>
+            <div class="casework-copy">
+                <div class="kicker">Golf lens · club selection</div>
+                <h2>每一杆都是一次测量；选错杆，就量错了对象。</h2>
+                <p>A golfer carries fourteen clubs because no single club plays every shot — driver off the tee, wedge from the sand, putter on the green. Assays are the same: each one measures a different physical quantity, with its own dominant artifact. Choosing an assay is choosing which artifacts you will spend modeling effort correcting. The caddie's job — and this module's — is to know every club in the bag before the shot.</p>
+            </div>
+        </section>
+
+        <!-- STORY LINE: club selection -->
+        <section class="content-section story-section" id="club-selection">
+            <figure class="story-hero">
+                <img src="../animations/rive-assets/stage-themes-v5/club-selection-hero.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Healshu as a golf caddie standing on a fairway beside a coral-and-cream golf bag, using a rangefinder and holding an unlabeled scorecard with symbolic marks">
+            </figure>
+            <h2>The Caddie's Yardage Book: Measurement in Six Shots</h2>
+            <p class="story-quote">「选杆先于挥杆。」</p>
+            <p class="story-intro">Every dataset was produced by an instrument making a choice: what to capture, what to amplify, what to ignore. Six shots from a round of golf, re-read as the measurement decisions behind your count matrix.</p>
+            <div class="library-grid">
+                <div class="library-card">
+                    <div class="book-meta">Hole 1 · 球包里的十四支杆</div>
+                    <h4>No single club plays every shot</h4>
+                    <p class="plot">Driver, wedge, putter — fourteen clubs, and the caddie still says "it depends." Asking one club to do everything is how you end up putting with a driver.</p>
+                    <p class="echo"><strong>Every assay measures a different physical quantity.</strong> UMI molecule counts, binding rate constants, fluorescence intensity, guide identity — each family below has its own measurand and its own dominant artifact. <a href="#families">The bag ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Hole 2 · 测距仪的斜坡修正 Slope-adjusted distance</div>
+                    <h4>The number is not the distance</h4>
+                    <p class="plot">The rangefinder says 150 yards; the caddie says "plays 165, uphill into wind." Neither is the ground truth — one is the raw measurement, the other is the measurement corrected by a model of the conditions.</p>
+                    <p class="echo"><strong>data = biological signal × measurement process + noise.</strong> Sequencing depth, ambient RNA, and lane effects are slope, not biology. Normalization and artifact removal are the slope adjustment. <a href="#core-concepts">The model ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Hole 3 · 杆面凹槽与倒旋 Grooves &amp; backspin</div>
+                    <h4>Engineering that makes the ball countable</h4>
+                    <p class="plot">Clubface grooves grip the ball and impart backspin, so it lands and checks instead of rolling forever off the green. Control comes from design, not luck.</p>
+                    <p class="echo"><strong>Barcodes + UMIs are backspin for molecules.</strong> Each captured mRNA is tagged with a cell barcode and a molecule-specific UMI before PCR; collapsing reads by barcode + gene + UMI turns amplification-biased reads into approximate molecule counts. <a href="#core-concepts">GEM chemistry ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Hole 4 · 读风 Reading the wind</div>
+                    <h4>The wind is not in your swing, but it is in your score</h4>
+                    <p class="plot">Good players don't curse the wind — they read it and club up or down. Ignore it and a perfect swing still finds the water.</p>
+                    <p class="echo"><strong>Ambient RNA, doublets, index hopping.</strong> Free transcripts from lysed cells contaminate every droplet (the soup); Poisson loading makes a predictable share of droplets two-cells-one-tee. SoupX/CellBender subtract the soup; Scrublet/DoubletFinder flag the doublets. <a href="#families">Family D ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Hole 5 · 沙坑不硬攻 Don't hero-shot the bunker</div>
+                    <h4>Accept what this shot cannot do</h4>
+                    <p class="plot">From a buried lie, the hero shot at the flag usually costs two strokes. The pro pitches out sideways — takes the shot the situation actually offers.</p>
+                    <p class="echo"><strong>Probe panels only see designed targets.</strong> For Flex/Visium/Xenium, a zero for an off-panel gene means "not measured," not "not expressed." Never infer whole-transcriptome biology from a panel assay. <a href="#compare">Visium vs Xenium ↓</a></p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Hole 6 · 记分卡逐洞记 The scorecard</div>
+                    <h4>Count every stroke, hole by hole</h4>
+                    <p class="plot">A scorecard that only says "good round / bad round" is useless to the coach. Stroke by stroke, hole by hole — that is where the pattern lives.</p>
+                    <p class="echo"><strong>Guide assignment &amp; dose.</strong> Perturbation readouts need per-cell guide identity and MOI awareness; collapsing CRISPRi cells to perturbed-vs-control throws away the dose. Mixscale keeps the scorecard at stroke level. <a href="#table">Artifact map ↓</a></p>
+                </div>
+            </div>
+            <figure class="content-figure comic-figure">
+                <img src="figures/club-selection-four-panel-comic.webp" width="1600" height="1600" loading="lazy" decoding="async" alt="Four-panel club-selection comic: a caddie choosing different clubs for different lies, using a rangefinder with a crossed-out gauge, reading wind before a shot drifts into water, and recording every stroke with dot-and-dash symbols on a scorecard">
+                <figcaption><strong>The round in four shots.</strong> Every shot is a measurement (assay choice) · the number is not the distance (measurement model) · read the wind, not just the swing (environmental artifacts) · count every stroke, hole by hole (retain assignment and dose).</figcaption>
+            </figure>
+            <p class="library-footnote">Club selection is a metaphor for assay choice — the physics and noise models below are the real yardage book.</p>
+        </section>
+
+        <!-- CORE CONCEPTS -->
+        <section class="content-section" id="core-concepts">
+            <h2>Core Concept: Every Dataset Is a Measurement</h2>
+            <p>Machine-learning practitioners often treat a count matrix, an SPR sensorgram, or a flow cytometry FCS file as if it were ground-truth biology. It is not. Each is the output of a measurement system whose chemistry and physics imprint structure that has nothing to do with the underlying state of the cell or molecule.</p>
+            <div class="theorem-box">
+                <h4>The single most useful mental model in computational biology</h4>
+                <p style="text-align:center; font-size:1.2em; margin:10px 0;"><span class="math-inline">data = biological signal × measurement process + noise</span></p>
+                <p style="margin:0;">— where the measurement process is rarely a clean multiplier, and the noise is rarely Gaussian.</p>
+            </div>
+            <p>Recognizing the measurement layer reframes most "preprocessing" decisions. Library-size normalization exists because sequencing depth is an instrument variable, not biology. Ambient-RNA correction exists because droplet chemistry leaks free transcripts. Batch correction exists because lanes, kits, and days are confounders introduced by the assay. The artifacts AI models must handle are not random — they are the predictable consequences of how the data was generated.</p>
+
+            <h3>Droplet single-cell chemistry: GEMs, barcodes, and UMIs</h3>
+            <p>In droplet-based scRNA-seq (10x Chromium, Drop-seq, inDrop), cells and barcoded beads are co-encapsulated into nanoliter water-in-oil droplets called <strong>GEMs</strong> (Gel beads-in-EMulsion). Each bead carries millions of oligos sharing one <em>cell barcode</em> (identifies the droplet) and many distinct <em>UMIs</em> — Unique Molecular Identifiers — that tag individual captured mRNA molecules before PCR. After lysis, reverse transcription occurs inside the droplet; the emulsion is then broken and all cDNA is amplified and sequenced together.</p>
+            <p>Loading is governed by <strong>Poisson statistics</strong>. To keep multiplets rare, cells are loaded at low concentration so most GEMs are empty and most occupied GEMs hold exactly one cell. But because occupancy is Poisson, a predictable fraction of droplets capture two or more cells — <em>doublets</em> — whose frequency rises roughly linearly with the number of cells loaded (~0.8% per 1,000 cells on 10x). This is why doublet rate trades off against throughput, and why every dataset needs doublet detection.</p>
+            <p>UMIs are what let us count molecules rather than reads. PCR amplifies some molecules far more than others, so raw read counts are badly biased. By collapsing all reads that share the same cell barcode + gene + UMI into a single count, UMI deduplication removes most amplification bias and turns the readout into an approximate molecule count. The residual still carries capture inefficiency: only a fraction (~10–30%) of a cell's transcripts are ever captured, which is the deeper origin of <em>dropout</em> (genes observed as zero despite being expressed).</p>
+
+            <figure class="content-figure">
+<svg class="concept-svg" viewBox="0 0 860 250" role="img" aria-label="A GEM droplet encapsulating a cell and a barcoded bead, producing reads that are UMI-collapsed into a count matrix.">
+                <!-- Stage 1: GEM droplet -->
+                <ellipse cx="120" cy="120" rx="92" ry="92" class="paper-2"/>
+                <ellipse cx="120" cy="120" rx="92" ry="92" fill="none" class="rule"/>
+                <circle cx="100" cy="110" r="30" class="node"/>
+                <circle cx="100" cy="110" r="30" fill="none" class="accent"/>
+                <text x="100" y="114" text-anchor="middle" class="node-label" font-size="11">cell</text>
+                <circle cx="150" cy="145" r="22" class="accent-tint"/>
+                <circle cx="150" cy="145" r="22" fill="none" class="accent"/>
+                <text x="150" y="149" text-anchor="middle" class="node-label" font-size="9">bead</text>
+                <text x="120" y="232" text-anchor="middle" class="fig-label" font-size="11">GEM droplet (1 cell + 1 barcoded bead)</text>
+
+                <!-- arrow 1 -->
+                <line x1="220" y1="120" x2="290" y2="120" class="accent" stroke-width="2"/>
+                <polyline points="280,113 290,120 280,127" class="accent" stroke-width="2"/>
+                <text x="255" y="108" text-anchor="middle" class="fig-label" font-size="9">RT + PCR</text>
+
+                <!-- Stage 2: reads with barcode/UMI -->
+                <rect x="300" y="70" width="200" height="22" rx="4" class="paper"/>
+                <rect x="300" y="70" width="200" height="22" rx="4" fill="none" class="rule"/>
+                <rect x="304" y="73" width="46" height="16" rx="3" class="accent"/>
+                <rect x="354" y="73" width="34" height="16" rx="3" class="node"/>
+                <rect x="354" y="73" width="34" height="16" rx="3" fill="none" class="accent"/>
+                <text x="420" y="85" text-anchor="middle" class="mono" font-size="9">…cDNA read</text>
+
+                <rect x="300" y="100" width="200" height="22" rx="4" class="paper"/>
+                <rect x="300" y="100" width="200" height="22" rx="4" fill="none" class="rule"/>
+                <rect x="304" y="103" width="46" height="16" rx="3" class="accent"/>
+                <rect x="354" y="103" width="34" height="16" rx="3" class="node"/>
+                <rect x="354" y="103" width="34" height="16" rx="3" fill="none" class="accent"/>
+                <text x="420" y="115" text-anchor="middle" class="mono" font-size="9">…cDNA read</text>
+
+                <rect x="300" y="130" width="200" height="22" rx="4" class="paper"/>
+                <rect x="300" y="130" width="200" height="22" rx="4" fill="none" class="rule"/>
+                <rect x="304" y="133" width="46" height="16" rx="3" class="accent"/>
+                <rect x="354" y="133" width="34" height="16" rx="3" class="node"/>
+                <rect x="354" y="133" width="34" height="16" rx="3" fill="none" class="accent"/>
+                <text x="420" y="145" text-anchor="middle" class="mono" font-size="9">…cDNA read</text>
+
+                <text x="327" y="172" text-anchor="middle" class="fig-label" font-size="8">barcode</text>
+                <text x="371" y="172" text-anchor="middle" class="fig-label" font-size="8">UMI</text>
+                <text x="400" y="200" text-anchor="middle" class="fig-label" font-size="11">sequenced reads (barcode + UMI + cDNA)</text>
+
+                <!-- arrow 2 -->
+                <line x1="510" y1="120" x2="580" y2="120" class="accent" stroke-width="2"/>
+                <polyline points="570,113 580,120 570,127" class="accent" stroke-width="2"/>
+                <text x="545" y="108" text-anchor="middle" class="fig-label" font-size="9">UMI collapse</text>
+
+                <!-- Stage 3: count matrix -->
+                <rect x="600" y="60" width="220" height="120" rx="6" class="paper"/>
+                <rect x="600" y="60" width="220" height="120" rx="6" fill="none" class="rule"/>
+                <line x1="600" y1="90" x2="820" y2="90" class="rule"/>
+                <line x1="660" y1="60" x2="660" y2="180" class="rule"/>
+                <text x="630" y="80" text-anchor="middle" class="mono" font-size="8">cell</text>
+                <text x="710" y="80" text-anchor="middle" class="mono" font-size="8">gA</text>
+                <text x="760" y="80" text-anchor="middle" class="mono" font-size="8">gB</text>
+                <text x="800" y="80" text-anchor="middle" class="mono" font-size="8">gC</text>
+                <text x="630" y="112" text-anchor="middle" class="mono" font-size="8">c1</text>
+                <text x="710" y="112" text-anchor="middle" class="node-label" font-size="9">3</text>
+                <text x="760" y="112" text-anchor="middle" class="node-label" font-size="9">0</text>
+                <text x="800" y="112" text-anchor="middle" class="node-label" font-size="9">7</text>
+                <text x="630" y="138" text-anchor="middle" class="mono" font-size="8">c2</text>
+                <text x="710" y="138" text-anchor="middle" class="node-label" font-size="9">0</text>
+                <text x="760" y="138" text-anchor="middle" class="node-label" font-size="9">5</text>
+                <text x="800" y="138" text-anchor="middle" class="node-label" font-size="9">0</text>
+                <text x="630" y="164" text-anchor="middle" class="mono" font-size="8">c3</text>
+                <text x="710" y="164" text-anchor="middle" class="node-label" font-size="9">2</text>
+                <text x="760" y="164" text-anchor="middle" class="node-label" font-size="9">0</text>
+                <text x="800" y="164" text-anchor="middle" class="node-label" font-size="9">1</text>
+                <text x="710" y="200" text-anchor="middle" class="fig-label" font-size="11">UMI-collapsed count matrix (cells × genes)</text>
+            </svg>
+                <figcaption><strong>Figure 1.</strong> A cell and a barcoded bead are co-encapsulated in a GEM droplet. Reverse transcription tags each captured mRNA with the bead's shared <em>cell barcode</em> and a molecule-specific <em>UMI</em>. After amplification and sequencing, reads sharing the same barcode + gene + UMI are collapsed to a single molecule count, yielding the sparse cells × genes matrix that feeds quality control. The zeros are a mix of true non-expression and capture dropout — a distinction the assay does not resolve.</figcaption>
+            </figure>
+
+            <h3>Why counts are negative-binomial (overdispersed)</h3>
+            <p>If capture and sequencing were a simple Poisson sampling of each cell's transcript pool, UMI counts would have <em>variance equal to mean</em>. Empirically they do not: the variance grows faster than the mean — counts are <strong>overdispersed</strong>. The standard model is the <strong>negative binomial (NB)</strong>, equivalent to a Poisson whose rate is itself Gamma-distributed across cells. The extra variance (the dispersion parameter, often written φ or θ) absorbs real biological cell-to-cell variability plus technical fluctuation in capture efficiency.</p>
+            <p>This is why <span class="math-inline">counts ~ NB(μ, φ)</span> underpins tools like DESeq2, edgeR, and scVI. Treating counts as Gaussian (e.g. running PCA on raw counts, or a t-test on means) systematically misestimates variance, inflates false positives for highly expressed genes, and ignores the mean-variance relationship. Variance-stabilizing transforms, Pearson residuals (sctransform), and NB/zero-inflated likelihoods all exist to respect the noise model the chemistry produces.</p>
+
+            <div class="highlight-box">
+                <h4>Where this feeds in the hub</h4>
+                <p>This module is the measurement layer beneath the single-cell pipeline. The artifacts described here are exactly what the next steps address:</p>
+                <ul>
+                    <li><a href="sc-quality-control-preprocessing.html"><strong>Single-cell QC &amp; preprocessing</strong></a> — filtering empty droplets and doublets, mito% thresholds, ambient-RNA removal, normalization, and choosing an NB-aware transform.</li>
+                    <li><a href="sc-batch-correction-integration.html"><strong>Batch correction &amp; integration</strong></a> — removing the lane/kit/day structure the assay introduces while preserving biology.</li>
+                    <li><a href="perturbation-prediction_modeling.html"><strong>Perturbation modeling</strong></a> — guide assignment, MOI, and dose effects from pooled CRISPR screens read out by these assays.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="content-section" id="timeline">
+            <h2>Timeline: How Measurement Shaped the Data</h2>
+            <p>Each generation of instrumentation changed not just <em>how much</em> we could measure, but <em>which artifacts</em> computational biology had to learn to handle.</p>
+            <div class="glossary-grid">
+                <div class="concept-card">
+                    <span class="concept-tag">1970s–1980s</span>
+                    <h4>ELISA &amp; flow cytometry as classic readouts</h4>
+                    <p>The enzyme-linked immunosorbent assay makes protein abundance quantifiable via enzyme-amplified colorimetric signal; fluorescence-activated flow cytometry makes single-cell protein phenotyping high-throughput. Both establish the template that all measurement carries calibration, background, and dynamic-range limits.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">1990s</span>
+                    <h4>SPR / Biacore: label-free binding kinetics</h4>
+                    <p>Surface plasmon resonance moves binding from endpoint affinity to real-time kinetics, resolving association (k<sub>on</sub>) and dissociation (k<sub>off</sub>) and hence K<sub>D</sub>. It also introduces a now-classic artifact: mass-transport limitation, where diffusion to the chip surface, not chemistry, sets the apparent rate.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">2015</span>
+                    <h4>Drop-seq &amp; inDrop: droplet barcoding at scale</h4>
+                    <p>Macosko et al. (Drop-seq) and Klein et al. (inDrop) independently show that microfluidic co-encapsulation of cells with barcoded beads enables thousands of single-cell transcriptomes per run. Cell barcodes + UMIs become the standard primitives of single-cell genomics.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">2016</span>
+                    <h4>10x Chromium commercializes GEM chemistry</h4>
+                    <p>The Chromium platform turns droplet barcoding into a robust, kitted assay (~65–80% cell capture, ~10k cells/channel), making UMI-based scRNA-seq the dominant data source — and making its specific artifacts (ambient RNA, index hopping, dropout) the artifacts AI models most often confront.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">2016–2017</span>
+                    <h4>Perturb-seq / CROP-seq: pooled CRISPR meets scRNA-seq</h4>
+                    <p>Dixit et al. and Datlinger et al. couple pooled CRISPR perturbations to single-cell readout, recording guide RNA identity alongside the transcriptome. This creates the data substrate for perturbation modeling — and the assignment/MOI noise that complicates it.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">2019–2021</span>
+                    <h4>Probe-based fixed-RNA &amp; spatial panels</h4>
+                    <p>Hybridization-probe assays (10x Flex/fixed RNA, Visium spatial, Xenium in situ) read targeted gene panels rather than the whole transcriptome. They reduce ambient/degradation issues and enable spatial context, but introduce probe-design bias: only panel genes are seen, and capture efficiency varies probe-to-probe.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">2010s–present</span>
+                    <h4>Multiplexed &amp; spectral cytometry</h4>
+                    <p>Mass cytometry (CyTOF) replaces fluorophores with metal isotopes to measure ~40+ proteins with minimal spillover; spectral flow unmixes full emission spectra to push panel size further. High-parameter single-cell proteomics complements transcriptomics — with its own compensation/unmixing artifacts.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="concept-tag">2017–2024</span>
+                    <h4>Multimodal assays: CITE-seq → 10x Multiome → spatial proteomics</h4>
+                    <p>CITE-seq (Stoeckius et al. 2017) establishes the paired RNA+protein paradigm; 10x Multiome (2021) makes simultaneous ATAC+RNA routine from the same nucleus; CODEX/PhenoCycler (2018–2022) brings 40+ protein markers to intact tissue. Each new modality adds one new dominant artifact class: ADT background (CITE-seq), ATAC fragment sparsity (Multiome), and antibody cross-reactivity / segmentation error (CODEX).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ASSAY FAMILIES -->
+        <section class="content-section" id="families">
+            <h2>Assay Families</h2>
+            <p>Each family measures a different physical quantity, with a characteristic dominant artifact. The links go to Google Scholar searches for the foundational and tooling literature.</p>
+
+            <h3>A · Sequencing-based assays &amp; chemistry</h3>
+            <p><em>The clubs you reach for most: droplet and plate-based scRNA-seq, plus the physics of the read itself.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>10x Chromium — droplet GEM chemistry &amp; UMIs</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2017</span><span class="meta-badge journal-badge">Platform</span><span class="meta-badge type-badge">scRNA-seq</span></div>
+                    <p class="paper-description">Commercial droplet platform: GEM co-encapsulation of cells and gel beads, in-droplet RT with cell-barcode + UMI tagging, then pooled amplification and Illumina sequencing. The dominant source of public scRNA/multiome data.</p>
+                    <ul class="key-contributions">
+                        <li>UMIs enable molecule counting, removing most PCR amplification bias</li>
+                        <li>Poisson loading sets the doublet rate (~0.8% per 1,000 cells)</li>
+                        <li>Ambient RNA from lysed cells contaminates every droplet</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Zheng+massively+parallel+digital+transcriptional+profiling+single+cells+10x" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Drop-seq &amp; inDrop — barcoded-bead droplets</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2015</span><span class="meta-badge journal-badge">Method</span><span class="meta-badge type-badge">droplet</span></div>
+                    <p class="paper-description">Macosko et al. (Drop-seq) and Klein et al. (inDrop) established microfluidic single-cell barcoding: each bead carries a unique cell barcode plus diverse UMIs, captured in a droplet with one cell.</p>
+                    <ul class="key-contributions">
+                        <li>Founded the cell-barcode + UMI data model now standard everywhere</li>
+                        <li>inDrop hydrogel beads vs Drop-seq solid beads — different capture profiles</li>
+                        <li>Lower, more variable capture than commercial 10x → more dropout</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Macosko+Drop-seq+highly+parallel+genome-wide+expression+single+cells+droplets" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Smart-seq2 / Smart-seq3 — full-length plate-based</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2014</span><span class="meta-badge journal-badge">Method</span><span class="meta-badge type-badge">full-length</span></div>
+                    <p class="paper-description">Plate-based RT with template switching gives full-length transcript coverage and high sensitivity per cell, at far lower throughput than droplets. Smart-seq3 adds UMIs to part of the read for isoform-aware molecule counting.</p>
+                    <ul class="key-contributions">
+                        <li>Best per-cell gene detection — fewer dropouts, isoform resolution</li>
+                        <li>Original Smart-seq2 lacks UMIs → full-length reads, no molecule dedup</li>
+                        <li>Low throughput; well/plate becomes the relevant batch unit</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Picelli+Smart-seq2+full-length+RNA-seq+single+cells" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Illumina sequencing-by-synthesis — phasing, index hopping, saturation</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2008</span><span class="meta-badge journal-badge">Physics</span><span class="meta-badge type-badge">Illumina SBS</span></div>
+                    <p class="paper-description">The physics of the read itself. Reversible-terminator SBS images fluorescent nucleotides cluster-by-cluster; imperfect synchrony, patterned-flowcell crosstalk, and sampling limits all shape data quality.</p>
+                    <ul class="key-contributions">
+                        <li><strong>Phasing/pre-phasing:</strong> clusters drift out of sync → quality decays toward read end</li>
+                        <li><strong>Index hopping:</strong> free adapters on patterned flowcells misassign reads across samples</li>
+                        <li><strong>Saturation:</strong> finite depth means rare molecules are sampled stochastically</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Illumina+sequencing+by+synthesis+index+hopping+patterned+flowcell" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+            </div>
+
+            <h3>B · Probe / capture &amp; spatial assays (and their biases)</h3>
+            <p><em>Targeted panels and spatial context — at the price of only seeing what you designed for.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>10x Flex — probe-based fixed-RNA profiling</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2022</span><span class="meta-badge journal-badge">Platform</span><span class="meta-badge type-badge">fixed RNA</span></div>
+                    <p class="paper-description">Pairs of hybridization probes bind a fixed, targeted gene panel; ligated probes (not native transcripts) are sequenced. Enables FFPE/fixed samples and high multiplexing, but only panel genes exist in the output.</p>
+                    <ul class="key-contributions">
+                        <li>Probe capture is less sensitive to RNA degradation than poly-A capture</li>
+                        <li><strong>Probe-design bias:</strong> only targeted genes measured; off-panel = absent, not zero-expressed</li>
+                        <li>Per-probe hybridization efficiency varies → gene-specific capture bias</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=10x+Flex+probe+based+fixed+RNA+profiling+single+cell" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Visium — spatially barcoded capture spots</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2016</span><span class="meta-badge journal-badge">Spatial</span><span class="meta-badge type-badge">Visium</span></div>
+                    <p class="paper-description">A slide of spatially barcoded capture spots records transcripts with their tissue location. Spot resolution is multi-cell (tens of µm), so each spot is a mixture requiring deconvolution.</p>
+                    <ul class="key-contributions">
+                        <li>Adds spatial coordinates to expression — context for cell-cell signaling</li>
+                        <li><strong>Spot ≠ cell:</strong> each spot mixes several cells → deconvolution needed</li>
+                        <li>Diffusion/lateral spillover blurs sharp spatial boundaries</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Stahl+spatial+transcriptomics+Visium+spatially+barcoded+capture" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Xenium / MERFISH — in situ probe imaging</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2021</span><span class="meta-badge journal-badge">Spatial</span><span class="meta-badge type-badge">Xenium</span></div>
+                    <p class="paper-description">Single-molecule imaging of a targeted probe panel gives subcellular spatial resolution by combinatorial barcoded rounds of hybridization. True single-cell, single-molecule counts — but only of designed targets.</p>
+                    <ul class="key-contributions">
+                        <li>Subcellular resolution; counts are direct molecule detections</li>
+                        <li><strong>Panel-limited:</strong> hundreds of genes, not whole transcriptome</li>
+                        <li>Optical crowding &amp; segmentation errors → misassigned/lost molecules</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Xenium+MERFISH+in+situ+spatial+single+molecule+imaging+probe+panel" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+            </div>
+
+            <h3>C · Protein / binding &amp; cytometry assays</h3>
+            <p><em>Affinities, concentrations, and per-cell protein phenotypes — with calibration and spillover as the tax.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>SPR / Biacore — label-free binding kinetics</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">1990</span><span class="meta-badge journal-badge">Kinetics</span><span class="meta-badge type-badge">SPR</span></div>
+                    <p class="paper-description">Surface plasmon resonance measures real-time mass accumulation on a sensor chip as analyte flows over immobilized ligand, yielding association and dissociation rate constants and the equilibrium affinity.</p>
+                    <ul class="key-contributions">
+                        <li>Resolves k<sub>on</sub>, k<sub>off</sub>, and K<sub>D</sub> = k<sub>off</sub>/k<sub>on</sub> from one sensorgram</li>
+                        <li><strong>Mass-transport limitation:</strong> diffusion, not chemistry, can cap apparent k<sub>on</sub></li>
+                        <li>Surface immobilization &amp; avidity can distort solution-phase affinity</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=surface+plasmon+resonance+Biacore+binding+kinetics+kon+koff+KD" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>ELISA / MSD — quantitative immunoassay</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">1971</span><span class="meta-badge journal-badge">Immunoassay</span><span class="meta-badge type-badge">ELISA</span></div>
+                    <p class="paper-description">Sandwich immunoassays capture an analyte between two antibodies and report enzyme- or electrochemiluminescence-amplified signal (MSD). The workhorse for protein/cytokine quantification, with a calibrated standard curve.</p>
+                    <ul class="key-contributions">
+                        <li>Standard-curve calibration converts signal to concentration</li>
+                        <li><strong>Hook effect</strong> &amp; limited dynamic range distort high/low extremes</li>
+                        <li>Cross-reactivity &amp; matrix effects add antibody-specific bias</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=enzyme+linked+immunosorbent+assay+ELISA+sandwich+MSD+quantification" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Flow cytometry &amp; FACS — single-cell optics</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">1972</span><span class="meta-badge journal-badge">Cytometry</span><span class="meta-badge type-badge">flow / FACS</span></div>
+                    <p class="paper-description">Cells in a hydrodynamically focused stream pass a laser; scattered light reports size/granularity and fluorophore-conjugated antibodies report markers. FACS adds physical sorting. Multi-color panels require compensation.</p>
+                    <ul class="key-contributions">
+                        <li>High-throughput single-cell protein phenotyping &amp; gating</li>
+                        <li><strong>Spectral spillover</strong> requires compensation; errors create false populations</li>
+                        <li>Autofluorescence, doublets, and gating subjectivity add bias</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=flow+cytometry+FACS+fluorescence+compensation+spillover+gating" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>CyTOF &amp; spectral flow — high-parameter cytometry</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2011</span><span class="meta-badge journal-badge">Cytometry</span><span class="meta-badge type-badge">CyTOF / spectral</span></div>
+                    <p class="paper-description">Mass cytometry tags antibodies with metal isotopes read by time-of-flight MS, largely eliminating spectral overlap and enabling ~40+ markers. Spectral flow unmixes full emission spectra to similar ends.</p>
+                    <ul class="key-contributions">
+                        <li>Many more simultaneous markers than conventional flow</li>
+                        <li>CyTOF avoids most spillover but adds isotope impurity / oxidation bias</li>
+                        <li>No live recovery (CyTOF); lower throughput than flow</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=mass+cytometry+CyTOF+spectral+flow+cytometry+high+parameter" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+            </div>
+
+            <h3>D · Perturbation &amp; screening assays + noise models</h3>
+            <p><em>Pooled CRISPR readouts and the correction tools that keep them honest.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>Perturb-seq / CROP-seq — pooled CRISPR + scRNA-seq</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2016</span><span class="meta-badge journal-badge">Screen</span><span class="meta-badge type-badge">Perturb-seq</span></div>
+                    <p class="paper-description">Dixit et al. (Perturb-seq) and Datlinger et al. (CROP-seq) record each cell's CRISPR guide identity alongside its full transcriptome, reading out perturbation effects at single-cell resolution.</p>
+                    <ul class="key-contributions">
+                        <li>Couples genetic perturbation to rich transcriptomic phenotype</li>
+                        <li><strong>Guide assignment</strong> is noisy — ambient guide reads cause misassignment</li>
+                        <li>Variable knockdown means not every "perturbed" cell is truly perturbed</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Dixit+Perturb-seq+pooled+CRISPR+single+cell+RNA+sequencing" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Pooled CRISPR screens — MOI &amp; Poisson guide delivery</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2014</span><span class="meta-badge journal-badge">Screen</span><span class="meta-badge type-badge">CRISPRko/i/a</span></div>
+                    <p class="paper-description">Lentiviral pooled libraries deliver one guide per cell on average. CRISPR knockout (ko), interference (i, dCas9-KRAB), or activation (a, dCas9-VP64) perturb genes; readout is guide abundance (survival screen) or phenotype.</p>
+                    <ul class="key-contributions">
+                        <li>Low <strong>MOI</strong> chosen so Poisson keeps most infected cells single-guide</li>
+                        <li>CRISPRi/a give graded, dose-like effects — not binary knockout</li>
+                        <li>Library representation &amp; coverage drive screen statistical power</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=pooled+CRISPR+screen+lentiviral+MOI+Poisson+CRISPRi+CRISPRa+guide+representation" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Mixscape / Mixscale — perturbation effect estimation</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2022</span><span class="meta-badge journal-badge">Tool</span><span class="meta-badge type-badge">effect calling</span></div>
+                    <p class="paper-description">Because not every guide-bearing cell shows a phenotype (escapers, weak knockdown), Mixscape classifies cells as perturbed vs non-perturbed, and Mixscale models graded perturbation strength rather than a binary label.</p>
+                    <ul class="key-contributions">
+                        <li>Separates true perturbation effect from cells that escaped editing</li>
+                        <li>Mixscale preserves dose information lost by binary classification</li>
+                        <li>Feeds directly into <a href="perturbation-prediction_modeling.html">perturbation modeling</a></li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Mixscape+Mixscale+perturbation+single+cell+CRISPR+effect+estimation" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>SoupX / CellBender — ambient RNA correction</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2018</span><span class="meta-badge journal-badge">Tool</span><span class="meta-badge type-badge">ambient RNA</span></div>
+                    <p class="paper-description">Free transcripts released by lysed cells contaminate every droplet ("the soup"). SoupX estimates and subtracts the ambient profile; CellBender (deep generative model) jointly removes ambient counts and calls real cells.</p>
+                    <ul class="key-contributions">
+                        <li>Models the empty-droplet background as the ambient signature</li>
+                        <li>Prevents ambient contamination from creating false marker expression</li>
+                        <li>A core step in <a href="sc-quality-control-preprocessing.html">QC &amp; preprocessing</a></li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=SoupX+CellBender+ambient+RNA+correction+empty+droplet+single+cell" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Scrublet / DoubletFinder — doublet detection</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2019</span><span class="meta-badge journal-badge">Tool</span><span class="meta-badge type-badge">doublets</span></div>
+                    <p class="paper-description">Poisson co-encapsulation produces multiplets that look like hybrid cell states. These tools simulate artificial doublets and score each barcode by its similarity to simulated doublets, flagging likely multiplets for removal.</p>
+                    <ul class="key-contributions">
+                        <li>Catch doublets that masquerade as novel intermediate cell types</li>
+                        <li>Doublet rate scales with cells loaded — informs experiment design</li>
+                        <li>Pairs with ERCC/spike-in and NB-aware QC for clean inputs</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Scrublet+DoubletFinder+doublet+detection+single+cell+RNA+seq" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+            </div>
+
+            <h3>E · Multimodal &amp; Emerging Assays</h3>
+            <p><em>Two measurements from one cell, or many proteins in one image — at the cost of joint noise models and new artifact families.</em></p>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>CITE-seq &mdash; simultaneous protein + RNA per cell</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2017</span><span class="meta-badge journal-badge">Nat Methods</span><span class="meta-badge type-badge">multimodal</span></div>
+                    <p class="paper-description">Stoeckius et al. attach oligo-barcoded antibodies (ADTs) to surface proteins; the antibody tag is sequenced alongside the RNA library from the same cell. Yields a paired cells × genes matrix and a cells × proteins matrix per experiment. Now widely used for immunophenotyping, with 10x Chromium supporting CITE-seq natively through the Feature Barcode library.</p>
+                    <ul class="key-contributions">
+                        <li>Each cell carries a protein surface phenotype (ADT counts) and a full transcriptome simultaneously — resolves ambiguities that RNA alone cannot (e.g. CD4 vs CD8 T cells in low-RNA-expression context)</li>
+                        <li><strong>ADT non-specific background:</strong> all antibodies show some non-specific binding; raw ADT counts have a bimodal distribution (background peak + true-positive peak) that is NOT log-normalizable with the same approach as RNA — requires DSB normalization (Mulè et al. 2022, Nat Commun) or CLR transformation</li>
+                        <li>Weighted Nearest Neighbor (WNN) integration jointly embeds RNA and protein modalities; available in Seurat v4+ and <code>muon</code> for Python-native workflows</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://doi.org/10.1038/nmeth.4380" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://scholar.google.com/scholar?q=Stoeckius+CITE-seq+protein+RNA+single+cell+antibody+tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>10x Chromium Multiome (ATAC + RNA) &mdash; paired chromatin + transcriptome</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2021</span><span class="meta-badge journal-badge">Platform</span><span class="meta-badge type-badge">ATAC+RNA</span></div>
+                    <p class="paper-description">The 10x Multiome ATAC + Gene Expression kit co-captures chromatin accessibility (ATAC-seq) and gene expression (RNA-seq) from the same nucleus, generating a paired fragments file and a count matrix from a single GEM run. The ATAC modality resolves regulatory elements and TF binding activity inaccessible to RNA alone; the combined object enables peak-to-gene linkage and joint dimensionality reduction (WNN, MOFA+, GLUE).</p>
+                    <ul class="key-contributions">
+                        <li>ATAC QC is distinct from RNA QC: key metrics are TSS enrichment score (&gt;4 is typically passing), nucleosomal signal, and fraction of reads in peaks (FRiP &gt;0.2) — never apply RNA mito% thresholds to the ATAC modality</li>
+                        <li><strong>Fragment sparsity:</strong> ATAC counts are sparser than RNA (0.1–0.3 reads per peak per cell); standard RNA normalization approaches (log-CPM) are inappropriate — use TF-IDF or LSI for ATAC before joint embedding</li>
+                        <li>Lower RNA yield vs standalone 10x (~5,000 vs 8,000 genes/cell) because both libraries are made from the same nucleus; plan sequencing depth accordingly</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=10x+Chromium+Multiome+ATAC+gene+expression+joint+single+nucleus" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>CODEX / PhenoCycler &mdash; highly multiplexed tissue protein imaging</h4>
+                    <div class="paper-meta"><span class="meta-badge year-badge">2018</span><span class="meta-badge journal-badge">Cell</span><span class="meta-badge type-badge">spatial proteomics</span></div>
+                    <p class="paper-description">Goltsev et al. tag antibodies with DNA barcodes; iterative cycles of hybridization, imaging, and dehybridization detect 40–100+ protein markers in intact tissue at subcellular resolution (~0.4 µm/pixel). PhenoCycler (commercial successor) simplifies the workflow. Produces a cell × protein intensity matrix alongside segmented cell coordinates, enabling spatial protein co-expression analysis analogous to what Xenium/MERFISH provides at the RNA level.</p>
+                    <ul class="key-contributions">
+                        <li>40–100+ simultaneous protein markers in tissue at 0.4 µm/pixel — exceeds CyTOF in spatial context and exceeds Xenium in marker versatility (any protein with a validated antibody)</li>
+                        <li><strong>Antibody cross-reactivity and signal decay across imaging cycles</strong> are the dominant artifacts; compensation matrices analogous to flow cytometry are needed; signal from early cycles is more reliable than late cycles</li>
+                        <li>Cell segmentation errors (misassigning signal to wrong cells) are amplified in dense tissues; validate with known organelle markers (nuclear DAPI vs cytoplasmic markers) before drawing biological conclusions</li>
+                    </ul>
+                    <div class="paper-links"><a href="https://doi.org/10.1016/j.cell.2018.07.010" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a><a href="https://scholar.google.com/scholar?q=CODEX+PhenoCycler+multiplexed+protein+imaging+tissue+Goltsev" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTION TABLE -->
+        <section class="content-section" id="table">
+            <h2>Assay Selection &amp; Artifact Map</h2>
+            <p>Choosing an assay is choosing the artifacts you will spend modeling effort correcting. This table maps each assay to what it measures, its dominant bias, the appropriate noise model, and how that propagates downstream.</p>
+            <table class="comparison-table">
+                <thead>
+                    <tr><th>Assay</th><th>Measures</th><th>Key artifact / bias</th><th>Noise model</th><th>Downstream impact</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10x droplet scRNA-seq</td><td>UMI molecule counts per cell × gene</td><td>Ambient RNA, doublets, dropout, index hopping</td><td>Negative binomial (overdispersed Poisson)</td><td>Needs QC filtering, ambient/doublet removal, NB-aware normalization</td></tr>
+                    <tr><td>Smart-seq2/3 (plate)</td><td>Full-length transcript coverage / cell</td><td>Plate/well batch; no UMIs (ss2)</td><td>NB; isoform-level with ss3 UMIs</td><td>Fewer dropouts but low n; plate is the batch unit</td></tr>
+                    <tr><td>Probe / Flex / Xenium</td><td>Targeted gene-panel counts</td><td>Panel limits scope; per-probe capture bias</td><td>NB on panel genes; counts only for designed targets</td><td>Off-panel genes invisible; no whole-transcriptome inference</td></tr>
+                    <tr><td>Visium (spatial)</td><td>Counts per multi-cell spot + location</td><td>Spot mixes cells; lateral diffusion</td><td>NB per spot; mixture requiring deconvolution</td><td>Cell-type proportions need deconvolution, not direct labels</td></tr>
+                    <tr><td>SPR / Biacore</td><td>k<sub>on</sub>, k<sub>off</sub>, K<sub>D</sub> (binding kinetics)</td><td>Mass transport, immobilization/avidity</td><td>Kinetic ODE fit + instrument/baseline drift</td><td>Apparent affinity may not equal solution K<sub>D</sub></td></tr>
+                    <tr><td>ELISA / MSD</td><td>Protein concentration</td><td>Hook effect, dynamic range, cross-reactivity</td><td>Standard-curve (e.g. 4/5-PL) + measurement error</td><td>Out-of-range values unreliable; matrix-dependent calibration</td></tr>
+                    <tr><td>Flow / FACS</td><td>Per-cell marker intensities</td><td>Spillover, autofluorescence, gating subjectivity</td><td>Log/asinh-transformed intensities; compensation model</td><td>Compensation errors create artifactual populations</td></tr>
+                    <tr><td>CyTOF / spectral</td><td>~40+ protein markers per cell</td><td>Isotope impurity / spectral unmixing residual</td><td>arcsinh-transformed counts; unmixing model</td><td>Higher-dimensional phenotyping; unmixing residual bias</td></tr>
+                    <tr><td>10x Multiome (ATAC+RNA)</td><td>Paired chromatin accessibility + gene expression per nucleus</td><td>TSS enrichment; ATAC fragment sparsity; lower RNA yield vs RNA-only 10x</td><td>NB for RNA; TF-IDF / LSI for ATAC peaks</td><td>Separate QC for each modality (TSS enrichment, FRiP for ATAC; mito%, nGenes for RNA) before joint WNN embedding</td></tr>
+                    <tr><td>CITE-seq (protein+RNA)</td><td>Paired RNA counts + ADT antibody-tag protein counts per cell</td><td>ADT non-specific background; bimodal ADT distributions; antibody cross-reactivity</td><td>NB for RNA; DSBnorm or CLR for ADT (log1p is inappropriate for raw ADT)</td><td>DSB normalization required for ADT before joint embedding; validate antibody specificity with isotype controls</td></tr>
+                    <tr><td>CODEX / PhenoCycler</td><td>40–100+ protein marker intensities per cell in tissue</td><td>Signal decay across imaging cycles; antibody cross-reactivity; segmentation error</td><td>Intensity-based; arcsinh-transform post-compensation; cycle-aware normalization</td><td>Late-cycle antibodies have lower SNR; segmentation errors inflate false co-expression; compensate before clustering</td></tr>
+                    <tr><td>Pooled CRISPR / Perturb-seq</td><td>Guide identity + survival or transcriptome</td><td>MOI multiplets, guide misassignment, escapers</td><td>Poisson MOI + NB readout; effect-size mixture</td><td>Binary perturbed/control loses dose; needs Mixscale</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- COMPARE -->
+        <section class="content-section" id="compare">
+            <h2>Side-by-Side: Sequencing-Based vs Imaging-Based Spatial Transcriptomics</h2>
+            <p>Visium and Xenium/MERFISH both start from the same tissue section and return spatially resolved gene-expression data, but they diverge completely on how molecules are detected: Visium captures and sequences RNA from barcoded spots (spot-level, whole-slide), while Xenium/MERFISH images individual RNA molecules in situ via cyclic probe hybridization (subcellular, panel-limited). The choice determines resolution, gene coverage, and the artifacts that follow.</p>
+            <table class="comparison-table">
+                <thead>
+                    <tr><th></th><th>Visium (10x, 2019) — capture then sequence</th><th>Xenium / MERFISH (2021–2022) — image in place</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Detection</strong></td><td>Poly-A capture on ~55 µm barcoded spots; cDNA amplified per spot and Illumina-sequenced</td><td>Cyclic hybridization of combinatorial fluorescent probes; each decoded dot = one molecule</td></tr>
+                    <tr><td><strong>Resolution</strong></td><td>Multi-cell spot (tens of µm)</td><td>Subcellular, single-molecule</td></tr>
+                    <tr><td><strong>Coverage</strong></td><td>Whole transcriptome (&gt;20k genes)</td><td>Panel-limited (100–500 genes)</td></tr>
+                    <tr><td><strong>Output</strong></td><td>spots × genes matrix + (x, y) barcode coordinates</td><td>molecule (x, y, gene) table → cells × panel matrix after segmentation</td></tr>
+                    <tr><td><strong>Dominant artifact</strong></td><td>Spot-cell mixtures; lateral diffusion blur; NB count noise</td><td>Optical crowding; segmentation errors; panel restrictions</td></tr>
+                    <tr><td><strong>Required downstream step</strong></td><td>Deconvolution (cell-type proportions per spot)</td><td>Cell segmentation &amp; molecule assignment; no library-prep noise</td></tr>
+                </tbody>
+            </table>
+            <p>The split traces back to one root decision — <em>capture then sequence</em> (Visium) vs <em>image in place</em> (Xenium/MERFISH) — and the downstream differences follow from it: Visium inherits NB count noise, spot-mixture confounding, and whole-transcriptome breadth; Xenium/MERFISH inherit optical crowding, segmentation error, and panel restrictions but gain true single-molecule, subcellular resolution that sequencing-based spatial cannot match.</p>
+        </section>
+
+        <!-- READING ORDER -->
+        <section class="content-section" id="reading-order">
+            <h2>Reading Order</h2>
+            <p>A path from "what is a measurement" to "how do I model its noise":</p>
+            <ol>
+                <li><strong>Start with droplet chemistry.</strong> Read the Drop-seq (Macosko 2015) and inDrop (Klein 2015) papers to internalize cell barcodes, UMIs, and Poisson co-encapsulation — the primitives behind almost all single-cell data.</li>
+                <li><strong>Understand UMI counting &amp; the NB model.</strong> Read why UMIs remove amplification bias and why residual counts are overdispersed; connect this to <span class="math-inline">counts ~ NB(μ, φ)</span> (the DESeq2/edgeR/scVI rationale).</li>
+                <li><strong>Learn the assay-specific artifacts.</strong> Ambient RNA (SoupX/CellBender), doublets (Scrublet/DoubletFinder), index hopping, and probe-capture bias — what they look like in data, not just in theory.</li>
+                <li><strong>Move to perturbation readouts.</strong> Perturb-seq/CROP-seq (Dixit 2016; Datlinger 2017), pooled-screen MOI, and effect calling with Mixscape/Mixscale — how guide assignment and dose complicate "perturbed vs control."</li>
+                <li><strong>Add binding &amp; protein assays.</strong> SPR kinetics (k<sub>on</sub>/k<sub>off</sub>/K<sub>D</sub> + mass transport), ELISA/MSD calibration, and flow/CyTOF compensation — so you can reason about non-sequencing data too.</li>
+                <li><strong>Close the loop to the pipeline.</strong> Carry these artifacts into <a href="sc-quality-control-preprocessing.html">QC &amp; preprocessing</a> and <a href="sc-batch-correction-integration.html">batch correction</a>, where each is explicitly handled before modeling.</li>
+                <li><strong>Expand to multimodal assays.</strong> Apply the same noise-model framework to CITE-seq (ADT non-specific background + DSB normalization), 10x Multiome (ATAC fragment sparsity + TSS enrichment QC), and CODEX/PhenoCycler (intensity-based, arcsinh-transformed protein panels with segmentation errors). Each modality adds one new dominant artifact — the same structure as step 2, applied to a second data matrix alongside the RNA.</li>
+            </ol>
+        </section>
+
+        <!-- PRACTICAL -->
+        <section class="content-section" id="practical">
+            <h2>Practical Guidance</h2>
+            <div class="highlight-box">
+                <h4>If your goal is designing a scRNA-seq experiment</h4>
+                <p>Decide throughput vs sensitivity first: droplet (10x) for many cells with more dropout, plate (Smart-seq) for deep per-cell coverage. Pick a cell-loading concentration that holds your <strong>doublet rate</strong> at an acceptable level (~0.8% per 1,000 cells on 10x) and plan to run a doublet caller anyway. Multiplex samples across lanes — never confound a biological condition with a single lane or day — and budget for ambient-RNA correction. Target enough reads per cell to approach <em>sequencing saturation</em> for your cell type.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>If your goal is a CRISPR screen</h4>
+                <p>Choose <strong>low MOI</strong> so Poisson statistics keep most cells single-guide, and maintain high <em>library representation</em> (cells per guide) for statistical power. Decide ko vs i vs a: CRISPRi/a give graded, reversible, dose-like effects, whereas ko is closer to binary. If reading out with Perturb-seq, plan guide-assignment QC and use effect-aware tools (Mixscape/Mixscale) so you keep dose rather than collapsing to perturbed/control. See <a href="perturbation-prediction_modeling.html">perturbation modeling</a> for the downstream analysis.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>If your goal is a binding assay (SPR / ELISA)</h4>
+                <p>For SPR, work in a regime where chemistry — not diffusion — limits the signal: lower ligand immobilization density and adequate flow rate to avoid <strong>mass-transport limitation</strong>, and watch for avidity from bivalent analytes distorting K<sub>D</sub>. For ELISA/MSD, stay within the validated dynamic range, run a proper standard curve, and beware the <em>hook effect</em> at high concentration and matrix effects in complex samples. Report kinetics (k<sub>on</sub>/k<sub>off</sub>), not just endpoint affinity, when mechanism matters.</p>
+            </div>
+            <div class="highlight-box">
+                <h4>If your goal is choosing sequencing depth</h4>
+                <p>Depth is a measurement variable you control. For 3' UMI scRNA-seq, more reads beyond saturation mostly re-sequence already-counted molecules — diminishing returns once the <em>median genes/cell</em> plateaus. Allocate depth to where information lives: shallow per cell + many cells for cell-type discovery; deeper per cell for rare transcripts or isoforms. Always normalize for depth (it is an instrument effect) before comparing libraries.</p>
+            </div>
+            <div class="warning-box">
+                <h4>⚠️ Common Pitfalls</h4>
+                <ol>
+                    <li><strong>Treating counts as Gaussian.</strong> UMI counts are overdispersed and non-negative; PCA/t-tests on raw counts misestimate variance. Use NB / variance-stabilized / Pearson-residual approaches.</li>
+                    <li><strong>Ignoring ambient RNA &amp; doublets.</strong> Uncorrected soup creates phantom marker expression; uncaught doublets masquerade as novel intermediate cell types. Run SoupX/CellBender and Scrublet/DoubletFinder.</li>
+                    <li><strong>Binarizing CRISPRi perturbations.</strong> CRISPRi gives graded knockdown; collapsing cells to perturbed-vs-control discards dose information and weakens effect estimates. Use Mixscale.</li>
+                    <li><strong>Index hopping cross-contamination.</strong> On patterned flowcells, free adapters misassign reads between multiplexed samples, leaking signal across conditions. Use unique dual indices.</li>
+                    <li><strong>Forgetting probe panels only see targeted genes.</strong> A zero for an off-panel gene means "not measured," not "not expressed" — do not infer whole-transcriptome biology from a probe assay.</li>
+                    <li><strong>SPR mass-transport limitation.</strong> If diffusion to the chip caps the apparent on-rate, the fitted k<sub>on</sub>/K<sub>D</sub> reflect the instrument, not the molecule.</li>
+                    <li><strong>Flow compensation / spillover errors.</strong> Mis-set compensation creates artifactual double-positive populations; always validate with single-stain controls.</li>
+                    <li><strong>Batch confounded with condition.</strong> If each condition runs on its own lane/kit/day, no algorithm can separate biology from batch. Randomize and multiplex at the design stage.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- HANDS-ON -->
+        <section class="content-section" id="hands-on">
+            <h2>Hands-On Practice</h2>
+            <p>The concepts in this module — GEM chemistry, UMI counting, ambient RNA, doublets, and the negative-binomial noise model — become concrete the first time you load a real count matrix, inspect the per-cell QC metrics, and see dropout and mito-high cells in the data. The exercises below walk from raw 10x output to a clean AnnData object ready for downstream analysis.</p>
+
+            <h3>Environment &amp; packages</h3>
+            <p>A single conda environment covers all preprocessing steps shown here: Cell Ranger or STARsolo for read alignment, scanpy/anndata for matrix handling, and SoupX/Scrublet for artifact removal.</p>
+            <pre><code># create environment (Python 3.10 recommended)
+conda create -n assay_qc python=3.10 -y
+conda activate assay_qc
+
+# core single-cell stack
+pip install scanpy anndata
+
+# doublet detection (Python); SoupX is an R/CRAN package (see R block below)
+pip install scrublet
+pip install celltypist        # optional: rapid cell-type annotation
+
+# for ATAC-seq workflows (optional)
+pip install snapatac2
+
+# R-side tools (run inside R / conda R channel)
+# install.packages(c("Seurat", "SoupX", "ArchR", "BiocManager"))
+# BiocManager::install(c("DropletUtils", "scran", "scater"))</code></pre>
+            <p><strong>Hardware.</strong> Loading and QC-filtering a 10k-cell 10x h5 matrix requires &lt;4 GB RAM; dimensionality reduction on &gt;100k cells benefits from a GPU (RAPIDS/cuML) or a high-memory CPU node. Cell Ranger alignment needs 32 GB RAM and a reference genome index (~15 GB for GRCh38).</p>
+
+            <h3>Data structures &amp; formats</h3>
+            <ul>
+                <li><strong>FASTQ</strong> — raw sequencer output; contains cell barcode + UMI in Read 1 and cDNA in Read 2 for 10x 3' v3</li>
+                <li><strong>BAM / possorted_genome_bam.bam</strong> — Cell Ranger–aligned reads with <code>CB</code> (cell barcode) and <code>UB</code> (UMI) tags; used for alignment QC, RNA velocity (velocyto), and genetic demultiplexing</li>
+                <li><strong>raw_ &amp; filtered_feature_bc_matrix/</strong> — 10x sparse MTX directories (<code>matrix.mtx.gz</code>, <code>barcodes.tsv.gz</code>, <code>features.tsv.gz</code>; also available as <code>.h5</code>); raw + filtered count matrices together are the required input for SoupX and CellBender ambient RNA estimation</li>
+                <li><strong>AnnData / .h5ad</strong> — the standard Python object: <code>adata.X</code> (cells × genes sparse matrix), <code>adata.obs</code> (cell metadata), <code>adata.var</code> (gene metadata), <code>adata.obsm</code> (embeddings). Backed by HDF5 for out-of-core access</li>
+                <li><strong>fragments.tsv.gz</strong> — for scATAC-seq: one row per transposase-cut fragment with barcode; input to SnapATAC2/ArchR peak calling and MACS2</li>
+                <li><strong>feature-barcode matrix (CITE-seq)</strong> — Cell Ranger multi output separates RNA and antibody-derived tags (ADT) into separate feature types within the same h5 file</li>
+            </ul>
+
+            <h3>Minimal code walkthrough</h3>
+            <p>Load a 10x filtered-feature matrix, compute standard QC metrics (mitochondrial fraction, gene count, UMI count), apply thresholds, flag doublets with Scrublet, normalize, and save a clean h5ad — the starting point for every downstream analysis.</p>
+            <pre><code>import scanpy as sc
+import scrublet as scr
+import numpy as np
+
+# ── 1. Load 10x filtered matrix ──────────────────────────────────────────────
+# Option A: HDF5 (preferred – single file, faster)
+adata = sc.read_10x_h5("filtered_feature_bc_matrix.h5")
+# Option B: MTX directory
+# adata = sc.read_10x_mtx("filtered_feature_bc_matrix/", var_names="gene_symbols")
+
+adata.var_names_make_unique()          # deduplicate gene symbols
+print(adata)                           # e.g. AnnData object with n_obs × n_vars = 8 921 × 33 538
+
+# ── 2. Annotate mitochondrial genes ──────────────────────────────────────────
+adata.var["mt"] = adata.var_names.str.startswith("MT-")   # human; use "mt-" for mouse
+
+# ── 3. Compute QC metrics ────────────────────────────────────────────────────
+sc.pp.calculate_qc_metrics(
+    adata, qc_vars=["mt"], percent_top=None, log1p=False, inplace=True
+)
+# Now adata.obs has: total_counts (UMIs), n_genes_by_counts, pct_counts_mt
+
+# ── 4. Filter low-quality cells ──────────────────────────────────────────────
+# These thresholds are dataset-specific; always plot first with sc.pl.violin()
+adata = adata[adata.obs["n_genes_by_counts"].between(200, 6000)]
+adata = adata[adata.obs["total_counts"] &lt; 30_000]
+adata = adata[adata.obs["pct_counts_mt"] &lt; 15]
+print(f"Cells after QC: {adata.n_obs}")
+
+# ── 5. Doublet detection with Scrublet ───────────────────────────────────────
+scrub = scr.Scrublet(adata.X, expected_doublet_rate=0.06)
+doublet_scores, predicted_doublets = scrub.scrub_doublets(min_counts=2, min_cells=3)
+adata.obs["doublet_score"]     = doublet_scores
+adata.obs["predicted_doublet"] = predicted_doublets
+adata = adata[~adata.obs["predicted_doublet"]]
+print(f"Cells after doublet removal: {adata.n_obs}")
+
+# ── 6. Normalize and log-transform ───────────────────────────────────────────
+sc.pp.normalize_total(adata, target_sum=1e4)   # library-size normalize to 10k counts
+sc.pp.log1p(adata)                              # log1p(x) = log(x + 1)
+
+# ── 7. Save clean object ─────────────────────────────────────────────────────
+adata.write_h5ad("clean_adata.h5ad")</code></pre>
+
+            <div class="warning-box">
+                <h4>⚠️ Common pitfalls &amp; tips</h4>
+                <ol>
+                    <li><strong>Ambient RNA silently inflates marker genes.</strong> Before any filtering, run SoupX (R) or CellBender on the raw (unfiltered) matrix — using empty-droplet barcodes as the ambient reference. Skipping this step creates phantom marker expression that survives all downstream QC.</li>
+                    <li><strong>Hard thresholds on mito% are cell-type dependent.</strong> Metabolically active cells (e.g. cardiomyocytes, hepatocytes) have legitimately high mitochondrial fractions. Plot <code>pct_counts_mt</code> vs <code>n_genes_by_counts</code> first; use adaptive thresholds (e.g. median ± 3 MAD with scran's <code>isOutlier</code>) rather than a fixed 20% cutoff for all samples.</li>
+                    <li><strong>Reference genome version must match library prep.</strong> Cell Ranger outputs depend on the GTF/genome build used during <code>cellranger mkref</code>. Mixing GRCh38 and hg19 references — or GRCh38-2020-A vs GRCh38-3.0.0 — can shift gene counts near reannotated regions and invalidate cross-sample comparisons.</li>
+                    <li><strong>Doublet rate scales with cell loading density.</strong> At 10,000 cells loaded on 10x v3, expect ~7–8% doublets. Load fewer cells per channel when doublet-sensitive cell types (e.g. rare progenitors that resemble doublets) are the target.</li>
+                    <li><strong>Log-normalization before HVG selection ignores the NB mean-variance relationship.</strong> For dataset integration or model input that benefits from variance stabilization, consider analytic Pearson residuals (<code>sc.experimental.pp.highly_variable_genes(flavor="pearson_residuals")</code>) or raw-count variance stabilization (<code>sc.pp.highly_variable_genes(flavor="seurat_v3")</code>) instead of log1p + HVG.</li>
+                    <li><strong>Batch effects confound QC thresholds.</strong> Cells from different lanes, kits, or processing days have systematically different UMI yields. Filter per-sample or per-batch, not globally — a global lower bound may discard all cells from a low-input sample and keep debris from a high-yield one.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- RELATED -->
+        <section class="content-section" id="related">
+            <h2>Related Modules in This Hub</h2>
+            <div class="paper-grid">
+                <div class="paper-card">
+                    <h4>Single-Cell QC &amp; Preprocessing</h4>
+                    <p class="paper-description">The artifacts this module explains — empty droplets, doublets, mito%, ambient RNA — are exactly what QC removes. The next step after the assay.</p>
+                    <div class="paper-links"><a href="sc-quality-control-preprocessing.html">Open module →</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Batch Correction &amp; Integration</h4>
+                    <p class="paper-description">Lanes, kits, and days are assay-introduced confounders. Integration methods remove that structure while preserving biology.</p>
+                    <div class="paper-links"><a href="sc-batch-correction-integration.html">Open module →</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Perturbation Modeling</h4>
+                    <p class="paper-description">Guide assignment, MOI, and dose: how pooled CRISPR screens read out by these assays become perturbation-effect estimates.</p>
+                    <div class="paper-links"><a href="perturbation-prediction_modeling.html">Open module →</a></div>
+                </div>
+                <div class="paper-card">
+                    <h4>Spatial Transcriptomics Technologies</h4>
+                    <p class="paper-description">Visium, Xenium, and MERFISH from the technology side — platforms, resolution, and spatial analysis methods.</p>
+                    <div class="paper-links"><a href="spatial-transcriptomics-technologies.html">Open module →</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center;">
+        <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
+        <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
+        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated September 2026</p>
+        <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
+    </footer>
+</body>
+</html>

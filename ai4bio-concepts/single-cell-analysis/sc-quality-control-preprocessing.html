@@ -737,7 +737,7 @@ same cells across models
                             <span class="meta-badge journal-badge">F1000Research</span>
                         </div>
                         <p class="paper-description">
-                            Bioconductor doublet detector that performed strongly in comparative benchmarks across multiple human and mouse datasets. Uses a random forest classifier on cluster-aware simulated doublets — sampling cell pairs in proportion to observed cell-type frequencies — which handles imbalanced compositions better than uniform-random simulation. Native SingleCellExperiment integration, automatic parameter tuning, and multi-sample batch support provide convenient multi-sample handling in Bioconductor single-cell workflows.
+                            Bioconductor doublet detector that performed strongly in comparative benchmarks across multiple human and mouse datasets. Uses a gradient-boosted trees (xgboost) classifier on cluster-aware simulated doublets — sampling cell pairs in proportion to observed cell-type frequencies — which handles imbalanced compositions better than uniform-random simulation. Native SingleCellExperiment integration, automatic parameter tuning, and multi-sample batch support provide convenient multi-sample handling in Bioconductor single-cell workflows.
                         </p>
                         <ul class="key-contributions">
                             <li>Strong AUPRC in head-to-head benchmarks across diverse tissue types — but relative performance vs. DoubletFinder/Scrublet varies with tissue composition, homotypic burden, and capture size, so treat this as one strong option for R/Bioconductor users rather than a universal ranking</li>
@@ -1076,7 +1076,7 @@ perturbation inference</code></pre>
                         <div class="book-meta">Challenge 3 &middot; Perturbation coverage</div>
                         <h4>Do you have enough cells per guide?</h4>
                         <p class="plot">Illustrative examples, not requirements: DE methods often need on the order of &ge;15&ndash;25 cells per guide for basic analysis, and &ge;50&ndash;100 cells per gene target (across multiple guides) for robust effect detection — but required power depends on effect size, dispersion, design, and the number of donors/cells, not a fixed count. Genome-scale screens at 3&ndash;5 cells/guide are common — those guides are underpowered and should be flagged as inconclusive rather than reported as non-hits.</p>
-                        <p class="echo"><strong>Action:</strong> after guide assignment and QC, compute coverage with <code>adata.obs["guide_id"].value_counts()</code>. The &lt;10-cell / &lt;20-cell flags below are heuristic starting points; get a principled, design-specific power estimate from SCEPTRE's <code>run_power_check()</code> rather than a fixed number.</p>
+                        <p class="echo"><strong>Action:</strong> after guide assignment and QC, compute coverage with <code>adata.obs["guide_id"].value_counts()</code>. The &lt;10-cell / &lt;20-cell flags below are heuristic starting points; use SCEPTRE's <code>run_power_check()</code> on positive-control pairs to verify statistical sensitivity of your screen rather than relying on a fixed cell count alone.</p>
                     </div>
                     <div class="library-card">
                         <div class="book-meta">Challenge 4 &middot; Knockdown efficiency</div>
@@ -1171,7 +1171,7 @@ perturbation inference</code></pre>
                         <ul class="key-contributions">
                             <li>LPS is a per-cell knockdown proxy that is independent of target gene expression — works even for genes with sparse detection or high dropout</li>
                             <li>Mixture model classification enables principled escape-cell exclusion from the perturbed analysis population without discarding the entire guide — a guide with 40 % escape cells still contributes the 60 % perturbed cells to DE testing</li>
-                            <li>Available as <code>RunMixscape()</code> + <code>MixscapeQC()</code> in Seurat v4+; also demonstrated on multimodal Perturb-CITE-seq (Frangieh et al., Nat Methods 2021)</li>
+                            <li>Available as <code>CalcPerturbSig()</code> + <code>RunMixscape()</code> in Seurat v4+; also demonstrated on multimodal Perturb-CITE-seq (Frangieh et al., Nat Genetics 2021)</li>
                         </ul>
                         <div class="paper-links">
                             <a href="https://doi.org/10.1038/s41588-021-00778-2" class="paper-link" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
@@ -1183,20 +1183,20 @@ perturbation inference</code></pre>
                     <div class="paper-card" id="method-sceptre">
                         <h4>SCEPTRE</h4>
                         <div class="paper-meta">
-                            <span class="meta-badge year-badge">2024</span>
+                            <span class="meta-badge year-badge">2021 (v2 2024)</span>
                             <span class="meta-badge" style="background:#005a9c;color:#fff;">Perturbation QC</span>
-                            <span class="meta-badge journal-badge">Nat Biotechnol</span>
+                            <span class="meta-badge journal-badge">Genome Biology</span>
                         </div>
                         <p class="paper-description">
-                            R framework designed specifically for the calibration and power challenges of single-cell CRISPR screens. Tests perturbation-to-gene associations while controlling for guide-cell technical covariates; provides calibration diagnostics and per-perturbation power estimates. The only tool that formalises power analysis at the guide level — identifying underpowered perturbations before downstream analysis rather than after, and distinguishing them from true non-hits.
+                            R framework (Barry et al., <em>Genome Biology</em> 2021; v2 2024) designed specifically for calibrated hypothesis testing and diagnostic QC in single-cell CRISPR screens. Tests perturbation-to-gene associations via conditional resampling while controlling for guide-cell technical covariates; provides negative-control calibration checks and positive-control sensitivity checks to verify that the analysis pipeline controls false positives while retaining statistical power.
                         </p>
                         <ul class="key-contributions">
                             <li>Calibration-first testing: uses negative control guides to empirically calibrate the null distribution, controlling type I error regardless of model mis-specification or cell-type composition</li>
-                            <li>Per-perturbation power analysis: <code>run_power_check()</code> identifies underpowered guides (n &lt; required cells) before hypothesis testing and flags them for additional data collection</li>
+                            <li>Positive-control sensitivity check: <code>run_power_check()</code> verifies statistical sensitivity on known positive-control perturbation&ndash;gene pairs before running discovery analyses, confirming that the pipeline detects true effects</li>
                             <li>Handles both low-MOI and high-MOI designs; supports paired on-target and distal guide&ndash;gene (eQTL-style) tests; scales to genome-wide screens (&gt;10,000 guides)</li>
                         </ul>
                         <div class="paper-links">
-                            <a href="https://doi.org/10.1038/s41587-023-01893-7" class="paper-link" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
+                            <a href="https://doi.org/10.1186/s13059-021-02545-2" class="paper-link" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
                             <a href="https://github.com/timothy-barry/sceptre" class="paper-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                         </div>
                     </div>
@@ -1205,7 +1205,7 @@ perturbation inference</code></pre>
                     <div class="paper-card" id="method-scperturb">
                         <h4>scPerturb</h4>
                         <div class="paper-meta">
-                            <span class="meta-badge year-badge">2023</span>
+                            <span class="meta-badge year-badge">2024</span>
                             <span class="meta-badge" style="background:#005a9c;color:#fff;">Benchmark Dataset</span>
                             <span class="meta-badge journal-badge">Nat Methods</span>
                         </div>
@@ -1214,12 +1214,12 @@ perturbation inference</code></pre>
                         </p>
                         <ul class="key-contributions">
                             <li>44 datasets spanning CRISPR KO, CRISPRi, drug treatments, and genetic variants across 32 cell types — the largest harmonized perturbation benchmark available</li>
-                            <li>E-score (perturbation strength) and D-score (dataset quality) metrics enable cross-study QC benchmarking without re-running analyses from scratch</li>
-                            <li>Ships with 10 tutorial notebooks for common analysis patterns; full dataset available at <a href="https://perturbdb.de" target="_blank" rel="noopener noreferrer">perturbdb.de</a></li>
+                            <li><strong>E-distance</strong> (perturbation effect strength) and <strong>E-test</strong> (statistical testing of perturbation significance) enable cross-study QC benchmarking without re-running analyses from scratch</li>
+                            <li>Ships with tutorial notebooks for common analysis patterns; full dataset available at <a href="https://scperturb.org" target="_blank" rel="noopener noreferrer">scperturb.org</a></li>
                         </ul>
                         <div class="paper-links">
                             <a href="https://doi.org/10.1038/s41592-023-02144-y" class="paper-link" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
-                            <a href="https://github.com/theislab/scPerturb" class="paper-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://github.com/sanderlab/scPerturb" class="paper-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -1231,7 +1231,7 @@ perturbation inference</code></pre>
                         <li><strong>Doublet detection with an expected rate derived from the actual loading design.</strong> High-throughput Perturb-seq loading (8,000&ndash;20,000 cells per channel) can push the doublet rate up, but that follows from the loading/capture design, not from "being Perturb-seq" — derive <code>expected_doublet_rate</code> from your own 10x loading chart, not a fixed universal number. In multi-guide high-MOI designs, validate that doublet calls are not systematically enriched in multi-guide cells before removing them — the two signals are confounded.</li>
                         <li><strong>Call guides from the feature barcode (FB) matrix.</strong> Cell Ranger <code>multi</code> pipeline output: load <code>crispr_analysis/protospacer_calls_per_cell.csv</code>. Illustrative UMI thresholds only (&ge;5 standard, &ge;10 high-ambient) — use the assay/caller-specific assignment model for the actual cutoff. For low-MOI: assign top guide by UMI count; for high-MOI combinatorial: assign all guides above threshold per cell.</li>
                         <li><strong>Compute guide assignment statistics.</strong> Calculate: (a) assignment rate — % cells with &ge;1 called guide; (b) multi-guide rate — % cells with &gt;1 guide; (c) cell counts per guide. Flag samples with an unusually low assignment rate or elevated multi-guide rate (illustrative, not universal, thresholds) for technical review.</li>
-                        <li><strong>Check perturbation coverage.</strong> Build a cell-count-per-guide bar chart sorted descending. The &lt;10-cell / &lt;20-cell flags below are illustrative heuristics, not requirements — power depends on effect size, dispersion, design, and donor/cell counts. Run SCEPTRE <code>run_power_check()</code> for a principled, design-specific per-guide power estimate rather than relying on a fixed cell count; flagged guides are excluded from downstream testing but kept in AnnData.</li>
+                        <li><strong>Check perturbation coverage.</strong> Build a cell-count-per-guide bar chart sorted descending. The &lt;10-cell / &lt;20-cell flags below are illustrative heuristics, not requirements — power depends on effect size, dispersion, design, and donor/cell counts. Run SCEPTRE <code>run_power_check()</code> on positive-control pairs to verify statistical sensitivity of your pipeline rather than relying on a fixed cell count alone; flagged guides are excluded from downstream testing but kept in AnnData.</li>
                         <li><strong>Assess target gene knockdown efficiency.</strong> For each CRISPRi/KO guide, compute KD score = (NT median &minus; guide median) / NT SD on log1p-normalised target gene expression — a standardized effect size in SD units, not a percent reduction. Visualise as a ranked bar chart. A KD score below roughly 0.5 SD is an illustrative heuristic for "consider Mixscape," not a hard requirement — for guides near or below it, run <strong>Mixscape</strong> (<code>RunMixscape()</code> in Seurat) to classify each cell's perturbation-response status within the guide pool, then use that classification to define the analysis population rather than discarding the entire guide.</li>
                         <li><strong>QC the NT controls.</strong> Confirm: (a) NT-cell structure is not associated with batch, using quantitative/design-based diagnostics alongside any embedding — mixing in a UMAP is not proof of successful correction, nor is separation proof that correction failed; (b) NT cells do not have elevated doublet scores on average; (c) NT target-gene expression matches an untreated baseline. If batch is estimable separately from guide identity, include it as a covariate in the DE model; if a guide appears only in one batch, guide and batch are confounded and no model adjustment can separate them.</li>
                         <li><strong>Compile a per-perturbation QC report.</strong> For each guide record: n_cells (after full QC), assignment_rate, KD_score, escape_fraction (Mixscape NP fraction), power_estimate (SCEPTRE). Guides passing all thresholds proceed to differential analysis; underpowered or low-KD guides are flagged in the report, not silently dropped.</li>
@@ -1269,8 +1269,7 @@ print(f"Multi-guide rate:      {multi_guide_rate:.1%}  (illustrative reference: 
 # ── 3. Perturbation coverage ──────────────────────────────────────────────────────
 coverage = adata.obs["guide_id"].value_counts()
 low_coverage = coverage[coverage &lt; 10]
-print(f"
-{len(low_coverage)} guides with &lt; 10 cells (will be flagged):")
+print(f"\n{len(low_coverage)} guides with &lt; 10 cells (will be flagged):")
 print(low_coverage.to_string())
 adata.obs["low_coverage_guide"] = adata.obs["guide_id"].isin(low_coverage.index)
 
@@ -1287,16 +1286,16 @@ for guide, target_gene in guide_target_map.items():
     if guide_mask.sum() &lt; 5:
         continue
     gene_idx = adata.var_names.get_loc(target_gene)
-    nt_vals   = np.asarray(adata.X[nt_mask,    gene_idx]).flatten()
-    guide_vals = np.asarray(adata.X[guide_mask, gene_idx]).flatten()
+    X = adata.X
+    nt_vals = X[nt_mask, gene_idx].toarray().ravel() if hasattr(X, "toarray") else np.asarray(X[nt_mask, gene_idx]).ravel()
+    guide_vals = X[guide_mask, gene_idx].toarray().ravel() if hasattr(X, "toarray") else np.asarray(X[guide_mask, gene_idx]).ravel()
     nt_med, nt_sd = np.median(nt_vals), np.std(nt_vals)
     kd_scores[guide] = float((nt_med - np.median(guide_vals)) / (nt_sd + 1e-6))
 
 # kd_scores are standardized effect sizes in SD units (NOT percent reduction)
 kd_df = pd.Series(kd_scores, name="KD_score_sd").sort_values()
 low_kd = kd_df[kd_df &lt; 0.5].index.tolist()
-print(f"
-Guides with KD score &lt; 0.5 SD (consider Mixscape): {len(low_kd)}")
+print(f"\nGuides with KD score &lt; 0.5 SD (consider Mixscape): {len(low_kd)}")
 
 adata.obs["kd_score"]   = adata.obs["guide_id"].map(kd_scores)
 
@@ -1597,16 +1596,16 @@ print("Saved: adata_perturbseq_qc.h5ad")</code></pre>
                                 <tr>
                                     <td><a href="#method-sceptre">SCEPTRE</a></td>
                                     <td><span class="family-tag">Perturb-seq</span></td>
-                                    <td class="hide-on-mobile">2024</td>
-                                    <td class="hide-on-mobile">Nat Biotechnol</td>
-                                    <td class="hide-on-mobile"><a href="https://doi.org/10.1038/s41587-023-01893-7" target="_blank" rel="noopener noreferrer">Paper</a> | <a href="https://github.com/timothy-barry/sceptre" target="_blank" rel="noopener noreferrer">GitHub</a></td>
+                                    <td class="hide-on-mobile">2021 (v2 2024)</td>
+                                    <td class="hide-on-mobile">Genome Biology</td>
+                                    <td class="hide-on-mobile"><a href="https://doi.org/10.1186/s13059-021-02545-2" target="_blank" rel="noopener noreferrer">Paper</a> | <a href="https://github.com/timothy-barry/sceptre" target="_blank" rel="noopener noreferrer">GitHub</a></td>
                                 </tr>
                                 <tr>
                                     <td><a href="#method-scperturb">scPerturb</a></td>
                                     <td><span class="family-tag">Perturb-seq</span></td>
-                                    <td class="hide-on-mobile">2023</td>
+                                    <td class="hide-on-mobile">2024</td>
                                     <td class="hide-on-mobile">Nat Methods</td>
-                                    <td class="hide-on-mobile"><a href="https://doi.org/10.1038/s41592-023-02144-y" target="_blank" rel="noopener noreferrer">Paper</a> | <a href="https://github.com/theislab/scPerturb" target="_blank" rel="noopener noreferrer">GitHub</a></td>
+                                    <td class="hide-on-mobile"><a href="https://doi.org/10.1038/s41592-023-02144-y" target="_blank" rel="noopener noreferrer">Paper</a> | <a href="https://github.com/sanderlab/scPerturb" target="_blank" rel="noopener noreferrer">GitHub</a></td>
                                 </tr>
                         </tbody>
                     </table>
@@ -1864,7 +1863,7 @@ def module_06_run_doublet_scoring(adata, expected_rate_by_capture=None):
             rate = expected_rate_by_capture.get(cap, DEFAULT_EXPECTED_DOUBLET_RATE)
             sc.pp.scrublet(sub, expected_doublet_rate=rate)
             adata.obs.loc[sub.obs_names, "doublet_score"] = sub.obs["doublet_score"].values
-            adata.obs.loc[sub.obs_names, "predicted_doublet"] = sub.obs["predicted_doublet"].values.astype("boolean")
+            adata.obs.loc[sub.obs_names, "predicted_doublet"] = sub.obs["predicted_doublet"].astype("boolean")
             adata.obs.loc[sub.obs_names, "doublet_method_status"] = "reliable"
         except Exception:
             # No silent numeric-threshold fallback if Scrublet's automatic call fails.

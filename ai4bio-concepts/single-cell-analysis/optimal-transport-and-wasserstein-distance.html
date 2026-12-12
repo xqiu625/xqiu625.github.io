@@ -1140,9 +1140,9 @@
                     <div class="ot-application">
                         <h5>🔬 How Optimal Transport is Applied:</h5>
                         <p><strong>Wasserstein-2 Loss for Neural Network Training:</strong> Minimizes W₂² distance between predicted and observed cell distributions using squared Euclidean cost in 50D PCA space.</p>
-                        <p><strong>Potential Landscape Parameterization:</strong> Neural networks learn drift F(x) = -∇U(x) + h(x) and growth g(x) terms that minimize the Wasserstein distance to empirical timepoints.</p>
-                        <p><strong>Proliferation Weighting:</strong> Each cell weighted by expected number of descendants at final time, computed via forward integration of learned growth function g(x).</p>
-                        <p><strong>Stochastic Sampling for Prediction:</strong> Generates cell trajectories via Euler-Maruyama simulation of SDE dx = F(x)dt + σdW, enabling in silico perturbation screens by modifying F or g.</p>
+                        <p><strong>Potential Landscape Parameterization:</strong> A neural network learns a scalar potential Ψ(x) defining conservative drift F(x) = -∇Ψ(x) that minimizes regularized Wasserstein distance to empirical timepoints.</p>
+                        <p><strong>Proliferation Weighting:</strong> Each cell is weighted by its expected number of descendants using growth rates pre-estimated from proliferation and apoptosis gene signatures (e.g., KEGG cell-cycle/apoptosis sets).</p>
+                        <p><strong>Stochastic Sampling for Prediction:</strong> Generates cell trajectories via Euler-Maruyama simulation of the SDE dx = -∇Ψ(x)dt + σdW, enabling in silico perturbation screens by modifying initial cell states.</p>
                     </div>
                     <ul class="key-contributions">
                         <li>Potential landscape framework connects to Waddington's epigenetic landscape</li>
@@ -1174,15 +1174,15 @@
                     </p>
                     <div class="ot-application">
                         <h5>🔬 How Optimal Transport is Applied:</h5>
-                        <p><strong>Wasserstein-Fisher-Rao (WFR) Metric:</strong> Combines transport (W₂) with growth/death (Fisher-Rao) using parameter α to balance contribution: d_WFR = √(W₂² + α·FR²).</p>
+                        <p><strong>Wasserstein-Fisher-Rao (WFR) Metric:</strong> Couples transport (W₂) with growth/death (Fisher-Rao) in a dynamic Benamou-Brenier variational problem: d_WFR² = inf<sub>(v,g)</sub> ∫₀ᵀ ∫ (‖v(x,t)‖² + α g(x,t)²) ρ(x,t) dx dt, where α balances mass creation/destruction against transport.</p>
                         <p><strong>Neural ODE Velocity Field:</strong> Parameterizes velocity v(x,t) with neural networks, solving continuity equation ∂ₜρ + ∇·(vρ) = g·ρ where g represents growth rate.</p>
-                        <p><strong>Dynamic Formulation (Benamou-Brenier):</strong> Minimizes kinetic energy ∫₀ᵀ ∫|v(x,t)|²ρ(x,t)dxdt subject to matching marginals at observed timepoints.</p>
+                        <p><strong>Dynamic Formulation (Benamou-Brenier):</strong> Jointly minimizes transport kinetic energy and growth energy subject to the unbalanced continuity equation and matching unnormalized marginals at observed timepoints.</p>
                         <p><strong>Meshless Particle-Based Solver:</strong> Discretizes distributions as weighted particles moving along learned velocity field, scaling to 100K+ cells without spatial discretization.</p>
                     </div>
                     <ul class="key-contributions">
                         <li>WFR distance separates transport (Wasserstein) from growth (Fisher-Rao)</li>
                         <li>Infers time-varying gene regulatory networks via velocity field gradients</li>
-                        <li>Reconstructs未测时间点 expression and cell-cell communication dynamics</li>
+                        <li>Reconstructs unmeasured timepoint expression and cell-cell communication dynamics</li>
                         <li>Preserves trajectories and pseudo-time with high fidelity</li>
                     </ul>
                     <div class="paper-links">
@@ -1210,7 +1210,7 @@
                     <div class="ot-application">
                         <h5>🔬 How Optimal Transport is Applied:</h5>
                         <p><strong>Modular Problem Composition:</strong> Constructs cost matrices C from multiple sources (expression, spatial coordinates, lineage, time) and combines via C_total = Σᵢ αᵢCᵢ for flexible problem specification.</p>
-                        <p><strong>Low-Rank Sinkhorn (ε=0.005-0.01):</strong> Factorizes coupling matrix as π ≈ diag(u)KL^T diag(v) with rank r=50-100, reducing memory from O(n²) to O(nr).</p>
+                        <p><strong>Low-Rank Sinkhorn (ε=0.005-0.01):</strong> Factorizes coupling matrix as π = Q diag(1/g) R<sup>T</sup> (with Q ∈ ℝ<sup>n×r</sup>, R ∈ ℝ<sup>m×r</sup>, g ∈ ℝ<sub>+</sub><sup>r</sup>, rank r=50–100), reducing memory from O(nm) to O((n+m)r).</p>
                         <p><strong>Quadratic Problems (Gromov-Wasserstein):</strong> For cross-modality (RNA→ATAC), minimizes ∑ᵢⱼₖₗ (C^X_ik - C^Y_jl)²πᵢⱼπₖₗ using entropic regularization with ε_quad=0.1.</p>
                         <p><strong>Temporal & Spatial Extensions:</strong> Handles temporal couplings with growth models (unbalanced OT with τ=0.5-1.0) and spatial problems using Euclidean/geodesic costs with fused GW (α=0.5).</p>
                     </div>
@@ -1250,7 +1250,7 @@
                         <p><strong>Gromov-Wasserstein (GW) for Feature Mismatch:</strong> Minimizes ∑ᵢⱼₖₗ |d_X(xᵢ,xₖ) - d_Y(yⱼ,yₗ)|²πᵢⱼπₖₗ where d_X and d_Y are intra-dataset distances, enabling cross-modality alignment (e.g., scRNA-seq ↔ scATAC-seq).</p>
                         <p><strong>k-NN Graph Geodesic Distances:</strong> Constructs k=30 nearest neighbor graphs in each modality, computes shortest path distances as cost matrices C^X and C^Y to capture local manifold geometry.</p>
                         <p><strong>Entropic GW Solver (ε=0.1):</strong> Uses projected gradient descent with Sinkhorn iterations for inner entropic OT subproblems, converging in 100-500 iterations.</p>
-                        <p><strong>Self-Tuning for Unbalanced Data:</strong> Employs KL divergence marginal penalties with λ=0.1 to handle different numbers of cells per dataset without strict mass conservation.</p>
+                        <p><strong>Unbalanced Extension &amp; Self-Tuning (SCOTv2, 2022):</strong> While SCOT v1 (2020) solved balanced entropic GW, its successor SCOTv2 introduced unbalanced GW with KL marginal penalties and automated hyperparameter self-tuning to handle disproportionate cell-type compositions across modalities.</p>
                     </div>
                     <ul class="key-contributions">
                         <li>15-50× faster than alternatives with only 2 hyperparameters vs 4-5</li>
@@ -1281,8 +1281,8 @@
                         <h5>🔬 How Optimal Transport is Applied:</h5>
                         <p><strong>Partial Gromov-Wasserstein (PGW):</strong> Extends GW by adding virtual "dust bins" with mass s (0&lt;s&lt;1) to each distribution: min_π ∑|d_X - d_Y|²π + penalty for mass assigned to bins.</p>
                         <p><strong>SPL Curve for Mass Selection:</strong> Sweeps s from 0 to 1, plots SPL = ∑ᵢⱼ πᵢⱼ·similarity(i,j). Sharp drop indicates dataset-specific cells; plateau gives optimal shared mass.</p>
-                        <p><strong>Manifold-Preserving Costs:</strong> Uses diffusion distance (t=1, k=15 neighbors) to compute C^X and C^Y, capturing global manifold structure beyond local k-NN graphs.</p>
-                        <p><strong>Iterative Refinement with sc-GEM:</strong> Alternates between (1) partial GW alignment and (2) guided entry of gene modules to improve biological consistency of coupling.</p>
+                        <p><strong>Manifold-Preserving Costs:</strong> Constructs k-NN graphs in each modality and computes geodesic (shortest-path) distances for C^X and C^Y to capture intrinsic manifold geometry.</p>
+                        <p><strong>Prior-Guided Partial Alignment &amp; Validation:</strong> Supports optional cell-type prior guidance during partial GW optimization and was validated on multi-omics benchmarks such as sc-GEM (simultaneous gene expression and DNA methylation during iPSC reprogramming).</p>
                     </div>
                     <ul class="key-contributions">
                         <li>First method to explicitly handle dataset-specific cell types</li>
@@ -1350,7 +1350,7 @@
                     <div class="ot-application">
                         <h5>🔬 How Optimal Transport is Applied:</h5>
                         <p><strong>Entropic OT Cell Distance (ε=0.5):</strong> For cell pair (l,m), computes W̄_C,ε(aₗ,aₘ) where cells are normalized to probability distributions aᵢ = xᵢ/||xᵢ||₁ over 10K most variable features.</p>
-                        <p><strong>Debiased Sinkhorn Divergence:</strong> W̄(a,b) = W_ε(a,b) - [W_ε(a,a) + W_ε(b,b)]/2 ensures zero distance for identical cells and satisfies metric axioms.</p>
+                        <p><strong>Debiased Sinkhorn Divergence:</strong> W̄(a,b) = W_ε(a,b) - [W_ε(a,a) + W_ε(b,b)]/2 removes entropic bias so identical cells have zero divergence; it is a symmetric, positive-definite divergence (not a strict metric in general, as it lacks the general triangle inequality).</p>
                         <p><strong>Data-Driven Ground Cost:</strong> Computes gene-gene distance matrix C using Pearson correlation (RNA-seq/methylation) or Cosine similarity (ATAC-seq), capturing feature relationships.</p>
                         <p><strong>GPU-Accelerated Sinkhorn:</strong> PyTorch implementation with automatic differentiation computes all pairwise distances for 10K cells × 10K features in minutes on single GPU.</p>
                     </div>
@@ -1387,8 +1387,8 @@
                     </p>
                     <div class="ot-application">
                         <h5>🔬 How Optimal Transport is Applied:</h5>
-                        <p><strong>Monge Map Parameterization:</strong> Learns transport map T_k: ρ_control → ρ_perturbed as T_k(x) = x + ∇g_θ(x) where g_θ is Input Convex Neural Network (ICNN).</p>
-                        <p><strong>Wasserstein-2 Training Objective:</strong> Minimizes W₂²(T_k#ρ_c, ρ_k) = 𝔼[||T_k(x) - y||²] over transported control cells and observed perturbed cells.</p>
+                        <p><strong>Monge Map Parameterization:</strong> By Brenier's theorem, parameterizes the optimal transport map T_k: ρ_control → ρ_perturbed directly as the gradient of a convex potential T_k(x) = ∇g_θ(x), where g_θ is an Input Convex Neural Network (ICNN).</p>
+                        <p><strong>Kantorovich Dual Min-Max Objective:</strong> Trains two ICNNs (f_φ and g_θ) via the Kantorovich dual saddle-point optimization sup<sub>f</sub> inf<sub>g</sub> 𝔼<sub>x~ρ_c</sub>[⟨x, ∇g(x)⟩ − f(∇g(x))] + 𝔼<sub>y~ρ_k</sub>[f(y)], requiring only unpaired samples from ρ_c and ρ_k.</p>
                         <p><strong>ICNN Architecture:</strong> Ensures g_θ is convex through non-negative weights between layers and convex activation functions, guaranteeing T_k is optimal transport map.</p>
                         <p><strong>Unpaired Data Handling:</strong> No cell-cell correspondence needed; learns population-level transformation from separate control/treated measurements, enabling cross-patient generalization.</p>
                     </div>
@@ -1424,14 +1424,14 @@
                         <h5>🔬 How Optimal Transport is Applied:</h5>
                         <p><strong>Conditional Flow Matching:</strong> Learns velocity field v_θ(x,t|x₀,x₁) that transports noise distribution to target via ODE dx/dt = v_θ(x,t), matching entropic OT couplings estimated with Sinkhorn.</p>
                         <p><strong>Entropic Linear OT (GENOT-L):</strong> For trajectory inference, uses W_ε with geodesic cost on cell manifold, preserving biologically plausible paths (TSI metric improvement).</p>
-                        <p><strong>Unbalanced OT (U-GENOT, τ<1):</strong> For perturbation with cell death, relaxes mass conservation: marginal constraints become KL(π·1|p) ≤ τ·KL(p|p), allowing learned growth/death.</p>
+                        <p><strong>Unbalanced OT (U-GENOT, τ &lt; 1):</strong> For perturbations with proliferation or cell death, relaxes hard mass conservation via soft KL marginal penalties + λ KL(π·1 || p) + λ KL(π<sup>T</sup>·1 || q) with λ = ε τ / (1 − τ), allowing learned growth and death.</p>
                         <p><strong>Fused GW (GENOT-F, α=0.5):</strong> For cross-modality (ATAC→RNA), combines feature cost (Euclidean) and structural cost (GW) as C_total = (1-α)C_lin + αC_quad, reducing GW non-uniqueness.</p>
                     </div>
                     <ul class="key-contributions">
                         <li>Stochastic trajectories capture biological variability</li>
                         <li>Arbitrary cost functions (geodesic, graph-based) for domain-specific priors</li>
                         <li>Unbalanced mass support for noisy/growing cell populations</li>
-                        <li>50% improvement in perturbation discrimination on Tahoe-100M</li>
+                        <li>Outperforms neural OT baselines on single-cell trajectory, perturbation, and cross-modality translation benchmarks</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2405.17089">
@@ -1471,6 +1471,39 @@
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41467-024-48516-6">
                             <i class="fas fa-file-alt"></i> Paper
+                        </a>
+                    </div>
+                </article>
+
+                <!-- CellGemma Card -->
+                <article class="paper-card">
+                    <h4>CellGemma: OT as Data Preparation, Not as the Model</h4>
+                    <div class="paper-meta">
+                        <span class="meta-badge year-badge">2026</span>
+                        <span class="meta-badge journal-badge">Google DeepMind / UPenn</span>
+                        <span class="meta-badge type-badge">Sinkhorn Pairing</span>
+                    </div>
+                    <p class="paper-description">
+                        A 4.5B-parameter autoregressive LLM for perturbation response prediction. OT plays no part
+                        in the model itself &mdash; it is used upstream, to decide which control cell each perturbed
+                        cell should be compared against when building training targets.
+                    </p>
+                    <div class="ot-application">
+                        <h5>&#128300; How Optimal Transport is Applied:</h5>
+                        <p><strong>The problem it solves:</strong> training on <em>residuals</em> (perturbed minus baseline) requires each perturbed profile to have a matched control. Pairing at random mixes real perturbation effects with nuisance cell-state variation, so the target becomes partly noise.</p>
+                        <p><strong>Entropic Kantorovich OT (&epsilon; = 0.05 &middot; C&#772;):</strong> Solved with Sinkhorn in 50-dimensional PCA space, cost matrix C<sub>ij</sub> = &#8214;y<sub>i</sub> &minus; x<sub>j</sub>&#8214;&sup2;<sub>2</sub>, between perturbed and control pseudobulks after resampling both sides to equal cardinality.</p>
+                        <p><strong>Discrete 1-to-1 extraction:</strong> Linear sum assignment on the negative transport plan turns the soft Sinkhorn plan into a bijective pairing &mdash; the entropic solution is used as a scoring matrix, then hardened, avoiding the blur bias of using Sinkhorn cost directly.</p>
+                        <p><strong>No test-set leakage:</strong> inference sees only control profiles and training-derived priors, and all metrics compare unordered condition-level populations rather than cell-level pairs, so OT never touches the evaluation path.</p>
+                    </div>
+                    <ul class="key-contributions">
+                        <li>Illustrates a common production role for OT: a <em>preprocessing matcher</em> that makes a downstream supervised target well-defined, rather than a model of the perturbation itself</li>
+                        <li><strong>Honest negative result:</strong> an ablation replacing OT pairing with random pairing yielded <em>similar</em> held-out accuracy. Worth internalising &mdash; when downstream targets are pseudobulked and metrics are population-level, careful cell-level matching can wash out</li>
+                        <li>Contrast with <strong>CellOT</strong> above, where OT <em>is</em> the model: CellOT learns the transport map as its prediction, while CellGemma uses OT only to build training pairs and predicts with an LLM</li>
+                        <li>Also uses 1-Wasserstein distance (at k = 20 and 100 DEGs) and MMD as evaluation metrics for distributional fidelity</li>
+                    </ul>
+                    <div class="paper-links">
+                        <a href="https://huggingface.co/google/cellgemma-e4b">
+                            <i class="fas fa-file-alt"></i> Model card
                         </a>
                     </div>
                 </article>
@@ -1539,6 +1572,14 @@
                         <td>Perturbation Prediction</td>
                         <td>ICNN-parameterized transport maps</td>
                         <td>~50K cells</td>
+                    </tr>
+                    <tr>
+                        <td>CellGemma</td>
+                        <td>2026</td>
+                        <td>Entropic (Sinkhorn)</td>
+                        <td>Control&ndash;perturbation pairing</td>
+                        <td>OT as preprocessing for an LLM; random pairing ablates to similar accuracy</td>
+                        <td>564M cells pretrain</td>
                     </tr>
                     <tr>
                         <td>TIGON</td>
@@ -1651,7 +1692,7 @@
 
             <h3>Benchmark Datasets</h3>
             <ul>
-                <li><strong><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122662" target="_blank">iPSC Reprogramming (GSE122662)</a>:</strong> ~65K cells, 10 timepoints over 16 days - Waddington-OT landmark dataset</li>
+                <li><strong><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122662" target="_blank">iPSC Reprogramming (GSE122662)</a>:</strong> ~315K cells across 39 timepoints over 18 days - Waddington-OT landmark dataset</li>
             </ul>
         </section>
 
@@ -1787,8 +1828,9 @@ for ct in np.unique(src_ct):
 #    proliferating cells contribute MORE than 1/n of the day-4 mass, apoptotic
 #    cells less. Unbalanced OT relaxes the marginal constraints; reg_m controls
 #    how strongly (small reg_m = marginals free to change, large = back to balanced).
-g = src.obs["proliferation_score"].to_numpy()   # e.g. sc.tl.score_genes on a cycle signature
-a_growth = g / g.sum()
+g = src.obs["proliferation_score"].to_numpy()   # e.g. sc.tl.score_genes (can be negative!)
+w = np.exp(g)                                   # map to strictly positive growth weights
+a_growth = w / w.sum()
 pi_unb = ot.unbalanced.sinkhorn_unbalanced(
     a_growth, b, M, reg=0.05, reg_m=1.0, numItermax=2000
 )
@@ -1810,6 +1852,8 @@ tp = tp.solve(epsilon=1e-2, tau_a=0.95, tau_b=0.999)   # tau &lt; 1 => unbalance
 
 # Pull a terminal population backwards through the whole chain of couplings
 tp.pull(source=t0, target=t1, data="cell_type", subset="Neuron")
+sc.pp.neighbors(adata)
+sc.tl.umap(adata)
 sc.pl.embedding(adata, basis="umap", color="pull")
 
 # 10. Wasserstein distance as a summary statistic: how far apart are two

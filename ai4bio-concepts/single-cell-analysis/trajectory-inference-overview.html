@@ -663,10 +663,10 @@
                     <h4>GENOT</h4>
                     <span class="year">2024</span>
                     <p class="journal">NeurIPS 2024</p>
-                    <p class="description">Gene-regulated neural optimal transport with uncertainty quantification for trajectory inference using flow matching.</p>
+                    <p class="description">Generative Entropic Neural Optimal Transport (Klein et al., NeurIPS 2024) for learning stochastic transport plans and trajectories via entropic Wasserstein and Gromov-Wasserstein flow matching.</p>
                     <ul class="key-features">
                         <li>Stochastic OT framework</li>
-                        <li>Gene regulatory modeling</li>
+                        <li>Entropic Gromov-Wasserstein flow matching</li>
                         <li>Handles unbalanced transport</li>
                         <li>Cross-modality translation</li>
                         <li>Uncertainty quantification</li>
@@ -1062,6 +1062,17 @@
                             <td>Dynamic velocity, most popular</td>
                         </tr>
                         <tr>
+                            <td>velocyto</td>
+                            <td>2018</td>
+                            <td>~50K cells</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Foundational steady-state RNA velocity from spliced/unspliced counts</td>
+                        </tr>
+                        <tr>
                             <td>GENOT</td>
                             <td>2024</td>
                             <td>Variable</td>
@@ -1103,7 +1114,7 @@
                             <td class="no-icon">✗</td>
                             <td class="no-icon">✗</td>
                             <td class="no-icon">✗</td>
-                            <td>Batch integration</td>
+                            <td>Unified latent time via radial basis functions (RBFs)</td>
                         </tr>
                         <tr>
                             <td>CASi</td>
@@ -1141,7 +1152,7 @@
                         <tr>
                             <td>PAGA</td>
                             <td>2019</td>
-                            <td>~200K cells</td>
+                            <td>&gt;1M cells</td>
                             <td class="yes-icon">✓</td>
                             <td class="yes-icon">✓</td>
                             <td class="no-icon">✗</td>
@@ -1190,7 +1201,7 @@
                             <td class="no-icon">✗</td>
                             <td class="no-icon">✗</td>
                             <td class="no-icon">✗</td>
-                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
                             <td>Waddington potential landscape, in silico perturbation</td>
                         </tr>
                         <tr>
@@ -1437,6 +1448,9 @@ ldata.var_names_make_unique()
 adata = scv.utils.merge(adata, ldata)              # intersects on barcodes
 assert "spliced" in adata.layers and "unspliced" in adata.layers
 
+# Restore raw (non-negative) counts before scVelo normalization — adata.X was
+# z-scored for PCA above, and negative values break filter_and_normalize.
+adata.X = adata.layers["counts"].copy()
 scv.pp.filter_and_normalize(adata, min_shared_counts=20, n_top_genes=2000)
 scv.pp.moments(adata, n_pcs=30, n_neighbors=30)    # kNN-smoothed first/second moments
 
@@ -1466,13 +1480,16 @@ combined = 0.8 * vk + 0.2 * ck                     # weights are a real choice
 
 g = cr.estimators.GPCCA(combined)
 g.compute_schur(n_components=20)
-g.compute_macrostates(n_states=6, cluster_key="leiden")
+# Use annotated cell types if available (or cluster_key="leiden" and pick from g.terminal_states.cat.categories)
+g.compute_macrostates(n_states=6, cluster_key="cell_type")
 g.predict_terminal_states()                        # inspect against known endpoints
 g.compute_fate_probabilities()                     # adata.obsm["lineages_fwd"]
 g.plot_fate_probabilities(same_plot=False)
 
 # 8. Genes correlated with commitment to one fate
-drivers = g.compute_lineage_drivers(lineages=["Erythroid"])
+# Use a terminal-state name present in g.terminal_states.cat.categories (e.g. "Erythroid")
+target_lineage = g.terminal_states.cat.categories[0]
+drivers = g.compute_lineage_drivers(lineages=[target_lineage])
 print(drivers.head(20))
 
 adata.write_h5ad("adata_trajectory.h5ad")</code></pre>

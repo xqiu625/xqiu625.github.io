@@ -1153,7 +1153,7 @@
                         <div class="timeline-year">2015-2017: Early Multi-Modal Technologies</div>
                         <p><strong>Key Innovations:</strong></p>
                         <ul>
-                            <li><strong>G&T-seq (2015):</strong> First simultaneous RNA + DNA methylation</li>
+                            <li><strong>G&amp;T-seq (2015):</strong> First simultaneous genomic DNA + mRNA sequencing from the same single cell (followed by <strong>scM&amp;T-seq (2016)</strong> for RNA + DNA methylation)</li>
                             <li><strong>CITE-seq (2017):</strong> RNA + surface protein via antibody tags</li>
                             <li><strong>mixOmics (2017):</strong> Statistical framework for multi-block data</li>
                         </ul>
@@ -1207,7 +1207,7 @@
                         <div class="timeline-year">2024: Foundation Model Era Begins</div>
                         <p><strong>Key Innovations:</strong></p>
                         <ul>
-                            <li><strong>scGPT (2024):</strong> 100M parameter transformer on 33M cells</li>
+                            <li><strong>scGPT (2024):</strong> ~51M&ndash;53M parameter transformer pre-trained on 33M cells</li>
                         </ul>
                         <p><em>Era Characteristic:</em> Pre-training paradigm; 10M+ cell datasets; transfer learning</p>
                     </div>
@@ -1929,7 +1929,7 @@
                         <span class="meta-badge type-badge">Foundation Model</span>
                     </div>
                     <div class="paper-description">
-                        100M parameter transformer pre-trained on 33M cells. Generative pretraining with cell-as-sentence paradigm. 
+                        ~51M&ndash;53M parameter transformer pre-trained on 33M cells via generative pretraining over gene and binned expression tokens. 
                         Supports multi-omics fine-tuning and zero-shot predictions.
                     </div>
                     <div class="paper-highlights">
@@ -2048,22 +2048,21 @@
 
                 <!-- Dictionary Learning -->
                 <div class="paper-card">
-                    <h4>Building a cross-species cell atlas with interpretable deep learning (Dictionary Learning)</h4>
+                    <h4>Dictionary learning for integrative, multimodal and scalable single-cell analysis (Seurat v5)</h4>
                     <div class="paper-meta">
-                        <span class="meta-badge year-badge">2023</span>
+                        <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">Nature Biotechnology</span>
                         <span class="meta-badge type-badge">Bridge Integration</span>
                     </div>
                     <div class="paper-description">
-                        Dictionary learning approach for cross-species and cross-technology integration. Learns 
-                        interpretable gene programs bridging evolutionary distances.
+                        Hao et al. introduce dictionary learning in Seurat v5 for bridge integration of unpaired multimodal datasets and atomic sketching to scale reference mapping and integration across millions of cells.
                     </div>
                     <div class="paper-highlights">
                         <strong>Applications:</strong>
                         <ul>
-                            <li>Human-mouse integration</li>
-                            <li>Cross-platform harmonization</li>
-                            <li>Conserved program discovery</li>
+                            <li>Bridge integration of unpaired modalities via a multiome bridge</li>
+                            <li>Atomic sketching for atlas-scale (&gt;1M cells) integration</li>
+                            <li>Multimodal reference mapping and annotation transfer</li>
                         </ul>
                     </div>
                     <div class="paper-links">
@@ -2879,7 +2878,9 @@ sc.pp.neighbors(adata, use_rep="X_totalVI"); sc.tl.umap(adata)</code></pre>
                 <p>Swap in the graph route, or MultiVI for RNA + ATAC:</p>
                 <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># Graph-level alternative — WNN via muon (Python port of Seurat's WNN):
 # import muon as mu
-# mu.pp.neighbors(mdata)        # per-modality graphs -> one weighted joint graph
+# sc.pp.neighbors(mdata["rna"])   # build per-modality neighbor graph for RNA
+# sc.pp.neighbors(mdata["atac"])  # build per-modality neighbor graph for ATAC
+# mu.pp.neighbors(mdata)          # combine per-modality graphs -> one weighted joint graph
 # mu.tl.umap(mdata)
 
 # RNA + ATAC (10x Multiome) instead of CITE-seq -> MultiVI:
