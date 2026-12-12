@@ -273,6 +273,9 @@ body[data-sport] {
   margin: 0 !important;
   padding: 0 !important;
 }
+body[data-sport] [id] {
+  scroll-margin-top: 72px;
+}
 body[data-sport] main:not(.container) {
   max-width: none !important;
   width: 100% !important;
