@@ -176,7 +176,7 @@
         /* Tools Grid */
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(350px,100%),1fr));
             gap: 25px;
             margin-top: 20px;
         }
@@ -461,7 +461,7 @@
         /* Decision Guide */
         .decision-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(280px,100%),1fr));
             gap: 20px;
             margin-top: 20px;
         }
@@ -945,7 +945,7 @@
         .quick-ref-table td { padding:13px 15px; border-bottom:1px solid rgba(0,90,156,.12); text-align:left; }
         .quick-ref-table th { background:var(--case-blue); color:white; }
         .quick-ref-table tr:hover { background:var(--case-blue-pale); }
-        .tools-grid { grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+        .tools-grid { grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); }
         .tool-card { border-top:4px solid var(--case-blue); box-shadow:0 4px 15px rgba(0,0,0,.05); }
         footer { text-align:center; padding:36px 30px; color:#5d7078; background:transparent; margin-top:30px; }
         @media (max-width:900px) {
@@ -1010,7 +1010,7 @@
         /* story line: The Body in the Library */
         .story-section { background: var(--case-blue-pale, #f5fbff); border: 1.5px solid var(--case-line, rgba(0,90,156,.18)); scroll-margin-top: 20px; }
         .story-intro { max-width: 78ch; line-height: 1.75; }
-        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 24px 0 6px; }
+        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px,100%),1fr)); gap: 18px; margin: 24px 0 6px; }
         .library-card { background: #fff; border: 1px solid var(--case-line, rgba(0,90,156,.18)); border-left: 5px solid var(--case-blue, #005A9C); border-radius: 8px; padding: 20px; box-shadow: 2px 2px 0 rgba(0,59,104,.10); transition: transform .25s ease, box-shadow .25s ease; }
         .library-card:hover { transform: translateY(-4px); box-shadow: 4px 6px 0 rgba(0,59,104,.14); }
         .library-card .book-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72em; letter-spacing: .1em; text-transform: uppercase; color: #5a6b7c; }
@@ -1048,6 +1048,11 @@
         }
         .stat-number { display: block; color: var(--primary-color); font-size: 2em; font-weight: 700; letter-spacing: -1px; }
         .stat-label  { display: block; color: var(--secondary-color); font-size: .88em; margin-top: 6px; font-weight: 600; }
+        html body[data-sport] [id] { scroll-margin-top: calc(var(--nav-height, 72px) + 12px); }
+        @media (max-width: 1099px) {
+            details.toc-sidebar { top: var(--nav-height, 72px); }
+            body[data-sport] .content-area [id] { scroll-margin-top: calc(var(--nav-height, 72px) + 68px); }
+        }
     </style>
 </head>
 <body data-sport="measure">
@@ -1064,6 +1069,14 @@
             </ul>
         </div>
     </nav>
+    <script>
+        (() => {
+            const bar = document.querySelector('.navbar');
+            const measure = () => document.documentElement.style.setProperty('--nav-height', bar.offsetHeight + 'px');
+            measure();
+            if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);
+        })();
+    </script>
 
     <div class="container">
         <header class="header">
@@ -1090,7 +1103,7 @@
                 <div class="stat-label">Perturb-seq Strategies</div>
             </div>
         </div>
-        <p class="curation-note">Last reviewed: July 2026 · Inclusion: maintained, benchmarked, or widely cited tools · Found an issue? <a href="https://github.com/xqiu625" target="_blank" rel="noopener noreferrer">Suggest a fix on GitHub</a></p>
+        <p class="curation-note">Last reviewed: December 2026 · Inclusion: maintained, benchmarked, or widely cited tools · Found an issue? <a href="https://github.com/xqiu625" target="_blank" rel="noopener noreferrer">Suggest a fix on GitHub</a></p>
 
         <section class="casework-banner" aria-label="Agatha Christie inspired cell annotation casework">
             <div class="casework-art">
@@ -1143,7 +1156,7 @@
                     <div class="book-meta">Scene 5 · Gossip is evidence too</div>
                     <h4>Every rumor gets cross-examined</h4>
                     <p class="plot">Miss Marple listens to all the village gossip — then checks each piece against independent facts before believing any of it.</p>
-                    <p class="echo"><strong>Validation.</strong> Corroborate labels with independent evidence: confidence distributions, marker re-expression, and reference databases (CellMarker 2.0, PanglaoDB, HuBMAP).</p>
+                    <p class="echo"><strong>Check the evidence.</strong> Revisit marker patterns and competing labels. Seek independent evidence from another measurement when available.</p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Epilogue · Every body has a name</div>
@@ -1183,7 +1196,10 @@
                 <!-- Overview -->
                 <section class="overview-section" id="overview">
                     <h2><i class="fas fa-info-circle"></i> Overview</h2>
-                    <p>Cell annotation assigns biological identities (cell types, states) to individual cells based on their transcriptomic profiles. This page provides a comprehensive guide to available tools, helping you choose the right method for your analysis.</p>
+                    <p>Record cell type and cell state separately. For example, a cycling cell may still have a recognizable lineage. Use the most specific label the evidence supports, retain its parent type and record the reference version.</p>
+                    <h3>How often should the classifier abstain?</h3>
+                    <p>Split by donor or study before tuning thresholds. Map reference and test labels to the same level of a cell ontology. On untouched donors, report the fraction labeled (coverage), accuracy among labeled cells and per-type recall counting abstentions as misses. Include macro-F1 and a confusion matrix with an Unknown column so common types cannot hide rare-type failures.</p>
+                    <p>As a separate test, withhold a whole type from the reference and measure how often the model rejects it. A high score can still accompany an incorrect label. See the <a href="https://www.sc-best-practices.org/cellular-structure/annotation/">annotation guide</a>.</p>
 
                     <figure class="content-figure">
                         <img src="../figures/cell-annotation-anonymous-to-identified.webp" width="1820" height="864" loading="lazy" decoding="async" alt="UMAP comparison: anonymous grey question-mark cells on the left become labeled, color-coded cell types on the right, with one low-evidence cluster honestly left unassigned">
@@ -1199,8 +1215,8 @@
                             <img src="../figures/cell-annotation-confidence-spectrum.webp" width="2048" height="768" loading="lazy" decoding="async" alt="Confidence spectrum from 0 to 1: low-confidence question-mark cells are set aside into an unknown basket, while high-confidence cells receive labels such as T cell, B cell and Mono">
                         </figure>
                         <ul>
-                            <li><strong>Score the confidence, not just the label.</strong> Inspect per-cell and per-cluster confidence distributions; keep low-confidence cells as <em>unknown</em> instead of forcing a verdict.</li>
-                            <li><strong>Re-check canonical markers.</strong> Confirm that assigned types re-express their expected marker genes in your own data.</li>
+                            <li><strong>Inspect competing labels.</strong> Compare the two highest scores, the original prediction and any cluster vote. Check rare populations before smoothing.</li>
+                            <li><strong>Review marker panels.</strong> Look for both supporting and contradictory markers across donors. Reusing the same expression matrix checks consistency, even when the markers came from a separate atlas.</li>
                             <li><strong>Cross-examine with reference databases:</strong>
                                 <span class="validate-links">
                                     <a href="http://bio-bigdata.hrbmu.edu.cn/CellMarker/" target="_blank" rel="noopener noreferrer">CellMarker 2.0</a>
@@ -1275,7 +1291,7 @@
                                 </tr>
                                 <tr>
                                     <td><a href="#tool-chetah">CHETAH</a></td>
-                                    <td class="hide-on-mobile"><span class="family-tag family-marker">Marker genes</span></td>
+                                    <td class="hide-on-mobile"><span class="family-tag family-ref">Reference</span></td>
                                     <td class="hide-on-mobile">2019</td>
                                     <td>Hierarchical tree</td>
                                     <td>Uncertain/intermediate cells</td>
@@ -1483,6 +1499,44 @@
                             </div>
                         </div>
 
+                        <!-- CHETAH -->
+                        <div class="tool-card" id="tool-chetah">
+                            <div class="tool-header">
+                                <span class="tool-name">CHETAH</span>
+                                <span class="tool-best-for">Best for: Uncertain/intermediate cells</span>
+                                <span class="tool-year">2019</span>
+                            </div>
+                            <div class="tool-journal">
+                                <i class="fas fa-book"></i> Nucleic Acids Research
+                            </div>
+                            <div class="tool-tags">
+                                <span class="tool-tag highlight">Hierarchical</span>
+                                <span class="tool-tag">Uncertainty</span>
+                                <span class="tool-tag">Tree-Based</span>
+                            </div>
+                            <div class="tool-description">
+                                Builds a hierarchy from labeled reference profiles. Classification can stop at an internal node or leave a cell unassigned when evidence is weak.
+                            </div>
+                            <div class="tool-features">
+                                <ul>
+                                    <li>Auto-determines annotation granularity</li>
+                                    <li>Identifies intermediate/ambiguous states</li>
+                                    <li>Confidence thresholds at each tree level</li>
+                                    <li class="limitation-item">High rate of "unassigned" cells if reference is biologically distinct</li>
+                                </ul>
+                            </div>
+                            <div class="tool-links">
+                                <a href="https://doi.org/10.1093/nar/gkz543" target="_blank" rel="noopener noreferrer" class="tool-link paper">
+                                    <i class="fas fa-file-alt"></i> Paper
+                                </a>
+                                <a href="https://github.com/jdekanter/CHETAH" target="_blank" rel="noopener noreferrer" class="tool-link github">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="https://bioconductor.org/packages/CHETAH" target="_blank" rel="noopener noreferrer" class="tool-link docs">
+                                    <i class="fas fa-book-open"></i> Bioconductor
+                                </a>
+                            </div>
+                        </div>
                         <!-- SingleR -->
                         <div class="tool-card" id="tool-singler">
                             <div class="tool-header">
@@ -1587,7 +1641,7 @@
                                     <li>Mapped tens of millions of cells (Tabula Sapiens, scBaseCamp)</li>
                                     <li>Extends to spatial transcriptomics: recovers kidney cortical structures, glomerular states matching expert pathology</li>
                                     <li>Cloud, R, and Python interfaces</li>
-                                    <li class="limitation-item">bioRxiv preprint (July 2026); peer review pending</li>
+                                    <li class="limitation-item">bioRxiv preprint (December 2026); peer review pending</li>
                                 </ul>
                             </div>
                             <div class="tool-links">
@@ -1684,44 +1738,6 @@
                             </div>
                         </div>
 
-                        <!-- CHETAH -->
-                        <div class="tool-card" id="tool-chetah">
-                            <div class="tool-header">
-                                <span class="tool-name">CHETAH</span>
-                                <span class="tool-best-for">Best for: Uncertain/intermediate cells</span>
-                                <span class="tool-year">2019</span>
-                            </div>
-                            <div class="tool-journal">
-                                <i class="fas fa-book"></i> Nucleic Acids Research
-                            </div>
-                            <div class="tool-tags">
-                                <span class="tool-tag highlight">Hierarchical</span>
-                                <span class="tool-tag">Uncertainty</span>
-                                <span class="tool-tag">Tree-Based</span>
-                            </div>
-                            <div class="tool-description">
-                                Hierarchical classification using reference tree structure. Stops at appropriate resolution when confidence drops, flagging uncertain cells.
-                            </div>
-                            <div class="tool-features">
-                                <ul>
-                                    <li>Auto-determines annotation granularity</li>
-                                    <li>Identifies intermediate/ambiguous states</li>
-                                    <li>Confidence thresholds at each tree level</li>
-                                    <li class="limitation-item">High rate of "unassigned" cells if reference is biologically distinct</li>
-                                </ul>
-                            </div>
-                            <div class="tool-links">
-                                <a href="https://doi.org/10.1093/nar/gkz543" target="_blank" rel="noopener noreferrer" class="tool-link paper">
-                                    <i class="fas fa-file-alt"></i> Paper
-                                </a>
-                                <a href="https://github.com/jdekanter/CHETAH" target="_blank" rel="noopener noreferrer" class="tool-link github">
-                                    <i class="fab fa-github"></i> GitHub
-                                </a>
-                                <a href="https://bioconductor.org/packages/CHETAH" target="_blank" rel="noopener noreferrer" class="tool-link docs">
-                                    <i class="fas fa-book-open"></i> Bioconductor
-                                </a>
-                            </div>
-                        </div>
 
                         <!-- scCATCH -->
                         <div class="tool-card" id="tool-sccatch">
@@ -1863,14 +1879,14 @@
                                 <span class="tool-tag">101 Types</span>
                             </div>
                             <div class="tool-description">
-                                Fast logistic regression trained on cross-tissue immune atlas (360K cells, 16 tissues, 101 cell types). Continuously updatable as new data becomes available.
+                                A logistic regression classifier with multiple pretrained references. Choose a model whose species, tissue and label set cover the query.
                             </div>
                             <div class="tool-features">
                                 <ul>
-                                    <li>F1: 0.95 (high) / 0.89 (low hierarchy)</li>
-                                    <li>Hierarchical: 32 broad → 91 fine types</li>
+                                    <li>Immune_All_High gives broader immune labels.</li>
+                                    <li>Immune_All_Low gives finer immune labels.</li>
                                     <li>SGD training - fast and scalable</li>
-                                    <li class="limitation-item">Currently optimized primarily for immune cells</li>
+                                    <li class="limitation-item">A cluster vote can obscure minority labels.</li>
                                 </ul>
                             </div>
                             <div class="tool-links">
@@ -2414,14 +2430,14 @@
                         </div>
                     </div>
 
-                    <p>Standard cell annotation treats each cell as an independent query against a reference. In a CRISPR perturbation screen, every cell has two overlapping identities: its <strong>biological cell type</strong> (what it was before the guide arrived) and its <strong>perturbation state</strong> (what the guide did to it). Conflating these two sources of variation — or ignoring one — produces annotation artifacts that propagate into every downstream DE test, composition analysis, and mechanistic claim. The three strategies below resolve this.</p>
+                    <p>In a retrospective screen, a difference in assigned labels can reflect biology, capture or classification error. Keep the sample identifier and original predictions so you can examine all three.</p>
 
                     <div class="library-grid">
                         <div class="library-card">
-                            <div class="book-meta">Strategy 1 &middot; NT-first annotation</div>
-                            <h4>Annotate the controls, then project outward</h4>
-                            <p class="plot">Non-targeting (NT) control cells are the most reference-like cells in a Perturb-seq experiment — no guide has altered their transcriptome. Annotate NT cells first, then use those cluster centroids or a trained model to transfer labels to guide-assigned cells.</p>
-                            <p class="echo"><strong>Why it matters:</strong> If you annotate all cells jointly, strongly perturbed cells shift cluster assignments and contaminate the reference centroids you are measuring against. NT-first annotation produces a clean baseline; deviations in the guide-assigned cells become the biological signal, not noise in the reference. In practice: run CellTypist or Azimuth on <code>adata[NT_mask]</code>, store the model or centroids, then apply to <code>adata[guide_mask]</code> separately.</p>
+                            <div class="book-meta">Strategy 1 · Reference checks</div>
+                            <h4>Use controls to check reference fit</h4>
+                            <p class="plot">Inspect non-targeting (NT) controls by sample. Apply the same reference, preprocessing and review rules across groups.</p>
+                            <p class="echo">Running a fixed classifier separately on two groups does not transfer labels from one to the other. Group-specific clusters can also produce different votes for similar cells.</p>
                         </div>
                         <div class="library-card">
                             <div class="book-meta">Strategy 2 &middot; Composite labeling</div>
@@ -2430,15 +2446,15 @@
                             <p class="echo"><strong>Convention:</strong> store <code>adata.obs["cell_type"]</code> and <code>adata.obs["guide_id"]</code> as separate columns; derive a composite <code>adata.obs["cell_type_guide"] = cell_type + "|" + guide_id</code> for grouped visualizations. UMAP: color by <code>cell_type</code> to see biological identity; facet or shape-encode by <code>guide_id</code> to see perturbation displacement. Density plots per guide, split by cell type, are the most informative diagnostic.</p>
                         </div>
                         <div class="library-card">
-                            <div class="book-meta">Strategy 3 &middot; Perturbation-induced novel states</div>
-                            <h4>Some guides push cells off the reference map</h4>
-                            <p class="plot">Strongly acting guides (transcription factor KOs, oncogene activations) can drive cells into states that have no close match in any reference atlas. These cells receive low confidence scores and cluster near but not on a reference type. This is a true biological finding, not an annotation failure.</p>
-                            <p class="echo"><strong>Detection:</strong> flag cells with <code>conf_score &lt; 0.5</code> within a guide pool that are <em>not</em> in the NT low-confidence tail (compare distributions). If the guide pool has a significantly higher rate of low-confidence cells than NT, the guide is driving a novel state. <strong>Characterization tools:</strong> CytoTRACE 2 for developmental shift, Mixscape LPS for perturbation strength, PAGA or scVelo for fate trajectory if time-course data are available.</p>
+                            <div class="book-meta">Strategy 3 · Uncertainty</div>
+                            <h4>Investigate unassigned cells</h4>
+                            <p class="plot">A high fraction of Unknown labels may reflect low coverage, doublets, batch effects, a missing reference type or a changed cell state.</p>
+                            <p class="echo">Compare these explanations across matched samples. A coherent expression pattern can motivate follow-up, but a score threshold alone cannot establish novelty.</p>
                         </div>
                     </div>
 
                     <h3><i class="fas fa-table"></i> Cell Type Composition as a Perturbation Readout</h3>
-                    <p>In multi-cell-type experiments (e.g., PBMC or mixed co-culture screens), one of the most powerful Perturb-seq readouts is not differential expression — it is <em>differential composition</em>: which guides deplete or expand specific cell types? This requires clean cell type annotation as a prerequisite.</p>
+                    <p>Compare proportions among recovered cells within each biological replicate. A larger fraction can reflect loss of other groups. It does not establish absolute expansion or a change in lineage.</p>
 
                     <div style="overflow-x:auto; margin: 18px 0;">
                         <table class="quick-ref-table">
@@ -2452,16 +2468,16 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Which guides shift cell type identity?</td>
-                                    <td>Differential composition (scCODA, propeller, or simple chi-square)</td>
-                                    <td>cell_type × guide_id contingency table</td>
-                                    <td>Per-guide cell type proportion shifts vs NT</td>
+                                    <td>Do observed proportions differ?</td>
+                                    <td>Replicate-aware composition analysis, such as propeller with a suitable design</td>
+                                    <td>Counts by sample, group and label, including zeros</td>
+                                    <td>Estimated differences with uncertainty and multiple-testing correction</td>
                                 </tr>
                                 <tr>
-                                    <td>Is a guide inducing a novel undocumented state?</td>
-                                    <td>Low-confidence fraction comparison</td>
-                                    <td>conf_score per cell, per guide pool</td>
-                                    <td>Guides with significantly elevated "Unknown" fraction</td>
+                                    <td>Does annotation coverage differ?</td>
+                                    <td>Compare rejection rates within matched samples</td>
+                                    <td>Unknown and total counts by sample and group</td>
+                                    <td>Differences in rejection rates for review</td>
                                 </tr>
                                 <tr>
                                     <td>How developmentally shifted are perturbed cells?</td>
@@ -2473,117 +2489,41 @@
                                     <td>Within a cell type, how perturbed is each cell?</td>
                                     <td>Mixscape LPS</td>
                                     <td>Guide-assigned cells + NT controls (same annotated type)</td>
-                                    <td>Per-cell perturbation score; escape fraction per guide</td>
+                                    <td>Estimated transcriptional response classes, subject to model assumptions</td>
                                 </tr>
                                 <tr>
                                     <td>Which DE genes are cell-type-specific vs shared?</td>
                                     <td>Pseudobulk DE within cell_type strata</td>
-                                    <td>Counts matrix stratified by cell_type + guide_id</td>
-                                    <td>Cell-type-stratified guide effect sizes</td>
+                                    <td>Raw counts summed per replicate, group and cell type</td>
+                                    <td>Within-type contrasts. Test an interaction to compare effects across types.</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <h3>Minimal code walkthrough &mdash; Perturb-seq annotation (Python / Scanpy)</h3>
-                    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>import scanpy as sc
-import celltypist
-from celltypist import models
-import numpy as np
-import pandas as pd
+                    <h3>Worked example · A missing label or a missing sample?</h3>
+                    <p>Each row below represents one recovered cell in a fictional dataset. Sample 1 has no B labels in the comparison group. Sample 3 has no comparison group at all. Only the first case has a measured zero.</p>
+                    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>import pandas as pd
 
-# ── Assumes adata has passed cell QC + guide assignment (from sc-quality-control page)
-# adata.obs: "guide_id", "kd_score", "conf_score_qc" (from QC step)
-# adata.X: log1p-normalized (target_sum=1e4)
-
-# ── 1. NT-FIRST ANNOTATION ─────────────────────────────────────────────────────
-nt_mask = adata.obs["guide_id"].str.startswith("NT")
-adata_nt = adata[nt_mask].copy()
-
-# Download and apply a pretrained model to NT cells only
-models.download_models(model=["Immune_All_Low.pkl"])
-model = models.Model.load(model="Immune_All_Low.pkl")
-
-# Annotate NT cells first
-nt_result = celltypist.annotate(adata_nt, model=model, majority_voting=True,
-                                over_clustering="leiden")
-adata.obs.loc[nt_mask, "cell_type_nt"] = nt_result.predicted_labels["majority_voting"].values
-adata.obs.loc[nt_mask, "conf_score"]   = nt_result.probability_matrix.max(axis=1).values
-
-# ── 2. TRANSFER LABELS TO GUIDE-ASSIGNED CELLS ────────────────────────────────
-# Option A (fast): annotate guide cells with the same pre-trained model
-guide_mask = ~nt_mask
-guide_result = celltypist.annotate(adata[guide_mask], model=model, majority_voting=True,
-                                   over_clustering="leiden")
-adata.obs.loc[guide_mask, "cell_type"]  = guide_result.predicted_labels["majority_voting"].values
-adata.obs.loc[guide_mask, "conf_score"] = guide_result.probability_matrix.max(axis=1).values
-# Copy NT annotations over to the same column
-adata.obs.loc[nt_mask, "cell_type"] = adata.obs.loc[nt_mask, "cell_type_nt"]
-
-# Demote low-confidence to Unknown (NT and guide cells alike)
-LOW_CONF = 0.5
-adata.obs.loc[adata.obs["conf_score"] &lt; LOW_CONF, "cell_type"] = "Unknown"
-
-# ── 3. COMPOSITE LABEL ─────────────────────────────────────────────────────────
-# Convention: cell_type|guide_id — use for grouped analysis, not UMAP coloring
-adata.obs["cell_type_guide"] = (
-    adata.obs["cell_type"].astype(str) + "|" + adata.obs["guide_id"].astype(str)
-)
-
-# ── 4. VISUALIZE ───────────────────────────────────────────────────────────────
-sc.pl.umap(adata, color="cell_type", title="Cell type identity",
-           legend_loc="on data", frameon=False)
-sc.pl.umap(adata, color="guide_id", title="Guide identity",
-           legend_loc="right margin", frameon=False)
-
-# ── 5. COMPOSITION ANALYSIS ───────────────────────────────────────────────────
-# Per-guide cell type proportion: which guides shift cell type composition?
-comp = (
-    adata.obs.groupby(["guide_id", "cell_type"])
-    .size()
-    .reset_index(name="n_cells")
-)
-comp["total"] = comp.groupby("guide_id")["n_cells"].transform("sum")
-comp["frac"]  = comp["n_cells"] / comp["total"]
-
-# NT baseline per cell type
-nt_frac = (
-    comp[comp["guide_id"].str.startswith("NT")]
-    .groupby("cell_type")["frac"].mean()
-    .rename("nt_frac")
-)
-comp = comp.merge(nt_frac, on="cell_type")
-comp["frac_ratio"] = comp["frac"] / (comp["nt_frac"] + 1e-4)
-# Guides with cell types enriched &gt;3× vs NT — composition hits
-hits = comp[(comp["frac_ratio"] &gt; 3) &amp; (~comp["guide_id"].str.startswith("NT"))]
-print("Composition hits (guide shifts cell type &gt;3× vs NT):")
-print(hits[["guide_id", "cell_type", "frac", "nt_frac", "frac_ratio"]].sort_values("frac_ratio", ascending=False).head(20))
-
-# ── 6. NOVEL STATE DETECTION ──────────────────────────────────────────────────
-# Guides with significantly elevated Unknown fraction vs NT pool
-nt_unknown_rate = (adata.obs.loc[nt_mask, "cell_type"] == "Unknown").mean()
-print(f"\nNT Unknown rate: {nt_unknown_rate:.1%}")
-
-guide_unknown = (
-    adata.obs[~nt_mask]
-    .groupby("guide_id")["cell_type"]
-    .apply(lambda s: (s == "Unknown").mean())
-    .rename("unknown_rate")
-)
-# Flag guides with unknown rate &gt; 3× NT baseline
-novel_state_guides = guide_unknown[guide_unknown &gt; 3 * nt_unknown_rate]
-print(f"\nGuides with &gt;3× NT unknown rate (possible novel states): {len(novel_state_guides)}")
-print(novel_state_guides.sort_values(ascending=False).head(10))
-
-# ── 7. SAVE ANNOTATED OBJECT ──────────────────────────────────────────────────
-adata.write_h5ad("adata_perturbseq_annotated.h5ad")
-print("Saved adata_perturbseq_annotated.h5ad")</code></pre>
+rows = [(1, "control", "AABU"), (1, "comparison", "AAAU"),
+        (2, "control", "ABBU"), (2, "comparison", "ABUU"),
+        (3, "control", "AABB")]
+cells = pd.DataFrame([(sample, group, label) for sample, group, labels in rows
+                      for label in labels], columns=["sample", "group", "label"])
+cells["label"] = cells["label"].replace("U", "Unknown")
+counts = cells.groupby(["sample", "group", "label"]).size().unstack(fill_value=0)
+fractions = counts.div(counts.sum(axis=1), axis=0)
+b = fractions["B"].unstack()
+b["difference"] = b["comparison"] - b["control"]
+assert b.loc[1, "difference"] == -0.25 and pd.isna(b.loc[3, "difference"])
+print(b)</code></pre>
+                    <p>Both complete pairs show a drop of 25 percentage points for B. In sample 2 the Unknown fraction also rises by 25 points. Keep those cells in the denominator and examine rejection before interpreting a biological difference. Two pairs illustrate the calculation only.</p>
 
                     <div style="background:linear-gradient(135deg,#f4f8f0 0%,#fcfdfb 100%); border:2px solid #849E58; border-left:6px solid #46670A; padding:22px 24px; margin:22px 0; border-radius:10px;">
                         <h4 style="color:#46670A; margin-top:0; font-size:1.15em; font-weight:700;">Perturb-seq Annotation Pitfalls</h4>
                         <ul>
-                            <li><strong>Do not annotate all cells jointly if strong perturbations are present.</strong> A guide that converts B cells into a plasmablast-like state will shift the shared PCA/UMAP embedding used for over-clustering, pulling the centroid of the B cell cluster. NT-first annotation preserves the clean reference geometry. For mild perturbations (metabolic knockdowns, regulators of known pathways), joint annotation is acceptable; for transcription factor and lineage determinant KOs, always annotate NT first.</li>
-                            <li><strong>Low confidence ≠ noise in a Perturb-seq screen.</strong> A guide pool with elevated Unknown fraction may not be a QC failure — it may be the most interesting guide in the experiment, one that drives cells into a novel state. Distinguish these from genuinely noisy cells by checking: (1) are the Unknown cells clustered together or scattered? (2) do they have a coherent marker signature? (3) is their doublet score elevated? Clustered Unknowns with a coherent marker set are novel state candidates; scattered Unknowns with elevated doublet scores are noise.</li>
+                            <li>Use the independent sample as the unit of inference. <a href="https://www.nature.com/articles/s41467-021-21038-1">Cells from the same donor are correlated.</a></li>
+                            <li>Repeat the summary with original and reviewed labels. A large discrepancy calls for inspection of voting and rejection rates.</li>
                             <li><strong>Cell type × perturbation confounding is common in plate-based designs.</strong> If cell type and guide identity are confounded (e.g., B cells were only transduced in one batch, T cells in another), differential composition tests will appear to show guide effects that are actually cell-type differences. Always check the <code>guide_id × cell_type</code> co-occurrence matrix for batch-guide confounding before reporting composition hits.</li>
                             <li><strong>Majority voting can erase guide-induced minority states.</strong> CellTypist's majority voting assigns all cells in a Leiden cluster to the dominant label. In a perturbed experiment, a guide that converts 20% of cells in a cluster to a novel state will have those cells labeled as the dominant type. Use raw per-cell predictions alongside majority-voted labels, and over-cluster (Leiden resolution 2.0+) so perturbed cells have a chance to form their own clusters before voting.</li>
                         </ul>
@@ -2599,15 +2539,15 @@ print("Saved adata_perturbseq_annotated.h5ad")</code></pre>
                     <div class="decision-flow" aria-label="Decision path">
                         <span class="flow-node flow-start">Start here</span>
                         <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
-                        <span class="flow-node">Trusted reference atlas? <b>Azimuth · CellTypist · SingleR · scmap</b></span>
+                        <span class="flow-node">Trusted reference atlas? <b>Azimuth · CellTypist · SingleR · CHETAH · scmap</b></span>
                         <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
-                        <span class="flow-node">Only marker genes? <b>CellAssign · SCINA · CHETAH</b></span>
+                        <span class="flow-node">Only marker genes? <b>CellAssign · SCINA</b></span>
                         <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
-                        <span class="flow-node">Nothing curated yet? <b>scGPT · UCE · scFoundation</b></span>
+                        <span class="flow-node">No reference? <b>Explore clusters and curate provisional labels</b></span>
                         <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
-                        <span class="flow-node">Special states? <b>CytoTRACE 2 · TCellSI · Concerto</b></span>
+                        <span class="flow-node">Cell state? <b>Report state scores separately</b></span>
                         <span class="flow-arrow"><i class="fas fa-arrow-right"></i></span>
-                        <span class="flow-node">Perturb-seq? <b>NT-first annotation &rarr; composite label &rarr; composition analysis</b></span>
+                        <span class="flow-node">Perturb-seq? <b>Check controls and retain sample IDs</b></span>
                     </div>
                     <div class="decision-grid">
                         <div class="decision-card">
@@ -2618,6 +2558,7 @@ print("Saved adata_perturbseq_annotated.h5ad")</code></pre>
                                 <li>Immune cells: <strong>CellTypist</strong></li>
                                 <li>Bulk reference: <strong>SingleR</strong></li>
                                 <li>Fast/simple: <strong>scmap</strong></li>
+                                <li>Uncertain cells: <strong>CHETAH</strong></li>
                             </ul>
                         </div>
                         <div class="decision-card">
@@ -2625,7 +2566,7 @@ print("Saved adata_perturbseq_annotated.h5ad")</code></pre>
                             <ul>
                                 <li>Multi-batch data: <strong>CellAssign</strong></li>
                                 <li>Simple/quick: <strong>SCINA</strong></li>
-                                <li>Uncertain cells: <strong>CHETAH</strong></li>
+
                             </ul>
                         </div>
                         <div class="decision-card">
@@ -2650,12 +2591,12 @@ print("Saved adata_perturbseq_annotated.h5ad")</code></pre>
                         <div class="decision-card">
                             <h3><i class="fas fa-crosshairs"></i> Running a Perturb-seq Screen?</h3>
                             <ul>
-                                <li>NT-first annotation: <strong>CellTypist on NT cells &rarr; transfer to guide cells</strong></li>
+                                <li>Control review with a shared annotation model</li>
                                 <li>Composite labeling: <strong>cell_type | guide_id</strong></li>
-                                <li>Novel state detection: <strong>low-confidence fraction &gt;3&times; NT</strong></li>
+                                <li>Compare Unknown fractions by replicate</li>
                                 <li>Developmental shift: <strong>CytoTRACE 2</strong></li>
                                 <li>Composition analysis: <strong>scCODA or propeller</strong></li>
-                                <li>Escape cell filtering: <strong>Mixscape LPS</strong></li>
+                                <li>Model-based response classification with Mixscape</li>
                             </ul>
                         </div>
                     </div>
@@ -2677,155 +2618,103 @@ print("Saved adata_perturbseq_annotated.h5ad")</code></pre>
                 <!-- Hands-On Practice -->
                 <section class="overview-section" id="hands-on">
                     <h2><i class="fas fa-wrench"></i> Hands-On Practice</h2>
-                    <p>The walkthrough below takes a QC'd <code>AnnData</code> object and gives every cell a name, end to end: normalize to the exact scale CellTypist expects, run a pretrained immune model with majority voting over Leiden clusters, keep the per-cell probability as a confidence score, cross-examine the labels against a hand-picked marker panel, and leave low-evidence cells honestly marked <code>Unknown</code>. Everything is computational and retrospective — the only evidence used is the count matrix you already have.</p>
+                    <p>First audit a disagreement between a cell and its cluster using four fictional cells. Then reuse the same check on a CellTypist result.</p>
 
                     <h3>Environment &amp; packages</h3>
-                    <p>CellTypist is a light logistic-regression classifier and installs cleanly alongside Scanpy. <code>leidenalg</code> supplies the over-clustering used for majority voting; <code>decoupler</code> is optional but convenient for signature-based marker scoring. Keep an R environment on hand only if you want the SingleR cross-check.</p>
-                    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># conda / mamba recommended
-conda create -n scannot python=3.10 -y
-conda activate scannot
-
-pip install scanpy celltypist leidenalg
-pip install decoupler            # optional: signature / marker scoring
-
-# optional R cross-check with SingleR
-# R: BiocManager::install(c("SingleR", "celldex", "SingleCellExperiment"))</code></pre>
-                    <p><strong>Hardware.</strong> CellTypist inference is CPU-only and fast: a 50k-cell dataset annotates in under a minute on a laptop, and 500k cells fit comfortably on a 32–64 GB compute node. Only the foundation-model route (scGPT, UCE, scFoundation fine-tuning) needs a GPU; reference mapping with Azimuth or scArches sits in between.</p>
+                    <p>The first example uses pandas and NumPy. The optional template also needs Scanpy, CellTypist and a trusted model file.</p>
+                    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>python -m pip install numpy pandas
+# Optional
+python -m pip install scanpy celltypist
+# R: BiocManager::install(c("SingleR", "celldex", "zellkonverter"))</code></pre>
 
                     <h3>Data structures &amp; formats</h3>
                     <ul>
-                        <li><strong><code>AnnData</code> (input)</strong> — must carry <em>log1p-normalized</em> expression in <code>adata.X</code>; stash the raw integers in <code>adata.layers["counts"]</code> before normalizing so differential expression and doublet tools can still reach them</li>
-                        <li><strong>CellTypist model (<code>.pkl</code>)</strong> — a pickled logistic-regression classifier plus its label set; downloaded once into <code>~/.celltypist/data/models/</code>. <code>Immune_All_Low.pkl</code> covers fine-grained immune subtypes, <code>Immune_All_High.pkl</code> the coarse ones</li>
-                        <li><strong><code>AnnotationResult</code></strong> — returned by <code>celltypist.annotate()</code>, with <code>.predicted_labels</code> (a DataFrame holding <code>predicted_labels</code>, <code>over_clustering</code>, <code>majority_voting</code>), <code>.probability_matrix</code> (cells × labels), and <code>.decision_matrix</code> (raw decision scores)</li>
-                        <li><strong>Per-cell obs columns</strong> — after <code>result.to_adata()</code>: <code>adata.obs["predicted_labels"]</code>, <code>adata.obs["majority_voting"]</code>, <code>adata.obs["conf_score"]</code></li>
-                        <li><strong>Marker dictionary</strong> — a plain <code>dict</code> of <code>{"cell type": [genes]}</code> fed to <code>sc.pl.dotplot()</code>; the orthogonal evidence you judge the classifier against</li>
-                        <li><strong>h5ad</strong> — write the annotated object with <code>adata.write_h5ad()</code>; for the R/SingleR route export counts + <code>obs</code> to a <code>SingleCellExperiment</code> or via <code>zellkonverter::readH5AD()</code></li>
+                        <li>Use unique cell IDs and gene symbols in the same namespace as the model. Retain the full gene set for normalization and check overlap before interpreting scores.</li>
+                        <li>The <a href="https://celltypist.readthedocs.io/en/latest/celltypist.classifier.AnnotationResult.html">CellTypist probability matrix</a> contains a sigmoid score per class. Rows need not sum to one. The maximum belongs to a top-scoring class, which can differ from the cluster vote.</li>
+                        <li>Retain both labels, the score for each and the gap between the top two scores. A vote outside the model vocabulary has no corresponding score.</li>
                     </ul>
 
                     <h3>Minimal code walkthrough</h3>
-                    <p>Load a QC-filtered object, normalize to exactly 10,000 counts per cell and log1p-transform, build a Leiden over-clustering, run CellTypist with <code>majority_voting=True</code>, record per-cell confidence, demote low-confidence cells to <code>Unknown</code>, and cross-check the result with a marker dot plot.</p>
+                    <p>The example flags conflicts, ties and small margins. Its cutoffs are for illustration. Choose operating thresholds on labeled validation donors and check calibration separately before interpreting scores as probabilities of correctness.</p>
+                    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>import numpy as np
+import pandas as pd
+
+def review(scores, votes, minimum, gap):
+    if not scores.index.is_unique or not scores.columns.is_unique or scores.shape[1] &lt; 2:
+        raise ValueError("Expected unique cells and at least two distinct classes")
+    votes = votes.reindex(scores.index)
+    values = scores.to_numpy(dtype=float)
+    if not np.isfinite(values).all() or (values &lt; 0).any() or (values &gt; 1).any():
+        raise ValueError("Invalid scores")
+    top = scores.idxmax(axis=1)
+    best = scores.max(axis=1)
+    margin = best - np.sort(values, axis=1)[:, -2]
+    col = scores.columns.get_indexer(votes)
+    valid = col &gt;= 0
+    voted_score = np.full(len(scores), np.nan)
+    voted_score[valid] = values[valid, col[valid]]
+    keep = valid &amp; top.eq(votes) &amp; (best &gt;= minimum) &amp; (margin &gt; gap)
+    return pd.DataFrame(dict(top_label=top, vote=votes, top_score=best,
+                             vote_score=voted_score, margin=margin,
+                             reviewed=top.where(keep, "Unknown")))
+
+scores = pd.DataFrame([[.96, .08], [.94, .12], [.72, .71], [.8, .6]],
+                      columns=["A", "B"], index=list("wxyz"))
+votes = pd.Series({"x": "B", "w": "A", "y": "A", "z": "Heterogeneous"})
+audit = review(scores, votes, minimum=.5, gap=.1)
+assert audit.loc["x", "vote_score"] == .12 and pd.isna(audit.loc["z", "vote_score"])
+assert audit.reviewed.tolist() == ["A", "Unknown", "Unknown", "Unknown"]
+print(audit)</code></pre>
+                    <h3>Optional · Apply the audit to an immune reference</h3>
+                    <p>This template expects a QC-filtered human immune dataset with raw counts and an existing fine clustering called <code>leiden</code>. The <a href="https://celltypist.readthedocs.io/en/latest/celltypist.annotate.html">voting step</a> uses that partition. Use a trusted local model and record its version. If your input already has log1p expression normalized to 10,000 counts per cell, skip the counts conversion.</p>
                     <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>import scanpy as sc
-import numpy as np
 import celltypist
-from celltypist import models
+from scipy.sparse import issparse
 
-# 1. Load the QC'd object (post filtering / doublet removal, raw counts in X)
-adata = sc.read_h5ad("adata_qc.h5ad")
-adata.layers["counts"] = adata.X.copy()      # keep integers for later DE
-
-# 2. NORMALIZATION CONTRACT — the classic CellTypist mistake.
-#    CellTypist models were trained on expression normalized to exactly
-#    10,000 counts per cell and then log1p-transformed. target_sum=1e4 is
-#    NOT optional: use 1e6 (CPM), SCTransform residuals, or scaled/z-scored
-#    values and the probabilities are silently wrong, not an error.
+adata = sc.read_h5ad("qc_retained.h5ad")
+if not adata.obs_names.is_unique or not adata.var_names.is_unique or adata.obs["leiden"].isna().any():
+    raise ValueError("Check cell IDs, gene symbols and clusters")
+adata.raw = None  # Avoid fallback to an older expression matrix in this copy.
+adata.X = adata.layers["raw_counts"].astype(float)
+v = adata.X.data if issparse(adata.X) else adata.X
+if not np.isfinite(v).all() or (v &lt; 0).any() or (v != np.floor(v)).any() or (adata.X.sum(axis=1) == 0).any():
+    raise ValueError("Expected raw counts and nonempty cells")
 sc.pp.normalize_total(adata, target_sum=1e4)
 sc.pp.log1p(adata)
-adata.raw = adata                            # log-normalized snapshot
 
-# 3. Over-clustering for majority voting. CellTypist can compute its own,
-#    but reusing your analysis Leiden keeps labels consistent with the UMAP
-#    you will actually show. Slightly over-cluster (higher resolution).
-sc.pp.highly_variable_genes(adata, n_top_genes=2000, batch_key=None)
-sc.pp.pca(adata, n_comps=50, mask_var="highly_variable")
-sc.pp.neighbors(adata, n_neighbors=15)
-sc.tl.leiden(adata, resolution=1.5, key_added="leiden", flavor="igraph",
-             n_iterations=2, directed=False)
-sc.tl.umap(adata)
-
-# 4. Download and load a pretrained model. Immune_All_Low = fine-grained
-#    immune subtypes; Immune_All_High = coarse lineages. Pick the resolution
-#    your tissue actually supports.
-models.download_models(model=["Immune_All_Low.pkl"])
-model = models.Model.load(model="Immune_All_Low.pkl")
-print(model.cell_types[:10], "...", len(model.cell_types), "labels")
-
-# 5. Annotate. majority_voting=True refines per-cell calls by taking the
-#    dominant label within each over-clustering group -- it removes salt-and-
-#    pepper noise but can erase genuinely rare populations (see pitfalls).
-predictions = celltypist.annotate(
-    adata,
-    model=model,
-    majority_voting=True,
-    over_clustering="leiden",
-)
-
-# 6. Per-cell confidence = max class probability. Keep it visible; it is the
-#    only honest signal that a cell was a coin flip between two labels.
-prob = predictions.probability_matrix
-adata.obs["predicted_labels"]  = predictions.predicted_labels["predicted_labels"].values
-adata.obs["majority_voting"]   = predictions.predicted_labels["majority_voting"].values
-adata.obs["conf_score"]        = prob.max(axis=1).values
-adata.obs["runner_up"]         = prob.apply(
-    lambda r: r.sort_values(ascending=False).index[1], axis=1
-).values
-
-# 7. Do NOT force a name on weak evidence. Demote low-probability cells to
-#    "Unknown" rather than letting the argmax invent an identity.
-LOW_CONF = 0.5
-adata.obs["cell_type"] = adata.obs["majority_voting"].astype(str)
-adata.obs.loc[adata.obs["conf_score"] &lt; LOW_CONF, "cell_type"] = "Unknown"
-n_unknown = (adata.obs["cell_type"] == "Unknown").sum()
-print(f"Unknown (conf &lt; {LOW_CONF}): {n_unknown} / {adata.n_obs} cells")
-print(adata.obs["cell_type"].value_counts().head(20))
-
-# 8. ORTHOGONAL CROSS-EXAMINATION. A classifier label is a hypothesis; a
-#    canonical marker panel is the independent witness. Every called type
-#    should light up its own markers and stay dark elsewhere.
-markers = {
-    "T cell":        ["CD3D", "CD3E", "TRAC"],
-    "CD8 T":         ["CD8A", "CD8B", "GZMK"],
-    "CD4 T":         ["IL7R", "CCR7", "CD40LG"],
-    "NK":            ["NKG7", "GNLY", "KLRD1"],
-    "B cell":        ["MS4A1", "CD79A", "CD79B"],
-    "Plasma":        ["JCHAIN", "MZB1", "XBP1"],
-    "Monocyte":      ["LYZ", "CD14", "FCN1"],
-    "cDC":           ["FCER1A", "CD1C", "CLEC9A"],
-    "Platelet":      ["PPBP", "PF4", "ITGA2B"],
-}
-markers = {k: [g for g in v if g in adata.var_names] for k, v in markers.items()}
-sc.pl.dotplot(adata, markers, groupby="cell_type",
-              standard_scale="var", dendrogram=True)
-sc.pl.umap(adata, color=["cell_type", "conf_score"], legend_loc="on data")
-
-# 9. Quantify agreement between the two lines of evidence: score each cell
-#    for each marker panel and check the argmax against the classifier.
-for ct, genes in markers.items():
-    sc.tl.score_genes(adata, genes, score_name=f"score_{ct}")
-scores = adata.obs[[f"score_{ct}" for ct in markers]]
-adata.obs["marker_call"] = (
-    scores.idxmax(axis=1).str.replace("score_", "", regex=False)
-)
-print(sc.metrics.confusion_matrix("cell_type", "marker_call", adata.obs))
-
-# 10. Save. Store the full probability matrix so downstream reviewers can
-#     re-threshold without re-running the classifier.
-adata.obsm["celltypist_prob"] = prob.reindex(adata.obs_names).values
-adata.uns["celltypist_labels"] = list(prob.columns)
-adata.write_h5ad("adata_annotated.h5ad")
-print("Saved adata_annotated.h5ad")</code></pre>
-                    <p><strong>Fallback routes.</strong> If no CellTypist model fits your tissue, two alternatives use the same annotated object. <em>SingleR</em> (R) correlates each cell against a bulk or single-cell reference and reports a per-cell delta score, so it flags weak assignments explicitly:</p>
-                    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># R -- SingleR cross-check on the same log-normalized matrix
-library(SingleR); library(celldex); library(zellkonverter)
-
-sce &lt;- readH5AD("adata_annotated.h5ad")            # X = log-normalized
-assayNames(sce)[1] &lt;- "logcounts"
-ref &lt;- celldex::HumanPrimaryCellAtlasData()        # or MonacoImmuneData()
-
-pred &lt;- SingleR(test = sce, ref = ref, labels = ref$label.fine,
-                de.method = "wilcox")
-table(pred$pruned.labels, useNA = "ifany")         # NA = pruned, low confidence
-plotDeltaDistribution(pred)                        # per-cell assignment margin</code></pre>
+model = celltypist.models.Model.load(model="./Immune_All_Low.pkl")
+shared = adata.var_names.intersection(model.features)
+print("Matched model genes", len(shared), "of", len(model.features))
+if not len(shared):
+    raise ValueError("Check gene identifiers")
+result = celltypist.annotate(adata.copy(), model=model, majority_voting=True,
+                             over_clustering="leiden")
+audit = review(result.probability_matrix, result.predicted_labels["majority_voting"],
+               minimum=.5, gap=.1)  # Illustrative thresholds only
+if set(audit.index) != set(adata.obs_names):
+    raise ValueError("Cell IDs changed")
+adata.obs = adata.obs.join(audit.add_prefix("ct_"))
+adata.write_h5ad("annotation_review.h5ad")</code></pre>
+                    <p><strong>Optional R cross-check.</strong> Use the log-normalized X from the file above and a compatible human reference. Compare broad labels first. Preserve missing pruned labels as abstentions. See the <a href="https://bioconductor.org/packages/SingleR">SingleR documentation</a>.</p>
+                    <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>library(SingleR)
+library(SingleCellExperiment)
+sce &lt;- zellkonverter::readH5AD("annotation_review.h5ad", X_name="logcounts")
+ref &lt;- celldex::HumanPrimaryCellAtlasData()
+stopifnot("logcounts" %in% assayNames(sce), length(intersect(rownames(sce), rownames(ref))) &gt; 0)
+pred &lt;- SingleR(test=sce, ref=ref, labels=ref$label.main, de.method="classic")
+stopifnot(identical(rownames(pred), colnames(sce)))
+print(table(pred$pruned.labels, useNA="always"))</code></pre>
                     <p>Or take the <em>reference-mapping</em> route — Azimuth (Seurat) or scArches/scANVI — which projects your query into a curated atlas embedding and transfers labels with a mapping score. That route handles batch effects between query and reference far better than a plain classifier, at the cost of needing a well-matched atlas.</p>
 
                     <h3>Common pitfalls &amp; tips</h3>
                     <ul>
-                        <li><strong>The 10,000-count normalization is a hard requirement.</strong> CellTypist expects <code>sc.pp.normalize_total(adata, target_sum=1e4)</code> followed by <code>sc.pp.log1p()</code>. Feeding CPM (<code>1e6</code>), raw counts, scaled/z-scored values, or SCTransform residuals produces confidently wrong labels with no warning — the model still returns probabilities, they are just meaningless. Check <code>np.expm1(adata.X[:5]).sum(1)</code> ≈ 10,000 before you trust anything.</li>
+                        <li><strong>Check the input scale.</strong> Count normalization followed by log1p applies once. Repeating it changes the features.</li>
                         <li><strong>Majority voting over-merges rare types.</strong> Smoothing to the dominant label inside each over-cluster cleans up noise, but a 30-cell pDC or MAIT population sitting inside a larger cluster is erased outright. Always keep the raw <code>predicted_labels</code> column beside <code>majority_voting</code>, and over-cluster (Leiden resolution 1.5–2.0) so rare types get their own group before voting.</li>
-                        <li><strong>A missing cell type gets mislabeled, not flagged.</strong> Classifiers are closed-world: if your tumor sample contains malignant epithelium and the reference only knows immune cells, those cells are assigned to the nearest immune label with a plausible-looking probability. Absence of a class is never reported as absence — inspect the confidence distribution and the markers of every cluster, especially large ones with a suspiciously uniform label.</li>
+                        <li><strong>Check reference coverage.</strong> A closed-set classifier can confidently assign an absent type to a familiar label. Inspect conflicts even among high scores.</li>
                         <li><strong>Tissue-mismatched references are a silent failure.</strong> <code>Immune_All_Low</code> on brain tissue will call microglia something in its immune vocabulary; a gut atlas will not describe kidney. Match the reference to the tissue and the assay (10x vs Smart-seq2 differ in gene detection), and prefer the coarse model when the fine one has no vocabulary for your sample.</li>
                         <li><strong>Batch effects break reference mapping, not just integration.</strong> Query-vs-reference differences in chemistry, donor, or dissociation protocol shift the embedding and drag labels with them. Use a method that models the batch (scArches/scANVI, Azimuth's anchor transfer, Symphony) rather than nearest-neighbor transfer on unintegrated PCA, and never integrate query and reference so aggressively that the biological signal you are trying to read is also removed.</li>
-                        <li><strong>Always validate with orthogonal markers.</strong> Treat the classifier output as a hypothesis and the canonical marker dot plot as the independent witness. A "CD8 T cell" cluster with no <code>CD3D</code> and abundant <code>LYZ</code> is a misannotation regardless of how high the probability is. Disagreement between the two is the signal worth investigating, not a nuisance.</li>
-                        <li><strong>Mark low-confidence cells "Unknown" rather than force-assigning.</strong> The argmax always returns something. Thresholding on max probability (≈0.5, calibrated by looking at the score histogram) and labeling the rest <code>Unknown</code> is honest and downstream-safe; a forced label propagates into every DE test, composition comparison, and figure that follows.</li>
+                        <li><strong>Separate consistency and validation.</strong> Compare marker panels by donor. Where available, use independent measurements to check the interpretation.</li>
+                        <li><strong>Keep uncertainty visible.</strong> Record why cells were deferred and compare coverage across samples. A histogram alone cannot calibrate a classifier.</li>
                         <li><strong>Annotate on log-normalized data, test on counts.</strong> Keep the raw integers in <code>adata.layers["counts"]</code>. Annotation needs the normalized matrix, but differential expression, pseudobulk, and doublet re-checks need counts — losing them means re-running the pipeline from the start.</li>
                     </ul>
                     <div class="back-to-top-container">
@@ -2838,7 +2727,7 @@ plotDeltaDistribution(pred)                        # per-cell assignment margin<
         <footer style="text-align: center;">
         <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
         <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
-        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2025 · Updated July 2026</p>
+        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2025 · Updated December 2026</p>
         <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
     </footer>
     </div>
