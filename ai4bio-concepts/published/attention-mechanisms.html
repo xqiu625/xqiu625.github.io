@@ -336,18 +336,15 @@
 
         /* --- UPDATED VISUAL CONTAINER FOR WIDER SVGS --- */
         .attention-card .visual-container {
-            background: #ffffff;
+            background: transparent;
             border-radius: 20px;
-            padding: 25px;
-            margin: 25px 0;
-            box-shadow: inset 0 2px 15px rgba(0,0,0,0.03);
+            padding: 8px 0;
+            margin: 22px 0;
             text-align: center;
-            /* Increased height for better visualization */
-            min-height: 350px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid rgba(247, 162, 84, 0.1);
+            border: none;
         }
 
         .attention-card .description {
@@ -814,135 +811,223 @@
 
                         <div class="visual-container">
                             <!-- NEW WIDE SVG FOR SELF-ATTENTION -->
-                            <svg viewBox="0 0 900 350" style="width: 100%; height: auto; font-family: 'Manrope', sans-serif;">
-                                <defs>
-                                    <filter id="brickShadow">
-                                        <feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity="0.3"/>
-                                    </filter>
-                                    <pattern id="studs" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-                                        <circle cx="8" cy="8" r="3" fill="#ffffff" opacity="0.4"/>
-                                    </pattern>
-                                </defs>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 445" role="img" aria-label="Animated Self-Attention diagram showing Query His57 attending to catalytic partners Asp102 and Ser195, softmax weights, and bidirectional versus causal masks" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="sa-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C05540"/>
+    </marker>
+    <marker id="sa-arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/>
+    </marker>
+    <linearGradient id="sa-header-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff4e6"/>
+      <stop offset="100%" stop-color="#fde8d2"/>
+    </linearGradient>
+    <filter id="sa-soft-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#3b2718" flood-opacity="0.10"/>
+    </filter>
+  </defs>
 
-                                <!-- Factory Floor -->
-                                <rect x="50" y="260" width="800" height="15" fill="#95a5a6" rx="2"/>
-                                
-                                <!-- Conveyor Belt -->
-                                <rect x="80" y="180" width="740" height="70" fill="#34495e" rx="5"/>
-                                <rect x="80" y="185" width="740" height="12" fill="#2c3e50"/>
-                                <rect x="80" y="238" width="740" height="12" fill="#2c3e50"/>
-                                
-                                <!-- Conveyor belt rollers -->
-                                <circle cx="100" cy="215" r="20" fill="#7f8c8d" stroke="#5a6c7d" stroke-width="2"/>
-                                <circle cx="800" cy="215" r="20" fill="#7f8c8d" stroke="#5a6c7d" stroke-width="2"/>
+  <!-- Card Background -->
+  <rect x="2" y="2" width="956" height="441" rx="18" fill="#fcfaf7" stroke="#eadbc8" stroke-width="1.5"/>
 
-                                <!-- Factory Title Banner -->
-                                <rect x="250" y="10" width="400" height="50" fill="#e67e22" rx="8" stroke="#d35400" stroke-width="3"/>
-                                <text x="450" y="42" text-anchor="middle" fill="white" font-size="20" font-weight="bold">🏭 SELF-ATTENTION FACTORY</text>
+  <!-- Header Banner -->
+  <rect x="18" y="14" width="924" height="44" rx="10" fill="url(#sa-header-grad)" stroke="#f0cca6" stroke-width="1"/>
+  <text x="34" y="34" fill="#9a3412" font-size="14.5" font-weight="800">SELF-ATTENTION: Every Token Scores Every Other Token</text>
+  <text x="34" y="50" fill="#7c5238" font-size="11.2" font-weight="600">Example: Serine protease catalytic triad (His57, Asp102, Ser195) — far apart in 1D sequence, strongly coupled in 3D</text>
+  <rect x="758" y="23" width="170" height="26" rx="13" fill="#C05540"/>
+  <text x="843" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">All-Pairs · O(N²) Cost</text>
 
-                                <!-- Scanning Tower (Query Brick) -->
-                                <g transform="translate(150, 90)">
-                                    <!-- Scanner device -->
-                                    <rect x="-25" y="0" width="50" height="40" fill="#e67e22" stroke="#d35400" stroke-width="2" rx="4"/>
-                                    <circle cx="0" cy="15" r="12" fill="#f1c40f" opacity="0.8"/>
-                                    <text x="0" y="35" text-anchor="middle" fill="white" font-size="10" font-weight="bold">SCAN</text>
-                                    
-                                    <!-- Scanner beams -->
-                                    <line x1="0" y1="40" x2="0" y2="95" stroke="#f1c40f" stroke-width="8" opacity="0.3"/>
-                                    <line x1="0" y1="40" x2="0" y2="95" stroke="#f1c40f" stroke-width="2" opacity="0.8" stroke-dasharray="4,4">
-                                        <animate attributeName="stroke-dashoffset" from="0" to="8" dur="0.5s" repeatCount="indefinite"/>
-                                    </line>
-                                </g>
+  <!-- LEFT PANEL: 1D Sequence + Animated Attention Arcs + Weighted Sum -->
+  <rect x="18" y="70" width="582" height="306" rx="14" fill="#ffffff" stroke="#e8dfd3" stroke-width="1.2"/>
+  <text x="34" y="92" fill="#334155" font-size="12.5" font-weight="800">1. Query (Q) scans all Keys (K) &amp; collects weighted Values (V)</text>
 
-                                <!-- LEGO Brick A (Query - Being Scanned) -->
-                                <g transform="translate(127, 185)">
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="#F5C883" filter="url(#brickShadow)"/>
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="url(#studs)"/>
-                                    <circle cx="12" cy="10" r="4" fill="#e0a800"/>
-                                    <circle cx="34" cy="10" r="4" fill="#e0a800"/>
-                                    <circle cx="12" cy="26" r="4" fill="#e0a800"/>
-                                    <circle cx="34" cy="26" r="4" fill="#e0a800"/>
-                                    <text x="23" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="16">A</text>
-                                </g>
+  <!-- Arc paths from His57 (x=185, y=220) to all 5 tokens -->
+  <!-- Weak arc to Ala18 (x=80) : 0.05 -->
+  <path d="M 185 215 Q 132 162, 80 215" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <!-- Self loop on His57 (x=185) : 0.08 -->
+  <path d="M 171 215 C 155 168, 215 168, 199 215" fill="none" stroke="#f59e0b" stroke-width="2.2" opacity="0.75"/>
+  <!-- Strong arc to Asp102 (x=295) : 0.34 -->
+  <path id="sa-arc-asp" d="M 185 215 Q 240 132, 295 215" fill="none" stroke="#ea580c" stroke-width="4.2" opacity="0.88"/>
+  <!-- Weak arc to Gly140 (x=405) : 0.05 -->
+  <path d="M 185 215 Q 295 152, 405 215" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <!-- Strongest arc to Ser195 (x=515) : 0.48 -->
+  <path id="sa-arc-ser" d="M 185 215 Q 350 96, 515 215" fill="none" stroke="#C05540" stroke-width="5.8" opacity="0.95"/>
 
-                                <!-- LEGO Brick C -->
-                                <g transform="translate(240, 185)">
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="#3498db" filter="url(#brickShadow)"/>
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="url(#studs)"/>
-                                    <circle cx="12" cy="10" r="4" fill="#2980b9"/>
-                                    <circle cx="34" cy="10" r="4" fill="#2980b9"/>
-                                    <circle cx="12" cy="26" r="4" fill="#2980b9"/>
-                                    <circle cx="34" cy="26" r="4" fill="#2980b9"/>
-                                    <text x="23" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="16">C</text>
-                                </g>
+  <!-- Animated signal dots traveling along strong arcs -->
+  <circle r="4.8" fill="#fbbf24" stroke="#9a3412" stroke-width="1.5" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 185 215 Q 240 132, 295 215"/>
+  </circle>
+  <circle r="5.5" fill="#fef08a" stroke="#9a3412" stroke-width="1.5" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.35s"/>
+    <animateMotion dur="2.2s" begin="0.35s" repeatCount="indefinite" path="M 185 215 Q 350 96, 515 215"/>
+  </circle>
 
-                                <!-- LEGO Brick D -->
-                                <g transform="translate(353, 185)">
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="#2ecc71" filter="url(#brickShadow)"/>
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="url(#studs)"/>
-                                    <circle cx="12" cy="10" r="4" fill="#27ae60"/>
-                                    <circle cx="34" cy="10" r="4" fill="#27ae60"/>
-                                    <circle cx="12" cy="26" r="4" fill="#27ae60"/>
-                                    <circle cx="34" cy="26" r="4" fill="#27ae60"/>
-                                    <text x="23" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="16">D</text>
-                                </g>
+  <!-- Softmax Weight Pills on Arcs -->
+  <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">
+    <!-- Ala18: 0.05 -->
+    <rect x="108" y="171" width="40" height="19" rx="9.5" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="128" y="184" text-anchor="middle" fill="#64748b">0.05</text>
+    <!-- His57 self: 0.08 -->
+    <rect x="165" y="158" width="40" height="19" rx="9.5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="185" y="171" text-anchor="middle" fill="#b45309">0.08</text>
+    <!-- Asp102: 0.34 -->
+    <rect x="220" y="146" width="44" height="20" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="242" y="160" text-anchor="middle" fill="#c2410c">0.34</text>
+    <!-- Gly140: 0.05 -->
+    <rect x="336" y="168" width="40" height="19" rx="9.5" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="356" y="181" text-anchor="middle" fill="#64748b">0.05</text>
+    <!-- Ser195: 0.48 -->
+    <rect x="330" y="116" width="48" height="22" rx="11" fill="#C05540"/>
+    <text x="354" y="131" text-anchor="middle" fill="#ffffff">0.48</text>
+  </g>
 
-                                <!-- LEGO Brick E -->
-                                <g transform="translate(466, 185)">
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="#e74c3c" filter="url(#brickShadow)"/>
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="url(#studs)"/>
-                                    <circle cx="12" cy="10" r="4" fill="#c0392b"/>
-                                    <circle cx="34" cy="10" r="4" fill="#c0392b"/>
-                                    <circle cx="12" cy="26" r="4" fill="#c0392b"/>
-                                    <circle cx="34" cy="26" r="4" fill="#c0392b"/>
-                                    <text x="23" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="16">E</text>
-                                </g>
+  <!-- 5 Sequence Token Cards -->
+  <!-- Token 1: Ala18 -->
+  <g transform="translate(36, 215)" filter="url(#sa-soft-shadow)">
+    <rect x="0" y="0" width="88" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+    <text x="44" y="22" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">Ala18</text>
+    <text x="44" y="38" text-anchor="middle" fill="#94a3b8" font-size="10">K₁ · V₁</text>
+    <text x="44" y="50" text-anchor="middle" fill="#94a3b8" font-size="9">scaffold</text>
+  </g>
 
-                                <!-- LEGO Brick F -->
-                                <g transform="translate(579, 185)">
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="#9b59b6" filter="url(#brickShadow)"/>
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="url(#studs)"/>
-                                    <circle cx="12" cy="10" r="4" fill="#8e44ad"/>
-                                    <circle cx="34" cy="10" r="4" fill="#8e44ad"/>
-                                    <circle cx="12" cy="26" r="4" fill="#8e44ad"/>
-                                    <circle cx="34" cy="26" r="4" fill="#8e44ad"/>
-                                    <text x="23" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="16">F</text>
-                                </g>
+  <!-- Token 2: His57 (ACTIVE QUERY) -->
+  <g transform="translate(141, 215)" filter="url(#sa-soft-shadow)">
+    <rect x="0" y="0" width="88" height="54" rx="10" fill="#fff7ed" stroke="#C05540" stroke-width="2.4"/>
+    <rect x="14" y="-11" width="60" height="18" rx="9" fill="#C05540"/>
+    <text x="44" y="1" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">QUERY Q</text>
+    <text x="44" y="24" text-anchor="middle" fill="#9a3412" font-size="13.5" font-weight="800">His57</text>
+    <text x="44" y="39" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="700">catalytic base</text>
+    <rect x="-3" y="-3" width="94" height="60" rx="12" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.6">
+      <animate attributeName="opacity" values="0.7;0.15;0.7" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
-                                <!-- LEGO Brick G -->
-                                <g transform="translate(692, 185)">
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="#f39c12" filter="url(#brickShadow)"/>
-                                    <rect x="0" y="0" width="46" height="52" rx="3" fill="url(#studs)"/>
-                                    <circle cx="12" cy="10" r="4" fill="#d68910"/>
-                                    <circle cx="34" cy="10" r="4" fill="#d68910"/>
-                                    <circle cx="12" cy="26" r="4" fill="#d68910"/>
-                                    <circle cx="34" cy="26" r="4" fill="#d68910"/>
-                                    <text x="23" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="16">G</text>
-                                </g>
+  <!-- Token 3: Asp102 (STRONG KEY) -->
+  <g transform="translate(251, 215)" filter="url(#sa-soft-shadow)">
+    <rect x="0" y="0" width="88" height="54" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="44" y="22" text-anchor="middle" fill="#9a3412" font-size="13" font-weight="800">Asp102</text>
+    <text x="44" y="37" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="700">K₃ · V₃ (34%)</text>
+    <text x="44" y="49" text-anchor="middle" fill="#7c5238" font-size="9">H-bond partner</text>
+  </g>
 
-                                <!-- Scanning beams to each brick -->
-                                <path d="M 150 140 Q 180 160, 263 185" stroke="#f1c40f" stroke-width="2.5" fill="none" opacity="0.6" stroke-dasharray="4,3">
-                                    <animate attributeName="stroke-dashoffset" from="0" to="7" dur="0.8s" repeatCount="indefinite"/>
-                                </path>
-                                <path d="M 150 140 Q 220 160, 376 185" stroke="#f1c40f" stroke-width="2.5" fill="none" opacity="0.6" stroke-dasharray="4,3">
-                                    <animate attributeName="stroke-dashoffset" from="0" to="7" dur="0.8s" repeatCount="indefinite"/>
-                                </path>
-                                <path d="M 150 140 Q 260 160, 489 185" stroke="#f1c40f" stroke-width="2.5" fill="none" opacity="0.6" stroke-dasharray="4,3">
-                                    <animate attributeName="stroke-dashoffset" from="0" to="7" dur="0.8s" repeatCount="indefinite"/>
-                                </path>
-                                <path d="M 150 140 Q 300 160, 602 185" stroke="#f1c40f" stroke-width="2.5" fill="none" opacity="0.6" stroke-dasharray="4,3">
-                                    <animate attributeName="stroke-dashoffset" from="0" to="7" dur="0.8s" repeatCount="indefinite"/>
-                                </path>
-                                <path d="M 150 140 Q 340 160, 715 185" stroke="#f1c40f" stroke-width="2.5" fill="none" opacity="0.6" stroke-dasharray="4,3">
-                                    <animate attributeName="stroke-dashoffset" from="0" to="7" dur="0.8s" repeatCount="indefinite"/>
-                                </path>
+  <!-- Token 4: Gly140 -->
+  <g transform="translate(361, 215)" filter="url(#sa-soft-shadow)">
+    <rect x="0" y="0" width="88" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+    <text x="44" y="22" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">Gly140</text>
+    <text x="44" y="38" text-anchor="middle" fill="#94a3b8" font-size="10">K₄ · V₄</text>
+    <text x="44" y="50" text-anchor="middle" fill="#94a3b8" font-size="9">surface loop</text>
+  </g>
 
-                                <!-- Info Panel -->
-                                <g transform="translate(100, 290)">
-                                    <rect x="0" y="0" width="700" height="45" fill="#ecf0f1" rx="6" stroke="#bdc3c7" stroke-width="2"/>
-                                    <text x="350" y="28" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">⚡ O(N²) Complexity: Scanner checks EVERY brick against EVERY other brick!</text>
-                                </g>
-                            </svg>
+  <!-- Token 5: Ser195 (STRONGEST KEY) -->
+  <g transform="translate(471, 215)" filter="url(#sa-soft-shadow)">
+    <rect x="0" y="0" width="88" height="54" rx="10" fill="#fef2f2" stroke="#C05540" stroke-width="2.2"/>
+    <text x="44" y="22" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="800">Ser195</text>
+    <text x="44" y="37" text-anchor="middle" fill="#C05540" font-size="10" font-weight="700">K₅ · V₅ (48%)</text>
+    <text x="44" y="49" text-anchor="middle" fill="#7f1d1d" font-size="9">nucleophile</text>
+  </g>
+
+  <!-- Weighted Sum Output Box -->
+  <line x1="185" y1="272" x2="185" y2="296" stroke="#C05540" stroke-width="2" marker-end="url(#sa-arrow-amber)"/>
+  <line x1="295" y1="272" x2="295" y2="296" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <line x1="515" y1="272" x2="515" y2="296" stroke="#C05540" stroke-width="2" stroke-dasharray="3,2"/>
+  <rect x="36" y="300" width="546" height="60" rx="10" fill="#fffaf3" stroke="#f0cca6" stroke-width="1.4"/>
+  <text x="52" y="321" fill="#9a3412" font-size="12" font-weight="800">Updated His57 Output  =  Weighted Sum of Values (Σ α<tspan dy="2.5" font-size="9">ij</tspan><tspan dy="-2.5"> · V</tspan><tspan dy="2.5" font-size="9">j</tspan><tspan dy="-2.5">)</tspan></text>
+  <text x="52" y="341" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569" font-size="10.2">0.48·V(Ser195) + 0.34·V(Asp102) + 0.08·V(His57) + 0.05·V(Ala18) + 0.05·V(Gly140)</text>
+  <text x="52" y="354" fill="#64748b" font-size="10">Weights always sum to 1.00 after softmax — distant 3D partners dominate despite 138 residues of 1D separation.</text>
+
+  <!-- RIGHT PANEL: 5x5 Attention Matrix + Bidirectional vs Causal Mask -->
+  <rect x="614" y="70" width="328" height="306" rx="14" fill="#ffffff" stroke="#e8dfd3" stroke-width="1.2"/>
+  <text x="630" y="92" fill="#334155" font-size="12.5" font-weight="800">2. Full N×N Attention Matrix</text>
+
+  <!-- Column headers -->
+  <g font-size="9.5" fill="#64748b" font-weight="700" text-anchor="middle">
+    <text x="702" y="112">Ala</text>
+    <text x="738" y="112">His</text>
+    <text x="774" y="112">Asp</text>
+    <text x="810" y="112">Gly</text>
+    <text x="846" y="112">Ser</text>
+  </g>
+  <!-- Row headers -->
+  <g font-size="9.5" fill="#64748b" font-weight="700" text-anchor="end">
+    <text x="676" y="135">Ala</text>
+    <text x="676" y="165" fill="#C05540">His ▶</text>
+    <text x="676" y="195">Asp</text>
+    <text x="676" y="225">Gly</text>
+    <text x="676" y="255">Ser</text>
+  </g>
+
+  <!-- 5x5 heatmap cells (x start 684, col step 36; y start 118, row step 30) -->
+  <!-- Row 0 (Ala) -->
+  <rect x="684" y="118" width="34" height="27" rx="4" fill="#f9d7b5"/><rect x="720" y="118" width="34" height="27" rx="4" fill="#f8fafc"/>
+  <rect x="756" y="118" width="34" height="27" rx="4" fill="#f8fafc"/><rect x="792" y="118" width="34" height="27" rx="4" fill="#fde6cd"/>
+  <rect x="828" y="118" width="34" height="27" rx="4" fill="#f8fafc"/>
+  <!-- Row 1 (His57 - ACTIVE ROW!) -->
+  <rect x="684" y="148" width="34" height="27" rx="4" fill="#f1f5f9"/>
+  <rect x="720" y="148" width="34" height="27" rx="4" fill="#fde68a"/>
+  <rect x="756" y="148" width="34" height="27" rx="4" fill="#fb923c"/>
+  <rect x="792" y="148" width="34" height="27" rx="4" fill="#f1f5f9"/>
+  <rect x="828" y="148" width="34" height="27" rx="4" fill="#C05540"/>
+  <!-- Numbers on active row -->
+  <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" text-anchor="middle">
+    <text x="701" y="165" fill="#64748b">.05</text>
+    <text x="737" y="165" fill="#92400e">.08</text>
+    <text x="773" y="165" fill="#ffffff">.34</text>
+    <text x="809" y="165" fill="#64748b">.05</text>
+    <text x="845" y="165" fill="#ffffff">.48</text>
+  </g>
+  <!-- Animated outline on Row 1 -->
+  <rect x="682" y="146" width="182" height="31" rx="6" fill="none" stroke="#C05540" stroke-width="2">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.2s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Row 2 (Asp) -->
+  <rect x="684" y="178" width="34" height="27" rx="4" fill="#f8fafc"/><rect x="720" y="178" width="34" height="27" rx="4" fill="#fb923c"/>
+  <rect x="756" y="178" width="34" height="27" rx="4" fill="#fed7aa"/><rect x="792" y="178" width="34" height="27" rx="4" fill="#f8fafc"/>
+  <rect x="828" y="178" width="34" height="27" rx="4" fill="#ea580c"/>
+  <!-- Row 3 (Gly) -->
+  <rect x="684" y="208" width="34" height="27" rx="4" fill="#fde6cd"/><rect x="720" y="208" width="34" height="27" rx="4" fill="#f8fafc"/>
+  <rect x="756" y="208" width="34" height="27" rx="4" fill="#f8fafc"/><rect x="792" y="208" width="34" height="27" rx="4" fill="#f9d7b5"/>
+  <rect x="828" y="208" width="34" height="27" rx="4" fill="#f8fafc"/>
+  <!-- Row 4 (Ser) -->
+  <rect x="684" y="238" width="34" height="27" rx="4" fill="#f8fafc"/><rect x="720" y="238" width="34" height="27" rx="4" fill="#C05540"/>
+  <rect x="756" y="238" width="34" height="27" rx="4" fill="#ea580c"/><rect x="792" y="238" width="34" height="27" rx="4" fill="#f8fafc"/>
+  <rect x="828" y="238" width="34" height="27" rx="4" fill="#fed7aa"/>
+
+  <!-- Legend on right edge of matrix -->
+  <text x="898" y="132" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700">High</text>
+  <rect x="891" y="138" width="14" height="24" rx="3" fill="#C05540"/>
+  <rect x="891" y="164" width="14" height="24" rx="3" fill="#fb923c"/>
+  <rect x="891" y="190" width="14" height="24" rx="3" fill="#fed7aa"/>
+  <rect x="891" y="216" width="14" height="24" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="898" y="254" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700">Low</text>
+
+  <!-- Mini Mask Comparison Strip inside Right Panel -->
+  <line x1="630" y1="278" x2="926" y2="278" stroke="#eee6dc" stroke-width="1"/>
+  <!-- Bidirectional mini 3x3 -->
+  <g transform="translate(636, 290)">
+    <rect x="0" y="0" width="16" height="16" rx="2" fill="#fb923c"/><rect x="19" y="0" width="16" height="16" rx="2" fill="#fb923c"/><rect x="38" y="0" width="16" height="16" rx="2" fill="#fb923c"/>
+    <rect x="0" y="19" width="16" height="16" rx="2" fill="#fb923c"/><rect x="19" y="19" width="16" height="16" rx="2" fill="#fb923c"/><rect x="38" y="19" width="16" height="16" rx="2" fill="#fb923c"/>
+    <rect x="0" y="38" width="16" height="16" rx="2" fill="#fb923c"/><rect x="19" y="38" width="16" height="16" rx="2" fill="#fb923c"/><rect x="38" y="38" width="16" height="16" rx="2" fill="#fb923c"/>
+    <text x="64" y="17" fill="#334155" font-size="11" font-weight="800">Bidirectional</text>
+    <text x="64" y="32" fill="#64748b" font-size="9.5">All cells visible</text>
+    <text x="64" y="46" fill="#9a3412" font-size="9.2" font-weight="700">Geneformer, scGPT</text>
+  </g>
+  <!-- Causal mini 3x3 -->
+  <g transform="translate(792, 290)">
+    <rect x="0" y="0" width="16" height="16" rx="2" fill="#426DB4"/><rect x="19" y="0" width="16" height="16" rx="2" fill="#e2e8f0"/><rect x="38" y="0" width="16" height="16" rx="2" fill="#e2e8f0"/>
+    <rect x="0" y="19" width="16" height="16" rx="2" fill="#426DB4"/><rect x="19" y="19" width="16" height="16" rx="2" fill="#426DB4"/><rect x="38" y="19" width="16" height="16" rx="2" fill="#e2e8f0"/>
+    <rect x="0" y="38" width="16" height="16" rx="2" fill="#426DB4"/><rect x="19" y="38" width="16" height="16" rx="2" fill="#426DB4"/><rect x="38" y="38" width="16" height="16" rx="2" fill="#426DB4"/>
+    <text x="62" y="17" fill="#334155" font-size="11" font-weight="800">Causal Mask</text>
+    <text x="62" y="32" fill="#64748b" font-size="9.5">Future = −∞</text>
+    <text x="62" y="46" fill="#426DB4" font-size="9.2" font-weight="700">ProGen, Evo 2</text>
+  </g>
+
+  <!-- Bottom Formula Strip -->
+  <rect x="18" y="388" width="924" height="42" rx="10" fill="#f8f3ec" stroke="#e5d8c8" stroke-width="1"/>
+  <text x="36" y="413" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9a3412" font-size="12.5" font-weight="700">Attention(Q, K, V) = softmax( Q·Kᵀ / √d<tspan dy="2.5" font-size="9.5">k</tspan><tspan dy="-2.5" dx="3">+ Mask ) · V</tspan></text>
+  <text x="926" y="413" text-anchor="end" fill="#64748b" font-size="11" font-weight="600">Scaling by 1/√d<tspan dy="2.5" font-size="8.5">k</tspan><tspan dy="-2.5" dx="3">keeps softmax gradients alive</tspan></text>
+</svg>
                         </div>
 
                         <div class="description">
@@ -998,139 +1083,179 @@
                         </div>
 
                         <div class="visual-container">
-                             <svg viewBox="0 0 900 380" style="width: 100%; height: auto; font-family: 'Manrope', sans-serif;">
-                                <defs>
-                                    <filter id="brickShadow2">
-                                        <feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity="0.3"/>
-                                    </filter>
-                                    <pattern id="studs2" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
-                                        <circle cx="6" cy="6" r="2" fill="#ffffff" opacity="0.4"/>
-                                    </pattern>
-                                </defs>
+                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-label="Animated Multi-Head Attention diagram showing one T-cell gene input projected into three parallel specialist heads, concatenated, and projected via W_O, plus MHA, GQA, and MQA comparison" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="mh-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="mh-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="mh-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="mh-arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3730a3"/>
+    </marker>
+    <linearGradient id="mh-header-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <filter id="mh-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1e3a8a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
 
-                                <!-- Factory Title -->
-                                <text x="450" y="25" text-anchor="middle" fill="#426DB4" font-size="22" font-weight="bold">🏭 MULTI-HEAD FACTORY: Three Specialist Stations</text>
+  <rect x="2" y="2" width="956" height="446" rx="18" fill="#fcfaf7" stroke="#d8e0ef" stroke-width="1.5"/>
 
-                                <!-- Main Conveyor Belt -->
-                                <rect x="50" y="300" width="800" height="60" fill="#34495e" rx="5"/>
-                                <rect x="50" y="305" width="800" height="10" fill="#2c3e50"/>
-                                <rect x="50" y="350" width="800" height="10" fill="#2c3e50"/>
+  <!-- Header -->
+  <rect x="18" y="14" width="924" height="44" rx="10" fill="url(#mh-header-grad)" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="34" y="34" fill="#1e3a8a" font-size="14.5" font-weight="800">MULTI-HEAD ATTENTION: Parallel Specialists Reading One Biological Sequence</text>
+  <text x="34" y="50" fill="#475569" font-size="11.2" font-weight="600">Each head projects X into its own subspace (d<tspan dy="2.5" font-size="8.5">k</tspan><tspan dy="-2.5" dx="3">= d_model / H) to track a different biological rule simultaneously</tspan></text>
+  <rect x="752" y="23" width="176" height="26" rx="13" fill="#426DB4"/>
+  <text x="840" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Split → Attend → Concat</text>
 
-                                <!-- Station 1: Color Sorter (Red) -->
-                                <g transform="translate(100, 80)">
-                                    <rect x="-60" y="0" width="120" height="180" fill="#e74c3c" rx="8" stroke="#c0392b" stroke-width="3"/>
-                                    <rect x="-55" y="5" width="110" height="40" fill="#c0392b" rx="4"/>
-                                    <text x="0" y="28" text-anchor="middle" fill="white" font-size="13" font-weight="bold">HEAD 1</text>
-                                    <text x="0" y="43" text-anchor="middle" fill="white" font-size="10">Color Sorter</text>
-                                    
-                                    <!-- Scanner light -->
-                                    <circle cx="0" cy="70" r="15" fill="#f1c40f" opacity="0.8"/>
-                                    <rect x="-8" y="85" width="16" height="100" fill="#f1c40f" opacity="0.3"/>
-                                    
-                                    <!-- Sorted red bricks -->
-                                    <g transform="translate(-30, 120)">
-                                        <rect x="0" y="0" width="24" height="28" rx="2" fill="#e74c3c" filter="url(#brickShadow2)"/>
-                                        <circle cx="6" cy="6" r="2.5" fill="#c0392b"/>
-                                        <circle cx="18" cy="6" r="2.5" fill="#c0392b"/>
-                                    </g>
-                                    <g transform="translate(6, 120)">
-                                        <rect x="0" y="0" width="24" height="28" rx="2" fill="#e74c3c" filter="url(#brickShadow2)"/>
-                                        <circle cx="6" cy="6" r="2.5" fill="#c0392b"/>
-                                        <circle cx="18" cy="6" r="2.5" fill="#c0392b"/>
-                                    </g>
-                                    
-                                    <text x="0" y="165" text-anchor="middle" fill="white" font-size="9" font-weight="bold">✓ RED ONLY</text>
-                                </g>
+  <!-- LEFT: Input Cell Token Stack -->
+  <g transform="translate(22, 118)" filter="url(#mh-shadow)">
+    <rect x="0" y="0" width="136" height="202" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="136" height="32" rx="12" fill="#334155"/>
+    <rect x="0" y="16" width="136" height="16" fill="#334155"/>
+    <text x="68" y="21" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Input Tokens (X)</text>
+    <text x="68" y="48" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">T-cell expression profile</text>
 
-                                <!-- Station 2: Shape Sorter (Blue) -->
-                                <g transform="translate(350, 80)">
-                                    <rect x="-60" y="0" width="120" height="180" fill="#3498db" rx="8" stroke="#2980b9" stroke-width="3"/>
-                                    <rect x="-55" y="5" width="110" height="40" fill="#2980b9" rx="4"/>
-                                    <text x="0" y="28" text-anchor="middle" fill="white" font-size="13" font-weight="bold">HEAD 2</text>
-                                    <text x="0" y="43" text-anchor="middle" fill="white" font-size="10">Shape Sorter</text>
-                                    
-                                    <!-- Scanner light -->
-                                    <circle cx="0" cy="70" r="15" fill="#f1c40f" opacity="0.8"/>
-                                    <rect x="-8" y="85" width="16" height="100" fill="#f1c40f" opacity="0.3"/>
-                                    
-                                    <!-- Sorted flat bricks (2x4) -->
-                                    <g transform="translate(-32, 120)">
-                                        <rect x="0" y="0" width="28" height="16" rx="2" fill="#3498db" filter="url(#brickShadow2)"/>
-                                        <circle cx="5" cy="5" r="2" fill="#2980b9"/>
-                                        <circle cx="13" cy="5" r="2" fill="#2980b9"/>
-                                        <circle cx="23" cy="5" r="2" fill="#2980b9"/>
-                                    </g>
-                                    <g transform="translate(-32, 140)">
-                                        <rect x="0" y="0" width="28" height="16" rx="2" fill="#2ecc71" filter="url(#brickShadow2)"/>
-                                        <circle cx="5" cy="5" r="2" fill="#27ae60"/>
-                                        <circle cx="13" cy="5" r="2" fill="#27ae60"/>
-                                        <circle cx="23" cy="5" r="2" fill="#27ae60"/>
-                                    </g>
-                                    <g transform="translate(4, 130)">
-                                        <rect x="0" y="0" width="28" height="16" rx="2" fill="#f39c12" filter="url(#brickShadow2)"/>
-                                        <circle cx="5" cy="5" r="2" fill="#d68910"/>
-                                        <circle cx="13" cy="5" r="2" fill="#d68910"/>
-                                        <circle cx="23" cy="5" r="2" fill="#d68910"/>
-                                    </g>
-                                    
-                                    <text x="0" y="165" text-anchor="middle" fill="white" font-size="9" font-weight="bold">✓ 2x4 ONLY</text>
-                                </g>
+    <rect x="14" y="58" width="108" height="22" rx="6" fill="#fef3c7" stroke="#f59e0b"/><text x="68" y="73" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">CD3D</text>
+    <rect x="14" y="85" width="108" height="22" rx="6" fill="#fee2e2" stroke="#ef4444"/><text x="68" y="100" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="800">CD8A</text>
+    <rect x="14" y="112" width="108" height="22" rx="6" fill="#fee2e2" stroke="#ef4444"/><text x="68" y="127" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="800">GZMB</text>
+    <rect x="14" y="139" width="108" height="22" rx="6" fill="#dbeafe" stroke="#3b82f6"/><text x="68" y="154" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="800">FOXP3</text>
+    <rect x="14" y="166" width="108" height="22" rx="6" fill="#dbeafe" stroke="#3b82f6"/><text x="68" y="181" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="800">IL2RA</text>
+  </g>
 
-                                <!-- Station 3: Size Sorter (Yellow) -->
-                                <g transform="translate(600, 80)">
-                                    <rect x="-60" y="0" width="120" height="180" fill="#f39c12" rx="8" stroke="#d68910" stroke-width="3"/>
-                                    <rect x="-55" y="5" width="110" height="40" fill="#d68910" rx="4"/>
-                                    <text x="0" y="28" text-anchor="middle" fill="white" font-size="13" font-weight="bold">HEAD 3</text>
-                                    <text x="0" y="43" text-anchor="middle" fill="white" font-size="10">Size Sorter</text>
-                                    
-                                    <!-- Scanner light -->
-                                    <circle cx="0" cy="70" r="15" fill="#f1c40f" opacity="0.8"/>
-                                    <rect x="-8" y="85" width="16" height="100" fill="#f1c40f" opacity="0.3"/>
-                                    
-                                    <!-- Sorted large bricks -->
-                                    <g transform="translate(-36, 115)">
-                                        <rect x="0" y="0" width="32" height="38" rx="2" fill="#9b59b6" filter="url(#brickShadow2)"/>
-                                        <circle cx="7" cy="7" r="2.5" fill="#8e44ad"/>
-                                        <circle cx="7" cy="18" r="2.5" fill="#8e44ad"/>
-                                        <circle cx="7" cy="29" r="2.5" fill="#8e44ad"/>
-                                        <circle cx="25" cy="7" r="2.5" fill="#8e44ad"/>
-                                        <circle cx="25" cy="18" r="2.5" fill="#8e44ad"/>
-                                        <circle cx="25" cy="29" r="2.5" fill="#8e44ad"/>
-                                    </g>
-                                    <g transform="translate(8, 125)">
-                                        <rect x="0" y="0" width="32" height="28" rx="2" fill="#2ecc71" filter="url(#brickShadow2)"/>
-                                        <circle cx="7" cy="7" r="2.5" fill="#27ae60"/>
-                                        <circle cx="7" cy="18" r="2.5" fill="#27ae60"/>
-                                        <circle cx="25" cy="7" r="2.5" fill="#27ae60"/>
-                                        <circle cx="25" cy="18" r="2.5" fill="#27ae60"/>
-                                    </g>
-                                    
-                                    <text x="0" y="165" text-anchor="middle" fill="white" font-size="9" font-weight="bold">✓ LARGE ONLY</text>
-                                </g>
+  <!-- Split arrows from Input X to 3 Parallel Heads -->
+  <path d="M 158 219 C 194 219, 194 120, 238 120" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#mh-arrow-red)"/>
+  <path d="M 158 219 L 238 219" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#mh-arrow-blue)"/>
+  <path d="M 158 219 C 194 219, 194 318, 238 318" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#mh-arrow-amber)"/>
 
-                                <!-- Mixed bricks on conveyor -->
-                                <g transform="translate(0, 307)">
-                                    <!-- Various colored and shaped bricks -->
-                                    <rect x="120" y="12" width="22" height="25" rx="2" fill="#e74c3c" filter="url(#brickShadow2)"/>
-                                    <rect x="180" y="15" width="26" height="15" rx="2" fill="#3498db" filter="url(#brickShadow2)"/>
-                                    <rect x="250" y="10" width="30" height="32" rx="2" fill="#9b59b6" filter="url(#brickShadow2)"/>
-                                    <rect x="320" y="14" width="24" height="24" rx="2" fill="#e74c3c" filter="url(#brickShadow2)"/>
-                                    <rect x="380" y="16" width="26" height="14" rx="2" fill="#2ecc71" filter="url(#brickShadow2)"/>
-                                    <rect x="450" y="12" width="28" height="16" rx="2" fill="#f39c12" filter="url(#brickShadow2)"/>
-                                    <rect x="520" y="11" width="30" height="34" rx="2" fill="#2ecc71" filter="url(#brickShadow2)"/>
-                                    <rect x="590" y="15" width="22" height="26" rx="2" fill="#e74c3c" filter="url(#brickShadow2)"/>
-                                    <rect x="660" y="13" width="26" height="15" rx="2" fill="#3498db" filter="url(#brickShadow2)"/>
-                                    <rect x="730" y="14" width="24" height="24" rx="2" fill="#f39c12" filter="url(#brickShadow2)"/>
-                                </g>
+  <!-- Animated split packets -->
+  <circle r="4.2" fill="#ef4444" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2s" repeatCount="indefinite" path="M 158 219 C 194 219, 194 120, 238 120"/></circle>
+  <circle r="4.2" fill="#3b82f6" opacity="0"><set attributeName="opacity" to="1" begin="0.2s"/><animateMotion dur="2s" begin="0.2s" repeatCount="indefinite" path="M 158 219 L 238 219"/></circle>
+  <circle r="4.2" fill="#f59e0b" opacity="0"><set attributeName="opacity" to="1" begin="0.4s"/><animateMotion dur="2s" begin="0.4s" repeatCount="indefinite" path="M 158 219 C 194 219, 194 318, 238 318"/></circle>
 
-                                <!-- Arrows showing sorting -->
-                                <path d="M 150 270 L 110 260" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrow1)" opacity="0.7"/>
-                                <path d="M 380 270 L 350 260" stroke="#3498db" stroke-width="3" fill="none" marker-end="url(#arrow2)" opacity="0.7"/>
-                                <path d="M 550 270 L 600 260" stroke="#9b59b6" stroke-width="3" fill="none" marker-end="url(#arrow3)" opacity="0.7"/>
+  <!-- HEAD 1: Cytotoxic Module (Red) -->
+  <g transform="translate(244, 76)" filter="url(#mh-shadow)">
+    <rect x="0" y="0" width="388" height="86" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.8"/>
+    <rect x="0" y="0" width="116" height="86" rx="12" fill="#fef2f2"/>
+    <rect x="104" y="0" width="12" height="86" fill="#fef2f2"/>
+    <line x1="116" y1="0" x2="116" y2="86" stroke="#fecaca" stroke-width="1"/>
+    <text x="58" y="28" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="800">HEAD 1</text>
+    <text x="58" y="45" text-anchor="middle" fill="#dc2626" font-size="10.2" font-weight="700">Cytotoxic Program</text>
+    <text x="58" y="64" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7f1d1d" font-size="9.2">W_Q¹, W_K¹, W_V¹</text>
 
-                                <!-- Bottom label -->
-                                <text x="450" y="60" text-anchor="middle" fill="#555" font-size="13">All stations work simultaneously on the same pile!</text>
-                            </svg>
+    <!-- Mini attention graph inside Head 1 -->
+    <g transform="translate(132, 46)">
+      <path d="M 78 -6 Q 112 -32, 146 -6" fill="none" stroke="#dc2626" stroke-width="3.6"/>
+      <circle r="3.5" fill="#fca5a5" stroke="#991b1b" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 78 -6 Q 112 -32, 146 -6"/></circle>
+      <rect x="0" y="-6" width="46" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/><text x="23" y="9" text-anchor="middle" fill="#94a3b8" font-size="9.2">CD3D</text>
+      <rect x="55" y="-6" width="46" height="22" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="78" y="9" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="800">CD8A</text>
+      <rect x="123" y="-6" width="46" height="22" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="146" y="9" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="800">GZMB</text>
+      <rect x="178" y="-6" width="52" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/><text x="204" y="9" text-anchor="middle" fill="#94a3b8" font-size="9.2">FOXP3…</text>
+      <text x="112" y="-23" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b91c1c" font-size="9.5" font-weight="800">α = 0.78</text>
+      <text x="118" y="30" text-anchor="middle" fill="#64748b" font-size="9.2">Links killer-cell effector pair (CD8A ↔ GZMB)</text>
+    </g>
+  </g>
+
+  <!-- HEAD 2: Regulatory TF Module (Blue) -->
+  <g transform="translate(244, 176)" filter="url(#mh-shadow)">
+    <rect x="0" y="0" width="388" height="86" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+    <rect x="0" y="0" width="116" height="86" rx="12" fill="#eff6ff"/>
+    <rect x="104" y="0" width="12" height="86" fill="#eff6ff"/>
+    <line x1="116" y1="0" x2="116" y2="86" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="58" y="28" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800">HEAD 2</text>
+    <text x="58" y="45" text-anchor="middle" fill="#2563eb" font-size="10.2" font-weight="700">Regulatory TF Pair</text>
+    <text x="58" y="64" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e3a8a" font-size="9.2">W_Q², W_K², W_V²</text>
+
+    <!-- Mini attention graph inside Head 2 -->
+    <g transform="translate(132, 46)">
+      <path d="M 142 -6 Q 176 -32, 210 -6" fill="none" stroke="#2563eb" stroke-width="3.6"/>
+      <circle r="3.5" fill="#93c5fd" stroke="#1e40af" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.3s"/><animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M 142 -6 Q 176 -32, 210 -6"/></circle>
+      <rect x="0" y="-6" width="54" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/><text x="27" y="9" text-anchor="middle" fill="#94a3b8" font-size="9.2">CD3D…</text>
+      <rect x="62" y="-6" width="46" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/><text x="85" y="9" text-anchor="middle" fill="#94a3b8" font-size="9.2">GZMB</text>
+      <rect x="118" y="-6" width="50" height="22" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="143" y="9" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="800">FOXP3</text>
+      <rect x="184" y="-6" width="50" height="22" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="209" y="9" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="800">IL2RA</text>
+      <text x="176" y="-23" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1d4ed8" font-size="9.5" font-weight="800">α = 0.81</text>
+      <text x="118" y="30" text-anchor="middle" fill="#64748b" font-size="9.2">Captures Treg master TF → target (FOXP3 → IL2RA)</text>
+    </g>
+  </g>
+
+  <!-- HEAD 3: Pan-Lineage Identity (Amber) -->
+  <g transform="translate(244, 276)" filter="url(#mh-shadow)">
+    <rect x="0" y="0" width="388" height="86" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.8"/>
+    <rect x="0" y="0" width="116" height="86" rx="12" fill="#fffbeb"/>
+    <rect x="104" y="0" width="12" height="86" fill="#fffbeb"/>
+    <line x1="116" y1="0" x2="116" y2="86" stroke="#fde68a" stroke-width="1"/>
+    <text x="58" y="28" text-anchor="middle" fill="#b45309" font-size="12" font-weight="800">HEAD 3</text>
+    <text x="58" y="45" text-anchor="middle" fill="#d97706" font-size="10.2" font-weight="700">Lineage Identity</text>
+    <text x="58" y="64" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#78350f" font-size="9.2">W_Q³, W_K³, W_V³</text>
+
+    <!-- Mini attention graph inside Head 3 -->
+    <g transform="translate(132, 46)">
+      <path d="M 24 -6 Q 60 -28, 96 -6" fill="none" stroke="#d97706" stroke-width="2.8"/>
+      <path d="M 24 -6 Q 102 -36, 178 -6" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="4,2"/>
+      <circle r="3.2" fill="#fde68a" stroke="#92400e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.5s"/><animateMotion dur="2s" begin="0.5s" repeatCount="indefinite" path="M 24 -6 Q 102 -36, 178 -6"/></circle>
+      <rect x="0" y="-6" width="48" height="22" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="24" y="9" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">CD3D</text>
+      <rect x="72" y="-6" width="48" height="22" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/><text x="96" y="9" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700">CD8A</text>
+      <rect x="154" y="-6" width="52" height="22" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/><text x="180" y="9" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700">FOXP3</text>
+      <text x="118" y="30" text-anchor="middle" fill="#64748b" font-size="9.2">Anchors shared T-cell identity across all subsets</text>
+    </g>
+  </g>
+
+  <!-- Converge arrows to Concat + W^O -->
+  <path d="M 632 119 C 668 119, 668 188, 704 188" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#mh-arrow-red)"/>
+  <path d="M 632 219 L 704 219" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#mh-arrow-blue)"/>
+  <path d="M 632 319 C 668 319, 668 250, 704 250" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#mh-arrow-amber)"/>
+
+  <circle r="4" fill="#dc2626" opacity="0"><set attributeName="opacity" to="1" begin="0.8s"/><animateMotion dur="2s" begin="0.8s" repeatCount="indefinite" path="M 632 119 C 668 119, 668 188, 704 188"/></circle>
+  <circle r="4" fill="#2563eb" opacity="0"><set attributeName="opacity" to="1" begin="1.0s"/><animateMotion dur="2s" begin="1.0s" repeatCount="indefinite" path="M 632 219 L 704 219"/></circle>
+  <circle r="4" fill="#d97706" opacity="0"><set attributeName="opacity" to="1" begin="1.2s"/><animateMotion dur="2s" begin="1.2s" repeatCount="indefinite" path="M 632 319 C 668 319, 668 250, 704 250"/></circle>
+
+  <!-- RIGHT: Concat + Linear W^O + Output -->
+  <g transform="translate(710, 118)" filter="url(#mh-shadow)">
+    <rect x="0" y="0" width="228" height="202" rx="12" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.6"/>
+    <text x="114" y="24" text-anchor="middle" fill="#312e81" font-size="12" font-weight="800">Concat + Mix Across Views</text>
+
+    <!-- Concat stacked bar -->
+    <rect x="20" y="38" width="60" height="30" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="50" y="57" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="11" font-weight="800">h₁</text>
+    <rect x="84" y="38" width="60" height="30" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="114" y="57" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e40af" font-size="11" font-weight="800">h₂</text>
+    <rect x="148" y="38" width="60" height="30" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="178" y="57" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#92400e" font-size="11" font-weight="800">h₃</text>
+
+    <line x1="114" y1="70" x2="114" y2="96" stroke="#3730a3" stroke-width="2.2" marker-end="url(#mh-arrow-indigo)"/>
+    <rect x="34" y="102" width="160" height="32" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="114" y="122" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#312e81" font-size="11.5" font-weight="800">Linear Projection Wᴼ</text>
+
+    <line x1="114" y1="134" x2="114" y2="156" stroke="#3730a3" stroke-width="2.2" marker-end="url(#mh-arrow-indigo)"/>
+    <rect x="20" y="162" width="188" height="28" rx="8" fill="#3730a3"/>
+    <text x="114" y="180" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Unified Multi-Rule Embedding</text>
+  </g>
+
+  <!-- Bottom Strip: MHA vs GQA vs MQA Visual Legend -->
+  <rect x="18" y="378" width="924" height="54" rx="10" fill="#f8fafc" stroke="#dbe3f0" stroke-width="1"/>
+  <text x="34" y="401" fill="#1e3a8a" font-size="11.5" font-weight="800">KV-Cache Sharing Variants:</text>
+  <text x="34" y="418" fill="#64748b" font-size="9.6">Same parallel Q-heads; differs in K/V sharing across heads</text>
+
+  <!-- MHA pill -->
+  <rect x="355" y="387" width="180" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="368" y="403" fill="#334155" font-size="10.8" font-weight="800">MHA</text>
+  <text x="368" y="416" fill="#64748b" font-size="9.5">1 K,V per Q-head (max capacity)</text>
+
+  <!-- GQA pill -->
+  <rect x="548" y="387" width="184" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="561" y="403" fill="#1e40af" font-size="10.8" font-weight="800">GQA</text>
+  <text x="561" y="416" fill="#3b82f6" font-size="9.5">Groups of Q share 1 K,V (balanced)</text>
+
+  <!-- MQA pill -->
+  <rect x="745" y="387" width="184" height="36" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="758" y="403" fill="#92400e" font-size="10.8" font-weight="800">MQA</text>
+  <text x="758" y="416" fill="#b45309" font-size="9.5">All Q share 1 K,V (fastest cache)</text>
+</svg>
                         </div>
 
                         <div class="description">
@@ -1174,16 +1299,16 @@
                                         <td>LLaMA-3, Mistral-based bio adapters; better quality than MQA</td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Knowledge-Guided Heads</strong></td>
-                                        <td>Some heads masked to known gene-regulatory pairs</td>
+                                        <td><strong>Knowledge-Guided Attention</strong></td>
+                                        <td>Prior biological graph injected as attention bias or head mask</td>
                                         <td>Same as MHA</td>
-                                        <td><strong>GeneCompass</strong> — prior knowledge (TF→target) injected as attention bias</td>
+                                        <td><strong>Graphormer / GRN-biased heads</strong> (edge bias on logits); note: <strong>GeneCompass</strong> injects promoter, co-expression, gene-family, and GRN priors as additive knowledge embeddings rather than head masks</td>
                                     </tr>
                                     <tr>
                                         <td><strong>RoPE / ALiBi positional</strong></td>
-                                        <td>Standard MHA + relative-position score bias</td>
+                                        <td>Standard MHA + relative-position rotation (RoPE) or slope bias (ALiBi)</td>
                                         <td>Negligible overhead</td>
-                                        <td>TranscriptFormer (RoPE on gene-rank positions); STACK</td>
+                                        <td><strong>ESM-2</strong> (protein), <strong>Nucleotide Transformer v2</strong>, <strong>AlphaGenome</strong>, <strong>Evo 2</strong> (genomics)</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -1204,101 +1329,177 @@
                         
                         <div class="analogy-box">
                             <h4><i class="fas fa-book-open"></i> The Analogy:</h4>
-                            <p>Imagine you have the brick pile on the floor, but this time you also have the instruction manual open on the table. You read "Step 5: Find the windshield." Your eyes don't randomly scan the pile anymore. They "cross over" from the manual to the pile and immediately narrow down the search, ignoring all the bricks that are aren't clear plastic windshields.</p>
+                            <p>Imagine you have the brick pile on the floor, but this time you also have the instruction manual open on the table. You read "Step 5: Find the windshield." Your eyes don't randomly scan the pile anymore. They "cross over" from the manual to the pile and immediately narrow down the search, ignoring all the bricks that aren't clear plastic windshields.</p>
                         </div>
 
                         <div class="visual-container">
-                             <svg viewBox="0 0 900 380" style="width: 100%; height: auto; font-family: 'Manrope', sans-serif;">
-                                <defs>
-                                    <filter id="brickShadow3">
-                                        <feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity="0.3"/>
-                                    </filter>
-                                    <filter id="glowBrick">
-                                        <feGaussianBlur stdDeviation="4"/>
-                                        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-                                    </filter>
-                                    <pattern id="studs3" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
-                                        <circle cx="6" cy="6" r="2" fill="#ffffff" opacity="0.5"/>
-                                    </pattern>
-                                </defs>
+                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Animated Cross-Attention diagram showing Modality A drug or enhancer queries attending to Modality B target protein keys and retrieving weighted Values" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ca-arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C05540"/>
+    </marker>
+    <marker id="ca-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <linearGradient id="ca-header-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <filter id="ca-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#451a03" flood-opacity="0.09"/>
+    </filter>
+  </defs>
 
-                                <!-- Factory Title -->
-                                <text x="450" y="25" text-anchor="middle" fill="#C05540" font-size="22" font-weight="bold">🏭 CROSS-ATTENTION FACTORY: Instructions Guide the Search</text>
+  <rect x="2" y="2" width="956" height="426" rx="18" fill="#fcfaf7" stroke="#e6d6cd" stroke-width="1.5"/>
 
-                                <!-- Left Side: Instruction Screen/Blueprint -->
-                                <g transform="translate(50, 80)">
-                                    <rect x="0" y="0" width="250" height="280" fill="#2c3e50" rx="10" stroke="#34495e" stroke-width="4"/>
-                                    <rect x="10" y="10" width="230" height="260" fill="#34495e" rx="6"/>
-                                    
-                                    <!-- Screen glow -->
-                                    <rect x="15" y="15" width="220" height="250" fill="#1a252f" rx="4"/>
-                                    
-                                    <!-- Blueprint/Instructions Display -->
-                                    <rect x="25" y="30" width="200" height="60" fill="#e67e22" rx="4"/>
-                                    <text x="125" y="55" text-anchor="middle" fill="white" font-size="16" font-weight="bold">STEP 5:</text>
-                                    <text x="125" y="75" text-anchor="middle" fill="white" font-size="14">FIND WINDSHIELD</text>
-                                    
-                                    <!-- Blueprint diagram -->
-                                    <g transform="translate(45, 110)">
-                                        <path d="M 0 0 L 80 0 L 70 40 L 10 40 Z" fill="none" stroke="#3498db" stroke-width="3" stroke-dasharray="5,3"/>
-                                        <path d="M 90 0 L 170 0 L 160 40 L 100 40 Z" fill="none" stroke="#555" stroke-width="2"/>
-                                        
-                                        <!-- Highlight the needed piece -->
-                                        <path d="M 0 0 L 80 0 L 70 40 L 10 40 Z" fill="#3498db" opacity="0.3">
-                                            <animate attributeName="opacity" values="0.3;0.6;0.3" dur="1.5s" repeatCount="indefinite"/>
-                                        </path>
-                                        <text x="40" y="65" text-anchor="middle" fill="#3498db" font-size="12" font-weight="bold">TARGET!</text>
-                                    </g>
-                                    
-                                    <text x="125" y="230" text-anchor="middle" fill="#7f8c8d" font-size="11">INSTRUCTION QUERY</text>
-                                </g>
+  <!-- Header -->
+  <rect x="18" y="14" width="924" height="44" rx="10" fill="url(#ca-header-grad)" stroke="#e7d4ce" stroke-width="1"/>
+  <text x="34" y="34" fill="#991b1b" font-size="14.5" font-weight="800">CROSS-ATTENTION: One Modality Queries a Second Modality</text>
+  <text x="34" y="50" fill="#475569" font-size="11.2" font-weight="600">Unlike self-attention, Q comes from Source A (e.g., drug / chromatin) while K and V come from Source B (e.g., target proteins / genes)</text>
+  <rect x="758" y="23" width="170" height="26" rx="13" fill="#C05540"/>
+  <text x="843" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Asymmetric · O(N_A · N_B)</text>
 
-                                <!-- Search beam/spotlight -->
-                                <g>
-                                    <path d="M 310 180 Q 450 140, 590 180" stroke="#f1c40f" stroke-width="6" fill="none" opacity="0.7" stroke-dasharray="8,4">
-                                        <animate attributeName="stroke-dashoffset" from="0" to="12" dur="1s" repeatCount="indefinite"/>
-                                    </path>
-                                    <text x="450" y="135" text-anchor="middle" fill="#f39c12" font-size="14" font-weight="bold">🔍 SEARCHING...</text>
-                                </g>
+  <!-- LEFT: Modality A (Query Source Q) -->
+  <g transform="translate(22, 76)" filter="url(#ca-shadow)">
+    <rect x="0" y="0" width="222" height="284" rx="14" fill="#ffffff" stroke="#e7b4aa" stroke-width="1.6"/>
+    <rect x="0" y="0" width="222" height="40" rx="14" fill="#C05540"/>
+    <rect x="0" y="22" width="222" height="18" fill="#C05540"/>
+    <text x="111" y="25" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Modality A · Queries (Q)</text>
+    <text x="111" y="58" text-anchor="middle" fill="#7f1d1d" font-size="10.2" font-weight="700">Example: Small-Molecule Drugs</text>
 
-                                <!-- Right Side: Brick Storage/Warehouse -->
-                                <g transform="translate(600, 80)">
-                                    <rect x="0" y="0" width="250" height="280" fill="#ecf0f1" rx="10" stroke="#bdc3c7" stroke-width="4"/>
-                                    <text x="125" y="30" text-anchor="middle" fill="#7f8c8d" font-size="14" font-weight="bold">BRICK WAREHOUSE</text>
-                                    
-                                    <!-- Dimmed/irrelevant bricks -->
-                                    <g opacity="0.25">
-                                        <rect x="30" y="60" width="28" height="32" rx="2" fill="#e74c3c"/>
-                                        <circle cx="70" cy="85" r="14" fill="#9b59b6"/>
-                                        <rect x="170" y="70" width="35" height="20" rx="2" fill="#2ecc71"/>
-                                        <rect x="40" y="190" width="30" height="40" rx="2" fill="#f39c12"/>
-                                        <rect x="180" y="210" width="25" height="25" rx="2" fill="#e74c3c"/>
-                                    </g>
-                                    
-                                    <!-- THE FOUND WINDSHIELD - GLOWING! -->
-                                    <g transform="translate(85, 120)" filter="url(#glowBrick)">
-                                        <path d="M 0 0 L 80 0 L 70 45 L 10 45 Z" fill="#3498db" stroke="#2980b9" stroke-width="4" opacity="0.9"/>
-                                        <path d="M 0 0 L 80 0 L 70 45 L 10 45 Z" fill="url(#studs3)"/>
-                                        <circle cx="20" cy="12" r="4" fill="#2980b9"/>
-                                        <circle cx="40" cy="12" r="4" fill="#2980b9"/>
-                                        <circle cx="60" cy="12" r="4" fill="#2980b9"/>
-                                        
-                                        <!-- Pulsing highlight -->
-                                        <path d="M 0 0 L 80 0 L 70 45 L 10 45 Z" fill="#f1c40f" opacity="0.3">
-                                            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="1s" repeatCount="indefinite"/>
-                                        </path>
-                                        
-                                        <text x="40" y="-10" text-anchor="middle" fill="#2ecc71" font-size="14" font-weight="bold">✓ MATCH!</text>
-                                    </g>
-                                    
-                                    <text x="125" y="265" text-anchor="middle" fill="#7f8c8d" font-size="11">KEY/VALUE DATA</text>
-                                </g>
+    <!-- Active Query Card -->
+    <g transform="translate(16, 72)">
+      <rect x="0" y="0" width="190" height="58" rx="10" fill="#fff7ed" stroke="#C05540" stroke-width="2.2"/>
+      <text x="12" y="22" fill="#9a3412" font-size="12" font-weight="800">Q₁: Imatinib</text>
+      <text x="12" y="38" fill="#7c5238" font-size="9.8">ATP-competitive kinase inhibitor</text>
+      <rect x="132" y="10" width="48" height="18" rx="9" fill="#C05540"/>
+      <text x="156" y="22" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">ACTIVE</text>
+    </g>
 
-                                <!-- Bottom Info Panel -->
-                                <g transform="translate(100, 380)">
-                                    <text x="350" y="0" text-anchor="middle" fill="#C05540" font-size="15" font-weight="bold">Instructions direct focused search instead of checking everything!</text>
-                                </g>
-                            </svg>
+    <!-- Other Queries -->
+    <g transform="translate(16, 142)" opacity="0.65">
+      <rect x="0" y="0" width="190" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="12" y="20" fill="#475569" font-size="11.2" font-weight="700">Q₂: Gefitinib</text>
+      <text x="12" y="34" fill="#94a3b8" font-size="9.5">EGFR tyrosine kinase query</text>
+    </g>
+    <g transform="translate(16, 196)" opacity="0.65">
+      <rect x="0" y="0" width="190" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="12" y="20" fill="#475569" font-size="11.2" font-weight="700">Q₃: Venetoclax</text>
+      <text x="12" y="34" fill="#94a3b8" font-size="9.5">BCL2 BH3-mimetic query</text>
+    </g>
+    <text x="111" y="266" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9a3412" font-size="9.2" font-weight="700">N_A queries (L ≪ N in Perceiver)</text>
+  </g>
+
+  <!-- CENTER: Cross-Attention Score Matrix (N_A x N_B) -->
+  <g transform="translate(298, 76)" filter="url(#ca-shadow)">
+    <rect x="0" y="0" width="364" height="284" rx="14" fill="#ffffff" stroke="#d6dce5" stroke-width="1.5"/>
+    <text x="182" y="26" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="800">Cross-Attention Score Matrix (N_A × N_B)</text>
+    <text x="182" y="43" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#64748b" font-size="10">softmax( Q_A · K_Bᵀ / √d<tspan dy="2.5" font-size="8">k</tspan><tspan dy="-2.5"> )</tspan></text>
+
+    <!-- Col Labels (Proteins in Modality B) -->
+    <g font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">
+      <text x="95" y="70">BCR-ABL</text>
+      <text x="163" y="70">KIT</text>
+      <text x="231" y="70">PDGFRB</text>
+      <text x="299" y="70">GAPDH</text>
+    </g>
+
+    <!-- Row Labels -->
+    <g font-size="9.8" font-weight="700" text-anchor="end">
+      <text x="56" y="102" fill="#C05540">Q₁ ▶</text>
+      <text x="56" y="144" fill="#64748b">Q₂</text>
+      <text x="56" y="186" fill="#64748b">Q₃</text>
+    </g>
+
+    <!-- Row 1 (Imatinib - Active!) -->
+    <rect x="64" y="80" width="62" height="34" rx="6" fill="#0f766e"/>
+    <text x="95" y="102" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff" font-size="11.5" font-weight="800">0.56</text>
+    <rect x="132" y="80" width="62" height="34" rx="6" fill="#14b8a6"/>
+    <text x="163" y="102" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff" font-size="11.5" font-weight="800">0.27</text>
+    <rect x="200" y="80" width="62" height="34" rx="6" fill="#99f6e4"/>
+    <text x="231" y="102" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#115e59" font-size="11.5" font-weight="800">0.13</text>
+    <rect x="268" y="80" width="62" height="34" rx="6" fill="#f1f5f9"/>
+    <text x="299" y="102" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#94a3b8" font-size="11" font-weight="700">0.04</text>
+
+    <!-- Pulsing frame on active Row 1 -->
+    <rect x="61" y="77" width="272" height="40" rx="8" fill="none" stroke="#C05540" stroke-width="2">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Row 2 & 3 (muted) -->
+    <g opacity="0.55">
+      <rect x="64" y="122" width="62" height="34" rx="6" fill="#e2e8f0"/><rect x="132" y="122" width="62" height="34" rx="6" fill="#ccfbf1"/>
+      <rect x="200" y="122" width="62" height="34" rx="6" fill="#e2e8f0"/><rect x="268" y="122" width="62" height="34" rx="6" fill="#f1f5f9"/>
+      <rect x="64" y="164" width="62" height="34" rx="6" fill="#f1f5f9"/><rect x="132" y="164" width="62" height="34" rx="6" fill="#f1f5f9"/>
+      <rect x="200" y="164" width="62" height="34" rx="6" fill="#f1f5f9"/><rect x="268" y="164" width="62" height="34" rx="6" fill="#e2e8f0"/>
+    </g>
+
+    <!-- Return Value Box inside center bottom -->
+    <rect x="18" y="214" width="328" height="54" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
+    <text x="182" y="234" text-anchor="middle" fill="#115e59" font-size="11.2" font-weight="800">Retrieved Cross-Modal Context for Imatinib:</text>
+    <text x="182" y="253" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="10.5" font-weight="700">0.56·V(BCR-ABL) + 0.27·V(KIT) + 0.13·V(PDGFRB)</text>
+  </g>
+
+  <!-- RIGHT: Modality B (Key / Value Warehouse) -->
+  <g transform="translate(716, 76)" filter="url(#ca-shadow)">
+    <rect x="0" y="0" width="222" height="284" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="1.6"/>
+    <rect x="0" y="0" width="222" height="40" rx="14" fill="#0f766e"/>
+    <rect x="0" y="22" width="222" height="18" fill="#0f766e"/>
+    <text x="111" y="25" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Modality B · Keys &amp; Values</text>
+    <text x="111" y="58" text-anchor="middle" fill="#115e59" font-size="10.2" font-weight="700">Example: Proteome Pockets (K, V)</text>
+
+    <!-- Matched Targets -->
+    <g transform="translate(16, 72)">
+      <rect x="0" y="0" width="190" height="44" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+      <text x="12" y="19" fill="#115e59" font-size="11.5" font-weight="800">BCR-ABL kinase</text>
+      <text x="12" y="34" fill="#0f766e" font-size="9.5" font-weight="700">✓ Strong match (56%)</text>
+    </g>
+    <g transform="translate(16, 124)">
+      <rect x="0" y="0" width="190" height="40" rx="9" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+      <text x="12" y="18" fill="#115e59" font-size="11" font-weight="800">KIT receptor</text>
+      <text x="12" y="32" fill="#0d9488" font-size="9.5">✓ Secondary target (27%)</text>
+    </g>
+    <g transform="translate(16, 172)">
+      <rect x="0" y="0" width="190" height="36" rx="9" fill="#f0fdfa" stroke="#5eead4"/>
+      <text x="12" y="22" fill="#115e59" font-size="10.8" font-weight="700">PDGFRB (13%)</text>
+    </g>
+    <g transform="translate(16, 216)" opacity="0.45">
+      <rect x="0" y="0" width="190" height="34" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="12" y="21" fill="#64748b" font-size="10.5">GAPDH · housekeeping (4%)</text>
+    </g>
+    <text x="111" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="10" font-weight="700">N_B context tokens</text>
+  </g>
+
+  <!-- Animated Connecting Arrows between Modality A, Matrix, and Modality B -->
+  <!-- Q forward arrow (Left -> Center) -->
+  <path d="M 244 176 L 294 176" fill="none" stroke="#C05540" stroke-width="3" marker-end="url(#ca-arrow-coral)"/>
+  <circle r="4.2" fill="#fbbf24" stroke="#991b1b" stroke-width="1.2" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.6s" repeatCount="indefinite" path="M 244 176 L 294 176"/>
+  </circle>
+  <text x="269" y="166" text-anchor="middle" fill="#C05540" font-size="10.5" font-weight="800">Q →</text>
+
+  <!-- K query arrow (Right -> Center top) -->
+  <path d="M 716 172 L 666 172" fill="none" stroke="#0f766e" stroke-width="2.6" marker-end="url(#ca-arrow-teal)"/>
+  <circle r="4" fill="#5eead4" stroke="#0f766e" stroke-width="1.2" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+    <animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M 716 172 L 666 172"/>
+  </circle>
+  <text x="691" y="162" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">← K</text>
+
+  <!-- V return arrow (Right -> Center bottom) -->
+  <path d="M 716 315 L 666 315" fill="none" stroke="#0f766e" stroke-width="2.8" stroke-dasharray="5,3" marker-end="url(#ca-arrow-teal)"/>
+  <circle r="4.2" fill="#14b8a6" stroke="#115e59" stroke-width="1.2" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M 716 315 L 666 315"/>
+  </circle>
+  <text x="691" y="304" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">← V</text>
+
+  <!-- Bottom Takeaway Strip -->
+  <rect x="18" y="374" width="924" height="40" rx="10" fill="#f8f3ec" stroke="#e5d8c8" stroke-width="1"/>
+  <text x="36" y="399" fill="#991b1b" font-size="11.8" font-weight="800">Key Advantage:</text>
+  <text x="136" y="399" fill="#475569" font-size="11.2" font-weight="600">Bridges two distinct modalities (RNA ⇄ ATAC, drug → protein, decoder → encoder) without concatenating them into one N² block.</text>
+</svg>
                         </div>
 
                         <div class="description">
@@ -1369,130 +1570,180 @@
                         </div>
 
                         <div class="visual-container">
-                             <svg viewBox="0 0 900 380" style="width: 100%; height: auto; font-family: 'Manrope', sans-serif;">
-                                <defs>
-                                    <filter id="brickShadow4">
-                                        <feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity="0.3"/>
-                                    </filter>
-                                    <filter id="glowOrange">
-                                        <feGaussianBlur stdDeviation="5"/>
-                                        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-                                    </filter>
-                                    <pattern id="studs4" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
-                                        <circle cx="7" cy="7" r="2.5" fill="#ffffff" opacity="0.4"/>
-                                    </pattern>
-                                </defs>
+                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Animated Graph-Based Attention diagram showing a spatial tissue neighborhood where target cell i attends with learned weights only to its 4 connected neighbors, contrasted with a sparse adjacency matrix" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ga-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+    <linearGradient id="ga-header-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <filter id="ga-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#78350f" flood-opacity="0.10"/>
+    </filter>
+  </defs>
 
-                                <!-- Factory Title -->
-                                <text x="450" y="25" text-anchor="middle" fill="#E67E22" font-size="22" font-weight="bold">🏭 GRAPH FACTORY: Only Check Your Neighbors</text>
+  <rect x="2" y="2" width="956" height="426" rx="18" fill="#fcfaf7" stroke="#ecd9be" stroke-width="1.5"/>
 
-                                <!-- Dimmed background city -->
-                                <g opacity="0.15">
-                                    <rect x="50" y="60" width="800" height="260" fill="#95a5a6" rx="10"/>
-                                    <text x="450" y="90" text-anchor="middle" fill="#555" font-size="14">THE REST OF THE MASSIVE FACTORY (IGNORED)</text>
-                                    
-                                    <!-- Distant bricks scattered -->
-                                    <rect x="100" y="120" width="30" height="35" rx="2" fill="#7f8c8d"/>
-                                    <rect x="750" y="140" width="35" height="30" rx="2" fill="#7f8c8d"/>
-                                    <rect x="150" y="250" width="28" height="28" rx="2" fill="#7f8c8d"/>
-                                    <rect x="700" y="230" width="32" height="32" rx="2" fill="#7f8c8d"/>
-                                </g>
+  <!-- Header -->
+  <rect x="18" y="14" width="924" height="44" rx="10" fill="url(#ga-header-grad)" stroke="#f5d0a1" stroke-width="1"/>
+  <text x="34" y="34" fill="#9a3412" font-size="14.5" font-weight="800">GRAPH-BASED ATTENTION (GAT): Attend Only Along Biological Edges</text>
+  <text x="34" y="50" fill="#7c5238" font-size="11.2" font-weight="600">Example: Spatial tissue niche (or 3D protein k-NN) — learns unequal weights α<tspan dy="2.5" font-size="8.5">ij</tspan><tspan dy="-2.5" dx="3">over connected neighbors j ∈ N(i)</tspan></text>
+  <rect x="752" y="23" width="176" height="26" rx="13" fill="#d97706"/>
+  <text x="840" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Sparse · O(E) = O(kN)</text>
 
-                                <!-- Central assembly area with platforms -->
-                                <g transform="translate(330, 130)">
-                                    <!-- Platform for local area -->
-                                    <rect x="-120" y="-80" width="240" height="200" fill="#ecf0f1" rx="8" stroke="#bdc3c7" stroke-width="3"/>
-                                    <text x="0" y="-90" text-anchor="middle" fill="#E67E22" font-size="15" font-weight="bold">LOCAL NEIGHBORHOOD</text>
-                                    
-                                    <!-- Connecting conveyor belts/connections -->
-                                    <g stroke="#f39c12" stroke-width="4" opacity="0.7">
-                                        <line x1="0" y1="0" x2="-70" y2="-50" stroke-dasharray="6,3">
-                                            <animate attributeName="stroke-dashoffset" from="0" to="9" dur="0.8s" repeatCount="indefinite"/>
-                                        </line>
-                                        <line x1="0" y1="0" x2="70" y2="-50" stroke-dasharray="6,3">
-                                            <animate attributeName="stroke-dashoffset" from="0" to="9" dur="0.8s" repeatCount="indefinite"/>
-                                        </line>
-                                        <line x1="0" y1="0" x2="-70" y2="50" stroke-dasharray="6,3">
-                                            <animate attributeName="stroke-dashoffset" from="0" to="9" dur="0.8s" repeatCount="indefinite"/>
-                                        </line>
-                                        <line x1="0" y1="0" x2="70" y2="50" stroke-dasharray="6,3">
-                                            <animate attributeName="stroke-dashoffset" from="0" to="9" dur="0.8s" repeatCount="indefinite"/>
-                                        </line>
-                                    </g>
+  <!-- LEFT PANEL: Spatial Graph Neighborhood -->
+  <rect x="18" y="70" width="538" height="292" rx="14" fill="#ffffff" stroke="#e8dfd3" stroke-width="1.2"/>
+  <text x="34" y="92" fill="#334155" font-size="12.5" font-weight="800">1. Local Biological Graph (Only k-NN / Physical Contacts Active)</text>
 
-                                    <!-- Neighbor brick: Top Left -->
-                                    <g transform="translate(-70, -50)">
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="#f39c12" filter="url(#brickShadow4)"/>
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="url(#studs4)"/>
-                                        <circle cx="-8" cy="-12" r="3.5" fill="#d68910"/>
-                                        <circle cx="8" cy="-12" r="3.5" fill="#d68910"/>
-                                        <circle cx="-8" cy="6" r="3.5" fill="#d68910"/>
-                                        <circle cx="8" cy="6" r="3.5" fill="#d68910"/>
-                                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="11" font-weight="bold">N1</text>
-                                    </g>
+  <!-- Distant ignored cells outside the neighborhood circle -->
+  <g opacity="0.38">
+    <circle cx="72" cy="140" r="17" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.3"/><text x="72" y="144" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">c₆</text>
+    <circle cx="88" cy="306" r="17" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.3"/><text x="88" y="310" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">c₇</text>
+    <circle cx="496" cy="144" r="17" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.3"/><text x="496" y="148" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">c₈</text>
+    <circle cx="484" cy="302" r="17" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.3"/><text x="484" y="306" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">c₉</text>
+    <text x="488" y="226" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700">Distant cells</text>
+    <text x="488" y="240" text-anchor="middle" fill="#64748b" font-size="9">0 compute</text>
+  </g>
 
-                                    <!-- Neighbor brick: Top Right -->
-                                    <g transform="translate(70, -50)">
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="#2ecc71" filter="url(#brickShadow4)"/>
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="url(#studs4)"/>
-                                        <circle cx="-8" cy="-12" r="3.5" fill="#27ae60"/>
-                                        <circle cx="8" cy="-12" r="3.5" fill="#27ae60"/>
-                                        <circle cx="-8" cy="6" r="3.5" fill="#27ae60"/>
-                                        <circle cx="8" cy="6" r="3.5" fill="#27ae60"/>
-                                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="11" font-weight="bold">N2</text>
-                                    </g>
+  <!-- Neighborhood Radius Circle centered at (285, 224) -->
+  <circle cx="285" cy="224" r="118" fill="#fffbeb" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="205" y="99" width="160" height="20" rx="10" fill="#ffffff" stroke="#f5d0a1" stroke-width="1"/>
+  <text x="285" y="113" text-anchor="middle" fill="#b45309" font-size="9.8" font-weight="800">NEIGHBORHOOD N(i) · k = 4</text>
 
-                                    <!-- Neighbor brick: Bottom Left -->
-                                    <g transform="translate(-70, 50)">
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="#3498db" filter="url(#brickShadow4)"/>
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="url(#studs4)"/>
-                                        <circle cx="-8" cy="-12" r="3.5" fill="#2980b9"/>
-                                        <circle cx="8" cy="-12" r="3.5" fill="#2980b9"/>
-                                        <circle cx="-8" cy="6" r="3.5" fill="#2980b9"/>
-                                        <circle cx="8" cy="6" r="3.5" fill="#2980b9"/>
-                                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="11" font-weight="bold">N3</text>
-                                    </g>
+  <!-- Weighted Graph Edges flowing INTO center i (285, 224) -->
+  <!-- Edge 1: Tumor cell (192, 166) -> i : STRONGEST α = 0.52 -->
+  <line x1="208" y1="176" x2="262" y2="210" stroke="#C05540" stroke-width="5.5" stroke-linecap="round"/>
+  <circle r="4.8" fill="#fef08a" stroke="#991b1b" stroke-width="1.4" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 208 176 L 262 210"/>
+  </circle>
+  <!-- Edge 2: APC / DC (378, 166) -> i : MEDIUM α = 0.27 -->
+  <line x1="362" y1="176" x2="308" y2="210" stroke="#ea580c" stroke-width="3.6" stroke-linecap="round"/>
+  <circle r="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.2" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.3s"/>
+    <animateMotion dur="2.0s" begin="0.3s" repeatCount="indefinite" path="M 362 176 L 308 210"/>
+  </circle>
+  <!-- Edge 3: Macrophage (194, 284) -> i : LIGHT α = 0.14 -->
+  <line x1="210" y1="274" x2="262" y2="238" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round"/>
+  <circle r="3.2" fill="#fde68a" stroke="#b45309" stroke-width="1" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.6s"/>
+    <animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite" path="M 210 274 L 262 238"/>
+  </circle>
+  <!-- Edge 4: Fibroblast (376, 284) -> i : WEAK α = 0.07 -->
+  <line x1="360" y1="274" x2="308" y2="238" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>
 
-                                    <!-- Neighbor brick: Bottom Right -->
-                                    <g transform="translate(70, 50)">
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="#9b59b6" filter="url(#brickShadow4)"/>
-                                        <rect x="-20" y="-24" width="40" height="48" rx="3" fill="url(#studs4)"/>
-                                        <circle cx="-8" cy="-12" r="3.5" fill="#8e44ad"/>
-                                        <circle cx="8" cy="-12" r="3.5" fill="#8e44ad"/>
-                                        <circle cx="-8" cy="6" r="3.5" fill="#8e44ad"/>
-                                        <circle cx="8" cy="6" r="3.5" fill="#8e44ad"/>
-                                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="11" font-weight="bold">N4</text>
-                                    </g>
+  <!-- Edge weight pills -->
+  <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="800" text-anchor="middle">
+    <rect x="206" y="182" width="44" height="17" rx="8.5" fill="#C05540"/><text x="228" y="194" fill="#ffffff">.52</text>
+    <rect x="320" y="182" width="44" height="17" rx="8.5" fill="#ea580c"/><text x="342" y="194" fill="#ffffff">.27</text>
+    <rect x="208" y="252" width="42" height="17" rx="8.5" fill="#fef3c7" stroke="#d97706"/><text x="229" y="264" fill="#92400e">.14</text>
+    <rect x="320" y="252" width="42" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="341" y="264" fill="#64748b">.07</text>
+  </g>
 
-                                    <!-- Center brick (ME) - GLOWING -->
-                                    <g filter="url(#glowOrange)">
-                                        <rect x="-25" y="-28" width="50" height="56" rx="4" fill="#E67E22" stroke="#d35400" stroke-width="4"/>
-                                        <rect x="-25" y="-28" width="50" height="56" rx="4" fill="url(#studs4)"/>
-                                        <circle cx="-10" cy="-14" r="4" fill="#d35400"/>
-                                        <circle cx="10" cy="-14" r="4" fill="#d35400"/>
-                                        <circle cx="-10" cy="2" r="4" fill="#d35400"/>
-                                        <circle cx="10" cy="2" r="4" fill="#d35400"/>
-                                        <text x="0" y="10" text-anchor="middle" fill="white" font-size="14" font-weight="bold">ME</text>
-                                        
-                                        <!-- Pulsing ring -->
-                                        <circle cx="0" cy="0" r="35" fill="none" stroke="#f1c40f" stroke-width="3" opacity="0.6">
-                                            <animate attributeName="r" values="35;45;35" dur="2s" repeatCount="indefinite"/>
-                                            <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
-                                        </circle>
-                                    </g>
-                                </g>
+  <!-- 4 Neighbor Nodes -->
+  <g filter="url(#ga-shadow)">
+    <circle cx="192" cy="166" r="28" fill="#fee2e2" stroke="#C05540" stroke-width="2.2"/>
+    <text x="192" y="164" text-anchor="middle" fill="#991b1b" font-size="10.2" font-weight="800">Tumor</text>
+    <text x="192" y="177" text-anchor="middle" fill="#b91c1c" font-size="8.2">j₁ (PD-L1+)</text>
 
-                                <!-- Info panels -->
-                                <g transform="translate(100, 340)">
-                                    <rect x="0" y="0" width="320" height="35" fill="#2ecc71" rx="6" opacity="0.9"/>
-                                    <text x="160" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">⚡ O(E) - FAST! Only 4 checks (edges, not all nodes)</text>
-                                </g>
+    <circle cx="378" cy="166" r="28" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="378" y="164" text-anchor="middle" fill="#9a3412" font-size="10.2" font-weight="800">APC</text>
+    <text x="378" y="177" text-anchor="middle" fill="#c2410c" font-size="8.2">j₂ (MHC+)</text>
 
-                                <g transform="translate(480, 340)">
-                                    <rect x="0" y="0" width="320" height="35" fill="#e74c3c" rx="6" opacity="0.4"/>
-                                    <text x="160" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">vs O(N²) - Checking 10,000+ bricks</text>
-                                </g>
-                            </svg>
+    <circle cx="194" cy="284" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="194" y="282" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">Macro</text>
+    <text x="194" y="294" text-anchor="middle" fill="#b45309" font-size="8.5">j₃</text>
+
+    <circle cx="376" cy="284" r="24" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="376" y="282" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">Stroma</text>
+    <text x="376" y="294" text-anchor="middle" fill="#64748b" font-size="8.5">j₄</text>
+  </g>
+
+  <!-- Center Target Node i (T-cell) -->
+  <g transform="translate(285, 224)" filter="url(#ga-shadow)">
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#f59e0b" stroke-width="2.2" opacity="0.6">
+      <animate attributeName="r" values="30;40;30" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="27" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">Cell i</text>
+    <text x="0" y="12" text-anchor="middle" fill="#fef3c7" font-size="9" font-weight="700">CD8 T-cell</text>
+  </g>
+
+  <!-- RIGHT PANEL: Sparse Adjacency Mask Matrix -->
+  <rect x="570" y="70" width="372" height="292" rx="14" fill="#ffffff" stroke="#e8dfd3" stroke-width="1.2"/>
+  <text x="586" y="92" fill="#334155" font-size="12.5" font-weight="800">2. Sparse Attention Matrix (Most Pairs Skipped)</text>
+
+  <!-- 7x7 sparse grid (start x=604, y=112, step=31) -->
+  <g transform="translate(604, 110)">
+    <!-- Background grid cells (all 49 light empty) -->
+    <!-- Row 0 (Cell i - ACTIVE ROW: cols 1,2,3,4 active!) -->
+    <rect x="0" y="0" width="27" height="27" rx="4" fill="#fde68a"/><rect x="31" y="0" width="27" height="27" rx="4" fill="#C05540"/>
+    <rect x="62" y="0" width="27" height="27" rx="4" fill="#ea580c"/><rect x="93" y="0" width="27" height="27" rx="4" fill="#f59e0b"/>
+    <rect x="124" y="0" width="27" height="27" rx="4" fill="#cbd5e1"/><rect x="155" y="0" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="186" y="0" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="-3" y="-3" width="219" height="33" rx="6" fill="none" stroke="#d97706" stroke-width="1.8">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Row 1 -->
+    <rect x="0" y="31" width="27" height="27" rx="4" fill="#fb923c"/><rect x="31" y="31" width="27" height="27" rx="4" fill="#fde68a"/>
+    <rect x="62" y="31" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="93" y="31" width="27" height="27" rx="4" fill="#fed7aa"/>
+    <rect x="124" y="31" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="155" y="31" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="186" y="31" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <!-- Row 2 -->
+    <rect x="0" y="62" width="27" height="27" rx="4" fill="#fed7aa"/><rect x="31" y="62" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="62" y="62" width="27" height="27" rx="4" fill="#fde68a"/><rect x="93" y="62" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="124" y="62" width="27" height="27" rx="4" fill="#fb923c"/><rect x="155" y="62" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="186" y="62" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <!-- Row 3 -->
+    <rect x="0" y="93" width="27" height="27" rx="4" fill="#fde68a"/><rect x="31" y="93" width="27" height="27" rx="4" fill="#fed7aa"/>
+    <rect x="62" y="93" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="93" y="93" width="27" height="27" rx="4" fill="#fde68a"/>
+    <rect x="124" y="93" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="155" y="93" width="27" height="27" rx="4" fill="#fed7aa"/>
+    <rect x="186" y="93" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <!-- Row 4 -->
+    <rect x="0" y="124" width="27" height="27" rx="4" fill="#f1f5f9"/><rect x="31" y="124" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="62" y="124" width="27" height="27" rx="4" fill="#fed7aa"/><rect x="93" y="124" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="124" y="124" width="27" height="27" rx="4" fill="#fde68a"/><rect x="155" y="124" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="186" y="124" width="27" height="27" rx="4" fill="#fb923c"/>
+    <!-- Row 5 -->
+    <rect x="0" y="155" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="31" y="155" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="62" y="155" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="93" y="155" width="27" height="27" rx="4" fill="#fed7aa"/>
+    <rect x="124" y="155" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="155" y="155" width="27" height="27" rx="4" fill="#fde68a"/>
+    <rect x="186" y="155" width="27" height="27" rx="4" fill="#ea580c"/>
+    <!-- Row 6 -->
+    <rect x="0" y="186" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="31" y="186" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="62" y="186" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="93" y="186" width="27" height="27" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="124" y="186" width="27" height="27" rx="4" fill="#fb923c"/><rect x="155" y="186" width="27" height="27" rx="4" fill="#ea580c"/>
+    <rect x="186" y="186" width="27" height="27" rx="4" fill="#fde68a"/>
+  </g>
+
+  <!-- Right-side Legend beside sparse matrix -->
+  <g transform="translate(830, 124)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#ea580c"/>
+    <text x="22" y="12" fill="#334155" font-size="10.2" font-weight="700">Edge (computed)</text>
+    <rect x="0" y="28" width="16" height="16" rx="3" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="22" y="40" fill="#64748b" font-size="10.2">No edge (skipped)</text>
+
+    <rect x="-2" y="64" width="102" height="62" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="49" y="83" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">GAT Speed</text>
+    <text x="49" y="100" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#047857" font-size="11" font-weight="800">O(k·N)</text>
+    <text x="49" y="116" text-anchor="middle" fill="#065f46" font-size="8.8">k ≈ 6–30 edges</text>
+
+    <rect x="-2" y="136" width="102" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="49" y="154" text-anchor="middle" fill="#991b1b" font-size="10.2" font-weight="800">vs Dense</text>
+    <text x="49" y="170" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b91c1c" font-size="11" font-weight="800">O(N²)</text>
+    <text x="49" y="185" text-anchor="middle" fill="#991b1b" font-size="8.8">all pairs computed</text>
+  </g>
+
+  <text x="756" y="348" text-anchor="middle" fill="#64748b" font-size="9.2">Stack L layers → messages reach L-hop neighbors across the tissue or complex</text>
+
+  <!-- Bottom Strip -->
+  <rect x="18" y="374" width="924" height="40" rx="10" fill="#f8f3ec" stroke="#e5d8c8" stroke-width="1"/>
+  <text x="36" y="399" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9a3412" font-size="12" font-weight="700">h<tspan dy="2.5" font-size="9">i</tspan><tspan dy="-2.5">' = σ( Σ</tspan><tspan dy="2.5" font-size="9">j∈N(i)</tspan><tspan dy="-2.5" dx="3">α</tspan><tspan dy="2.5" font-size="9">ij</tspan><tspan dy="-2.5" dx="2">· W·h</tspan><tspan dy="2.5" font-size="9">j</tspan><tspan dy="-2.5"> )</tspan></text>
+  <text x="926" y="399" text-anchor="end" fill="#475569" font-size="11" font-weight="600">Unlike uniform GCN, GAT learns which neighbors carry the critical signal</text>
+</svg>
                         </div>
 
                         <div class="description">
@@ -1508,7 +1759,7 @@
                             <h4>Biological Examples:</h4>
                             <ul>
                                 <li><strong>Structured Transformer:</strong> k=30 nearest neighbors for protein structure-to-sequence design</li>
-                                <li><strong>Chroma:</strong> Random graph networks enabling 60,000-residue protein complexes</li>
+                                <li><strong>Chroma:</strong> O(N) random graph neural networks scaling graph operations up to 60,000-residue protein complexes</li>
                                 <li><strong>CellPLM:</strong> Spatial graph attention for neighboring cells in tissue</li>
                             </ul>
                         </div>
@@ -1539,7 +1790,7 @@
                                         <td><strong>Random Graph</strong></td>
                                         <td>Random sparse connections; expected degree k</td>
                                         <td>O(kN), stochastic</td>
-                                        <td><strong>Chroma</strong> — 60,000-residue protein complexes via random backbone graphs</td>
+                                        <td><strong>Chroma</strong> — scales graph operations up to 60,000-residue complexes via random backbone graphs</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Biological Knowledge Graph</strong></td>
@@ -1580,53 +1831,179 @@
                         </div>
 
                         <div class="visual-container">
-                            <svg viewBox="0 0 900 340" style="width: 100%; height: auto; font-family: 'Manrope', sans-serif;">
-                                <text x="450" y="25" text-anchor="middle" fill="#6C4F9E" font-size="22" font-weight="bold">🏭 PAIR FACTORY: A Record Card for Every Two Bricks</text>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-label="Animated Pair Representation and Triangle Attention diagram showing how residues i, j, k enforce 3D triangle inequality and update cell Z[i,j] in the N by N pair matrix from row (i,k) and column (k,j)" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="pa-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6C4F9E"/>
+    </marker>
+    <marker id="pa-arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+    <linearGradient id="pa-header-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+    <filter id="pa-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#3b0764" flood-opacity="0.10"/>
+    </filter>
+  </defs>
 
-                                <!-- Left: three single-brick tokens -->
-                                <g transform="translate(140, 90)">
-                                    <text x="0" y="-30" text-anchor="middle" fill="#555" font-size="13" font-weight="600">Standard attention: one tag per brick</text>
-                                    <rect x="-30" y="0" width="60" height="60" rx="6" fill="#6C4F9E" opacity="0.85"/>
-                                    <text x="0" y="35" text-anchor="middle" fill="white" font-size="16" font-weight="bold">A</text>
-                                    <rect x="90" y="0" width="60" height="60" rx="6" fill="#8a6bc7" opacity="0.85"/>
-                                    <text x="120" y="35" text-anchor="middle" fill="white" font-size="16" font-weight="bold">B</text>
-                                    <rect x="210" y="0" width="60" height="60" rx="6" fill="#ab8dd9" opacity="0.85"/>
-                                    <text x="240" y="35" text-anchor="middle" fill="white" font-size="16" font-weight="bold">C</text>
-                                    <text x="120" y="95" text-anchor="middle" fill="#888" font-size="11">1D vectors — no explicit A&harr;B / A&harr;C record</text>
-                                </g>
+  <rect x="2" y="2" width="956" height="446" rx="18" fill="#fcfaf7" stroke="#dfd5ef" stroke-width="1.5"/>
 
-                                <!-- Right: pair-representation matrix -->
-                                <g transform="translate(560, 60)">
-                                    <text x="90" y="-30" text-anchor="middle" fill="#555" font-size="13" font-weight="600">Pair representation: a card for every pair</text>
-                                    <!-- 3x3 grid of pair cells -->
-                                    <g font-family="Manrope, sans-serif">
-                                        <rect x="0" y="0" width="60" height="60" rx="4" fill="#ecdcf2" stroke="#6C4F9E" stroke-width="1.5"/>
-                                        <text x="30" y="35" text-anchor="middle" fill="#6C4F9E" font-size="12" font-weight="700">A&harr;A</text>
-                                        <rect x="65" y="0" width="60" height="60" rx="4" fill="#d9c2ea" stroke="#6C4F9E" stroke-width="2"/>
-                                        <text x="95" y="35" text-anchor="middle" fill="#3d1f47" font-size="12" font-weight="700">A&harr;B</text>
-                                        <rect x="130" y="0" width="60" height="60" rx="4" fill="#d9c2ea" stroke="#6C4F9E" stroke-width="2"/>
-                                        <text x="160" y="35" text-anchor="middle" fill="#3d1f47" font-size="12" font-weight="700">A&harr;C</text>
-                                        <rect x="0" y="65" width="60" height="60" rx="4" fill="#d9c2ea" stroke="#6C4F9E" stroke-width="2"/>
-                                        <text x="30" y="100" text-anchor="middle" fill="#3d1f47" font-size="12" font-weight="700">B&harr;A</text>
-                                        <rect x="65" y="65" width="60" height="60" rx="4" fill="#ecdcf2" stroke="#6C4F9E" stroke-width="1.5"/>
-                                        <text x="95" y="100" text-anchor="middle" fill="#6C4F9E" font-size="12" font-weight="700">B&harr;B</text>
-                                        <rect x="130" y="65" width="60" height="60" rx="4" fill="#d9c2ea" stroke="#6C4F9E" stroke-width="2"/>
-                                        <text x="160" y="100" text-anchor="middle" fill="#3d1f47" font-size="12" font-weight="700">B&harr;C</text>
-                                        <rect x="0" y="130" width="60" height="60" rx="4" fill="#d9c2ea" stroke="#6C4F9E" stroke-width="2"/>
-                                        <text x="30" y="165" text-anchor="middle" fill="#3d1f47" font-size="12" font-weight="700">C&harr;A</text>
-                                        <rect x="65" y="130" width="60" height="60" rx="4" fill="#d9c2ea" stroke="#6C4F9E" stroke-width="2"/>
-                                        <text x="95" y="165" text-anchor="middle" fill="#3d1f47" font-size="12" font-weight="700">C&harr;B</text>
-                                        <rect x="130" y="130" width="60" height="60" rx="4" fill="#ecdcf2" stroke="#6C4F9E" stroke-width="1.5"/>
-                                        <text x="160" y="165" text-anchor="middle" fill="#6C4F9E" font-size="12" font-weight="700">C&harr;C</text>
-                                    </g>
-                                    <text x="90" y="215" text-anchor="middle" fill="#888" font-size="11">an N&times;N grid of relationship vectors, not just N tokens</text>
-                                </g>
+  <!-- Header -->
+  <rect x="18" y="14" width="924" height="44" rx="10" fill="url(#pa-header-grad)" stroke="#d8ccf0" stroke-width="1"/>
+  <text x="34" y="34" fill="#4c1d95" font-size="14.5" font-weight="800">PAIR REPRESENTATION &amp; TRIANGLE ATTENTION: Enforcing 3D Geometry</text>
+  <text x="34" y="50" fill="#5b467a" font-size="11.2" font-weight="600">Every pair of residues (i, j) keeps its own vector z<tspan dy="2.5" font-size="8.5">ij</tspan><tspan dy="-2.5">; triangles (i, k, j) keep distances &amp; orientations physically consistent</tspan></text>
+  <rect x="748" y="23" width="180" height="26" rx="13" fill="#6C4F9E"/>
+  <text x="838" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Pair O(N²) · Tri O(N³)</text>
 
-                                <g transform="translate(450, 280)">
-                                    <rect x="-260" y="0" width="520" height="40" fill="#6C4F9E" rx="6" opacity="0.15"/>
-                                    <text x="0" y="26" text-anchor="middle" fill="#3d1f47" font-size="13" font-weight="bold">⚠ O(N²) memory for the pair matrix itself — one extra dimension versus standard self-attention</text>
-                                </g>
-                            </svg>
+  <!-- LEFT PANEL: 3D Geometric Intuition (The Triangle Rule) -->
+  <rect x="18" y="70" width="384" height="310" rx="14" fill="#ffffff" stroke="#e4dcf0" stroke-width="1.2"/>
+  <text x="34" y="92" fill="#334155" font-size="12.5" font-weight="800">1. Why Triangles? (3D Distance Consistency)</text>
+  <text x="34" y="109" fill="#64748b" font-size="10.2">Knowing (i ↔ k) and (k ↔ j) constrains the third side (i ↔ j)</text>
+
+  <!-- Triangle vertices: k=(210, 148), i=(104, 286), j=(316, 286) -->
+  <!-- Known Leg 1: i -> k -->
+  <line x1="118" y1="268" x2="196" y2="166" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+  <!-- Known Leg 2: k -> j -->
+  <line x1="224" y1="166" x2="302" y2="268" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+  <!-- Constrained / Updated Base: i <-> j -->
+  <line x1="128" y1="286" x2="292" y2="286" stroke="#d97706" stroke-width="4.5" stroke-dasharray="7,4"/>
+
+  <!-- Animated pulses running down the two known legs into the base i-j -->
+  <circle r="4.8" fill="#c4b5fd" stroke="#4c1d95" stroke-width="1.4" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 196 166 L 118 268"/>
+  </circle>
+  <circle r="4.8" fill="#c4b5fd" stroke="#4c1d95" stroke-width="1.4" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 224 166 L 302 268"/>
+  </circle>
+  <circle r="5.2" fill="#fde047" stroke="#b45309" stroke-width="1.5" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite" path="M 128 286 L 292 286"/>
+  </circle>
+
+  <!-- Leg Labels -->
+  <rect x="64" y="198" width="80" height="24" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="104" y="214" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b21b6" font-size="10.2" font-weight="800">z<tspan dy="2.5" font-size="8">ik</tspan><tspan dy="-2.5" dx="3">≈ 5.2Å</tspan></text>
+
+  <rect x="276" y="198" width="80" height="24" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="316" y="214" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b21b6" font-size="10.2" font-weight="800">z<tspan dy="2.5" font-size="8">kj</tspan><tspan dy="-2.5" dx="3">≈ 4.8Å</tspan></text>
+
+  <rect x="132" y="302" width="156" height="26" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="210" y="319" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#92400e" font-size="10.2" font-weight="800">z<tspan dy="2.5" font-size="8">ij</tspan><tspan dy="-2.5" dx="3">updated (≤ 10.0Å)</tspan></text>
+
+  <!-- 3 Residue Nodes -->
+  <g filter="url(#pa-shadow)">
+    <circle cx="210" cy="148" r="23" fill="#6C4F9E" stroke="#4c1d95" stroke-width="2"/>
+    <text x="210" y="146" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Res k</text>
+    <text x="210" y="159" text-anchor="middle" fill="#e9d5ff" font-size="8.5">bridge</text>
+
+    <circle cx="104" cy="286" r="23" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+    <text x="104" y="284" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Res i</text>
+    <text x="104" y="297" text-anchor="middle" fill="#e9d5ff" font-size="8.5">anchor</text>
+
+    <circle cx="316" cy="286" r="23" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+    <text x="316" y="284" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Res j</text>
+    <text x="316" y="297" text-anchor="middle" fill="#e9d5ff" font-size="8.5">target</text>
+  </g>
+
+  <text x="210" y="360" text-anchor="middle" fill="#64748b" font-size="9.8">Summed over every intermediate residue k = 1 … N</text>
+
+  <!-- RIGHT PANEL: N×N Pair Matrix Z + Row/Column Triangle Update + 1D Bias Feedback -->
+  <rect x="416" y="70" width="526" height="310" rx="14" fill="#ffffff" stroke="#e4dcf0" stroke-width="1.2"/>
+  <text x="432" y="92" fill="#334155" font-size="12.5" font-weight="800">2. Inside the N×N Pair Matrix Z (Row + Column Triangle Update)</text>
+  <text x="432" y="109" fill="#64748b" font-size="10.2">Cell (i, j) gathers evidence along Row i (outgoing z<tspan dy="2.5" font-size="8">ik</tspan><tspan dy="-2.5">) and Column j (incoming z</tspan><tspan dy="2.5" font-size="8">kj</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <!-- 4x4 Pair Matrix centered on left side of right panel (x=462, y=136, cell=48, step=52) -->
+  <g transform="translate(462, 134)">
+    <!-- Column Headers -->
+    <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#6C4F9E" text-anchor="middle">
+      <text x="24" y="-8">i</text>
+      <text x="76" y="-8" fill="#d97706">j</text>
+      <text x="128" y="-8">k</text>
+      <text x="180" y="-8">l</text>
+    </g>
+    <!-- Row Headers -->
+    <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800" fill="#6C4F9E" text-anchor="end">
+      <text x="-10" y="28" fill="#d97706">i</text>
+      <text x="-10" y="80">j</text>
+      <text x="-10" y="132">k</text>
+      <text x="-10" y="184">l</text>
+    </g>
+
+    <!-- Row 0 (i): highlight (i,j) gold & (i,k) purple -->
+    <rect x="0" y="0" width="48" height="48" rx="7" fill="#f3e8ff" stroke="#d8b4fe"/>
+    <text x="24" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7e22ce" font-size="10.5" font-weight="700">z<tspan dy="2" font-size="8">ii</tspan></text>
+
+    <!-- TARGET CELL (i, j) -->
+    <rect x="52" y="0" width="48" height="48" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2.6"/>
+    <text x="76" y="24" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#92400e" font-size="11.5" font-weight="800">z<tspan dy="2" font-size="8.5">ij</tspan></text>
+    <text x="76" y="39" text-anchor="middle" fill="#b45309" font-size="8.2" font-weight="800">UPDATE</text>
+    <rect x="49" y="-3" width="54" height="54" rx="9" fill="none" stroke="#f59e0b" stroke-width="2">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- SOURCE CELL (i, k) -->
+    <rect x="104" y="0" width="48" height="48" rx="7" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+    <text x="128" y="24" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff" font-size="11.5" font-weight="800">z<tspan dy="2" font-size="8.5">ik</tspan></text>
+    <text x="128" y="39" text-anchor="middle" fill="#e9d5ff" font-size="8">row i</text>
+
+    <rect x="156" y="0" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/>
+    <text x="180" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">il</tspan></text>
+
+    <!-- Row 1 (j) -->
+    <rect x="0" y="52" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="24" y="80" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">ji</tspan></text>
+    <rect x="52" y="52" width="48" height="48" rx="7" fill="#f3e8ff" stroke="#d8b4fe"/><text x="76" y="80" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7e22ce" font-size="10.5">z<tspan dy="2" font-size="8">jj</tspan></text>
+    <rect x="104" y="52" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="128" y="80" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">jk</tspan></text>
+    <rect x="156" y="52" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="180" y="80" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">jl</tspan></text>
+
+    <!-- Row 2 (k): SOURCE CELL (k, j) at col 1 -->
+    <rect x="0" y="104" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="24" y="132" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">ki</tspan></text>
+    <rect x="52" y="104" width="48" height="48" rx="7" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+    <text x="76" y="128" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ffffff" font-size="11.5" font-weight="800">z<tspan dy="2" font-size="8.5">kj</tspan></text>
+    <text x="76" y="143" text-anchor="middle" fill="#e9d5ff" font-size="8">col j</text>
+    <rect x="104" y="104" width="48" height="48" rx="7" fill="#f3e8ff" stroke="#d8b4fe"/><text x="128" y="132" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7e22ce" font-size="10.5">z<tspan dy="2" font-size="8">kk</tspan></text>
+    <rect x="156" y="104" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="180" y="132" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">kl</tspan></text>
+
+    <!-- Row 3 (l) -->
+    <rect x="0" y="156" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="24" y="184" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">li</tspan></text>
+    <rect x="52" y="156" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="76" y="184" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">lj</tspan></text>
+    <rect x="104" y="156" width="48" height="48" rx="7" fill="#faf5ff" stroke="#e9d5ff"/><text x="128" y="184" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a855f7" font-size="10.5">z<tspan dy="2" font-size="8">lk</tspan></text>
+    <rect x="156" y="156" width="48" height="48" rx="7" fill="#f3e8ff" stroke="#d8b4fe"/><text x="180" y="184" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7e22ce" font-size="10.5">z<tspan dy="2" font-size="8">ll</tspan></text>
+
+    <!-- Animated arrows inside matrix: (i,k) -> (i,j) and (k,j) -> (i,j) -->
+    <path d="M 124 0 Q 102 -20, 82 0" fill="none" stroke="#6C4F9E" stroke-width="2.4" marker-end="url(#pa-arrow-purple)"/>
+    <circle r="3.6" fill="#fde047" stroke="#4c1d95" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.2s" repeatCount="indefinite" path="M 124 0 Q 102 -20, 82 0"/></circle>
+
+    <path d="M 52 126 Q 36 76, 52 28" fill="none" stroke="#6C4F9E" stroke-width="2.4" stroke-dasharray="4,2" marker-end="url(#pa-arrow-purple)"/>
+    <circle r="3.6" fill="#fde047" stroke="#4c1d95" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.3s"/><animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite" path="M 52 126 Q 36 76, 52 28"/></circle>
+  </g>
+
+  <!-- Right Side Callout Cards: Step A (Triangle Ops) + Step B (Pair-Biased Sequence Attention) -->
+  <g transform="translate(690, 134)">
+    <rect x="0" y="0" width="234" height="94" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+    <text x="12" y="21" fill="#4c1d95" font-size="11.2" font-weight="800">A. Two Triangle Operations</text>
+    <text x="12" y="39" fill="#5b21b6" font-size="9.8" font-weight="700">1) Triangle Multiplication:</text>
+    <text x="12" y="53" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569" font-size="9.2">Δz<tspan dy="2" font-size="7.5">ij</tspan><tspan dy="-2" dx="2">= Σ</tspan><tspan dy="2" font-size="7.5">k</tspan><tspan dy="-2" dx="2">g(z</tspan><tspan dy="2" font-size="7.5">ik</tspan><tspan dy="-2">) ⊙ g(z</tspan><tspan dy="2" font-size="7.5">kj</tspan><tspan dy="-2">)</tspan></text>
+    <text x="12" y="71" fill="#5b21b6" font-size="9.8" font-weight="700">2) Triangle Self-Attention:</text>
+    <text x="12" y="85" fill="#475569" font-size="9.2">Row-wise &amp; col-wise attn with pair bias</text>
+
+    <line x1="117" y1="96" x2="117" y2="116" stroke="#d97706" stroke-width="2.2" marker-end="url(#pa-arrow-gold)"/>
+
+    <rect x="0" y="122" width="234" height="84" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+    <text x="12" y="143" fill="#92400e" font-size="11.2" font-weight="800">B. Feeds Back Into 1D Sequence</text>
+    <text x="12" y="161" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b45309" font-size="9.6" font-weight="700">softmax( Q·Kᵀ/√d<tspan dy="2" font-size="7.5">k</tspan><tspan dy="-2" dx="3">+ b(z</tspan><tspan dy="2" font-size="7.5">ij</tspan><tspan dy="-2">) )</tspan></text>
+    <text x="12" y="179" fill="#64748b" font-size="9.3">3D contact knowledge directly biases</text>
+    <text x="12" y="193" fill="#64748b" font-size="9.3">which residues attend to each other!</text>
+  </g>
+
+  <!-- Bottom Strip -->
+  <rect x="18" y="392" width="924" height="42" rx="10" fill="#f8f3ec" stroke="#e5d8c8" stroke-width="1"/>
+  <text x="36" y="417" fill="#4c1d95" font-size="11.8" font-weight="800">Core Engine of Modern Structural Biology:</text>
+  <text x="302" y="417" fill="#475569" font-size="11.2" font-weight="600">AlphaFold2 (Evoformer) · AlphaFold3 (Pairformer) · ESMFold (48-block trunk) · RoseTTAFold All-Atom</text>
+</svg>
                         </div>
 
                         <div class="description">
@@ -1676,10 +2053,10 @@
                                         <td>AlphaFold2/3 (runs before triangle attention in each block)</td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Axial Attention on Pairs</strong></td>
-                                        <td>Attend along rows, then columns of pair matrix separately</td>
-                                        <td>O(N²·d), cheaper constant</td>
-                                        <td><strong>RoseTTAFold</strong>; MSA Transformer (row + column attention)</td>
+                                        <td><strong>Axial Attention on Pairs / MSA</strong></td>
+                                        <td>Attend along rows, then columns separately instead of full 2D all-pairs</td>
+                                        <td>O(N³) on an N×N pair grid (vs O(N⁴) full pair-to-pair); O(M·L² + L·M²) on an M×L MSA</td>
+                                        <td><strong>RoseTTAFold</strong>; <strong>MSA Transformer</strong> (row + column attention)</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Outer Product Mean</strong></td>
@@ -1732,7 +2109,7 @@
                             <td><strong>scGPT</strong></td>
                             <td>Cell annotation, perturbation prediction</td>
                             <td>Multi-head self-attention</td>
-                            <td>33M cells, outperforms task-specific models</td>
+                            <td>33M human cells; strong transfer across annotation, integration, and perturbation tasks (competitive with task-specific models when fine-tuned)</td>
                         </tr>
                         <tr>
                             <td><strong>scBERT</strong></td>
@@ -1768,7 +2145,7 @@
                             <td><strong>Sigmoid Attention for scFMs</strong> (2026)</td>
                             <td>Single-cell foundation model pre-training</td>
                             <td>Sigmoid replaces softmax in attention scoring</td>
-                            <td>25% higher cell-type separation, up to 10% faster training, and more stable training (bounded derivatives avoid the divergence softmax shows on long sequences without gradient clipping)</td>
+                            <td>Removes softmax's zero-sum competition so co-regulated genes can attend strongly simultaneously; up to 25% higher cell-type separation, ~10% faster training, and globally bounded derivatives (&le;0.25) that stay stable on long sequences without gradient clipping (accelerated by TritonSigmoid kernels)</td>
                         </tr>
                         <tr>
                             <td><strong>SAVE</strong> (Fudan Univ., ICLR 2026)</td>
@@ -1795,10 +2172,10 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Nucleotide Transformer</strong></td>
+                            <td><strong>Nucleotide Transformer v2</strong></td>
                             <td>Variant effect prediction</td>
-                            <td>12kb (2,000 6-mers)</td>
-                            <td>Multi-species training (850 genomes)</td>
+                            <td>12 kb (2,048 6-mers)</td>
+                            <td>Multi-species training (850 genomes) with RoPE positional encoding</td>
                         </tr>
                         <tr>
                             <td><strong>GET</strong></td>
@@ -1808,9 +2185,9 @@
                         </tr>
                         <tr>
                             <td><strong>AlphaGenome</strong></td>
-                            <td>Regulatory element discovery</td>
-                            <td>~1 Mb window (1,048,576 bp, single-base resolution)</td>
-                            <td>Multi-scale attention for different genomic features</td>
+                            <td>Multimodal regulatory track prediction</td>
+                            <td>~1 Mb window (1,048,576 bp, single-base output)</td>
+                            <td>U-Net encoder&ndash;decoder + Transformer self-attention over 128-bp bins, upsampled back to 1-bp resolution (RNA-seq, splicing, chromatin, 3D contacts)</td>
                         </tr>
                         <tr>
                             <td><strong>HyenaDNA</strong> (Nguyen et al., NeurIPS 2023)</td>
@@ -1858,13 +2235,13 @@
                             <td><strong>Chroma</strong></td>
                             <td>Complex design</td>
                             <td>Random graph networks (O(N) edges)</td>
-                            <td>High expression rates; crystal structures ~1Å RMSD to predictions</td>
+                            <td>High expression rates; experimentally solved crystal structures ~1&ndash;2 Å backbone RMSD to designs</td>
                         </tr>
                         <tr>
                             <td><strong>ProteinMPNN</strong></td>
                             <td>Sequence design</td>
-                            <td>Message passing with attention</td>
-                            <td>State-of-the-art at publication (Dauparas et al., Science 2022) for fixed backbone design</td>
+                            <td>Edge-updating GNN / MLP message passing (not dot-product attention)</td>
+                            <td>State-of-the-art at publication (Dauparas et al., Science 2022) for fixed-backbone inverse folding — replaced attention with simpler, faster MLP edge updates</td>
                         </tr>
                         <tr>
                             <td><strong>LigandMPNN</strong> (Dauparas et al., preprint 2023 / Nat Methods 2025)</td>
@@ -1986,7 +2363,7 @@
                 <div class="key-points">
                     <div class="key-point">
                         <h4>Efficient Attention</h4>
-                        <p>Performer (scBERT), FlashAttention (scGPT), and sparse attention patterns reduce O(N²) complexity while maintaining effectiveness for long biological sequences</p>
+                        <p>Performer (scBERT) and sparse patterns reduce O(N²) compute complexity, while FlashAttention (scGPT) keeps exact O(N²) math while slashing HBM memory from O(N²) to O(N) via SRAM tiling</p>
                     </div>
                     <div class="key-point">
                         <h4>Knowledge Integration</h4>
@@ -2012,7 +2389,7 @@
 
                 <h3>For Experimentalists</h3>
                 <ul>
-                    <li><strong>In Silico Screening:</strong> scGPT predicts perturbation outcomes (r=0.94) before running CRISPR experiments, saving time and resources</li>
+                    <li><strong>In Silico Screening:</strong> scGPT predicts perturbation outcomes (top-20 DEG expression correlation r=0.94 on Adamson/Norman benchmarks; pair with &Delta;-expression metrics against control-mean/linear baselines) before running CRISPR experiments</li>
                     <li><strong>Variant Interpretation:</strong> Nucleotide Transformer scores clinical variants without functional assays</li>
                     <li><strong>Protein Design:</strong> ProGen and Chroma generate functional proteins in days vs. years of directed evolution</li>
                     <li><strong>Cell Type Discovery:</strong> Automated annotation with scGPT and scBERT reduces manual curation effort</li>
@@ -2070,62 +2447,130 @@
     <h2>⚖️ Side-by-Side: Who Attends to Whom — Global Self-Attention vs Graph-Based Attention</h2>
     <p>Two of the five attention types above sit at opposite ends of one axis: <em>how many</em> other tokens each token is allowed to look at. Global self-attention lets every token attend to every other token; graph-based attention restricts each token to its neighbors in a biological graph — a protein&ndash;protein network, a spatial neighborhood, a gene-regulatory graph.</p>
 
-    <div style="background:#15181b;border:1px solid #2a2e33;border-radius:14px;padding:26px 22px;margin:24px 0;font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;color:#e7e7f2;">
-        <p style="font-size:14.5px;line-height:1.55;margin:0 0 22px;color:#c6cbd0;">The same set of tokens produces two very different attention patterns depending on who is allowed to attend to whom:</p>
-        <div style="display:flex;gap:0;align-items:stretch;flex-wrap:wrap;justify-content:center;">
-            <!-- COLUMN A (teal) — Global self-attention -->
-            <div style="flex:1 1 240px;min-width:230px;max-width:360px;padding:0 16px;display:flex;flex-direction:column;align-items:center;">
-                <div style="width:100%;box-sizing:border-box;border:1.5px solid #2f6f5e;background:#10231d;border-radius:10px;padding:11px 8px;text-align:center;margin-bottom:8px;">
-                    <div style="color:#5ec2a8;font-weight:600;font-size:15px;">Global self-attention</div>
-                    <div style="color:#9fc7bb;font-size:12px;">all-pairs (transformer)</div>
-                </div>
-                <div style="color:#5c6168;font-size:15px;line-height:1;margin:2px 0;">&#8595;</div>
-                <div style="width:100%;box-sizing:border-box;background:#1b1f24;border:1px solid #333a41;border-radius:10px;padding:11px 8px;text-align:center;">
-                    <div style="color:#fff;font-weight:600;font-size:13.5px;">Score every pair of tokens</div>
-                    <div style="color:#9aa0a6;font-size:11.5px;">QK&#8868; gives an N&times;N matrix; softmax runs over <em>all</em> tokens</div>
-                </div>
-                <div style="color:#5c6168;font-size:15px;line-height:1;margin:2px 0;">&#8595;</div>
-                <div style="width:100%;box-sizing:border-box;background:#1b1f24;border:1px solid #333a41;border-radius:10px;padding:11px 8px;text-align:center;">
-                    <div style="color:#fff;font-weight:600;font-size:13.5px;">Weighted sum over all values</div>
-                    <div style="color:#9aa0a6;font-size:11.5px;">full global context, but O(N&sup2;) compute and memory in the number of tokens</div>
-                </div>
-                <div style="color:#5c6168;font-size:15px;line-height:1;margin:2px 0;">&#8595;</div>
-                <div style="display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;">
-                    <span style="background:#12362c;border:1px solid #2f6f5e;border-radius:8px;color:#7fdcc4;font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:7px 10px;">attn_NxN</span>
-                    <span style="background:#12362c;border:1px solid #2f6f5e;border-radius:8px;color:#7fdcc4;font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:7px 10px;">context_all</span>
-                    <span style="color:#7a7f86;">&#8230;</span>
-                </div>
-                <div style="color:#8a9098;font-size:11.5px;text-align:center;margin-top:14px;line-height:1.5;">global context &middot; all-pairs &middot; O(N&sup2;) &middot; no prior graph &middot; transformers</div>
-            </div>
-            <!-- divider -->
-            <div style="width:1px;border-left:1px dashed #3c424a;margin:6px 2px;align-self:stretch;"></div>
-            <!-- COLUMN B (amber) — Graph-based attention -->
-            <div style="flex:1 1 240px;min-width:230px;max-width:360px;padding:0 16px;display:flex;flex-direction:column;align-items:center;">
-                <div style="width:100%;box-sizing:border-box;border:1.5px solid #8a5a1c;background:#271c0d;border-radius:10px;padding:11px 8px;text-align:center;margin-bottom:8px;">
-                    <div style="color:#d6a44f;font-weight:600;font-size:15px;">Graph-based attention</div>
-                    <div style="color:#c7a877;font-size:12px;">neighbors only (GAT)</div>
-                </div>
-                <div style="color:#5c6168;font-size:15px;line-height:1;margin:2px 0;">&#8595;</div>
-                <div style="width:100%;box-sizing:border-box;background:#1b1f24;border:1px solid #333a41;border-radius:10px;padding:11px 8px;text-align:center;">
-                    <div style="color:#fff;font-weight:600;font-size:13.5px;">Score only connected pairs</div>
-                    <div style="color:#9aa0a6;font-size:11.5px;">attention is restricted to graph edges &mdash; spatial, protein&ndash;protein, or regulatory neighbors</div>
-                </div>
-                <div style="color:#5c6168;font-size:15px;line-height:1;margin:2px 0;">&#8595;</div>
-                <div style="width:100%;box-sizing:border-box;background:#1b1f24;border:1px solid #333a41;border-radius:10px;padding:11px 8px;text-align:center;">
-                    <div style="color:#fff;font-weight:600;font-size:13.5px;">Aggregate over neighbors</div>
-                    <div style="color:#9aa0a6;font-size:11.5px;">sparse, O(E) in the number of edges; the graph itself is a built-in inductive bias</div>
-                </div>
-                <div style="color:#5c6168;font-size:15px;line-height:1;margin:2px 0;">&#8595;</div>
-                <div style="display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;">
-                    <span style="background:#2e2310;border:1px solid #8a5a1c;border-radius:8px;color:#e6bd72;font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:7px 10px;">attn_edges</span>
-                    <span style="background:#2e2310;border:1px solid #8a5a1c;border-radius:8px;color:#e6bd72;font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:7px 10px;">context_neighbors</span>
-                    <span style="color:#7a7f86;">&#8230;</span>
-                </div>
-                <div style="color:#8a9098;font-size:11.5px;text-align:center;margin-top:14px;line-height:1.5;">local context &middot; edges only &middot; O(E) &middot; needs a graph &middot; GAT / graph transformers</div>
-            </div>
-        </div>
-        <p style="font-size:14.5px;line-height:1.55;margin:24px 0 0;color:#c6cbd0;">The root decision is <strong style="color:#5ec2a8;">attend to everything</strong> vs <strong style="color:#d6a44f;">attend along a known biological graph</strong>. Global attention is flexible and can learn any dependency, but it is quadratic and structure-agnostic; graph attention is sparse, scales to large systems, and bakes in prior structure &mdash; but is capped by the quality of the graph. Multi-head, cross-attention, and pair/structural attention (the other three of the five types above) are orthogonal choices layered on top of either; the global-vs-graph axis is what sets both the compute cost and the inductive bias.</p>
+    <div class="visual-container" style="background:transparent;border:none;padding:8px 0;margin:22px 0;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 355" role="img" aria-label="Side-by-side architectural comparison of Global Self-Attention with all-pairs O(N squared) connectivity versus Graph-Based Attention with sparse O(E) neighborhood connectivity" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <filter id="cmp-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="351" rx="18" fill="#fcfaf7" stroke="#e5dcd0" stroke-width="1.5"/>
+
+  <!-- LEFT CARD: Global Self-Attention (Teal) -->
+  <g transform="translate(20, 18)" filter="url(#cmp-shadow)">
+    <rect x="0" y="0" width="444" height="266" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="1.6"/>
+    <rect x="0" y="0" width="444" height="42" rx="14" fill="#0f766e"/>
+    <rect x="0" y="24" width="444" height="18" fill="#0f766e"/>
+    <text x="20" y="27" fill="#ffffff" font-size="13.5" font-weight="800">Global Self-Attention (Transformer)</text>
+    <text x="424" y="27" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#99f6e4" font-size="11.5" font-weight="700">O(N²)</text>
+
+    <!-- Complete K6 Graph on left side of card -->
+    <g transform="translate(115, 134)">
+      <!-- All 15 edges of K6 hexagon (radius 58) -->
+      <g stroke="#5eead4" stroke-width="1.5" opacity="0.85">
+        <line x1="0" y1="-56" x2="48" y2="-28"/><line x1="0" y1="-56" x2="48" y2="28"/><line x1="0" y1="-56" x2="0" y2="56"/><line x1="0" y1="-56" x2="-48" y2="28"/><line x1="0" y1="-56" x2="-48" y2="-28"/>
+        <line x1="48" y1="-28" x2="48" y2="28"/><line x1="48" y1="-28" x2="0" y2="56"/><line x1="48" y1="-28" x2="-48" y2="28"/><line x1="48" y1="-28" x2="-48" y2="-28"/>
+        <line x1="48" y1="28" x2="0" y2="56"/><line x1="48" y1="28" x2="-48" y2="28"/><line x1="48" y1="28" x2="-48" y2="-28"/>
+        <line x1="0" y1="56" x2="-48" y2="28"/><line x1="0" y1="56" x2="-48" y2="-28"/>
+        <line x1="-48" y1="28" x2="-48" y2="-28"/>
+      </g>
+      <!-- Highlighted edges from top node -->
+      <g stroke="#0f766e" stroke-width="2.2">
+        <line x1="0" y1="-56" x2="48" y2="28"/>
+        <line x1="0" y1="-56" x2="-48" y2="28"/>
+      </g>
+      <!-- 6 Nodes -->
+      <circle cx="0" cy="-56" r="11" fill="#0f766e"/><text x="0" y="-52" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">1</text>
+      <circle cx="48" cy="-28" r="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><text x="48" y="-24" text-anchor="middle" fill="#115e59" font-size="9" font-weight="700">2</text>
+      <circle cx="48" cy="28" r="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><text x="48" y="32" text-anchor="middle" fill="#115e59" font-size="9" font-weight="700">3</text>
+      <circle cx="0" cy="56" r="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><text x="0" y="60" text-anchor="middle" fill="#115e59" font-size="9" font-weight="700">4</text>
+      <circle cx="-48" cy="28" r="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><text x="-48" y="32" text-anchor="middle" fill="#115e59" font-size="9" font-weight="700">5</text>
+      <circle cx="-48" cy="-28" r="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><text x="-48" y="-24" text-anchor="middle" fill="#115e59" font-size="9" font-weight="700">6</text>
+      <text x="0" y="84" text-anchor="middle" fill="#0f766e" font-size="10.2" font-weight="800">All-pairs clique (every token sees all)</text>
+    </g>
+
+    <!-- Dense 6x6 Matrix on right side of card -->
+    <g transform="translate(274, 78)">
+      <text x="57" y="-8" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Dense N×N Matrix</text>
+      <rect x="0" y="0" width="114" height="114" rx="6" fill="#0f766e" opacity="0.14" stroke="#0f766e" stroke-width="1.2"/>
+      <!-- 6x6 filled squares -->
+      <g fill="#14b8a6">
+        <rect x="4" y="4" width="15" height="15" rx="2"/><rect x="22" y="4" width="15" height="15" rx="2" fill="#0f766e"/><rect x="40" y="4" width="15" height="15" rx="2"/><rect x="58" y="4" width="15" height="15" rx="2" fill="#5eead4"/><rect x="76" y="4" width="15" height="15" rx="2" fill="#0f766e"/><rect x="94" y="4" width="15" height="15" rx="2"/>
+        <rect x="4" y="22" width="15" height="15" rx="2"/><rect x="22" y="22" width="15" height="15" rx="2"/><rect x="40" y="22" width="15" height="15" rx="2" fill="#0f766e"/><rect x="58" y="22" width="15" height="15" rx="2"/><rect x="76" y="22" width="15" height="15" rx="2" fill="#5eead4"/><rect x="94" y="22" width="15" height="15" rx="2"/>
+        <rect x="4" y="40" width="15" height="15" rx="2" fill="#5eead4"/><rect x="22" y="40" width="15" height="15" rx="2"/><rect x="40" y="40" width="15" height="15" rx="2"/><rect x="58" y="40" width="15" height="15" rx="2" fill="#0f766e"/><rect x="76" y="40" width="15" height="15" rx="2"/><rect x="94" y="40" width="15" height="15" rx="2" fill="#5eead4"/>
+        <rect x="4" y="58" width="15" height="15" rx="2"/><rect x="22" y="58" width="15" height="15" rx="2" fill="#5eead4"/><rect x="40" y="58" width="15" height="15" rx="2"/><rect x="58" y="58" width="15" height="15" rx="2"/><rect x="76" y="58" width="15" height="15" rx="2" fill="#0f766e"/><rect x="94" y="58" width="15" height="15" rx="2"/>
+        <rect x="4" y="76" width="15" height="15" rx="2" fill="#0f766e"/><rect x="22" y="76" width="15" height="15" rx="2"/><rect x="40" y="76" width="15" height="15" rx="2" fill="#5eead4"/><rect x="58" y="76" width="15" height="15" rx="2"/><rect x="76" y="76" width="15" height="15" rx="2"/><rect x="94" y="76" width="15" height="15" rx="2" fill="#0f766e"/>
+        <rect x="4" y="94" width="15" height="15" rx="2"/><rect x="22" y="94" width="15" height="15" rx="2" fill="#0f766e"/><rect x="40" y="94" width="15" height="15" rx="2"/><rect x="58" y="94" width="15" height="15" rx="2" fill="#5eead4"/><rect x="76" y="94" width="15" height="15" rx="2"/><rect x="94" y="94" width="15" height="15" rx="2"/>
+      </g>
+      <text x="57" y="136" text-anchor="middle" fill="#64748b" font-size="9.5">100% entries scored</text>
+    </g>
+
+    <!-- Bottom bullets inside card -->
+    <text x="20" y="242" fill="#115e59" font-size="10.2" font-weight="700">✓ Discovers unexpected long-range links without a prior graph</text>
+    <text x="20" y="257" fill="#64748b" font-size="9.8">✗ Quadratic memory/compute unless tiled (FlashAttention) or truncated</text>
+  </g>
+
+  <!-- VS Badge in middle -->
+  <circle cx="480" cy="151" r="19" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="156" text-anchor="middle" fill="#475569" font-size="12" font-weight="800">VS</text>
+
+  <!-- RIGHT CARD: Graph-Based Attention (Amber) -->
+  <g transform="translate(496, 18)" filter="url(#cmp-shadow)">
+    <rect x="0" y="0" width="444" height="266" rx="14" fill="#ffffff" stroke="#fcd34d" stroke-width="1.6"/>
+    <rect x="0" y="0" width="444" height="42" rx="14" fill="#d97706"/>
+    <rect x="0" y="24" width="444" height="18" fill="#d97706"/>
+    <text x="20" y="27" fill="#ffffff" font-size="13.5" font-weight="800">Graph-Based Attention (GAT / k-NN)</text>
+    <text x="424" y="27" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fef3c7" font-size="11.5" font-weight="700">O(E) = O(kN)</text>
+
+    <!-- Sparse Graph on left side of card -->
+    <g transform="translate(115, 134)">
+      <!-- Only 6 sparse edges -->
+      <g stroke="#d97706" stroke-width="2.6">
+        <line x1="0" y1="-56" x2="48" y2="-28"/>
+        <line x1="0" y1="-56" x2="-48" y2="-28"/>
+        <line x1="48" y1="-28" x2="48" y2="28"/>
+        <line x1="48" y1="28" x2="0" y2="56"/>
+        <line x1="0" y1="56" x2="-48" y2="28"/>
+        <line x1="-48" y1="28" x2="-48" y2="-28"/>
+      </g>
+      <!-- 6 Nodes -->
+      <circle cx="0" cy="-56" r="11" fill="#d97706"/><text x="0" y="-52" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">1</text>
+      <circle cx="48" cy="-28" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="48" y="-24" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">2</text>
+      <circle cx="48" cy="28" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="48" y="32" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">3</text>
+      <circle cx="0" cy="56" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="0" y="60" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">4</text>
+      <circle cx="-48" cy="28" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="-48" y="32" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">5</text>
+      <circle cx="-48" cy="-28" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="-48" y="-24" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">6</text>
+      <text x="0" y="84" text-anchor="middle" fill="#b45309" font-size="10.2" font-weight="800">Edges only (spatial / PPI / GRN neighbors)</text>
+    </g>
+
+    <!-- Sparse 6x6 Matrix on right side of card -->
+    <g transform="translate(274, 78)">
+      <text x="57" y="-8" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Sparse Edge Matrix</text>
+      <rect x="0" y="0" width="114" height="114" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <!-- Only diagonal + neighbor ring filled -->
+      <g fill="#f1f5f9">
+        <rect x="4" y="4" width="15" height="15" rx="2" fill="#f59e0b"/><rect x="22" y="4" width="15" height="15" rx="2" fill="#d97706"/><rect x="40" y="4" width="15" height="15" rx="2"/><rect x="58" y="4" width="15" height="15" rx="2"/><rect x="76" y="4" width="15" height="15" rx="2"/><rect x="94" y="4" width="15" height="15" rx="2" fill="#d97706"/>
+        <rect x="4" y="22" width="15" height="15" rx="2" fill="#d97706"/><rect x="22" y="22" width="15" height="15" rx="2" fill="#f59e0b"/><rect x="40" y="22" width="15" height="15" rx="2" fill="#d97706"/><rect x="58" y="22" width="15" height="15" rx="2"/><rect x="76" y="22" width="15" height="15" rx="2"/><rect x="94" y="22" width="15" height="15" rx="2"/>
+        <rect x="4" y="40" width="15" height="15" rx="2"/><rect x="22" y="40" width="15" height="15" rx="2" fill="#d97706"/><rect x="40" y="40" width="15" height="15" rx="2" fill="#f59e0b"/><rect x="58" y="40" width="15" height="15" rx="2" fill="#d97706"/><rect x="76" y="40" width="15" height="15" rx="2"/><rect x="94" y="40" width="15" height="15" rx="2"/>
+        <rect x="4" y="58" width="15" height="15" rx="2"/><rect x="22" y="58" width="15" height="15" rx="2"/><rect x="40" y="58" width="15" height="15" rx="2" fill="#d97706"/><rect x="58" y="58" width="15" height="15" rx="2" fill="#f59e0b"/><rect x="76" y="58" width="15" height="15" rx="2" fill="#d97706"/><rect x="94" y="58" width="15" height="15" rx="2"/>
+        <rect x="4" y="76" width="15" height="15" rx="2"/><rect x="22" y="76" width="15" height="15" rx="2"/><rect x="40" y="76" width="15" height="15" rx="2"/><rect x="58" y="76" width="15" height="15" rx="2" fill="#d97706"/><rect x="76" y="76" width="15" height="15" rx="2" fill="#f59e0b"/><rect x="94" y="76" width="15" height="15" rx="2" fill="#d97706"/>
+        <rect x="4" y="94" width="15" height="15" rx="2" fill="#d97706"/><rect x="22" y="94" width="15" height="15" rx="2"/><rect x="40" y="94" width="15" height="15" rx="2"/><rect x="58" y="94" width="15" height="15" rx="2"/><rect x="76" y="94" width="15" height="15" rx="2" fill="#d97706"/><rect x="94" y="94" width="15" height="15" rx="2" fill="#f59e0b"/>
+      </g>
+      <text x="57" y="136" text-anchor="middle" fill="#64748b" font-size="9.5">Only edges E scored</text>
+    </g>
+
+    <!-- Bottom bullets inside card -->
+    <text x="20" y="242" fill="#92400e" font-size="10.2" font-weight="700">✓ Scales to tissue slides &amp; 60K-residue complexes with prior structure</text>
+    <text x="20" y="257" fill="#64748b" font-size="9.8">✗ Capped by graph quality — missing edges cannot exchange direct messages</text>
+  </g>
+
+  <!-- Bottom Decision Rule Bar -->
+  <rect x="20" y="298" width="920" height="42" rx="10" fill="#f8f3ec" stroke="#e5d8c8" stroke-width="1"/>
+  <text x="38" y="323" fill="#334155" font-size="11.3" font-weight="700">Decision rule: <tspan fill="#0f766e" font-weight="800">Global</tspan> when any distant pair may interact (sequence / transcriptome); <tspan fill="#b45309" font-weight="800">Graph</tspan> when physical 3D / tissue proximity defines the neighborhood.</text>
+</svg>
     </div>
+    <p style="margin-top:14px;">The root decision is <strong>attend to everything</strong> vs <strong>attend along a known biological graph</strong>. Global attention is flexible and can learn any dependency, but it is quadratic and structure-agnostic; graph attention is sparse, scales to large systems, and bakes in prior structure &mdash; but is capped by the quality of the graph. Multi-head, cross-attention, and pair/structural attention (the other three of the five types above) are orthogonal choices layered on top of either; the global-vs-graph axis is what sets both the compute cost and the inductive bias.</p>
 </div>
 
             <!-- Hands-On Practice -->
@@ -2197,17 +2642,20 @@ out, w = mha(x, x, x, average_attn_weights=False)  # w: per-head attention weigh
 
                 <h3>Scaling up: FlashAttention</h3>
                 <p>The pitfall above (O(N²) memory) is what FlashAttention solves in practice — same exact attention output, computed via tiling so the full N&times;N matrix is never materialized in memory:</p>
-                <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># pip install flash-attn  (requires a CUDA-capable GPU)
+                <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># Option A (zero extra installs, PyTorch 2.0+): automatic FlashAttention-2 / memory-efficient dispatch
+import torch.nn.functional as F
+# q, k, v: (batch, num_heads, seqlen, head_dim)
+# out = F.scaled_dot_product_attention(q, k, v, is_causal=False)
+
+# Option B (direct flash-attn kernel, requires a CUDA-capable GPU: pip install flash-attn)
 from flash_attn import flash_attn_qkvpacked_func
 
 # qkv: (batch, seqlen, 3, num_heads, head_dim) — same math as nn.MultiheadAttention,
-# but tiled so the N x N score matrix is never fully materialized in memory.
+# but tiled in GPU SRAM so the N x N score matrix is never fully materialized in HBM.
 # out = flash_attn_qkvpacked_func(qkv, dropout_p=0.0, causal=False)
 #
-# Exact (not approximate) attention, typically ~3-7x faster and using an order
-# of magnitude less memory than the naive O(N^2) implementation above — the
-# difference between truncating to top-K genes and attending over the full
-# ~20K-gene transcriptome in one pass.</code></pre>
+# Exact (not approximate) attention: keeps O(N^2) FLOPs while cutting memory from O(N^2) to O(N) —
+# typically ~3-7x faster in practice, turning truncated top-K gene lists into full ~20K-gene passes.</code></pre>
             </div>
 
             <div class="content-section">
@@ -2224,7 +2672,7 @@ from flash_attn import flash_attn_qkvpacked_func
                     </div>
                     <div class="key-point">
                         <h4>Real Examples</h4>
-                        <p>scGPT (perturbation-response Pearson r=0.94), ProGen (functional down to 31.4% identity), GET (distal-enhancer expression prediction Pearson r=0.94, R²=0.88) — two unrelated models, two different prediction tasks, coincidentally the same correlation value — GeneCompass (101.7M cells cross-species)</p>
+                        <p>scGPT (top-20 DEG perturbation expression Pearson r=0.94 — evaluate alongside &Delta;-expression baselines), ProGen (functional down to 31.4% identity), GET (distal-enhancer expression prediction Pearson r=0.94, R²=0.88) — two unrelated models, two different tasks, coincidentally the same r — GeneCompass (101.7M cells cross-species)</p>
                     </div>
                     <div class="key-point">
                         <h4>How to Use Them</h4>
