@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #005A9C; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #0d2137; }
+      .subtitle { font-size: 13px; fill: #4a5d70; }
+      .panel-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+      .panel-title { font-size: 15.5px; font-weight: 800; fill: #0d2137; }
+      .body { font-size: 12px; fill: #425466; }
+      .small { font-size: 11px; fill: #5a6b7c; }
+      .mono { font-size: 11.5px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+      .node-txt { font-size: 12.5px; font-weight: 800; fill: #ffffff; }
+    </style>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#005A9C"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d7a40"/>
+    </marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6d4c9c"/>
+    </marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" rx="14" fill="#f8fbff" stroke="#d5e4f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 02 · IDENTIFIABILITY ENGINES</text>
+  <text x="36" y="66" class="title">Three Ways Single-Cell Biology Breaks Causal Symmetry</text>
+  <text x="36" y="88" class="subtitle">Every causal method in this handbook relies on one of three mathematical anchors to pin down direction or latent structure.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#d5e4f0" stroke-width="1"/>
+
+  <!-- PANEL A: Continuous DAG + Interventions -->
+  <g transform="translate(36, 124)">
+    <rect width="364" height="444" rx="12" fill="#ffffff" stroke="#bfd8ec" stroke-width="1.6"/>
+    <rect width="364" height="6" rx="3" fill="#005A9C"/>
+    <text x="20" y="30" class="panel-tag" fill="#005A9C">ENGINE A · GRAPH STRUCTURE</text>
+    <text x="20" y="52" class="panel-title">Smooth Acyclicity + Interventions</text>
+    <text x="20" y="70" class="small">NOTEARS · DAGMA · DCDI · ENCO</text>
+
+    <!-- Sub-box 1: Cyclic vs Acyclic -->
+    <g transform="translate(18, 86)">
+      <rect width="328" height="132" rx="9" fill="#f6faff" stroke="#dbe8f4" stroke-width="1"/>
+      <!-- Cyclic (Left) -->
+      <text x="76" y="20" text-anchor="middle" class="mono" fill="#c0392b">Cyclic: h(W) &gt; 0</text>
+      <circle cx="76" cy="48" r="14" fill="#c0392b"/>
+      <text x="76" y="52" text-anchor="middle" class="node-txt">A</text>
+      <circle cx="38" cy="100" r="14" fill="#c0392b"/>
+      <text x="38" y="104" text-anchor="middle" class="node-txt">C</text>
+      <circle cx="114" cy="100" r="14" fill="#c0392b"/>
+      <text x="114" y="104" text-anchor="middle" class="node-txt">B</text>
+      <line x1="86" y1="60" x2="104" y2="85" stroke="#c0392b" stroke-width="2" marker-end="url(#a-red)"/>
+      <line x1="99" y1="100" x2="56" y2="100" stroke="#c0392b" stroke-width="2" marker-end="url(#a-red)"/>
+      <line x1="48" y1="87" x2="66" y2="62" stroke="#c0392b" stroke-width="2" marker-end="url(#a-red)"/>
+
+      <!-- Arrow between -->
+      <line x1="142" y1="74" x2="182" y2="74" stroke="#005A9C" stroke-width="2" marker-end="url(#a-blue)"/>
+      <text x="162" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#005A9C">h(W)=0</text>
+
+      <!-- Acyclic DAG (Right) -->
+      <text x="252" y="20" text-anchor="middle" class="mono" fill="#0d7a40">DAG: h(W) = 0</text>
+      <circle cx="252" cy="48" r="14" fill="#005A9C"/>
+      <text x="252" y="52" text-anchor="middle" class="node-txt">A</text>
+      <circle cx="214" cy="100" r="14" fill="#0d7a40"/>
+      <text x="214" y="104" text-anchor="middle" class="node-txt">C</text>
+      <circle cx="290" cy="100" r="14" fill="#0d7a40"/>
+      <text x="290" y="104" text-anchor="middle" class="node-txt">B</text>
+      <line x1="262" y1="60" x2="280" y2="85" stroke="#0d7a40" stroke-width="2" marker-end="url(#a-green)"/>
+      <line x1="242" y1="60" x2="224" y2="85" stroke="#0d7a40" stroke-width="2" marker-end="url(#a-green)"/>
+      <line x1="275" y1="100" x2="232" y2="100" stroke="#0d7a40" stroke-width="2" marker-end="url(#a-green)"/>
+    </g>
+
+    <!-- Sub-box 2: MEC resolution -->
+    <g transform="translate(18, 232)">
+      <rect width="328" height="114" rx="9" fill="#f3fbf6" stroke="#c3e6d1" stroke-width="1"/>
+      <text x="14" y="22" class="mono" fill="#0d7a40">Collapse Equivalence Class via do(j)</text>
+      <!-- Undirected MEC -->
+      <text x="68" y="44" text-anchor="middle" class="small">Obs. only (MEC)</text>
+      <circle cx="34" cy="74" r="13" fill="#6b7c8f"/><text x="34" y="78" text-anchor="middle" class="node-txt">1</text>
+      <line x1="48" y1="74" x2="88" y2="74" stroke="#6b7c8f" stroke-width="2.4"/>
+      <circle cx="102" cy="74" r="13" fill="#6b7c8f"/><text x="102" y="78" text-anchor="middle" class="node-txt">2</text>
+      <text x="68" y="103" text-anchor="middle" font-size="10.5" fill="#6b7c8f">1→2 or 2→1?</text>
+
+      <!-- Arrow -->
+      <line x1="130" y1="74" x2="184" y2="74" stroke="#0d7a40" stroke-width="2.2" marker-end="url(#a-green)"/>
+      <text x="157" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#0d7a40">+Perturb-seq</text>
+
+      <!-- Oriented -->
+      <text x="256" y="44" text-anchor="middle" class="small">Identified DAG</text>
+      <circle cx="220" cy="74" r="13" fill="#005A9C"/><text x="220" y="78" text-anchor="middle" class="node-txt">1</text>
+      <line x1="234" y1="74" x2="275" y2="74" stroke="#0d7a40" stroke-width="2.6" marker-end="url(#a-green)"/>
+      <circle cx="292" cy="74" r="13" fill="#0d7a40"/><text x="292" y="78" text-anchor="middle" class="node-txt">2</text>
+      <text x="256" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d7a40">Unique orientation</text>
+    </g>
+
+    <!-- Formula + caveat -->
+    <rect x="18" y="360" width="328" height="68" rx="8" fill="#f0f5fa"/>
+    <text x="30" y="382" class="mono" fill="#003B68">h(W) = tr(e^(W ∘ W)) − d = 0</text>
+    <text x="30" y="402" class="body">Turns combinatorial search into gradient descent;</text>
+    <text x="30" y="418" class="body">interventions break Markov equivalence.</text>
+  </g>
+
+  <!-- PANEL B: Identifiable Latent Disentanglement -->
+  <g transform="translate(418, 124)">
+    <rect width="364" height="444" rx="12" fill="#ffffff" stroke="#d3c5e8" stroke-width="1.6"/>
+    <rect width="364" height="6" rx="3" fill="#6d4c9c"/>
+    <text x="20" y="30" class="panel-tag" fill="#6d4c9c">ENGINE B · LATENT DISENTANGLEMENT</text>
+    <text x="20" y="52" class="panel-title">Anchored Context × Treatment Space</text>
+    <text x="20" y="70" class="small">FCR (iVAE) · SIMVI (DML) · CINEMA-OT</text>
+
+    <!-- Sub-box 1: Plain VAE vs Identifiable -->
+    <g transform="translate(18, 86)">
+      <rect width="328" height="126" rx="9" fill="#faf8fd" stroke="#e4daf2" stroke-width="1"/>
+      <!-- Plain VAE (rotated axes) -->
+      <text x="82" y="20" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#b33939">Plain VAE (Unidentifiable)</text>
+      <g transform="translate(78, 72)">
+        <line x1="-42" y1="16" x2="42" y2="-16" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="-16" y1="-34" x2="16" y2="34" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <ellipse cx="0" cy="0" rx="30" ry="18" transform="rotate(-22)" fill="#e8dff5" stroke="#9b7cc4" stroke-width="1.2"/>
+        <path d="M 28 -22 A 34 34 0 0 1 36 8" fill="none" stroke="#c0392b" stroke-width="1.8" marker-end="url(#a-red)"/>
+      </g>
+      <text x="78" y="116" text-anchor="middle" font-size="10.5" fill="#b33939">Any rotation fits equally well</text>
+
+      <!-- Divider -->
+      <line x1="164" y1="16" x2="164" y2="112" stroke="#e4daf2" stroke-width="1"/>
+
+      <!-- Identifiable iVAE / FCR -->
+      <text x="246" y="20" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#0d7a40">iVAE / FCR (Identifiable)</text>
+      <g transform="translate(248, 72)">
+        <line x1="-44" y1="0" x2="44" y2="0" stroke="#005A9C" stroke-width="1.8" marker-end="url(#a-blue)"/>
+        <line x1="0" y1="34" x2="0" y2="-34" stroke="#6d4c9c" stroke-width="1.8" marker-end="url(#a-purple)"/>
+        <circle cx="-16" cy="12" r="4" fill="#005A9C"/>
+        <circle cx="-12" cy="18" r="4" fill="#005A9C"/>
+        <circle cx="18" cy="-14" r="4" fill="#6d4c9c"/>
+        <circle cx="24" cy="-10" r="4" fill="#6d4c9c"/>
+        <text x="40" y="14" font-size="10" font-weight="700" fill="#005A9C">Z_c</text>
+        <text x="8" y="-26" font-size="10" font-weight="700" fill="#6d4c9c">Z_t</text>
+      </g>
+      <text x="248" y="116" text-anchor="middle" font-size="10.5" fill="#0d7a40">Aux. labels pin the axes</text>
+    </g>
+
+    <!-- Sub-box 2: 3-block factorization -->
+    <g transform="translate(18, 226)">
+      <rect width="328" height="120" rx="9" fill="#ffffff" stroke="#d3c5e8" stroke-width="1.2"/>
+      <text x="164" y="22" text-anchor="middle" class="mono" fill="#6d4c9c">Perturbed Cell X Decomposed Into 3 Blocks</text>
+
+      <!-- 3 blocks -->
+      <rect x="14" y="38" width="92" height="66" rx="8" fill="#e8f3fa" stroke="#005A9C" stroke-width="1.3"/>
+      <text x="60" y="58" text-anchor="middle" class="mono" fill="#003B68">Z_context</text>
+      <text x="60" y="76" text-anchor="middle" font-size="10.5" fill="#425466">Cell type /</text>
+      <text x="60" y="91" text-anchor="middle" font-size="10.5" fill="#425466">donor / niche</text>
+
+      <text x="114" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#6d4c9c">+</text>
+
+      <rect x="122" y="38" width="84" height="66" rx="8" fill="#f3ecfa" stroke="#6d4c9c" stroke-width="1.3"/>
+      <text x="164" y="58" text-anchor="middle" class="mono" fill="#4a2b78">Z_treat</text>
+      <text x="164" y="76" text-anchor="middle" font-size="10.5" fill="#425466">Shared</text>
+      <text x="164" y="91" text-anchor="middle" font-size="10.5" fill="#425466">drug / KO</text>
+
+      <text x="214" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#6d4c9c">+</text>
+
+      <rect x="222" y="38" width="92" height="66" rx="8" fill="#e6f6ec" stroke="#0d7a40" stroke-width="1.3"/>
+      <text x="268" y="58" text-anchor="middle" class="mono" fill="#0d7a40">Z_interact</text>
+      <text x="268" y="76" text-anchor="middle" font-size="10.5" fill="#425466">Context ×</text>
+      <text x="268" y="91" text-anchor="middle" font-size="10.5" fill="#425466">treatment</text>
+    </g>
+
+    <!-- Summary box -->
+    <rect x="18" y="360" width="328" height="68" rx="8" fill="#f4effb"/>
+    <text x="30" y="382" class="mono" fill="#4a2b78">Counterfactual: swap Z_treat, hold Z_context</text>
+    <text x="30" y="402" class="body">Requires overlap between contexts &amp; treatments</text>
+    <text x="30" y="418" class="body">(e.g. SIMVI niche overlap; FCR auxiliary prior).</text>
+  </g>
+
+  <!-- PANEL C: Natural Genetic Instruments (MR) -->
+  <g transform="translate(800, 124)">
+    <rect width="364" height="444" rx="12" fill="#ffffff" stroke="#bce0ca" stroke-width="1.6"/>
+    <rect width="364" height="6" rx="3" fill="#0d7a40"/>
+    <text x="20" y="30" class="panel-tag" fill="#0d7a40">ENGINE C · GENETIC INSTRUMENTS</text>
+    <text x="20" y="52" class="panel-title">Mendelian Randomization (IV)</text>
+    <text x="20" y="70" class="small">Airqtl · Gene → Program → Trait · STROBE-MR</text>
+
+    <!-- IV Triangle Diagram -->
+    <g transform="translate(18, 86)">
+      <rect width="328" height="260" rx="9" fill="#f8fcf9" stroke="#d0ead9" stroke-width="1"/>
+
+      <!-- Confounder U at top right -->
+      <circle cx="222" cy="48" r="24" fill="#fde2e0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 2"/>
+      <text x="222" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#7a2e2e">U</text>
+      <text x="222" y="59" text-anchor="middle" font-size="8.5" fill="#7a2e2e">hidden</text>
+
+      <!-- Confounder arrows U -> A and U -> B -->
+      <line x1="204" y1="64" x2="178" y2="112" stroke="#c0392b" stroke-width="2" marker-end="url(#a-red)"/>
+      <line x1="240" y1="64" x2="266" y2="112" stroke="#c0392b" stroke-width="2" marker-end="url(#a-red)"/>
+
+      <!-- Independence check: U -x-> G -->
+      <line x1="196" y1="48" x2="66" y2="114" stroke="#b5c2cc" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="82" y="56" width="96" height="22" rx="4" fill="#ffffff" stroke="#c0392b" stroke-width="1"/>
+      <text x="130" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#c0392b">② U ↛ G (indep.)</text>
+
+      <!-- Nodes G, A, B -->
+      <rect x="12" y="118" width="68" height="44" rx="10" fill="#0d7a40"/>
+      <text x="46" y="137" text-anchor="middle" class="node-txt">SNP G</text>
+      <text x="46" y="152" text-anchor="middle" font-size="9.5" fill="#d9f5e4">germline</text>
+
+      <circle cx="166" cy="140" r="24" fill="#005A9C"/>
+      <text x="166" y="138" text-anchor="middle" class="node-txt">Gene</text>
+      <text x="166" y="152" text-anchor="middle" class="node-txt">A</text>
+
+      <circle cx="282" cy="140" r="24" fill="#4a6378"/>
+      <text x="282" y="138" text-anchor="middle" class="node-txt">Gene</text>
+      <text x="282" y="152" text-anchor="middle" class="node-txt">B</text>
+
+      <!-- Relevance arrow G -> A -->
+      <line x1="82" y1="140" x2="138" y2="140" stroke="#0d7a40" stroke-width="2.8" marker-end="url(#a-green)"/>
+      <text x="110" y="128" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0d7a40">① cis-eQTL</text>
+
+      <!-- Causal target arrow A -> B -->
+      <line x1="192" y1="140" x2="254" y2="140" stroke="#005A9C" stroke-width="2.8" marker-end="url(#a-blue)"/>
+      <text x="223" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#005A9C">β_causal?</text>
+
+      <!-- Exclusion restriction arc G -x-> B -->
+      <path d="M 52 166 Q 168 234 280 168" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <rect x="80" y="198" width="174" height="44" rx="6" fill="#fff5f4" stroke="#e8b8b4" stroke-width="1"/>
+      <text x="167" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b33939">③ Exclusion: G ↛ B directly</text>
+      <text x="167" y="232" text-anchor="middle" font-size="10" fill="#7a2e2e">Violated by horizontal pleiotropy!</text>
+    </g>
+
+    <!-- Summary box -->
+    <rect x="18" y="360" width="328" height="68" rx="8" fill="#eef9f1"/>
+    <text x="30" y="382" class="mono" fill="#0d7a40">Natural experiment at conception</text>
+    <text x="30" y="402" class="body">Human-anchored without CRISPR, but every eQTL</text>
+    <text x="30" y="418" class="body">still requires checking ①②③ (STROBE-MR).</text>
+  </g>
+</svg>

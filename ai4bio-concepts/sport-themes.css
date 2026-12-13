@@ -55,6 +55,7 @@ body[data-sport] ::selection { color:var(--sport-dark) !important; background:va
 body[data-sport] a { color:var(--sport-primary); }
 body[data-sport] .navbar { border-bottom-color:color-mix(in srgb,var(--sport-primary) 28%,white) !important; }
 body[data-sport] .navbar-nav a:hover, body[data-sport] .home-link { color:var(--sport-primary) !important; }
+[data-theme="dark"] body[data-sport="update"] .navbar :is(.home-link, a:hover) { color:#ffc48e !important; }
 
 body[data-sport] main > .header,
 body[data-sport] main > header,

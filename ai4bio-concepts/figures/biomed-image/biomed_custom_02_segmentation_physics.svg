@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #005A9C; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #0d2137; }
+      .subtitle { font-size: 13px; fill: #4a5d70; }
+      .panel-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+      .panel-title { font-size: 15px; font-weight: 800; fill: #0d2137; }
+      .body { font-size: 12px; fill: #425466; }
+      .small { font-size: 11px; fill: #5a6b7c; }
+      .mono { font-size: 11px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+    </style>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#005A9C"/>
+    </marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d7a40"/>
+    </marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6d4c9c"/>
+    </marker>
+    <marker id="ar-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="590" rx="14" fill="#f8fbff" stroke="#d5e4f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 02 · SEGMENTATION MECHANISMS &amp; AUDIT</text>
+  <text x="36" y="66" class="title">Three Cell Segmentation Paradigms — and Why Post-Segmentation Cleanup Matters</text>
+  <text x="36" y="88" class="subtitle">Different tissue morphologies break different mask representations; in spatial transcriptomics, even top segmenters leak foreign transcripts.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#d5e4f0" stroke-width="1"/>
+
+  <!-- PANEL A: Cellpose Gradient Flow -->
+  <g transform="translate(36, 122)">
+    <rect width="364" height="438" rx="12" fill="#ffffff" stroke="#bfd8ec" stroke-width="1.6"/>
+    <rect width="364" height="6" rx="3" fill="#005A9C"/>
+    <text x="20" y="30" class="panel-tag" fill="#005A9C">PARADIGM A · DENSE GRADIENT FLOWS</text>
+    <text x="20" y="52" class="panel-title">Cellpose: Track Vectors to Centers</text>
+    <text x="20" y="70" class="small">U-Net predicts 2D flow (∇Φ) + cell probability</text>
+
+    <!-- Visual canvas: two touching irregular cells with inward arrows -->
+    <g transform="translate(18, 86)">
+      <rect width="328" height="222" rx="10" fill="#f4f9fe" stroke="#d6e6f4" stroke-width="1"/>
+      <text x="14" y="20" class="mono" fill="#003B68">Dense interior supervision (not thin edges)</text>
+
+      <!-- Cell 1 (kidney/curved shape, blue) -->
+      <path d="M 48 92 C 42 52, 118 42, 146 78 C 164 102, 160 158, 120 176 C 78 192, 34 156, 48 92 Z" fill="#d9ecfa" stroke="#005A9C" stroke-width="2.2"/>
+      <!-- Center 1 -->
+      <circle cx="102" cy="116" r="6" fill="#003B68"/>
+      <!-- Inward flow arrows to (102,116) -->
+      <line x1="64" y1="84" x2="91" y2="107" stroke="#005A9C" stroke-width="1.8" marker-end="url(#ar-b)"/>
+      <line x1="112" y1="68" x2="105" y2="104" stroke="#005A9C" stroke-width="1.8" marker-end="url(#ar-b)"/>
+      <line x1="142" y1="100" x2="114" y2="113" stroke="#005A9C" stroke-width="1.8" marker-end="url(#ar-b)"/>
+      <line x1="126" y1="158" x2="108" y2="128" stroke="#005A9C" stroke-width="1.8" marker-end="url(#ar-b)"/>
+      <line x1="66" y1="146" x2="92" y2="124" stroke="#005A9C" stroke-width="1.8" marker-end="url(#ar-b)"/>
+      <text x="102" y="198" text-anchor="middle" class="mono" fill="#005A9C">Sink 1 (Cell A)</text>
+
+      <!-- Touching boundary highlight -->
+      <line x1="160" y1="74" x2="156" y2="164" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+      <!-- Cell 2 (touching right cell, green) -->
+      <path d="M 164 82 C 186 48, 274 52, 290 100 C 302 142, 266 184, 214 180 C 176 176, 152 134, 164 82 Z" fill="#ddf4e6" stroke="#0d7a40" stroke-width="2.2"/>
+      <!-- Center 2 -->
+      <circle cx="228" cy="118" r="6" fill="#094d29"/>
+      <!-- Inward flow arrows to (228,118) -->
+      <line x1="184" y1="86" x2="217" y2="110" stroke="#0d7a40" stroke-width="1.8" marker-end="url(#ar-g)"/>
+      <line x1="242" y1="70" x2="232" y2="106" stroke="#0d7a40" stroke-width="1.8" marker-end="url(#ar-g)"/>
+      <line x1="274" y1="112" x2="241" y2="117" stroke="#0d7a40" stroke-width="1.8" marker-end="url(#ar-g)"/>
+      <line x1="252" y1="162" x2="234" y2="130" stroke="#0d7a40" stroke-width="1.8" marker-end="url(#ar-g)"/>
+      <line x1="186" y1="150" x2="217" y2="126" stroke="#0d7a40" stroke-width="1.8" marker-end="url(#ar-g)"/>
+      <text x="228" y="198" text-anchor="middle" class="mono" fill="#0d7a40">Sink 2 (Cell B)</text>
+    </g>
+
+    <!-- Takeaway -->
+    <rect x="18" y="322" width="328" height="98" rx="8" fill="#f0f5fa"/>
+    <text x="30" y="344" class="mono" fill="#003B68">Why it generalizes across modalities</text>
+    <text x="30" y="364" class="body">Every interior pixel gets a vector target pointing</text>
+    <text x="30" y="381" class="body">to its own cell sink — cleanly separates touching</text>
+    <text x="30" y="398" class="body">curved cells (AP₀.₅ = 0.91 across 70K+ masks).</text>
+  </g>
+
+  <!-- PANEL B: StarDist & CellSAM -->
+  <g transform="translate(418, 122)">
+    <rect width="364" height="438" rx="12" fill="#ffffff" stroke="#d3c5e8" stroke-width="1.6"/>
+    <rect width="364" height="6" rx="3" fill="#6d4c9c"/>
+    <text x="20" y="30" class="panel-tag" fill="#6d4c9c">PARADIGM B · POLYGONS &amp; PROMPTS</text>
+    <text x="20" y="52" class="panel-title">StarDist (Rays) &amp; CellSAM (Boxes)</text>
+    <text x="20" y="70" class="small">Convex histology nuclei vs. foundation-model SAM</text>
+
+    <!-- Visual canvas split top/bottom -->
+    <g transform="translate(18, 86)">
+      <!-- Top half: StarDist radial rays -->
+      <rect width="328" height="114" rx="10" fill="#faf7fe" stroke="#e4daf2" stroke-width="1"/>
+      <text x="14" y="20" class="mono" fill="#6d4c9c">StarDist: k radial distances (r<tspan dy="2.5" font-size="8.5">1</tspan><tspan dy="-2.5">…r</tspan><tspan dy="2.5" font-size="8.5">k</tspan><tspan dy="-2.5">)</tspan></text>
+      <!-- Convex polygon nucleus -->
+      <polygon points="88,34 124,44 136,68 122,94 84,102 52,88 46,60 62,40" fill="#e6dbf6" stroke="#6d4c9c" stroke-width="2"/>
+      <circle cx="90" cy="68" r="4" fill="#4a2b78"/>
+      <!-- Radial rays -->
+      <line x1="90" y1="68" x2="88" y2="38" stroke="#6d4c9c" stroke-width="1.3" marker-end="url(#ar-p)"/>
+      <line x1="90" y1="68" x2="120" y2="47" stroke="#6d4c9c" stroke-width="1.3" marker-end="url(#ar-p)"/>
+      <line x1="90" y1="68" x2="132" y2="68" stroke="#6d4c9c" stroke-width="1.3" marker-end="url(#ar-p)"/>
+      <line x1="90" y1="68" x2="119" y2="91" stroke="#6d4c9c" stroke-width="1.3" marker-end="url(#ar-p)"/>
+      <line x1="90" y1="68" x2="85" y2="98" stroke="#6d4c9c" stroke-width="1.3" marker-end="url(#ar-p)"/>
+      <line x1="90" y1="68" x2="56" y2="85" stroke="#6d4c9c" stroke-width="1.3" marker-end="url(#ar-p)"/>
+      <line x1="90" y1="68" x2="50" y2="61" stroke="#6d4c9c" stroke-width="1.3" marker-end="url(#ar-p)"/>
+      <text x="158" y="54" class="body" font-weight="700" fill="#0d2137">Fast &amp; exact on H&amp;E nuclei</text>
+      <text x="158" y="72" class="small">mPQ = 0.501 (CoNIC 1st)</text>
+      <text x="158" y="90" class="small" fill="#b33939">✕ Breaks on branched shapes</text>
+
+      <!-- Bottom half: CellSAM auto-prompting -->
+      <rect y="124" width="328" height="98" rx="10" fill="#f5f8fc" stroke="#d0dfee" stroke-width="1"/>
+      <text x="14" y="144" class="mono" fill="#005A9C">CellSAM: Anchor-DETR → SAM Mask</text>
+      <!-- CellFinder box -->
+      <rect x="20" y="156" width="84" height="52" rx="6" fill="#ffffff" stroke="#005A9C" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <ellipse cx="62" cy="189" rx="22" ry="12" fill="#d9ecfa" stroke="#005A9C" stroke-width="1.2"/>
+      <text x="62" y="169" text-anchor="middle" font-size="9" font-weight="700" fill="#005A9C">box prompt</text>
+      <line x1="108" y1="182" x2="146" y2="182" stroke="#005A9C" stroke-width="2" marker-end="url(#ar-b)"/>
+      <text x="127" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#005A9C">SAM</text>
+      <rect x="152" y="158" width="158" height="48" rx="6" fill="#e8f3fa" stroke="#005A9C" stroke-width="1.2"/>
+      <text x="231" y="178" text-anchor="middle" class="body" font-weight="700" fill="#003B68">Zero-click masks</text>
+      <text x="231" y="195" text-anchor="middle" class="small">Tissue, yeast &amp; bacteria</text>
+    </g>
+
+    <!-- Takeaway -->
+    <rect x="18" y="322" width="328" height="98" rx="8" fill="#f4effb"/>
+    <text x="30" y="344" class="mono" fill="#4a2b78">Pick geometry by cell shape</text>
+    <text x="30" y="364" class="body">StarDist shines on crowded oval H&amp;E nuclei;</text>
+    <text x="30" y="381" class="body">CellSAM replaces manual SAM clicks via a</text>
+    <text x="30" y="398" class="body">CellFinder detector trained on ~2M cells.</text>
+  </g>
+
+  <!-- PANEL C: Baysor + cellAdmix -->
+  <g transform="translate(800, 122)">
+    <rect width="364" height="438" rx="12" fill="#ffffff" stroke="#bce0ca" stroke-width="1.6"/>
+    <rect width="364" height="6" rx="3" fill="#0d7a40"/>
+    <text x="20" y="30" class="panel-tag" fill="#0d7a40">PARADIGM C · TRANSCRIPTS &amp; CLEANUP</text>
+    <text x="20" y="52" class="panel-title">Baysor (MRF) + cellAdmix Audit</text>
+    <text x="20" y="70" class="small">Molecule-driven cells + removing boundary bleed</text>
+
+    <!-- Visual canvas -->
+    <g transform="translate(18, 86)">
+      <rect width="328" height="222" rx="10" fill="#f8fcf9" stroke="#d0ead9" stroke-width="1"/>
+      <text x="14" y="20" class="mono" fill="#0d7a40">Spatial transcripts define cell territories</text>
+
+      <!-- Epithelial cell territory (left, blue mRNAs) -->
+      <path d="M 28 70 C 26 40, 118 38, 146 68 C 164 98, 152 162, 108 176 C 58 186, 22 142, 28 70 Z" fill="#e8f4fc" stroke="#005A9C" stroke-width="2" stroke-dasharray="5 3"/>
+      <!-- Blue transcripts -->
+      <circle cx="58" cy="72" r="4" fill="#005A9C"/><circle cx="82" cy="64" r="4" fill="#005A9C"/>
+      <circle cx="106" cy="74" r="4" fill="#005A9C"/><circle cx="72" cy="96" r="4" fill="#005A9C"/>
+      <circle cx="96" cy="108" r="4" fill="#005A9C"/><circle cx="60" cy="126" r="4" fill="#005A9C"/>
+      <circle cx="88" cy="138" r="4" fill="#005A9C"/><circle cx="114" cy="128" r="4" fill="#005A9C"/>
+      <circle cx="76" cy="154" r="4" fill="#005A9C"/>
+
+      <!-- Adjacent T-cell territory (right, red mRNAs) -->
+      <path d="M 164 68 C 186 42, 276 46, 296 86 C 308 128, 278 174, 222 174 C 176 172, 152 126, 164 68 Z" fill="#fdeceb" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 3"/>
+      <!-- Red transcripts -->
+      <circle cx="204" cy="74" r="4" fill="#c0392b"/><circle cx="236" cy="70" r="4" fill="#c0392b"/>
+      <circle cx="262" cy="88" r="4" fill="#c0392b"/><circle cx="218" cy="104" r="4" fill="#c0392b"/>
+      <circle cx="248" cy="116" r="4" fill="#c0392b"/><circle cx="274" cy="124" r="4" fill="#c0392b"/>
+      <circle cx="202" cy="136" r="4" fill="#c0392b"/><circle cx="236" cy="148" r="4" fill="#c0392b"/>
+
+      <!-- FOREIGN BLEED TRANSCRIPTS inside left blue cell! -->
+      <circle cx="136" cy="100" r="5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+      <circle cx="140" cy="120" r="5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Zoom highlight ring -->
+      <circle cx="138" cy="110" r="20" fill="none" stroke="#c0392b" stroke-width="2"/>
+      <!-- Callout pill -->
+      <rect x="64" y="182" width="212" height="28" rx="6" fill="#fff4f3" stroke="#c0392b" stroke-width="1.3"/>
+      <text x="170" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b33939">cellAdmix flags foreign bleed mRNAs!</text>
+    </g>
+
+    <!-- Takeaway -->
+    <rect x="18" y="322" width="328" height="98" rx="8" fill="#eef9f1"/>
+    <text x="30" y="344" class="mono" fill="#0d7a40">Segment + always run post-hoc QC</text>
+    <text x="30" y="364" class="body">Baysor recovers 2× more cells than DAPI alone</text>
+    <text x="30" y="381" class="body">using transcript neighborhoods; cellAdmix removes</text>
+    <text x="30" y="398" class="body">cross-boundary bleed before DE / L–R analysis.</text>
+  </g>
+</svg>

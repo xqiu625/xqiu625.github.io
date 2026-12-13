@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #005A9C; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #0d2137; }
+      .subtitle { font-size: 13px; fill: #4a5d70; }
+      .track-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+      .box-title { font-size: 13.5px; font-weight: 800; fill: #0d2137; }
+      .body { font-size: 11.8px; fill: #425466; }
+      .small { font-size: 10.5px; fill: #5a6b7c; }
+      .mono { font-size: 11px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+    </style>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#005A9C"/>
+    </marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d7a40"/>
+    </marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6d4c9c"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="590" rx="14" fill="#f8fbff" stroke="#d5e4f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 03 · GIGAPIXEL MIL &amp; CROSS-MODAL ALIGNMENT</text>
+  <text x="36" y="66" class="title">How Foundation Models Bridge Pixels to Molecules and Patient Outcomes</text>
+  <text x="36" y="88" class="subtitle">Two unifying architectures dominate modern pathology &amp; cell-imaging AI: Attention-MIL for bag-level labels and dual-encoder virtual omics.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#d5e4f0" stroke-width="1"/>
+
+  <!-- TRACK 1: Gigapixel WSI -> Tile Encoder -> Attention MIL -> Patient Prediction -->
+  <g transform="translate(36, 122)">
+    <rect width="1128" height="214" rx="12" fill="#ffffff" stroke="#bfd8ec" stroke-width="1.5"/>
+    <text x="20" y="26" class="track-tag" fill="#005A9C">TRACK 1 · MULTIPLE INSTANCE LEARNING (MIL) FOR BAG-LEVEL CLINICAL LABELS</text>
+
+    <!-- Step 1: Gigapixel WSI visual -->
+    <g transform="translate(20, 42)">
+      <rect width="186" height="122" rx="9" fill="#fdf6f8" stroke="#d4a6b8" stroke-width="1.4"/>
+      <text x="93" y="20" text-anchor="middle" class="box-title">Gigapixel WSI</text>
+      <!-- Stylized pink H&E tissue blob with grid -->
+      <path d="M 38 48 C 48 30, 124 28, 146 52 C 160 72, 136 96, 90 96 C 48 96, 26 74, 38 48 Z" fill="#e8b8cc" stroke="#a65c7a" stroke-width="1.4"/>
+      <!-- Tile grid overlay -->
+      <rect x="64" y="44" width="16" height="16" fill="none" stroke="#003B68" stroke-width="1.2"/>
+      <rect x="80" y="44" width="16" height="16" fill="#c0392b" opacity="0.45" stroke="#c0392b" stroke-width="1.2"/>
+      <rect x="96" y="44" width="16" height="16" fill="none" stroke="#003B68" stroke-width="1.2"/>
+      <rect x="80" y="60" width="16" height="16" fill="#c0392b" opacity="0.35" stroke="#c0392b" stroke-width="1.2"/>
+      <text x="93" y="112" text-anchor="middle" class="small">100,000² px → 50K tiles</text>
+    </g>
+
+    <line x1="208" y1="103" x2="238" y2="103" stroke="#005A9C" stroke-width="2.2" marker-end="url(#ar-b)"/>
+
+    <!-- Step 2: Tile Foundation Encoder -->
+    <g transform="translate(244, 42)">
+      <rect width="214" height="122" rx="9" fill="#eef5fc" stroke="#005A9C" stroke-width="1.6"/>
+      <text x="107" y="24" text-anchor="middle" class="box-title" fill="#003B68">Frozen Tile / Slide FM</text>
+      <text x="107" y="44" text-anchor="middle" class="mono" fill="#005A9C">UNI · CONCH · GigaPath</text>
+      <!-- Patch embedding bars -->
+      <rect x="26" y="58" width="162" height="12" rx="3" fill="#005A9C" opacity="0.85"/>
+      <rect x="26" y="75" width="162" height="12" rx="3" fill="#005A9C" opacity="0.55"/>
+      <rect x="26" y="92" width="162" height="12" rx="3" fill="#005A9C" opacity="0.30"/>
+      <text x="107" y="116" text-anchor="middle" class="small">N tiles → N × d embeddings</text>
+    </g>
+
+    <line x1="460" y1="103" x2="490" y2="103" stroke="#005A9C" stroke-width="2.2" marker-end="url(#ar-b)"/>
+
+    <!-- Step 3: Attention Pooling -->
+    <g transform="translate(496, 42)">
+      <rect width="280" height="122" rx="9" fill="#fff9f0" stroke="#b86b11" stroke-width="1.6"/>
+      <text x="140" y="24" text-anchor="middle" class="box-title" fill="#7c4709">Attention-MIL Pooling</text>
+      <text x="140" y="42" text-anchor="middle" class="mono" fill="#9a5708">z_bag = Σ αᵢ hᵢ  (LongNet / Gated Attn)</text>
+      <!-- Attention weight bars showing sparse hot tiles -->
+      <g transform="translate(24, 54)">
+        <rect x="0" y="34" width="24" height="8" rx="2" fill="#cbd5e1"/>
+        <rect x="34" y="6" width="24" height="36" rx="2" fill="#c0392b"/>
+        <rect x="68" y="30" width="24" height="12" rx="2" fill="#cbd5e1"/>
+        <rect x="102" y="14" width="24" height="28" rx="2" fill="#d97706"/>
+        <rect x="136" y="36" width="24" height="6" rx="2" fill="#cbd5e1"/>
+        <rect x="170" y="10" width="24" height="32" rx="2" fill="#c0392b"/>
+        <rect x="204" y="34" width="24" height="8" rx="2" fill="#cbd5e1"/>
+        <text x="116" y="56" text-anchor="middle" class="small">High αᵢ on diagnostic tumor/niche tiles</text>
+      </g>
+    </g>
+
+    <line x1="778" y1="103" x2="808" y2="103" stroke="#005A9C" stroke-width="2.2" marker-end="url(#ar-b)"/>
+
+    <!-- Step 4: Patient-Level Output -->
+    <g transform="translate(814, 42)">
+      <rect width="294" height="122" rx="9" fill="#e6f6ec" stroke="#0d7a40" stroke-width="1.6"/>
+      <text x="147" y="26" text-anchor="middle" class="box-title" fill="#094d29">Patient-Level Prediction</text>
+      <text x="18" y="50" class="body">• Subtype / MSI / biomarker status</text>
+      <text x="18" y="69" class="body">• Survival &amp; treatment response</text>
+      <text x="18" y="88" class="body">• Attention heatmap for pathologist QC</text>
+      <text x="18" y="110" class="mono" fill="#0d7a40">No pixel-level labels needed!</text>
+    </g>
+
+    <!-- PaSCient cross-modality footnote strip -->
+    <rect x="20" y="174" width="1088" height="28" rx="6" fill="#f0f5fa"/>
+    <text x="34" y="192" class="body"><tspan font-weight="700" fill="#003B68">Same MIL math, different bag:</tspan> Prov-GigaPath pools H&amp;E image tiles per slide; <tspan font-weight="700" fill="#005A9C">PaSCient</tspan> pools scRNA-seq cells per patient (24.3M cells → 135 diseases).</text>
+  </g>
+
+  <!-- TRACK 2: Dual-Encoder Contrastive Alignment & Virtual Omics -->
+  <g transform="translate(36, 352)">
+    <rect width="1128" height="216" rx="12" fill="#ffffff" stroke="#d3c5e8" stroke-width="1.5"/>
+    <text x="20" y="26" class="track-tag" fill="#6d4c9c">TRACK 2 · VIRTUAL OMICS &amp; CONTRASTIVE CROSS-MODAL ALIGNMENT</text>
+
+    <!-- Left: Two input modalities -->
+    <g transform="translate(20, 44)">
+      <rect width="244" height="66" rx="9" fill="#fdf6f8" stroke="#c88ca3" stroke-width="1.4"/>
+      <text x="16" y="26" class="box-title">Image Modality</text>
+      <text x="16" y="45" class="body">H&amp;E patch or Cell Painting FOV</text>
+      <text x="16" y="60" class="mono" fill="#8b3a5b">Image Encoder (ViT / MUSK)</text>
+
+      <rect y="84" width="244" height="66" rx="9" fill="#eef9f1" stroke="#7ac298" stroke-width="1.4"/>
+      <text x="16" y="110" class="box-title">Molecular Modality</text>
+      <text x="16" y="129" class="body">ST gene sentence / CODEX / SMILES</text>
+      <text x="16" y="144" class="mono" fill="#0d7a40">Omics / Chemical Encoder</text>
+    </g>
+
+    <!-- Converging arrows to Split outputs -->
+    <line x1="266" y1="77" x2="318" y2="96" stroke="#6d4c9c" stroke-width="2" marker-end="url(#ar-p)"/>
+    <line x1="266" y1="160" x2="318" y2="142" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+
+    <!-- Middle: Shared Contrastive Space (CLIP-style) -->
+    <g transform="translate(324, 44)">
+      <rect width="368" height="150" rx="10" fill="#faf7fe" stroke="#6d4c9c" stroke-width="1.6"/>
+      <text x="18" y="24" class="box-title" fill="#4a2b78">A. Contrastive Retrieval Space (CLIP)</text>
+      <text x="18" y="42" class="mono" fill="#6d4c9c">OmiCLIP (2.2M H&amp;E–ST) · MolPhenix (77.3% R@1%)</text>
+      <!-- Mini similarity matrix visual -->
+      <g transform="translate(20, 56)">
+        <rect x="0" y="0" width="22" height="22" rx="3" fill="#6d4c9c"/>
+        <rect x="26" y="0" width="22" height="22" rx="3" fill="#ebe3f7"/>
+        <rect x="52" y="0" width="22" height="22" rx="3" fill="#ebe3f7"/>
+        <rect x="0" y="26" width="22" height="22" rx="3" fill="#ebe3f7"/>
+        <rect x="26" y="26" width="22" height="22" rx="3" fill="#6d4c9c"/>
+        <rect x="52" y="26" width="22" height="22" rx="3" fill="#ebe3f7"/>
+        <rect x="0" y="52" width="22" height="22" rx="3" fill="#ebe3f7"/>
+        <rect x="26" y="52" width="22" height="22" rx="3" fill="#ebe3f7"/>
+        <rect x="52" y="52" width="22" height="22" rx="3" fill="#6d4c9c"/>
+      </g>
+      <text x="112" y="74" class="body" font-weight="700" fill="#0d2137">Pull matched pairs together</text>
+      <text x="112" y="94" class="body">• Zero-shot tissue/gene retrieval</text>
+      <text x="112" y="112" class="body">• Molecule ↔ phenotype search</text>
+      <text x="112" y="130" class="small">Preserves ranking; no absolute counts</text>
+    </g>
+
+    <!-- Right: Direct Molecular Regression -->
+    <g transform="translate(716, 44)">
+      <rect width="392" height="150" rx="10" fill="#f3fbf6" stroke="#0d7a40" stroke-width="1.6"/>
+      <text x="18" y="24" class="box-title" fill="#094d29">B. Supervised Virtual Omics Regression</text>
+      <text x="18" y="42" class="mono" fill="#0d7a40">ST-Net · GHIST (scRNA) · HEX (40 proteins)</text>
+      <!-- Mini pixel -> gene bar chart -->
+      <g transform="translate(20, 62)">
+        <rect x="0" y="0" width="52" height="52" rx="6" fill="#e8b8cc" stroke="#a65c7a" stroke-width="1.2"/>
+        <text x="26" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#5c243a">H&amp;E</text>
+        <line x1="58" y1="26" x2="86" y2="26" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+        <!-- Predicted expression bars -->
+        <rect x="94" y="6" width="84" height="10" rx="2" fill="#0d7a40" opacity="0.85"/>
+        <rect x="94" y="21" width="56" height="10" rx="2" fill="#0d7a40" opacity="0.65"/>
+        <rect x="94" y="36" width="110" height="10" rx="2" fill="#0d7a40" opacity="0.95"/>
+        <text x="212" y="15" class="small">FOXA1 (r=0.80)</text>
+        <text x="158" y="30" class="small">CD8 / CD3</text>
+        <text x="212" y="45" class="small">40 CODEX markers</text>
+      </g>
+      <text x="20" y="136" class="small">⚠ Best on visible morphology; validate on held-out patients &amp; scanners.</text>
+    </g>
+  </g>
+</svg>

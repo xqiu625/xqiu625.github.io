@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trajectory Inference Methods - Overview</title>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSMFMG4TD5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-KSMFMG4TD5');
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            line-height: 1.7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e7e7e7;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .navbar-nav {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .navbar-nav li {
+            margin: 5px 15px;
+        }
+        .navbar-nav a {
+            color: #666666;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .navbar-nav a:hover {
+            color: #D52E37;
+        }
+        .home-link {
+            color: #D52E37 !important;
+        }
+        .header {
+            background: linear-gradient(135deg, #D52E37 0%, #E8555F 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(213, 46, 55, 0.3);
+        }
+        .header h1 {
+            margin: 0 0 15px 0;
+            font-size: 2.5em;
+        }
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .content-section {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .content-section h2 {
+            color: #D52E37;
+            border-bottom: 3px solid #D52E37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .content-section h3 {
+            color: #A31525;
+            margin-top: 25px;
+        }
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .method-card {
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        .method-card:hover {
+            border-color: #D52E37;
+            box-shadow: 0 4px 12px rgba(213, 46, 55, 0.2);
+            transform: translateY(-3px);
+        }
+        .method-card h4 {
+            color: #D52E37;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .method-card .year {
+            display: inline-block;
+            background: #D52E37;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+        .method-card .journal {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .method-card .description {
+            color: #555;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+        .method-card .key-features {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        .method-card .key-features li {
+            padding-left: 20px;
+            position: relative;
+            margin: 8px 0;
+            font-size: 0.95em;
+            color: #666;
+        }
+        .method-card .key-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .method-card .links {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .method-card .links a {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 3px;
+            background: #D52E37;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+        .method-card .links a:hover {
+            background: #A31525;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: #D52E37;
+            color: white;
+            font-weight: bold;
+        }
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .comparison-table tr:hover {
+            background: #f0f7ff;
+        }
+        .yes-icon {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .no-icon {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .stats-bar {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            border-left: 3px solid #D52E37;
+        }
+        .stat-number {
+            font-size: 2.3em;
+            font-weight: 700;
+            color: #D52E37;
+            display: block;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.92em;
+            margin-top: 5px;
+        }
+        .decision-tree {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #D52E37;
+        }
+        .decision-tree h4 {
+            color: #D52E37;
+            margin-top: 0;
+        }
+        .decision-option {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+        .decision-option strong {
+            color: #A31525;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #e67e22;
+            margin: 20px 0;
+        }
+        .highlight-box h4 {
+            color: #d35400;
+            margin-top: 0;
+        }
+        .feature-highlight {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+
+        /* ===== CASEWORK BANNER + STORY (Formula 1, 05 Monitor) ===== */
+        .casework-banner { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 30px; align-items: center; background: linear-gradient(135deg,#2b0d10 0%,#8f1a24 60%,#4a0f16 100%); border-radius: 16px; padding: 34px 38px; margin: 0 0 25px; box-shadow: 0 8px 30px rgba(122,21,32,.35); }
+        .casework-banner img { width: 100%; height: auto; display: block; filter: drop-shadow(0 1rem 2rem rgba(0,0,0,.3)); }
+        .casework-banner .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74em; letter-spacing: .14em; text-transform: uppercase; color: #f5d9d9; }
+        .casework-banner h2 { color: #fff; font-size: clamp(1.5rem,3vw,2.15rem); line-height: 1.16; margin: 12px 0 14px; font-weight: 700; border: 0; padding: 0; }
+        .casework-banner p { color: #f7e3e3; line-height: 1.75; margin: 0; font-size: .98em; }
+        .story-section { background: #fdf9ec; border: 1.5px solid #f0e3c0; }
+        .story-quote { font-size: 1.15em; font-weight: 700; color: #7a1520; border-left: 4px solid #D52E37; padding-left: 16px; margin: 6px 0 14px; }
+        .story-intro { max-width: 82ch; line-height: 1.75; }
+        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 24px 0 6px; }
+        .library-card { background: #fff; border: 1px solid #f0e3c0; border-left: 5px solid #D52E37; border-radius: 8px; padding: 20px; box-shadow: 2px 2px 0 rgba(122,21,32,.10); transition: transform .25s ease, box-shadow .25s ease; }
+        .library-card:hover { transform: translateY(-4px); box-shadow: 4px 6px 0 rgba(122,21,32,.15); }
+        .library-card .book-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72em; letter-spacing: .1em; text-transform: uppercase; color: #D52E37; }
+        .library-card h4 { color: #7a1520; font-style: italic; margin: 6px 0 10px; font-size: 1.08em; }
+        .library-card .plot { font-size: .9em; line-height: 1.65; margin: 0 0 10px; }
+        .library-card .echo { font-size: .88em; line-height: 1.6; color: #7a1520; background: #fdf3d0; border: 1px dashed #e8cf8a; border-radius: 8px; padding: 10px 12px; margin: 0; }
+        .library-card .echo a { color: #A31525; font-weight: 700; text-decoration: none; }
+        .library-card .echo a:hover { text-decoration: underline; }
+        .library-footnote { margin: 18px 0 0; font-style: italic; color: #D52E37; font-size: .95em; clear: both; }
+        .story-hero { float: right; width: min(240px,32vw); margin: 4px 0 14px 22px; border-radius: 14px; overflow: hidden; border: 2px solid #f0e3c0; box-shadow: 0 10px 28px rgba(122,21,32,.22); }
+        .story-hero img { width: 100%; height: auto; display: block; }
+        @media (max-width:900px) { .casework-banner { grid-template-columns: 1fr; padding: 26px 24px; } }
+        [data-theme="dark"] .story-section { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); }
+        [data-theme="dark"] .story-quote { color: #e6edf3; }
+        [data-theme="dark"] .library-card { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); border-left-color: #f0a79b; box-shadow: none; }
+        [data-theme="dark"] .library-card h4 { color: #f0a79b; }
+        [data-theme="dark"] .library-card .plot { color: #c9d1d9; }
+        [data-theme="dark"] .library-card .echo { color: #e6edf3; background: rgba(213,46,55,.15); border-color: rgba(240,167,155,.3); }
+        [data-theme="dark"] .library-card .book-meta { color: #f0a79b; }
+        [data-theme="dark"] .library-footnote { color: #f0a79b; }
+        [data-theme="dark"] .story-hero { border-color: rgba(255,255,255,.16); }
+
+        /* mobile fit: keep layout inside small viewports */
+        @media (max-width: 768px) {
+            .navbar-nav { flex-wrap: wrap; row-gap: 2px; justify-content: center; }
+            .navbar-nav li { margin: 3px 7px; }
+            .navbar-nav a { font-size: 12.5px; }
+            .container { padding-left: 12px; padding-right: 12px; }
+
+            .story-hero { float: none; width: min(320px, 82%); margin: 0 auto 18px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../theme.css" data-theme-asset="css">
+    <script src="../../theme.js" data-theme-asset="js"></script>
+    <link rel="stylesheet" href="../sport-themes.css">
+</head>
+<body data-sport="monitor">
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar-nav">
+                <li><a href="https://xqiu625.github.io/ai4bio-concepts/" class="home-link"><i class="fas fa-book"></i> Back to Learning Hub</a></li>
+                <li><a href="https://xqiu625.github.io/"><i class="fas fa-home"></i> Homepage</a></li>
+                <li><a href="#f1-trajectory"><i class="fas fa-book-open"></i> Story</a></li>
+                <li><a href="#overview"><i class="fas fa-brain"></i> Concepts</a></li>
+                <li><a href="#methods"><i class="fas fa-layer-group"></i> Methods</a></li>
+                <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="header">
+            <h1>Trajectory Inference Methods</h1>
+            <p class="subtitle">A comprehensive guide to computational tools for reconstructing cellular developmental trajectories</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">23</span>
+                <div class="stat-label">Methods Covered</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5</span>
+                <div class="stat-label">Method Categories</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2017&ndash;2025</span>
+                <div class="stat-label">Publication Years</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">Jul 2026</span>
+                <div class="stat-label">Last Updated</div>
+            </div>
+        </div>
+
+        <!-- CASEWORK BANNER (Monitor · Formula 1 lens) -->
+        <section class="casework-banner" aria-label="Formula 1 inspired trajectory inference casework">
+            <div class="casework-art">
+                <img src="../animations/f1-trajectory-three-poses-plush.webp" width="1254" height="627" loading="lazy" decoding="async" alt="Healshu checks sector lights, reads a telemetry trace and studies a racing line.">
+            </div>
+            <div class="casework-copy">
+                <div class="kicker">Scuderia Ferrari lens · trajectory inference</div>
+                <h2>看不见整场比赛，就从计时数据里读出赛车线。</h2>
+                <p>The Scuderia is the oldest garage on the grid — and its archive holds seventy years of sector times, telemetry streams, and result sheets. 从这个红色车库的方法论开始：no race is ever watched whole; it is reconstructed from the data, one sector at a time. That is trajectory inference from a single-cell snapshot.</p>
+            </div>
+        </section>
+
+        <!-- STORY LINE: the race you never watch -->
+        <section class="content-section story-section" id="f1-trajectory">
+            <figure class="story-hero">
+                <img src="../animations/f1-trajectory-hero-plush.webp" width="619" height="619" loading="lazy" decoding="async" alt="In a red racing suit, Healshu holds a helmet and points to the timing board.">
+            </figure>
+            <h2>🏁 The Race You Never Watch, in Six Reads</h2>
+            <p class="story-quote">「整场比赛，只有计时塔看得见。」</p>
+            <p class="story-intro">In the red garage, a grand prix is never one movie — it is thousands of sector times and telemetry messages streaming past the pit wall. Reconstructing the race from that data is the exact shape of trajectory inference: one snapshot of thousands of cells, no timelapse of any single one. Six reads from the Scuderia's pit wall, re-read as the concepts this module's methods formalize.</p>
+            <div class="library-grid">
+                <div class="library-card">
+                    <div class="book-meta">Read 1 · 计时塔 The timing tower</div>
+                    <h4>Pseudotime</h4>
+                    <p class="plot">The tower never shows the race; it posts sector times, car by car. Order the field by sector and the running order appears — nobody had to watch a single lap.</p>
+                    <p class="echo"><strong>Pseudotime.</strong> Rank cells by progression, not by timestamps: a position along the course, inferred from state, not read off a clock.</p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Read 2 · 遥测 Telemetry</div>
+                    <h4>RNA velocity</h4>
+                    <p class="plot">Every car streams speed, gear, and throttle at each meter. Current velocity is a free prediction of the next sector — if the channel is honest.</p>
+                    <p class="echo"><strong>RNA velocity.</strong> Unspliced and spliced counts are a cell's telemetry channel: where it is headed next, read off the current stream.</p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Read 3 · 赛车线 The racing line</div>
+                    <h4>Trajectory manifold</h4>
+                    <p class="plot">Through any corner there is one fast line, and every car approximates it. Stray off it and you are slow, not creative.</p>
+                    <p class="echo"><strong>Trajectory as a manifold.</strong> Cells move along low-dimensional lines through state space; the methods below differ in how they draw that line — trees, curves, graphs, or optimal-transport flows.</p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Read 4 · 分叉弯 The fork</div>
+                    <h4>Branching, verified</h4>
+                    <p class="plot">Some circuits offer two lines through the same complex — and both can win. But a careful steward asks whether the fork is real asphalt or a mirage in the spray.</p>
+                    <p class="echo"><strong>Branching, verified.</strong> Bifurcations are real biology — yet a smoother will happily draw a fork through discrete populations. Check the split exists before publishing it.</p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Read 5 · 发车格 The starting grid</div>
+                    <h4>Root selection</h4>
+                    <p class="plot">Hand the wrong car pole position and the whole result sheet reads backwards. The grid is declared before the race, by the rules — not inferred from it.</p>
+                    <p class="echo"><strong>Root selection.</strong> The algorithm does not know where the trajectory starts; biology declares it (progenitors, marker genes, velocity). A wrong root silently runs time in reverse.</p>
+                </div>
+                <div class="library-card">
+                    <div class="book-meta">Read 6 · 成绩审计 The results audit</div>
+                    <h4>Benchmark before belief</h4>
+                    <p class="plot">Before the sheet is official, the FIA audits the telemetry — sensor by sensor, sector by sector. A beautiful reconstruction with no audit is a rumor, not a result.</p>
+                    <p class="echo"><strong>Benchmark before belief.</strong> Validate reconstructions against held-out timepoints and known biology (the Saelens et al. TI benchmark is the canonical audit) — then publish the line.</p>
+                </div>
+            </div>
+            <p class="library-footnote">「看不见整场比赛，就从计时数据里读出赛车线。」 — you never watch the race; you read it.</p>
+        </section>
+
+        <div class="content-section" id="overview">
+            <h2>📋 Overview</h2>
+            <p>Trajectory inference (TI) methods reconstruct the dynamic processes of cellular differentiation, development, and state transitions from single-cell data. These computational approaches allow researchers to understand how cells progress through different states over time, identify key transition points, and discover the genes that drive these changes.</p>
+            
+            <div class="highlight-box">
+                <h4>🎯 Key Considerations</h4>
+                <p>Selecting the right trajectory inference method depends on several factors:</p>
+                <ul>
+                    <li><strong>Dataset size:</strong> From thousands to millions of cells</li>
+                    <li><strong>Data type:</strong> Standard scRNA-seq, spatial, multimodal, or temporal</li>
+                    <li><strong>Experimental design:</strong> Single snapshot vs. multiple timepoints</li>
+                    <li><strong>Biological complexity:</strong> Linear, branching, cyclical, or disconnected trajectories</li>
+                    <li><strong>Computational resources:</strong> Available memory and processing power</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🕐 Recent Developments (2023&ndash;2025)</h4>
+                <ul>
+                    <li><strong>CytoTRACE 2</strong> (2025, Nat Methods) &mdash; predicts developmental potential from a single snapshot with no velocity data and no declared root, filling the "how progenitor-like is this cell?" gap before committing to a full trajectory run.</li>
+                    <li><strong>PHLOWER</strong> (2025, Nat Methods) &mdash; Hodge Laplacian tree structure resolving up to 26 branches with built-in uncertainty quantification.</li>
+                    <li><strong>dynamo</strong> (Cell, 2022) &mdash; the vector-field reformulation of RNA velocity keeps gaining adoption as metabolic-labeling data (SLAM-seq, sci-fate) becomes standard alongside splicing-based velocity.</li>
+                    <li><strong>MOSCOT</strong> (Nature, published online Jan 2025) &mdash; multi-omic optimal transport now demonstrated at the 1.7M-cell, 20-timepoint mouse-embryo scale.</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="content-section" id="methods">
+            <h2>🔬 Major Method Categories</h2>
+            
+            <h3>1. RNA Velocity-Based Methods</h3>
+            <p>These methods infer future cell states by modeling the relationship between unspliced and spliced mRNA:</p>
+            
+            <div class="method-grid">
+                <div class="method-card">
+                    <h4>velocyto</h4>
+                    <span class="year">2018</span>
+                    <p class="journal">Nature</p>
+                    <p class="description">The pioneering RNA velocity method that introduced the concept of using splicing dynamics to predict future cell states.</p>
+                    <ul class="key-features">
+                        <li>First RNA velocity implementation</li>
+                        <li>Steady-state model assumption</li>
+                        <li>Works with standard scRNA-seq protocols</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Estimates RNA velocity by modeling splicing kinetics under steady-state assumptions. Calculates velocity as v = u - γs where u is unspliced mRNA, s is spliced mRNA, and γ is the degradation rate fitted via linear regression. Projects velocities onto PCA/t-SNE/UMAP embeddings to visualize cell state transitions.
+                    </div>
+                    <div class="links">
+                        <a href="http://velocyto.org/" target="_blank">Website</a>
+                        <a href="https://github.com/velocyto-team/velocyto.py" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41586-018-0414-6" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>scVelo</h4>
+                    <span class="year">2020</span>
+                    <p class="journal">Nature Biotechnology</p>
+                    <p class="description">An improved RNA velocity framework with dynamical modeling that accounts for transcriptional induction, repression, and steady-state. Most widely used velocity method.</p>
+                    <ul class="key-features">
+                        <li>Dynamical and stochastic models</li>
+                        <li>Improved accuracy over velocyto</li>
+                        <li>Latent time estimation</li>
+                        <li>Driver gene identification</li>
+                        <li>Compatible with Scanpy ecosystem</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Models RNA velocity using dynamical system of unspliced (u) and spliced (s) mRNA: du/dt = α - βu, ds/dt = βu - γs, where α is transcription rate, β is splicing rate, and γ is degradation rate. Learns gene-specific kinetic parameters via expectation-maximization, then projects velocity vectors onto low-dimensional embeddings.
+                    </div>
+                    <div class="links">
+                        <a href="https://scvelo.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://github.com/theislab/scvelo" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41587-020-0591-3" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>veloVI</h4>
+                    <span class="year">2024</span>
+                    <p class="journal">Nature Methods</p>
+                    <p class="description">Probabilistic RNA velocity inference using variational inference with uncertainty quantification.</p>
+                    <ul class="key-features">
+                        <li>Deep generative modeling framework</li>
+                        <li>Accounts for technical noise</li>
+                        <li>Uncertainty estimates for velocity</li>
+                        <li>Better handling of low counts</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Uses variational autoencoders (VAEs) to model splicing dynamics probabilistically. Learns latent variables for transcriptional state and kinetic parameters while accounting for technical noise. Provides uncertainty quantification by sampling from posterior distributions of both velocity direction (intrinsic) and future states (extrinsic).
+                    </div>
+                    <div class="links">
+                        <a href="https://velovi.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://github.com/YosefLab/velovi" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41592-023-01994-w" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>UniTVelo</h4>
+                    <span class="year">2022</span>
+                    <p class="journal">Nature Communications</p>
+                    <p class="description">Unified RNA velocity framework using unified latent time modeling across the transcriptome via Radial Basis Functions.</p>
+                    <ul class="key-features">
+                        <li>Unified latent time estimation</li>
+                        <li>Phase portraits for visualization</li>
+                        <li>Top-down time modeling approach</li>
+                        <li>Improved stability in velocity estimates</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Uses Radial Basis Functions (RBFs) to learn a unified latent time shared across all genes, moving from gene-specific to transcriptome-wide temporal modeling. Fits splicing dynamics to this shared time coordinate, improving consistency across genes and reducing over-fitting from noisy gene-specific estimates.
+                    </div>
+                    <div class="links">
+                        <a href="https://unitvelo.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://github.com/StatBiomed/UniTVelo" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41467-022-34188-7" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>dynamo</h4>
+                    <span class="year">2022</span>
+                    <p class="journal">Cell</p>
+                    <p class="description">The most systematic extension of the RNA velocity framework: upgrades per-gene velocity estimates into a single continuous, transcriptome-wide vector field, and extends beyond the steady-state/dynamical splicing model to metabolically labeled data (SLAM-seq, sci-fate, NASC-seq).</p>
+                    <ul class="key-features">
+                        <li>Continuous vector field, not per-gene velocity arrows</li>
+                        <li>Supports metabolic-labeling data, not just splicing ratios</li>
+                        <li>Derives acceleration and curvature from the learned field</li>
+                        <li>Least-action-path analysis for optimal reprogramming routes</li>
+                        <li>In silico perturbation via the vector field's Jacobian</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Where scVelo estimates velocity gene-by-gene and reads off arrows in a fixed low-dimensional embedding, dynamo fits a single continuous vector field function over the full expression manifold using kernel/sparse regression, then differentiates it analytically for acceleration, curvature, and divergence. This resolves a reference-frame inconsistency that per-gene velocity estimates otherwise leave uncorrected, and supports labeling-based (not just splicing-based) velocity when metabolic labeling data is available.
+                    </div>
+                    <div class="links">
+                        <a href="https://dynamo-release.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://github.com/aristoteleo/dynamo-release" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1016/j.cell.2021.12.045" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>MultiVelo</h4>
+                    <span class="year">2023</span>
+                    <p class="journal">Nature Biotechnology</p>
+                    <p class="description">Extends RNA velocity to multi-omic (RNA + ATAC) data, modeling the temporal relationship between chromatin accessibility and transcription rather than inferring velocity from splicing alone.</p>
+                    <ul class="key-features">
+                        <li>Joint chromatin-accessibility + transcription differential-equation model</li>
+                        <li>Estimates switch times for both modalities, not just spliced/unspliced</li>
+                        <li>Distinguishes genes where chromatin closes before vs. after transcription stops</li>
+                        <li>Improves cell-fate prediction over RNA-only velocity, especially at low sequencing depth</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Probabilistic latent-variable model that fits a differential-equation system over chromatin accessibility and spliced/unspliced RNA jointly, estimating per-gene switch times and rate parameters for both the epigenomic and transcriptomic layers. Because it uses accessibility as an upstream signal, it degrades more gracefully than RNA-only scVelo on cells with low sequencing depth, where splicing ratios alone are noisy.
+                    </div>
+                    <div class="links">
+                        <a href="https://multivelo.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://github.com/welch-lab/MultiVelo" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41587-022-01476-y" target="_blank">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Optimal Transport-Based Methods</h3>
+            <p>These methods use optimal transport theory to match cells across conditions or timepoints:</p>
+            
+            <div class="method-grid">
+                <div class="method-card">
+                    <h4>Waddington-OT</h4>
+                    <span class="year">2019</span>
+                    <p class="journal">Cell</p>
+                    <p class="description">Uses optimal transport to infer developmental trajectories and fate probabilities across timepoints.</p>
+                    <ul class="key-features">
+                        <li>Temporal trajectory reconstruction</li>
+                        <li>Fate probability predictions</li>
+                        <li>Perturbation analysis</li>
+                        <li>Requires multiple timepoints</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Computes optimal transport maps between consecutive time points by minimizing Wasserstein distance with entropy regularization (Sinkhorn algorithm). Models development as a sequence of transport maps, allowing computation of cell fate probabilities and ancestor/descendant relationships across temporal data.
+                    </div>
+                    <div class="links">
+                        <a href="https://broadinstitute.github.io/wot/" target="_blank">Documentation</a>
+                        <a href="https://github.com/broadinstitute/wot" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1016/j.cell.2019.01.006" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>MOSCOT</h4>
+                    <span class="year">2025</span>
+                    <p class="journal">Nature (published online Jan 2025; bioRxiv preprint 2023)</p>
+                    <p class="description">Multi-Omics Single-Cell Optimal Transport - the most scalable OT framework, handling over 1.7 million cells with linear time complexity.</p>
+                    <ul class="key-features">
+                        <li>Atlas-scale: handles 500K+ cells efficiently</li>
+                        <li>Multi-omics integration (RNA, ATAC, protein)</li>
+                        <li>Spatial and spatiotemporal mapping</li>
+                        <li>Temporal trajectory inference</li>
+                        <li>Neural OT solvers for speed</li>
+                        <li>Handles unbalanced problems (growth/death)</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Uses entropic Gromov-Wasserstein optimal transport with low-rank factorizations for linear time/memory complexity. Employs neural network parameterizations for transport maps and integrates multiple modalities through fused optimal transport. Supports unbalanced formulations via Kullback-Leibler divergence for modeling cell proliferation/death.
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/theislab/moscot" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41586-024-08453-2" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>GENOT</h4>
+                    <span class="year">2024</span>
+                    <p class="journal">NeurIPS 2024</p>
+                    <p class="description">Generative Entropic Neural Optimal Transport (Klein et al., NeurIPS 2024) for learning stochastic transport plans and trajectories via entropic Wasserstein and Gromov-Wasserstein flow matching.</p>
+                    <ul class="key-features">
+                        <li>Stochastic OT framework</li>
+                        <li>Entropic Gromov-Wasserstein flow matching</li>
+                        <li>Handles unbalanced transport</li>
+                        <li>Cross-modality translation</li>
+                        <li>Uncertainty quantification</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Learns stochastic transport plans using entropic Wasserstein and Gromov-Wasserstein flow matching. Neural networks parameterize velocity fields that interpolate between distributions. Provides uncertainty estimates through stochastic sampling and supports unbalanced formulations for modeling growth dynamics.
+                    </div>
+                    <div class="links">
+                        <a href="https://genot.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://arxiv.org/abs/2310.09254" target="_blank">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3>3. Graph-Based & Pseudotime Methods</h3>
+            <p>Traditional approaches that construct trajectories using dimensionality reduction and graph structures:</p>
+            
+            <div class="method-grid">
+                <div class="method-card">
+                    <h4>Monocle 3</h4>
+                    <span class="year">2019</span>
+                    <p class="journal">Nature</p>
+                    <p class="description">Advanced trajectory inference framework using UMAP and principal graphs, designed to scale to millions of cells and handle discontinuous trajectories. Used to analyze the Mouse Organogenesis Cell Atlas (2 million cells).</p>
+                    <ul class="key-features">
+                        <li>Ultra-scalable: handles millions of cells efficiently</li>
+                        <li>UMAP-based dimensionality reduction</li>
+                        <li>Discontinuous trajectories and convergent fates</li>
+                        <li>Louvain partitioning for cell communities</li>
+                        <li>Principal graph learning with SimplePPT</li>
+                        <li>Loop detection for cyclical trajectories</li>
+                        <li>Moran's I test for spatial autocorrelation</li>
+                        <li>Pseudotime via geodesic distance</li>
+                        <li>Integrated with Seurat/Scanpy</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> (1) Dimensionality reduction via UMAP for fast embedding of large datasets, (2) Louvain clustering for initial partitioning, (3) Enhanced SimplePPT algorithm learns principal graphs allowing disconnected components and convergent paths, (4) Pseudotime computed as geodesic distance along learned graph from root cells, (5) Differential expression via Moran's I statistic for spatial autocorrelation.
+                    </div>
+                    <div class="links">
+                        <a href="http://cole-trapnell-lab.github.io/monocle-release/monocle3/" target="_blank">Documentation</a>
+                        <a href="https://github.com/cole-trapnell-lab/monocle3" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41586-019-0969-x" target="_blank">Paper</a>
+                        <a href="http://atlas.gs.washington.edu/mouse-rna" target="_blank">MOCA Atlas</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>Monocle 2</h4>
+                    <span class="year">2017</span>
+                    <p class="journal">Nature Methods</p>
+                    <p class="description">Earlier version using reversed graph embedding for trajectory reconstruction. Still widely used for smaller datasets.</p>
+                    <ul class="key-features">
+                        <li>DDRTree algorithm</li>
+                        <li>Branch point identification</li>
+                        <li>Differential expression testing along pseudotime</li>
+                        <li>Works well for less than 50K cells</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Uses DDRTree (Discriminative Dimensionality Reduction via Tree) algorithm which performs reversed graph embedding. Constructs a principal tree in reduced dimensional space that captures branching differentiation paths. Assumes continuous manifold structure without allowing convergence or disconnected components.
+                    </div>
+                    <div class="links">
+                        <a href="https://cole-trapnell-lab.github.io/monocle-release/" target="_blank">Documentation</a>
+                        <a href="https://github.com/cole-trapnell-lab/monocle-release" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/nmeth.4402" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>Slingshot</h4>
+                    <span class="year">2018</span>
+                    <p class="journal">BMC Genomics</p>
+                    <p class="description">Flexible trajectory inference using cluster-based minimum spanning trees and principal curves.</p>
+                    <ul class="key-features">
+                        <li>Works with any dimensionality reduction</li>
+                        <li>Cluster-based approach</li>
+                        <li>Multiple lineage support</li>
+                        <li>Well-integrated with Bioconductor</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Two-stage approach: (1) Constructs minimum spanning tree on cluster centroids to identify lineage structure, (2) Fits simultaneous principal curves through low-dimensional space for each lineage, allowing shared early segments. Assigns cells pseudotime along curves and lineage weights based on proximity.
+                    </div>
+                    <div class="links">
+                        <a href="https://bioconductor.org/packages/slingshot/" target="_blank">Bioconductor</a>
+                        <a href="https://github.com/kstreet13/slingshot" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1186/s12864-018-4772-0" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>PAGA</h4>
+                    <span class="year">2019</span>
+                    <p class="journal">Genome Biology</p>
+                    <p class="description">Partition-based graph abstraction that creates coarse-grained trajectory representations. Exceptionally scalable: 1.3M cells in 90 seconds.</p>
+                    <ul class="key-features">
+                        <li>Graph abstraction approach</li>
+                        <li>Handles complex topologies</li>
+                        <li>Integrated with Scanpy</li>
+                        <li>Good for exploratory analysis</li>
+                        <li>PAGA-initialized UMAP embeds faster than UMAP alone; PAGA's own cluster-level graph abstraction is a different, much cheaper computation than a cell-level embedding, benchmarked on datasets up to ~1M neurons</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Creates partition-based graph where nodes represent cell clusters and edges represent connectivity strength. Computes edge weights using statistical tests on inter-cluster vs. intra-cluster distances. Preserves global topology while allowing multi-resolution analysis through hierarchical clustering. Can initialize UMAP for faster embedding.
+                    </div>
+                    <div class="links">
+                        <a href="https://scanpy.readthedocs.io/en/stable/api/scanpy.tl.paga.html" target="_blank">Documentation</a>
+                        <a href="https://doi.org/10.1186/s13059-019-1663-x" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>Palantir</h4>
+                    <span class="year">2019</span>
+                    <p class="journal">Nature Biotechnology</p>
+                    <p class="description">Models differentiation as a multi-step diffusion-like process over a Markov chain, outputting a probabilistic fate — not a single deterministic branch assignment — for every cell. One of the most widely cited single-cell trajectory methods.</p>
+                    <ul class="key-features">
+                        <li>Fate probabilities per cell, not hard branch labels</li>
+                        <li>Diffusion-map-based Markov chain over cell states</li>
+                        <li>Entropy measures cell plasticity along the trajectory</li>
+                        <li>Terminal-state identification without manual branch curation</li>
+                        <li>Kernel used by CellRank's pseudotime-based transition matrix</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Builds a diffusion map over cell-cell similarity, then defines a Markov chain where transition probabilities decay with diffusion distance from a user-specified early cell. Computes each cell's absorption probability into every terminal state by solving the chain to convergence — so a single cell can carry, say, 60% probability toward an erythroid fate and 40% toward myeloid, rather than being assigned to one branch. Differs from Monocle's deterministic tree assignment by keeping fate genuinely probabilistic.
+                    </div>
+                    <div class="links">
+                        <a href="https://palantir.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://github.com/dpeerlab/Palantir" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41587-019-0068-4" target="_blank">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3>4. Hybrid & Multi-Method Approaches</h3>
+            <p>Methods that combine multiple signals or integrate different trajectory inference approaches:</p>
+            
+            <div class="method-grid">
+                <div class="method-card">
+                    <h4>CellRank 2</h4>
+                    <span class="year">2024</span>
+                    <p class="journal">Nature Methods</p>
+                    <p class="description">Unified framework combining RNA velocity, pseudotime, gene expression, and experimental time for robust fate predictions. Scales to millions of cells.</p>
+                    <ul class="key-features">
+                        <li>Multi-view learning approach</li>
+                        <li>Combines velocity, pseudotime, and real time</li>
+                        <li>Handles multimodal data</li>
+                        <li>Terminal state identification</li>
+                        <li>Driver gene discovery</li>
+                        <li>Integrated with Scanpy ecosystem</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Modular framework with kernels for different data views (velocity, pseudotime, real time, metabolic labeling). Combines kernels via weighted aggregation into cell-cell transition matrix. Computes fate probabilities using Markov chain analysis and identifies terminal states via eigenvector decomposition. 30× faster than CellRank 1.
+                    </div>
+                    <div class="links">
+                        <a href="https://cellrank.readthedocs.io/" target="_blank">Documentation</a>
+                        <a href="https://github.com/theislab/cellrank" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41592-024-02303-9" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>DELVE</h4>
+                    <span class="year">2024</span>
+                    <p class="journal">Nature Communications</p>
+                    <p class="description">Feature selection for trajectory analysis that identifies genes driving dynamic processes.</p>
+                    <ul class="key-features">
+                        <li>Dynamic feature selection</li>
+                        <li>Identifies trajectory-driving genes</li>
+                        <li>Works with velocity or pseudotime</li>
+                        <li>Removes redundant features</li>
+                        <li>Improves downstream analysis</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Unsupervised bottom-up approach identifying dynamic gene/protein modules. Uses graph-based methods to find features that robustly recapitulate cellular trajectories while removing redundancy. Works across modalities (scRNA-seq, mass cytometry, imaging) by evaluating feature contribution to trajectory preservation.
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/jranek/delve" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41467-024-46773-z" target="_blank">Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3>5. Specialized Methods</h3>
+            <p>Purpose-built tools for specific biological questions or data types:</p>
+            
+            <div class="method-grid">
+                <div class="method-card">
+                    <h4>CASi</h4>
+                    <span class="year">2024</span>
+                    <p class="journal">Scientific Reports</p>
+                    <p class="description">Discovers novel cell types and subpopulations along developmental trajectories using cross-timepoint analysis.</p>
+                    <ul class="key-features">
+                        <li>Novel cell type discovery</li>
+                        <li>Temporal single-cell data</li>
+                        <li>Handles rare populations</li>
+                        <li>Annotates discovered types</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Neural network architecture for cross-timepoint annotation and automatic feature selection. Detects potentially novel cell types that emerge over developmental time by comparing cell type distributions across timepoints. Uses attention mechanisms to identify discriminative features for each discovered population.
+                    </div>
+                    <div class="links">
+                        <a href="https://doi.org/10.1038/s41598-024-58566-x" target="_blank">Paper</a>
+                        <a href="https://github.com/yizhuo-wang/CASi" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>sciCSR</h4>
+                    <span class="year">2024</span>
+                    <p class="journal">Nature Methods (online Nov 2023)</p>
+                    <p class="description">Specialized method for B cell development using class-switch recombination as molecular clock.</p>
+                    <ul class="key-features">
+                        <li>B cell trajectory inference</li>
+                        <li>Uses CSR as temporal marker</li>
+                        <li>High temporal resolution</li>
+                        <li>Links phenotype to maturation</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Leverages class-switch recombination (CSR) events as intrinsic molecular timestamps. Constructs Markov state model of B cell differentiation states based on immunoglobulin isotype expression patterns. Achieves ~0.9 cosine similarity in BCR isotype predictions by modeling CSR dynamics.
+                    </div>
+                    <div class="links">
+                        <a href="https://doi.org/10.1038/s41592-023-02060-1" target="_blank">Paper</a>
+                        <a href="https://github.com/Fraternalilab/sciCSR" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>TIGON</h4>
+                    <span class="year">2023</span>
+                    <p class="journal">Nature Machine Intelligence</p>
+                    <p class="description">Models growth dynamics explicitly during trajectory inference to account for proliferation using dynamic unbalanced optimal transport.</p>
+                    <ul class="key-features">
+                        <li>Growth rate modeling</li>
+                        <li>Proliferation-aware trajectories</li>
+                        <li>Birth/death process integration</li>
+                        <li>Corrects for cell cycle effects</li>
+                        <li>Infers gene regulatory networks</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Uses dynamic unbalanced optimal transport based on Wasserstein-Fisher-Rao distance to simultaneously reconstruct trajectories AND model population growth/death. Employs neural ODEs implemented in PyTorch. Learns cell-cell communication and gene regulatory networks while accounting for proliferation dynamics.
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/yutongo/TIGON" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s42256-023-00763-w" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>PRESCIENT</h4>
+                    <span class="year">2021</span>
+                    <p class="journal">Nature Communications</p>
+                    <p class="description">Learns potential landscapes from temporal single-cell data to predict differentiation trajectories. Developed by Gifford lab at MIT CSAIL.</p>
+                    <ul class="key-features">
+                        <li>Potential landscape modeling</li>
+                        <li>Trajectory perturbation analysis</li>
+                        <li>In silico perturbations</li>
+                        <li>Requires temporal data</li>
+                        <li>Waddington landscape framework</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Models cell differentiation as diffusion over Waddington potential landscapes. Neural networks parameterize potential functions, learning landscape geometry from temporal data. Predicts cell trajectories through gradient descent on learned potentials. Enables in silico perturbation analysis by modifying landscape topography.
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/gifford-lab/prescient" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41467-021-23518-w" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>FLOW-MAP</h4>
+                    <span class="year">2020</span>
+                    <p class="journal">Nature Protocols</p>
+                    <p class="description">Trajectory visualization tool optimized for flow and mass cytometry data using force-directed graph layouts.</p>
+                    <ul class="key-features">
+                        <li>Graph-based layout</li>
+                        <li>Optimized for flow/CyTOF</li>
+                        <li>Interactive visualization</li>
+                        <li>Handles large datasets</li>
+                        <li>Force-directed embedding</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Constructs k-nearest neighbor graph with edges constrained to sequential timepoints. Applies ForceAtlas2 force-directed layout algorithm to create 2D visualization preserving temporal ordering. Supports density-dependent downsampling and hierarchical clustering for scalability across variable dataset sizes.
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/zunderlab/FLOWMAP" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41596-019-0246-3" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>PHLOWER</h4>
+                    <span class="year">2025</span>
+                    <p class="journal">Nature Methods</p>
+                    <p class="description">Hierarchical lineage tree inference with probabilistic modeling for complex multi-branching developmental systems using Hodge Laplacian decomposition.</p>
+                    <ul class="key-features">
+                        <li>Hierarchical tree structures</li>
+                        <li>Probabilistic framework</li>
+                        <li>Handles uncertainty</li>
+                        <li>Complex lineage relationships (up to 26 branches)</li>
+                        <li>Multimodal RNA+ATAC support</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Uses Hodge Laplacian decomposition on simplicial complexes to infer hierarchical lineage trees. Decompose cell-cell relationships into gradient (hierarchical), curl (cyclical), and harmonic (equilibrium) components. Provides uncertainty quantification through probabilistic modeling. Works with multimodal data (RNA+ATAC).
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/CostaLab/phlower" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41592-025-02870-5" target="_blank">Paper</a>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>CytoTRACE 2</h4>
+                    <span class="year">2025</span>
+                    <p class="journal">Nature Methods</p>
+                    <p class="description">Predicts absolute developmental potential (a "how progenitor-like is this cell" score, from 1 = totipotent to 0 = fully differentiated) directly from a single-snapshot transcriptome — no unspliced/spliced reads, no defined root, no trajectory algorithm required.</p>
+                    <ul class="key-features">
+                        <li>Interpretable deep-learning framework, not a velocity or graph method</li>
+                        <li>Continuous 0–1 potency score enabling cross-dataset comparison</li>
+                        <li>Resolves six potency categories from totipotent to differentiated</li>
+                        <li>Useful as a fast pre-check before committing to RNA velocity or trajectory reconstruction</li>
+                    </ul>
+                    <div class="feature-highlight">
+                        <strong>Algorithm:</strong> Trains an interpretable deep-learning model on transcriptional diversity features (gene-count-based and other unsupervised signatures correlated with stemness) across a large reference compendium, then predicts each query cell's absolute developmental potential on a continuous scale. Unlike velocity or graph-based trajectory methods, it needs neither spliced/unspliced counts nor a user-declared root — making it a cheap way to sanity-check "which cells are plausibly progenitors" before running a full trajectory pipeline.
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/digitalcytometry/cytotrace2" target="_blank">GitHub</a>
+                        <a href="https://doi.org/10.1038/s41592-025-02857-2" target="_blank">Paper</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="comparison">
+            <h2>📊 Detailed Method Comparison</h2>
+            <p>This table provides a comprehensive comparison of key features across different trajectory inference methods:</p>
+            
+            <div style="overflow-x: auto;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Year</th>
+                            <th>Max Scale</th>
+                            <th>Multiple Timepoints</th>
+                            <th>Single Snapshot</th>
+                            <th>Spatial Data</th>
+                            <th>Multimodal</th>
+                            <th>Growth/Death</th>
+                            <th>Key Strength</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monocle 3</td>
+                            <td>2019</td>
+                            <td>2M+ cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td>Ultra-scalable, discontinuous trajectories, convergent fates</td>
+                        </tr>
+                        <tr>
+                            <td>Monocle 2</td>
+                            <td>2017</td>
+                            <td>~50K cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>DDRTree algorithm, well-established</td>
+                        </tr>
+                        <tr>
+                            <td>MOSCOT</td>
+                            <td>2025</td>
+                            <td>1.7M+ cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td>Most scalable OT, spatial, multimodal</td>
+                        </tr>
+                        <tr>
+                            <td>scVelo</td>
+                            <td>2020</td>
+                            <td>~100K cells</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Dynamic velocity, most popular</td>
+                        </tr>
+                        <tr>
+                            <td>velocyto</td>
+                            <td>2018</td>
+                            <td>~50K cells</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Foundational steady-state RNA velocity from spliced/unspliced counts</td>
+                        </tr>
+                        <tr>
+                            <td>GENOT</td>
+                            <td>2024</td>
+                            <td>Variable</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td>Stochastic OT, uncertainty quantification</td>
+                        </tr>
+                        <tr>
+                            <td>CellRank 2</td>
+                            <td>2024</td>
+                            <td>1.3M+ cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td>Multi-view integration</td>
+                        </tr>
+                        <tr>
+                            <td>veloVI</td>
+                            <td>2024</td>
+                            <td>~50K cells</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Uncertainty quantification</td>
+                        </tr>
+                        <tr>
+                            <td>UniTVelo</td>
+                            <td>2022</td>
+                            <td>~100K cells</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Unified latent time via radial basis functions (RBFs)</td>
+                        </tr>
+                        <tr>
+                            <td>CASi</td>
+                            <td>2024</td>
+                            <td>~100K cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Novel cell type discovery</td>
+                        </tr>
+                        <tr>
+                            <td>sciCSR</td>
+                            <td>2024</td>
+                            <td>~50K cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>B cell specialization</td>
+                        </tr>
+                        <tr>
+                            <td>Slingshot</td>
+                            <td>2018</td>
+                            <td>~50K cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Flexible, Bioconductor integration</td>
+                        </tr>
+                        <tr>
+                            <td>PAGA</td>
+                            <td>2019</td>
+                            <td>&gt;1M cells</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Graph abstraction, exploratory</td>
+                        </tr>
+                        <tr>
+                            <td>Waddington-OT</td>
+                            <td>2019</td>
+                            <td>Variable (temporal timecourse)</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td>Foundational temporal OT, fate probabilities</td>
+                        </tr>
+                        <tr>
+                            <td>DELVE</td>
+                            <td>2024</td>
+                            <td>Variable</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td>Feature selection layer, cross-modality</td>
+                        </tr>
+                        <tr>
+                            <td>TIGON</td>
+                            <td>2023</td>
+                            <td>Variable</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td>Growth-aware unbalanced OT + GRN inference</td>
+                        </tr>
+                        <tr>
+                            <td>PRESCIENT</td>
+                            <td>2021</td>
+                            <td>Variable</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td>Waddington potential landscape, in silico perturbation</td>
+                        </tr>
+                        <tr>
+                            <td>FLOW-MAP</td>
+                            <td>2020</td>
+                            <td>Variable (cytometry-scale)</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Flow/CyTOF-optimized force-directed visualization</td>
+                        </tr>
+                        <tr>
+                            <td>PHLOWER</td>
+                            <td>2025</td>
+                            <td>Variable</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td>Up to 26 branches, uncertainty quantification</td>
+                        </tr>
+                        <tr>
+                            <td>Palantir</td>
+                            <td>2019</td>
+                            <td>Variable</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>Probabilistic multi-fate absorption, not hard branches</td>
+                        </tr>
+                        <tr>
+                            <td>dynamo</td>
+                            <td>2022</td>
+                            <td>Variable</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td>Metabolic labeling optional</td>
+                            <td class="no-icon">✗</td>
+                            <td>Continuous vector field, acceleration/curvature</td>
+                        </tr>
+                        <tr>
+                            <td>MultiVelo</td>
+                            <td>2023</td>
+                            <td>Variable (10x Multiome scale)</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td>RNA + ATAC joint velocity</td>
+                        </tr>
+                        <tr>
+                            <td>CytoTRACE 2</td>
+                            <td>2025</td>
+                            <td>Variable (broad platform validation)</td>
+                            <td class="no-icon">✗</td>
+                            <td class="yes-icon">✓</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td class="no-icon">✗</td>
+                            <td>No-velocity, no-root developmental potential score</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="content-section" id="selection-guide">
+            <h2>🗺️ Method Selection Guide</h2>
+
+            <div class="decision-tree">
+                <h4>🌳 Start Here: Walk the Tree</h4>
+                <div class="decision-option">
+                    <strong>Q1: Do you have multiple experimental timepoints (temporal data)?</strong>
+                    <p>If <strong>yes</strong> → go to Q2. If <strong>no</strong> (a single snapshot) → skip to Q3.</p>
+                </div>
+                <div class="decision-option">
+                    <strong>Q2 (temporal data): Is the dataset larger than ~200K cells?</strong>
+                    <p><strong>Yes, large-scale:</strong> MOSCOT (multimodal/spatial, atlas-scale) or Monocle 3 (complex topologies, discontinuous trajectories).</p>
+                    <p><strong>No, smaller-scale:</strong> Waddington-OT (foundational OT) | PRESCIENT (Waddington landscape) | TIGON (proliferation-aware, unbalanced OT) | GENOT (stochastic/cross-modality) | PRESCIENT and TIGON if you need growth/death modeled explicitly.</p>
+                </div>
+                <div class="decision-option">
+                    <strong>Q3 (single snapshot): Is sequencing depth sufficient for RNA velocity (roughly &gt;2,000 UMI/cell, with clear unspliced/spliced signal)?</strong>
+                    <p>If <strong>no</strong> (low depth, or you just want a fast pre-check) → CytoTRACE 2 (no-velocity developmental potential score) or PAGA (graph abstraction, exploratory). If <strong>yes</strong> → go to Q4.</p>
+                </div>
+                <div class="decision-option">
+                    <strong>Q4 (sufficient depth): Do you need uncertainty quantification on the velocity itself?</strong>
+                    <p><strong>Yes:</strong> veloVI (variational, posterior-sampled uncertainty).</p>
+                    <p><strong>No:</strong> scVelo (standard, most widely used) | dynamo (continuous vector field, metabolic-labeling-aware) | UniTVelo (unified latent time) | MultiVelo (if you have paired RNA+ATAC) | Palantir (if you want probabilistic multi-fate absorption instead of a velocity vector) | CellRank 2 (to combine velocity + pseudotime + real time into one fate model).</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h4>🎯 Quick Reference Summary</h4>
+                <ul style="line-height: 2; margin: 15px 0;">
+                    <li><strong>Single snapshot:</strong> scVelo (development) | veloVI (uncertainty) | UniTVelo (unified time) | dynamo (vector field)</li>
+                    <li><strong>&lt;200K cells + temporal:</strong> GENOT (stochastic/unbalanced) | PRESCIENT (landscape) | Monocle 2</li>
+                    <li><strong>200K-1M cells:</strong> MOSCOT (multimodal/spatial) | Monocle 3 (complex topologies)</li>
+                    <li><strong>&gt;1M cells:</strong> MOSCOT, Monocle 3, CellRank 2, or PAGA (atlas-scale options)</li>
+                    <li><strong>B cells:</strong> sciCSR | <strong>Novel types:</strong> CASi | <strong>Drivers:</strong> DELVE + scVelo</li>
+                    <li><strong>Cross-modality:</strong> GENOT (OT) | MultiVelo (RNA+ATAC velocity) | <strong>Multi-method:</strong> CellRank 2</li>
+                    <li><strong>Growth dynamics:</strong> TIGON or GENOT (unbalanced) | <strong>Visualization:</strong> FLOW-MAP</li>
+                    <li><strong>Complex branching/discontinuous:</strong> Monocle 3 | <strong>Convergent fates:</strong> Monocle 3</li>
+                    <li><strong>Probabilistic multi-fate scoring:</strong> Palantir | <strong>No-velocity potency check:</strong> CytoTRACE 2</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="content-section" id="best-practices">
+            <h2>💡 Best Practices</h2>
+            <h3>General Recommendations</h3>
+            <ul>
+                <li><strong>Start simple:</strong> Begin with scVelo for standard scRNA-seq before trying more complex methods</li>
+                <li><strong>Validate predictions:</strong> Use experimental data or known biology to validate trajectory predictions</li>
+                <li><strong>Combine methods:</strong> Tools like CellRank 2 allow integration of multiple signals</li>
+                <li><strong>Consider scale:</strong> For atlas-scale data (>500K cells), use MOSCOT or Monocle 3</li>
+                <li><strong>Quality control:</strong> Ensure high-quality data preprocessing before trajectory inference</li>
+                <li><strong>Assess topology:</strong> Use Monocle 3 for complex branching or disconnected structures</li>
+                <li><strong>Pre-check with a potency score:</strong> Before trusting a velocity result, consider running CytoTRACE 2's no-velocity developmental-potential score as a sanity check. Low <code>velocity_confidence</code> does not mean the biological signal is absent — cells with low sequencing depth simply produce a weak velocity signal, but their developmental-potential score can still be meaningful. Used together: velocity tells you direction, CytoTRACE 2 tells you who is plausibly a progenitor.</li>
+            </ul>
+
+            <h3>When to Use RNA Velocity vs Optimal Transport vs Graph-Based Methods</h3>
+            <p><strong>RNA Velocity (scVelo, veloVI):</strong></p>
+            <ul>
+                <li>Single timepoint with sufficient sequencing depth</li>
+                <li>Interested in immediate transcriptional dynamics</li>
+                <li>Need to identify driving genes</li>
+                <li>Standard droplet-based scRNA-seq</li>
+            </ul>
+
+            <p><strong>Optimal Transport (MOSCOT, GENOT):</strong></p>
+            <ul>
+                <li>Multiple experimental timepoints available</li>
+                <li>Very large datasets (&gt;200K cells)</li>
+                <li>Spatial or multimodal data</li>
+                <li>Need to model growth/death explicitly</li>
+                <li>Low sequencing depth (insufficient for velocity)</li>
+            </ul>
+
+            <p><strong>Graph-Based (Monocle 3, PAGA, Slingshot):</strong></p>
+            <ul>
+                <li>Complex developmental trajectories with multiple branches</li>
+                <li>Discontinuous trajectories or convergent developmental paths (Monocle 3)</li>
+                <li>Large-scale datasets (100K-2M+ cells with Monocle 3)</li>
+                <li>Exploratory analysis of trajectory topology (PAGA)</li>
+                <li>When data spans multiple timepoints with gaps</li>
+                <li>Need for pseudotime ordering along complex paths</li>
+            </ul>
+        </div>
+
+        <!-- Hands-On Practice -->
+        <div class="content-section" id="hands-on">
+            <h2>🛠️ Hands-On Practice</h2>
+            <p>The walkthrough below takes a QC'd <code>AnnData</code> object end to end through a standard Python trajectory stack: neighbor graph and UMAP, Leiden clusters, PAGA for coarse topology, diffusion pseudotime for a continuous ordering, RNA velocity with scVelo, and finally CellRank to turn velocity plus connectivity into terminal states and fate probabilities. Every step is retrospective and computational — the point is to interrogate an existing dataset, not to generate new material.</p>
+
+            <h3>Environment &amp; packages</h3>
+            <p>Scanpy, scVelo, and CellRank evolve quickly and pin overlapping dependencies, so install them into one dedicated environment rather than adding them to a general analysis env. CellRank 2 expects <code>scvelo &gt;= 0.3</code> and <code>scanpy &gt;= 1.9</code>; installing all three in a single <code>pip</code> call lets the resolver pick a mutually consistent set.</p>
+            <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># conda / mamba recommended
+conda create -n traj python=3.10 -y
+conda activate traj
+
+# install together so the resolver reconciles shared pins
+pip install "scanpy&gt;=1.9" "scvelo&gt;=0.3" "cellrank&gt;=2.0" leidenalg igraph
+
+# only needed if you must GENERATE spliced/unspliced counts yourself
+# pip install velocyto scvelo[louvain] loompy
+# (alternative: STARsolo --soloFeatures Gene Velocyto, or kb-python with --workflow lamanno)</code></pre>
+            <p><strong>Hardware.</strong> A laptop with 16 GB RAM comfortably handles ~50k cells through PAGA, DPT, and the stochastic velocity model. The scVelo <em>dynamical</em> model is the bottleneck: it fits a full splicing ODE per gene by EM and can take hours on 100k cells, so run it on a compute node with <code>n_jobs</code> set to the available cores. CellRank's kernels and GPCCA decomposition are sparse-matrix operations and stay cheap by comparison. No GPU is required anywhere in this pipeline.</p>
+
+            <h3>Data structures &amp; formats</h3>
+            <ul>
+                <li><strong><code>AnnData</code></strong> — the container everything reads and writes: <code>adata.X</code> (expression), <code>adata.obs</code> (per-cell annotation, where pseudotime and cluster labels land), <code>adata.obsm</code> (embeddings such as <code>X_pca</code>, <code>X_umap</code>, <code>X_diffmap</code>), <code>adata.uns</code> (graph and PAGA results)</li>
+                <li><strong><code>adata.layers["spliced"]</code> / <code>adata.layers["unspliced"]</code></strong> — <em>hard prerequisite for RNA velocity</em>. These are separate count matrices produced by a velocity-aware quantifier (velocyto on the CellRanger BAM, STARsolo Velocyto mode, or kb-python's La Manno workflow). They cannot be derived from a standard filtered count matrix: the spliced/unspliced split requires read-to-intron alignment, and that information is gone once you have only a gene-by-cell matrix.</li>
+                <li><strong>loom</strong> — velocyto's native output (<code>.loom</code>), loaded with <code>scv.read()</code> and merged onto your QC'd object with <code>scv.utils.merge()</code>; barcode suffixes rarely match out of the box and usually need cleaning first</li>
+                <li><strong>Neighbor graph</strong> — <code>adata.obsp["connectivities"]</code> and <code>adata.obsp["distances"]</code>; PAGA, DPT, and CellRank's connectivity kernel are all functions of this single graph, so its parameters propagate everywhere</li>
+                <li><strong>Velocity outputs</strong> — <code>adata.layers["velocity"]</code> (per-gene rates), <code>adata.uns["velocity_graph"]</code> (cell-cell transition scores); the dynamical model additionally writes <code>adata.obs["latent_time"]</code></li>
+                <li><strong>CellRank outputs</strong> — a transition matrix on the kernel, then <code>adata.obsm["lineages_fwd"]</code> holding per-cell absorption probabilities toward each terminal state</li>
+            </ul>
+
+            <h3>Minimal code walkthrough</h3>
+            <p>Start from the QC-filtered object, build the graph, run PAGA for topology, anchor a root cell using biology and compute diffusion pseudotime, then bring in the spliced/unspliced layers for velocity and hand both signals to CellRank.</p>
+            <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>import scanpy as sc
+import scvelo as scv
+import cellrank as cr
+import numpy as np
+
+# 1. Start from a QC'd object (doublets removed, ambient corrected).
+#    Trajectory methods are extremely sensitive to junk cells: a stray
+#    doublet sits "between" two clusters and looks exactly like a
+#    transitional state to any graph-based method.
+adata = sc.read_h5ad("adata_qc.h5ad")
+adata.layers["counts"] = adata.X.copy()          # keep raw counts for later
+
+# 2. Standard normalisation -> HVGs -> PCA
+sc.pp.normalize_total(adata, target_sum=1e4)
+sc.pp.log1p(adata)
+adata.raw = adata                                 # log-norm values for plots/markers
+sc.pp.highly_variable_genes(adata, n_top_genes=2000)
+adata = adata[:, adata.var.highly_variable].copy()
+sc.pp.scale(adata, max_value=10)
+sc.tl.pca(adata, n_comps=50, svd_solver="arpack")
+
+# 3. Neighbour graph -> UMAP -> Leiden.
+#    n_neighbors is the single most consequential knob downstream: PAGA,
+#    DPT and CellRank's connectivity kernel all read this same graph.
+sc.pp.neighbors(adata, n_neighbors=15, n_pcs=30)
+sc.tl.umap(adata)
+sc.tl.leiden(adata, resolution=1.0, key_added="leiden")
+
+# 4. PAGA: coarse-grained topology between clusters. Read this BEFORE
+#    committing to a pseudotime -- it tells you whether the data is one
+#    connected continuum or several disconnected islands.
+sc.tl.paga(adata, groups="leiden")
+sc.pl.paga(adata, threshold=0.05, show=False)     # prune weak edges
+sc.tl.umap(adata, init_pos="paga")                # PAGA-initialised embedding
+
+# 5. Diffusion pseudotime. The root must come from BIOLOGY, not convenience:
+#    pick the cluster expressing your known progenitor/stem markers, then
+#    take an extreme cell within it along the first diffusion component.
+sc.tl.diffmap(adata)
+root_cluster = "3"                                 # e.g. HSC/progenitor cluster
+mask = (adata.obs["leiden"] == root_cluster).values
+dc1 = adata.obsm["X_diffmap"][:, 1]
+adata.uns["iroot"] = np.flatnonzero(mask)[np.argmin(dc1[mask])]
+sc.tl.dpt(adata, n_dcs=15)                         # writes adata.obs["dpt_pseudotime"]
+
+# Sanity check: pseudotime should INCREASE away from the progenitors.
+# If your known mature markers sit at low pseudotime, the root is wrong
+# and the whole trajectory is silently reversed.
+print(adata.obs.groupby("leiden")["dpt_pseudotime"].median())
+
+# 6. RNA velocity. This step REQUIRES spliced/unspliced layers -- they come
+#    from velocyto/STARsolo/kb-python, and cannot be recovered from a plain
+#    filtered count matrix. Merge the loom onto the QC'd object by barcode.
+ldata = scv.read("sample.loom", cache=True)
+ldata.var_names_make_unique()
+adata = scv.utils.merge(adata, ldata)              # intersects on barcodes
+assert "spliced" in adata.layers and "unspliced" in adata.layers
+
+# Restore raw (non-negative) counts before scVelo normalization — adata.X was
+# z-scored for PCA above, and negative values break filter_and_normalize.
+adata.X = adata.layers["counts"].copy()
+scv.pp.filter_and_normalize(adata, min_shared_counts=20, n_top_genes=2000)
+scv.pp.moments(adata, n_pcs=30, n_neighbors=30)    # kNN-smoothed first/second moments
+
+# stochastic: seconds-to-minutes, assumes a common steady state
+scv.tl.velocity(adata, mode="stochastic")
+
+# dynamical: fits the full splicing ODE per gene by EM. Much slower
+# (hours at 100k cells) but relaxes the steady-state assumption and is the
+# only mode that yields latent time.
+# scv.tl.recover_dynamics(adata, n_jobs=8)
+# scv.tl.velocity(adata, mode="dynamical")
+# scv.tl.latent_time(adata)                        # adata.obs["latent_time"]
+
+scv.tl.velocity_graph(adata, n_jobs=8)
+scv.pl.velocity_embedding_stream(adata, basis="umap", color="leiden")
+
+# Confidence diagnostics -- low values mean the arrows are not trustworthy.
+scv.tl.velocity_confidence(adata)
+scv.pl.scatter(adata, c=["velocity_length", "velocity_confidence"], cmap="coolwarm")
+
+# 7. CellRank: combine a directional signal (velocity) with a similarity
+#    signal (connectivity). The connectivity kernel regularises velocity,
+#    which is noisy at the single-cell level.
+vk = cr.kernels.VelocityKernel(adata).compute_transition_matrix()
+ck = cr.kernels.ConnectivityKernel(adata).compute_transition_matrix()
+combined = 0.8 * vk + 0.2 * ck                     # weights are a real choice
+
+g = cr.estimators.GPCCA(combined)
+g.compute_schur(n_components=20)
+# Use annotated cell types if available (or cluster_key="leiden" and pick from g.terminal_states.cat.categories)
+g.compute_macrostates(n_states=6, cluster_key="cell_type")
+g.predict_terminal_states()                        # inspect against known endpoints
+g.compute_fate_probabilities()                     # adata.obsm["lineages_fwd"]
+g.plot_fate_probabilities(same_plot=False)
+
+# 8. Genes correlated with commitment to one fate
+# Use a terminal-state name present in g.terminal_states.cat.categories (e.g. "Erythroid")
+target_lineage = g.terminal_states.cat.categories[0]
+drivers = g.compute_lineage_drivers(lineages=[target_lineage])
+print(drivers.head(20))
+
+adata.write_h5ad("adata_trajectory.h5ad")</code></pre>
+
+            <h3>Common pitfalls &amp; tips</h3>
+            <ul>
+                <li><strong>Pseudotime is a rank ordering, not real time.</strong> DPT and latent time produce a monotone coordinate along the graph, not hours or days. Two cells one pseudotime unit apart may be minutes or weeks apart biologically, and pseudotime is not comparable across datasets. Never report it in physical units or use differences in it as rates.</li>
+                <li><strong>A wrong root silently reverses the trajectory.</strong> <code>sc.tl.dpt</code> will happily run from any <code>iroot</code> and return a smooth, plausible-looking ordering. Choose the root from progenitor markers, then verify that known mature populations land at high pseudotime — nothing in the output warns you when the direction is flipped.</li>
+                <li><strong>Ask whether a trajectory is warranted at all.</strong> These methods fit a continuum to whatever they are given, including discrete, terminally differentiated populations with no transitions between them. Check PAGA connectivity first: sparse, near-zero edges between clusters mean you are looking at distinct cell types, and any pseudotime you compute across them is an artifact.</li>
+                <li><strong>Velocity fails when kinetics vary or genes are off steady state.</strong> The steady-state (stochastic) model assumes one global splicing/degradation ratio per gene; if a gene has different kinetics across cell types, or the system was never at equilibrium, the arrows can point confidently backwards. Mature neurons and other slow-turnover populations are classic failure cases. Always inspect <code>velocity_confidence</code> and check a few phase portraits with <code>scv.pl.velocity()</code> instead of trusting the streamline plot alone.</li>
+                <li><strong>Smoothing and kNN parameters reshape the topology.</strong> <code>n_neighbors</code> in <code>sc.pp.neighbors</code> and <code>scv.pp.moments</code>, the number of PCs, and the PAGA edge threshold all change which branches appear. Small neighborhoods fragment a real continuum; large ones bridge unrelated populations. Re-run the pipeline across a parameter grid and only report branches that survive.</li>
+                <li><strong>Batch effects manufacture false branches.</strong> Two samples that separate in PCA become two "lineages" in any graph-based method. Integrate (Harmony, scVI, BBKNN) before building the neighbor graph, and colour the final trajectory by <code>batch</code> or <code>orig.ident</code> — if a branch is one sample, it is technical.</li>
+                <li><strong>Validate branch assignments with known markers.</strong> Terminal states from GPCCA and fate probabilities are model outputs, not ground truth. Score each predicted endpoint with an established lineage marker set before naming it; if a terminal state has no marker support, treat it as a numerical artifact of the macrostate count you chose.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #666;">
+        <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
+        <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
+        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2025 · Updated July 2026</p>
+        <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
+    </footer>
+</body>
+</html>

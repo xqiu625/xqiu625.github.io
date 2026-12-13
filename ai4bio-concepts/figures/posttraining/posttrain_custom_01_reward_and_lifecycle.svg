@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #a33e00; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #251c19; }
+      .subtitle { font-size: 13px; fill: #5c4b44; }
+      .sec-label { font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+      .card-title { font-size: 13px; font-weight: 800; fill: #251c19; }
+      .body { font-size: 11.5px; fill: #4a3f3a; }
+      .small { font-size: 10.5px; fill: #665852; }
+      .mono { font-size: 10.8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+      .pill-num { font-size: 11px; font-weight: 800; fill: #ffffff; }
+    </style>
+    <linearGradient id="spec-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d7a40"/>
+      <stop offset="50%" stop-color="#d49012"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </linearGradient>
+    <marker id="ar-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#a33e00"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" rx="14" fill="#fffaf5" stroke="#edd8c4" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 01 · LIFECYCLE &amp; REWARD SPECTRUM</text>
+  <text x="36" y="66" class="title">From Pretrained Substrate to Deployed Tool — Pick the Recipe by Reward Verifiability</text>
+  <text x="36" y="88" class="subtitle">Pretraining builds general biological priors; 7 composable post-training stages turn them into reliable tools — gated by whether rewards can be checked.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#edd8c4" stroke-width="1"/>
+
+  <!-- TOP HALF: TWO-PHASE LIFECYCLE + 7 COMPOSABLE STAGES -->
+  <g transform="translate(36, 120)">
+    <rect width="1128" height="196" rx="12" fill="#ffffff" stroke="#e8cfb8" stroke-width="1.4"/>
+    <text x="20" y="25" class="sec-label" fill="#a33e00">A. TWO-PHASE LIFECYCLE · PRETRAINING PRODUCES THE SUBSTRATE, POST-TRAINING PRODUCES THE PRODUCT</text>
+
+    <!-- Left: Pretraining Substrate -->
+    <g transform="translate(20, 40)">
+      <rect width="234" height="138" rx="10" fill="#f5f3f0" stroke="#c4bab0" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="14" y="22" class="sec-label" fill="#6b5e55">PHASE 1 · PRETRAINING</text>
+      <text x="14" y="42" class="card-title">Raw Biological Data</text>
+      <text x="14" y="60" class="small">scRNA-seq atlases · UniRef50</text>
+      <text x="14" y="75" class="small">Whole genomes · PubMed / CT</text>
+      <rect x="14" y="88" width="206" height="38" rx="6" fill="#ffffff" stroke="#d8cfc6" stroke-width="1"/>
+      <text x="117" y="104" text-anchor="middle" class="mono" fill="#251c19">MLM · CLM · Contrastive</text>
+      <text x="117" y="119" text-anchor="middle" class="small">Strong priors, not task-ready</text>
+    </g>
+
+    <line x1="256" y1="109" x2="284" y2="109" stroke="#a33e00" stroke-width="2.4" marker-end="url(#ar-o)"/>
+
+    <!-- Center: 7 Composable Stages -->
+    <g transform="translate(290, 40)">
+      <rect width="584" height="138" rx="10" fill="#fff7ee" stroke="#e8a768" stroke-width="1.6"/>
+      <text x="14" y="22" class="sec-label" fill="#a33e00">PHASE 2 · 7 COMPOSABLE POST-TRAINING STAGES (PICK 2–4, NOT SEQUENTIAL)</text>
+
+      <!-- Row 1 of stages (1..4) -->
+      <g transform="translate(14, 34)">
+        <rect width="132" height="42" rx="7" fill="#ffffff" stroke="#e2b488" stroke-width="1.2"/>
+        <circle cx="16" cy="21" r="9" fill="#a33e00"/><text x="16" y="25" text-anchor="middle" class="pill-num">1</text>
+        <text x="30" y="19" class="card-title" font-size="11.5">SFT / Adapt</text>
+        <text x="30" y="34" class="small" font-size="9.8">scGPT · CodonFM</text>
+
+        <rect x="141" width="132" height="42" rx="7" fill="#ffffff" stroke="#e2b488" stroke-width="1.2"/>
+        <circle cx="157" cy="21" r="9" fill="#a33e00"/><text x="157" y="25" text-anchor="middle" class="pill-num">2</text>
+        <text x="171" y="19" class="card-title" font-size="11.5">PEFT / LoRA</text>
+        <text x="171" y="34" class="small" font-size="9.8">scPEFT · ESM-LoRA</text>
+
+        <rect x="282" width="132" height="42" rx="7" fill="#ffffff" stroke="#0d7a40" stroke-width="1.2"/>
+        <circle cx="298" cy="21" r="9" fill="#0d7a40"/><text x="298" y="25" text-anchor="middle" class="pill-num">3</text>
+        <text x="312" y="19" class="card-title" font-size="11.5">RL / GRPO</text>
+        <text x="312" y="34" class="small" font-size="9.8">Cell-o1 · ProteinRL</text>
+
+        <rect x="423" width="132" height="42" rx="7" fill="#ffffff" stroke="#145DA0" stroke-width="1.2"/>
+        <circle cx="439" cy="21" r="9" fill="#145DA0"/><text x="439" y="25" text-anchor="middle" class="pill-num">4</text>
+        <text x="453" y="19" class="card-title" font-size="11.5">Agent Verify</text>
+        <text x="453" y="34" class="small" font-size="9.8">GeneAgent · CASSIA</text>
+      </g>
+
+      <!-- Row 2 of stages (5..7) -->
+      <g transform="translate(14, 84)">
+        <rect width="178" height="42" rx="7" fill="#ffffff" stroke="#6d4c9c" stroke-width="1.2"/>
+        <circle cx="16" cy="21" r="9" fill="#6d4c9c"/><text x="16" y="25" text-anchor="middle" class="pill-num">5</text>
+        <text x="30" y="19" class="card-title" font-size="11.5">Memory &amp; Active Loop</text>
+        <text x="30" y="34" class="small" font-size="9.8">Mem0 · DeMeo wet-lab ARL</text>
+
+        <rect x="188" width="178" height="42" rx="7" fill="#ffffff" stroke="#5c6b7a" stroke-width="1.2"/>
+        <circle cx="204" cy="21" r="9" fill="#5c6b7a"/><text x="204" y="25" text-anchor="middle" class="pill-num">6</text>
+        <text x="218" y="19" class="card-title" font-size="11.5">4-bit Quantization</text>
+        <text x="218" y="34" class="small" font-size="9.8">Geneformer QLoRA (r=0.998)</text>
+
+        <rect x="376" width="179" height="42" rx="7" fill="#ffffff" stroke="#d49012" stroke-width="1.2"/>
+        <circle cx="392" cy="21" r="9" fill="#d49012"/><text x="392" y="25" text-anchor="middle" class="pill-num">7</text>
+        <text x="406" y="19" class="card-title" font-size="11.5">Inference Scaling</text>
+        <text x="406" y="34" class="small" font-size="9.8">AMIE zero-FT · Best-of-N</text>
+      </g>
+    </g>
+
+    <line x1="876" y1="109" x2="904" y2="109" stroke="#a33e00" stroke-width="2.4" marker-end="url(#ar-o)"/>
+
+    <!-- Right: Deployed Bio Tool -->
+    <g transform="translate(910, 40)">
+      <rect width="198" height="138" rx="10" fill="#eef9f1" stroke="#0d7a40" stroke-width="1.6"/>
+      <text x="14" y="22" class="sec-label" fill="#0d7a40">DEPLOYED TOOL</text>
+      <text x="14" y="45" class="body">• Calibrated cell annotator</text>
+      <text x="14" y="64" class="body">• De novo protein designer</text>
+      <text x="14" y="83" class="body">• Closed-loop drug screen</text>
+      <text x="14" y="102" class="body">• Clinical RCT co-pilot</text>
+      <text x="14" y="124" class="mono" fill="#0d7a40">Recipe = the moat</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM HALF: THE VERIFIABLE-REWARD SPECTRUM -->
+  <g transform="translate(36, 332)">
+    <rect width="1128" height="264" rx="12" fill="#ffffff" stroke="#e8cfb8" stroke-width="1.4"/>
+    <text x="20" y="25" class="sec-label" fill="#251c19">B. THE VERIFIABLE-REWARD SPECTRUM · CHOOSE BEFORE PICKING AN RL ALGORITHM</text>
+
+    <!-- Continuous Gradient Bar -->
+    <rect x="20" y="38" width="1088" height="14" rx="7" fill="url(#spec-grad)"/>
+    <text x="24" y="67" class="mono" fill="#0d7a40">← COMPUTABLE GROUND TRUTH (RUN RL)</text>
+    <text x="564" y="67" text-anchor="middle" class="mono" fill="#a86d00">LEARNED PROXY (PAIR + FILTER)</text>
+    <text x="1104" y="67" text-anchor="end" class="mono" fill="#c0392b">NO GROUND TRUTH (SKIP RL) →</text>
+
+    <!-- 3 Spectrum Zone Cards -->
+    <!-- Zone 1: Green -->
+    <g transform="translate(20, 78)">
+      <rect width="352" height="168" rx="10" fill="#f3fbf6" stroke="#0d7a40" stroke-width="1.6"/>
+      <rect x="12" y="12" width="168" height="22" rx="11" fill="#0d7a40"/>
+      <text x="96" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">GREEN · COMPUTABLE</text>
+      <text x="14" y="54" class="body"><tspan font-weight="700" fill="#094d29">ProteinRL:</tspan> exact net charge &amp; ESMFold pLDDT</text>
+      <text x="14" y="73" class="body"><tspan font-weight="700" fill="#094d29">Cell-o1:</tspan> binary 1-to-1 batch match (+73%)</text>
+      <text x="14" y="92" class="body"><tspan font-weight="700" fill="#094d29">SPARK:</tspan> Python exec &amp; filter pass (75.8%)</text>
+      <line x1="14" y1="108" x2="338" y2="108" stroke="#c3e6d1" stroke-width="1"/>
+      <text x="14" y="128" class="mono" fill="#0d7a40">Strategy: Direct GRPO / REINVENT</text>
+      <text x="14" y="146" class="small">Reward is deterministic; no reward model needed.</text>
+    </g>
+
+    <!-- Zone 2: Yellow -->
+    <g transform="translate(388, 78)">
+      <rect width="352" height="168" rx="10" fill="#fffaf0" stroke="#d49012" stroke-width="1.6"/>
+      <rect x="12" y="12" width="176" height="22" rx="11" fill="#d49012"/>
+      <text x="100" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">YELLOW · LEARNED PROXY</text>
+      <text x="14" y="54" class="body"><tspan font-weight="700" fill="#7c5200">Gene-R1:</tspan> MedCPT similarity + exact match</text>
+      <text x="14" y="73" class="body"><tspan font-weight="700" fill="#7c5200">C2S-Scale:</tspan> BioBERTScore + format reward</text>
+      <text x="14" y="92" class="body"><tspan font-weight="700" fill="#7c5200">CASSIA score:</tspan> calibrated 0–100 (learned)</text>
+      <line x1="14" y1="108" x2="338" y2="108" stroke="#edd8a6" stroke-width="1"/>
+      <text x="14" y="128" class="mono" fill="#a86d00">Strategy: Dual reward + spot-check</text>
+      <text x="14" y="146" class="small">Single neural judges get reward-hacked rapidly.</text>
+    </g>
+
+    <!-- Zone 3: Red -->
+    <g transform="translate(756, 78)">
+      <rect width="352" height="168" rx="10" fill="#fff4f3" stroke="#c0392b" stroke-width="1.6"/>
+      <rect x="12" y="12" width="178" height="22" rx="11" fill="#c0392b"/>
+      <text x="101" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">RED · NO GROUND TRUTH</text>
+      <text x="14" y="54" class="body"><tspan font-weight="700" fill="#8b261d">Novel pathway:</tspan> unverified literature claim</text>
+      <text x="14" y="73" class="body"><tspan font-weight="700" fill="#8b261d">Drug MoA:</tspan> requires months of wet-lab assays</text>
+      <text x="14" y="92" class="body"><tspan font-weight="700" fill="#8b261d">New cell states:</tspan> ~25% cross-atlas discord</text>
+      <line x1="14" y1="108" x2="338" y2="108" stroke="#ecc0bc" stroke-width="1"/>
+      <text x="14" y="128" class="mono" fill="#c0392b">Strategy: DB verifiers or wet-lab loop</text>
+      <text x="14" y="146" class="small">Use GeneAgent / CyteType / DeMeo — not RL.</text>
+    </g>
+  </g>
+</svg>

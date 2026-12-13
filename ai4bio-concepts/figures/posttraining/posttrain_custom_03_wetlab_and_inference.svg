@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #a33e00; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #251c19; }
+      .subtitle { font-size: 13px; fill: #5c4b44; }
+      .panel-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+      .panel-title { font-size: 15.5px; font-weight: 800; fill: #251c19; }
+      .box-title { font-size: 12.5px; font-weight: 800; fill: #251c19; }
+      .body { font-size: 11.8px; fill: #4a3f3a; }
+      .small { font-size: 10.5px; fill: #665852; }
+      .mono { font-size: 11px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+      .step-num { font-size: 12px; font-weight: 800; fill: #ffffff; }
+    </style>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d7a40"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#145DA0"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="590" rx="14" fill="#fffaf5" stroke="#edd8c4" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 03 · BEYOND OFFLINE TRAINING</text>
+  <text x="36" y="66" class="title">Post-Training in Deployment — Wet-Lab Active Loops &amp; Zero-Gradient Inference Stacks</text>
+  <text x="36" y="88" class="subtitle">Two frontier patterns where improvement happens at deployment: real experimental feedback (DeMeo) and inference-time engineering (AMIE RCT).</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#edd8c4" stroke-width="1"/>
+
+  <!-- LEFT PANEL: DeMeo Closed-Loop Wet-Lab ARL -->
+  <g transform="translate(36, 122)">
+    <rect width="552" height="438" rx="12" fill="#ffffff" stroke="#b9dec8" stroke-width="1.6"/>
+    <rect width="552" height="6" rx="3" fill="#0d7a40"/>
+    <text x="20" y="30" class="panel-tag" fill="#0d7a40">A. WET-LAB IN THE LOOP · DEMEO / DRUGREFLECTOR (SCIENCE 2025)</text>
+    <text x="20" y="52" class="panel-title">Model &amp; Target Signature Both Update Every Round</text>
+
+    <!-- 4-node visual closed loop -->
+    <g transform="translate(20, 70)">
+      <rect width="512" height="202" rx="10" fill="#f7fcf9" stroke="#cde7d6" stroke-width="1"/>
+
+      <!-- Node 1: Top -->
+      <rect x="164" y="12" width="184" height="44" rx="9" fill="#eef5fc" stroke="#145DA0" stroke-width="1.6"/>
+      <circle cx="182" cy="34" r="10" fill="#145DA0"/><text x="182" y="38" text-anchor="middle" class="step-num">1</text>
+      <text x="200" y="31" class="box-title">Predict &amp; Rank</text>
+      <text x="200" y="46" class="small">CMap L1000 3-MLP ensemble</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <path d="M 352 34 C 412 34, 424 52, 424 72" fill="none" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+
+      <!-- Node 2: Right -->
+      <rect x="344" y="78" width="154" height="46" rx="9" fill="#fffaf0" stroke="#d49012" stroke-width="1.6"/>
+      <circle cx="362" cy="101" r="10" fill="#d49012"/><text x="362" y="105" text-anchor="middle" class="step-num">2</text>
+      <text x="379" y="98" class="box-title">Select Top-K</text>
+      <text x="379" y="113" class="small">Highest-scoring hits</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <path d="M 424 126 C 424 150, 404 166, 356 166" fill="none" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+
+      <!-- Node 3: Bottom -->
+      <rect x="164" y="144" width="184" height="46" rx="9" fill="#e6f6ec" stroke="#0d7a40" stroke-width="1.8"/>
+      <circle cx="182" cy="167" r="10" fill="#0d7a40"/><text x="182" y="171" text-anchor="middle" class="step-num">3</text>
+      <text x="200" y="164" class="box-title" fill="#094d29">Wet-Lab Assay</text>
+      <text x="200" y="179" class="small">Flow cytometry readout</text>
+
+      <!-- Arrow 3 -> 4 -->
+      <path d="M 160 166 C 106 166, 90 150, 90 128" fill="none" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+
+      <!-- Node 4: Left -->
+      <rect x="14" y="78" width="160" height="46" rx="9" fill="#f3effb" stroke="#6d4c9c" stroke-width="1.6"/>
+      <circle cx="32" cy="101" r="10" fill="#6d4c9c"/><text x="32" y="105" text-anchor="middle" class="step-num">4</text>
+      <text x="49" y="98" class="box-title">Refine Target (α)</text>
+      <text x="49" y="113" class="small">Interpolate real signal</text>
+
+      <!-- Arrow 4 -> 1 -->
+      <path d="M 90 76 C 90 50, 108 34, 158 34" fill="none" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+
+      <!-- Center label -->
+      <text x="256" y="97" text-anchor="middle" class="mono" fill="#0d7a40">CLOSED LOOP</text>
+      <text x="256" y="113" text-anchor="middle" class="small">Real biology = reward</text>
+    </g>
+
+    <!-- Proportional Horizontal Hit-Rate Bar Chart -->
+    <g transform="translate(20, 286)">
+      <rect width="512" height="134" rx="10" fill="#ffffff" stroke="#d6e8dc" stroke-width="1.2"/>
+      <text x="16" y="22" font-size="10.5" font-weight="800" fill="#0d7a40">MEGAKARYOCYTE DIFFERENTIATION HIT RATE</text>
+
+      <!-- Bar 1: Random 1.1% -->
+      <text x="16" y="49" class="body" font-weight="700">Random baseline</text>
+      <rect x="204" y="36" width="8" height="18" rx="3" fill="#9aa8b6"/>
+      <text x="220" y="49" class="mono" fill="#5a6b7c">1.1%</text>
+
+      <!-- Bar 2: Round 1 19.6% -->
+      <text x="16" y="79" class="body" font-weight="700">Round 1 · DrugReflector</text>
+      <rect x="204" y="66" width="124" height="18" rx="3" fill="#4aa974"/>
+      <text x="336" y="79" class="mono" fill="#0d7a40">19.6% (17× random)</text>
+
+      <!-- Bar 3: Round N ~40% -->
+      <text x="16" y="109" class="body" font-weight="700">Round N · + Refinement</text>
+      <rect x="204" y="96" width="248" height="18" rx="3" fill="#0d7a40"/>
+      <text x="460" y="109" class="mono" fill="#094d29">~40%</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: AMIE Zero-Gradient 4-Layer Inference Stack -->
+  <g transform="translate(612, 122)">
+    <rect width="552" height="438" rx="12" fill="#ffffff" stroke="#bfd8ec" stroke-width="1.6"/>
+    <rect width="552" height="6" rx="3" fill="#145DA0"/>
+    <text x="20" y="30" class="panel-tag" fill="#145DA0">B. INFERENCE-TIME SCALING · AMIE CARDIOLOGY RCT (NAT MED 2026)</text>
+    <text x="20" y="52" class="panel-title">Four Layers on Frozen Gemini-2.0-Flash — Zero Weights Updated</text>
+
+    <!-- Frozen Base Strip -->
+    <g transform="translate(20, 68)">
+      <rect width="512" height="34" rx="8" fill="#f3f0eb" stroke="#8a7f75" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="256" y="21" text-anchor="middle" class="mono" fill="#4a3f3a">BASE: Gemini-2.0-Flash (FROZEN ❄ · 0 LoRA · 0 gradient steps)</text>
+    </g>
+
+    <!-- 4 Stacked Inference Layers -->
+    <g transform="translate(20, 112)">
+      <!-- Layer 1 -->
+      <rect y="0" width="512" height="42" rx="8" fill="#eef5fc" stroke="#145DA0" stroke-width="1.3"/>
+      <circle cx="20" cy="21" r="10" fill="#145DA0"/><text x="20" y="25" text-anchor="middle" class="step-num">1</text>
+      <text x="38" y="18" class="box-title" fill="#0d3d6b">Multistep Clinical Decomposition</text>
+      <text x="38" y="33" class="small">History → Differential → Workup → Management plan</text>
+
+      <!-- Layer 2 -->
+      <rect y="50" width="512" height="42" rx="8" fill="#eef9f1" stroke="#0d7a40" stroke-width="1.3"/>
+      <circle cx="20" cy="71" r="10" fill="#0d7a40"/><text x="20" y="75" text-anchor="middle" class="step-num">2</text>
+      <text x="38" y="68" class="box-title" fill="#094d29">Real-Time Medical Search &amp; Guidelines</text>
+      <text x="38" y="83" class="small">Grounds claims in current literature instead of parametric memory</text>
+
+      <!-- Layer 3 -->
+      <rect y="100" width="512" height="42" rx="8" fill="#fff3e6" stroke="#c95a2a" stroke-width="1.3"/>
+      <circle cx="20" cy="121" r="10" fill="#c95a2a"/><text x="20" y="125" text-anchor="middle" class="step-num">3</text>
+      <text x="38" y="118" class="box-title" fill="#8f3a1a">Self-Critique &amp; Explicit Retraction</text>
+      <text x="38" y="133" class="small">Second pass flags unsupported imaging findings and revises diagnosis</text>
+
+      <!-- Layer 4 -->
+      <rect y="150" width="512" height="42" rx="8" fill="#f3effb" stroke="#6d4c9c" stroke-width="1.3"/>
+      <circle cx="20" cy="171" r="10" fill="#6d4c9c"/><text x="20" y="175" text-anchor="middle" class="step-num">4</text>
+      <text x="38" y="168" class="box-title" fill="#4a2b78">Interactive Cardiologist Refinement</text>
+      <text x="38" y="183" class="small">Clinician challenges specific claims; AMIE re-verifies on demand</text>
+    </g>
+
+    <!-- RCT Outcome Comparison -->
+    <g transform="translate(20, 318)">
+      <rect width="512" height="102" rx="10" fill="#f5faff" stroke="#bfd8ec" stroke-width="1.3"/>
+      <text x="16" y="21" font-size="10.5" font-weight="800" fill="#145DA0">BLINDED CARDIOLOGY RCT (N = 107 CASES · NCT06935253)</text>
+
+      <!-- Bar 1: Cardiologist alone -->
+      <text x="16" y="48" class="body" font-weight="700">Cardiologist alone (errors)</text>
+      <rect x="210" y="35" width="182" height="17" rx="3" fill="#d9756c"/>
+      <text x="400" y="48" class="mono" fill="#b33939">24.3%</text>
+
+      <!-- Bar 2: + AMIE -->
+      <text x="16" y="74" class="body" font-weight="700">+ AMIE 4-layer stack</text>
+      <rect x="210" y="61" width="98" height="17" rx="3" fill="#0d7a40"/>
+      <text x="316" y="74" class="mono" fill="#0d7a40">13.1% (−46%, P=0.033)</text>
+
+      <text x="16" y="94" class="small">Preferred overall: 46.7% vs 32.7% (P=0.02) · Time saved in 50.5% of cases.</text>
+    </g>
+  </g>
+</svg>

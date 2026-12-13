@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #005A9C; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #0d2137; }
+      .subtitle { font-size: 13px; fill: #4a5d70; }
+      .sec-label { font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+      .card-title { font-size: 13.5px; font-weight: 700; fill: #0d2137; }
+      .body { font-size: 12px; fill: #425466; }
+      .mono { font-size: 11.5px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
+      .node-txt { font-size: 13px; font-weight: 800; fill: #ffffff; }
+      .node-u { font-size: 13px; font-weight: 800; fill: #7a2e2e; }
+      .badge { font-size: 11px; font-weight: 700; }
+      .axis-txt { font-size: 10.5px; fill: #5a6b7c; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#005A9C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d7a40"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9aa8b6"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="630" rx="14" fill="#f8fbff" stroke="#d5e4f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 01 · OBSERVATION VS. GRAPH SURGERY</text>
+  <text x="36" y="66" class="title">Why Co-Expression Cannot Pick a Drug Target — The do(A = 0) Test</text>
+  <text x="36" y="88" class="subtitle">Three distinct causal worlds produce the exact same single-cell correlation; only an intervention breaks the symmetry.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#d5e4f0" stroke-width="1"/>
+
+  <!-- LEFT COLUMN: Observational Scatter -->
+  <g transform="translate(36, 122)">
+    <rect width="236" height="476" rx="12" fill="#ffffff" stroke="#c8dceb" stroke-width="1.4"/>
+    <text x="18" y="28" class="sec-label" fill="#005A9C">1. OBSERVATIONAL DATA</text>
+    <text x="18" y="48" class="card-title">Strong TF–Target Correlation</text>
+    <text x="18" y="66" class="body">What unperturbed scRNA-seq sees:</text>
+
+    <!-- Scatter plot -->
+    <g transform="translate(34, 92)">
+      <rect width="174" height="168" rx="6" fill="#f5faff" stroke="#dbe8f4" stroke-width="1"/>
+      <!-- Axes -->
+      <line x1="22" y1="146" x2="162" y2="146" stroke="#708599" stroke-width="1.4"/>
+      <line x1="22" y1="146" x2="22" y2="16" stroke="#708599" stroke-width="1.4"/>
+      <!-- Trend line -->
+      <line x1="28" y1="138" x2="154" y2="28" stroke="#005A9C" stroke-width="2" stroke-dasharray="5 3" opacity="0.8"/>
+      <!-- Scatter points -->
+      <circle cx="38" cy="132" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="46" cy="120" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="54" cy="126" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="60" cy="108" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="68" cy="112" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="76" cy="96" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="82" cy="101" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="90" cy="84" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="98" cy="90" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="104" cy="72" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="114" cy="68" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="122" cy="54" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="130" cy="60" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="138" cy="44" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <circle cx="148" cy="36" r="3.2" fill="#005A9C" opacity="0.65"/>
+      <text x="92" y="162" text-anchor="middle" class="axis-txt">Gene A (TF) expression</text>
+      <text x="12" y="84" text-anchor="middle" transform="rotate(-90 12 84)" class="axis-txt">Gene B expression</text>
+      <rect x="86" y="12" width="78" height="22" rx="4" fill="#e8f3fa"/>
+      <text x="125" y="27" text-anchor="middle" class="mono" fill="#003B68">r = +0.78</text>
+    </g>
+
+    <!-- Observational takeaway box -->
+    <rect x="16" y="282" width="204" height="176" rx="8" fill="#fff8eb" stroke="#e8c88a" stroke-width="1.2"/>
+    <text x="28" y="304" class="badge" fill="#8a5a00">MARKOV EQUIVALENCE</text>
+    <text x="28" y="326" class="body">Joint distribution P(A, B)</text>
+    <text x="28" y="344" class="body">is identical across all three</text>
+    <text x="28" y="362" class="body">causal worlds on the right.</text>
+    <line x1="28" y1="378" x2="208" y2="378" stroke="#edd7aa" stroke-width="1"/>
+    <text x="28" y="398" class="body" font-weight="700" fill="#0d2137">Question for drug discovery:</text>
+    <text x="28" y="418" class="body">If we inhibit A, will disease</text>
+    <text x="28" y="436" class="body">gene B actually drop?</text>
+  </g>
+
+  <!-- Connector arrows from Observational to 3 worlds -->
+  <path d="M 272 230 C 292 230, 286 196, 308 196" fill="none" stroke="#8aa3b8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 272 360 L 308 360" fill="none" stroke="#8aa3b8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 272 490 C 292 490, 286 520, 308 520" fill="none" stroke="#8aa3b8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- MIDDLE COLUMN: 3 Indistinguishable Causal Worlds -->
+  <g transform="translate(314, 122)">
+    <text x="4" y="16" class="sec-label" fill="#003B68">2. THREE COMPATIBLE CAUSAL GRAPHS</text>
+
+    <!-- World 1: A -> B -->
+    <g transform="translate(0, 28)">
+      <rect width="346" height="136" rx="10" fill="#ffffff" stroke="#b9dec8" stroke-width="1.5"/>
+      <rect x="12" y="12" width="166" height="22" rx="11" fill="#e6f6ec"/>
+      <text x="95" y="27" text-anchor="middle" class="badge" fill="#0d7a40">WORLD 1 · DIRECT CAUSE</text>
+      <circle cx="96" cy="84" r="24" fill="#005A9C"/>
+      <text x="96" y="89" text-anchor="middle" class="node-txt">A</text>
+      <line x1="124" y1="84" x2="218" y2="84" stroke="#0d7a40" stroke-width="3" marker-end="url(#arr-green)"/>
+      <circle cx="248" cy="84" r="24" fill="#0d7a40"/>
+      <text x="248" y="89" text-anchor="middle" class="node-txt">B</text>
+      <text x="172" y="122" text-anchor="middle" class="body">TF A truly regulates Target B</text>
+    </g>
+
+    <!-- World 2: B -> A -->
+    <g transform="translate(0, 180)">
+      <rect width="346" height="136" rx="10" fill="#ffffff" stroke="#e6c8c5" stroke-width="1.5"/>
+      <rect x="12" y="12" width="204" height="22" rx="11" fill="#fcebea"/>
+      <text x="114" y="27" text-anchor="middle" class="badge" fill="#b33939">WORLD 2 · REVERSE CAUSATION</text>
+      <circle cx="96" cy="84" r="24" fill="#005A9C"/>
+      <text x="96" y="89" text-anchor="middle" class="node-txt">A</text>
+      <line x1="220" y1="84" x2="126" y2="84" stroke="#c0392b" stroke-width="3" marker-end="url(#arr-red)"/>
+      <circle cx="248" cy="84" r="24" fill="#526b82"/>
+      <text x="248" y="89" text-anchor="middle" class="node-txt">B</text>
+      <text x="172" y="122" text-anchor="middle" class="body">B actually drives A (A is a downstream biomarker)</text>
+    </g>
+
+    <!-- World 3: U -> A, U -> B -->
+    <g transform="translate(0, 332)">
+      <rect width="346" height="144" rx="10" fill="#ffffff" stroke="#e6c8c5" stroke-width="1.5"/>
+      <rect x="12" y="12" width="210" height="22" rx="11" fill="#fcebea"/>
+      <text x="117" y="27" text-anchor="middle" class="badge" fill="#b33939">WORLD 3 · HIDDEN CONFOUNDER</text>
+      <circle cx="172" cy="54" r="19" fill="#fde2e0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 2"/>
+      <text x="172" y="59" text-anchor="middle" class="node-u">U</text>
+      <line x1="154" y1="66" x2="114" y2="90" stroke="#c0392b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+      <line x1="190" y1="66" x2="230" y2="90" stroke="#c0392b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+      <circle cx="96" cy="102" r="21" fill="#005A9C"/>
+      <text x="96" y="107" text-anchor="middle" class="node-txt">A</text>
+      <circle cx="248" cy="102" r="21" fill="#526b82"/>
+      <text x="248" y="107" text-anchor="middle" class="node-txt">B</text>
+      <text x="172" y="135" text-anchor="middle" class="body">Hidden niche / cell-cycle U drives both A and B</text>
+    </g>
+  </g>
+
+  <!-- SURGERY DIVIDER -->
+  <g transform="translate(674, 148)">
+    <line x1="22" y1="0" x2="22" y2="452" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="-12" y="186" width="68" height="72" rx="10" fill="#c0392b"/>
+    <text x="22" y="210" text-anchor="middle" class="badge" fill="#ffffff">CRISPRi</text>
+    <text x="22" y="228" text-anchor="middle" class="mono" fill="#ffeceb">do(A=0)</text>
+    <text x="22" y="246" text-anchor="middle" font-size="9.5" fill="#ffdad6">cuts into A</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Graph Surgery & Experimental Readout -->
+  <g transform="translate(730, 122)">
+    <text x="4" y="16" class="sec-label" fill="#0d7a40">3. GRAPH SURGERY &amp; PERTURB-SEQ READOUT</text>
+
+    <!-- Result 1: B drops! -->
+    <g transform="translate(0, 28)">
+      <rect width="434" height="136" rx="10" fill="#f3fbf6" stroke="#0d7a40" stroke-width="1.8"/>
+      <!-- Mutilated graph -->
+      <rect x="18" y="42" width="54" height="32" rx="6" fill="#003B68"/>
+      <text x="45" y="62" text-anchor="middle" class="mono" fill="#ffffff">A = 0</text>
+      <line x1="76" y1="58" x2="128" y2="58" stroke="#0d7a40" stroke-width="2.8" marker-end="url(#arr-green)"/>
+      <circle cx="152" cy="58" r="20" fill="#0d7a40"/>
+      <text x="152" y="63" text-anchor="middle" class="node-txt">B</text>
+      <text x="90" y="102" text-anchor="middle" class="mono" fill="#0d7a40">A→B intact</text>
+
+      <!-- Distribution shift plot -->
+      <g transform="translate(206, 18)">
+        <rect width="212" height="100" rx="8" fill="#ffffff" stroke="#b9dec8" stroke-width="1"/>
+        <text x="12" y="20" class="badge" fill="#0d7a40">✓ B DISTRIBUTION SHIFTS</text>
+        <!-- Baseline NT curve (gray) -->
+        <path d="M 96 74 Q 134 22 172 74" fill="#dfe6ee" stroke="#7f8fa4" stroke-width="1.6"/>
+        <!-- Perturbed curve (shifted left, green) -->
+        <path d="M 32 74 Q 70 24 108 74" fill="#c6ecd6" stroke="#0d7a40" stroke-width="2" opacity="0.88"/>
+        <line x1="16" y1="74" x2="196" y2="74" stroke="#9aa8b6" stroke-width="1"/>
+        <path d="M 122 36 L 84 36" stroke="#0d7a40" stroke-width="2" marker-end="url(#arr-green)"/>
+        <text x="106" y="90" text-anchor="middle" class="mono" fill="#0d7a40">P(B | do(A=0)) ≠ P(B)</text>
+      </g>
+    </g>
+
+    <!-- Result 2: B unchanged (arrow B->A cut!) -->
+    <g transform="translate(0, 180)">
+      <rect width="434" height="136" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+      <rect x="18" y="42" width="54" height="32" rx="6" fill="#003B68"/>
+      <text x="45" y="62" text-anchor="middle" class="mono" fill="#ffffff">A = 0</text>
+      <!-- Cut arrow B -> A -->
+      <line x1="130" y1="58" x2="78" y2="58" stroke="#c0c8d2" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+      <text x="104" y="64" text-anchor="middle" font-size="18" font-weight="800" fill="#c0392b">×</text>
+      <circle cx="152" cy="58" r="20" fill="#526b82"/>
+      <text x="152" y="63" text-anchor="middle" class="node-txt">B</text>
+      <text x="90" y="102" text-anchor="middle" class="mono" fill="#b33939">B→A severed</text>
+
+      <!-- Unchanged distribution -->
+      <g transform="translate(206, 18)">
+        <rect width="212" height="100" rx="8" fill="#fbfcfd" stroke="#dce4ec" stroke-width="1"/>
+        <text x="12" y="20" class="badge" fill="#6b7c8f">✕ NO SHIFT IN B</text>
+        <path d="M 68 74 Q 106 24 144 74" fill="#dfe6ee" stroke="#7f8fa4" stroke-width="1.6"/>
+        <path d="M 70 74 Q 108 26 146 74" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="16" y1="74" x2="196" y2="74" stroke="#9aa8b6" stroke-width="1"/>
+        <text x="106" y="90" text-anchor="middle" class="mono" fill="#6b7c8f">P(B | do(A=0)) = P(B)</text>
+      </g>
+    </g>
+
+    <!-- Result 3: B unchanged (arrow U->A cut!) -->
+    <g transform="translate(0, 332)">
+      <rect width="434" height="144" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+      <circle cx="102" cy="34" r="15" fill="#fde2e0" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="102" y="38" text-anchor="middle" class="node-u" font-size="11">U</text>
+      <!-- Cut arrow U->A -->
+      <line x1="88" y1="45" x2="58" y2="66" stroke="#c0c8d2" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+      <text x="72" y="61" text-anchor="middle" font-size="16" font-weight="800" fill="#c0392b">×</text>
+      <!-- Intact arrow U->B -->
+      <line x1="115" y1="45" x2="142" y2="66" stroke="#c0392b" stroke-width="2.2" marker-end="url(#arr-red)"/>
+      <rect x="18" y="68" width="54" height="30" rx="6" fill="#003B68"/>
+      <text x="45" y="87" text-anchor="middle" class="mono" fill="#ffffff">A = 0</text>
+      <circle cx="152" cy="83" r="19" fill="#526b82"/>
+      <text x="152" y="88" text-anchor="middle" class="node-txt">B</text>
+      <text x="104" y="124" text-anchor="middle" font-size="10.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#b33939">U→A cut; U still drives B</text>
+
+      <!-- Unchanged distribution -->
+      <g transform="translate(206, 22)">
+        <rect width="212" height="100" rx="8" fill="#fbfcfd" stroke="#dce4ec" stroke-width="1"/>
+        <text x="12" y="20" class="badge" fill="#6b7c8f">✕ NO SHIFT IN B</text>
+        <path d="M 68 74 Q 106 24 144 74" fill="#dfe6ee" stroke="#7f8fa4" stroke-width="1.6"/>
+        <path d="M 70 74 Q 108 26 146 74" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="16" y1="74" x2="196" y2="74" stroke="#9aa8b6" stroke-width="1"/>
+        <text x="106" y="90" text-anchor="middle" class="mono" fill="#6b7c8f">P(B | do(A=0)) = P(B)</text>
+      </g>
+    </g>
+  </g>
+</svg>

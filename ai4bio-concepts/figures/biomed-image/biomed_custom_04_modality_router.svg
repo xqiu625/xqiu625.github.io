@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #005A9C; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #0d2137; }
+      .subtitle { font-size: 13px; fill: #4a5d70; }
+      .col-hdr { font-size: 11.5px; font-weight: 800; letter-spacing: 1.3px; fill: #5a6b7c; text-transform: uppercase; }
+      .box-title { font-size: 13.5px; font-weight: 800; fill: #0d2137; }
+      .box-sub { font-size: 11.5px; fill: #4a5d70; }
+      .tool { font-size: 12px; font-weight: 800; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .caveat { font-size: 10.8px; fill: #5a6b7c; font-style: italic; }
+    </style>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#005A9C"/>
+    </marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d7a40"/>
+    </marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6d4c9c"/>
+    </marker>
+    <marker id="ar-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b86b11"/>
+    </marker>
+    <marker id="ar-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2b4c6f"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="630" rx="14" fill="#f8fbff" stroke="#d5e4f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 04 · PRACTICAL DECISION ROUTER</text>
+  <text x="36" y="66" class="title">Start From What Is on the Slide — Then Pick the Imaging Recipe</text>
+  <text x="36" y="88" class="subtitle">Match your physical modality and label granularity to proven leaf-level tools before reaching for heavy foundation pipelines.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#d5e4f0" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <text x="36" y="128" class="col-hdr">1. INPUT MODALITY</text>
+  <text x="348" y="128" class="col-hdr">2. TARGET TASK</text>
+  <text x="698" y="128" class="col-hdr">3. RECOMMENDED TOOLS &amp; GUARDRAIL</text>
+
+  <!-- ROW 1: Fluorescence / Brightfield Microscopy -->
+  <g transform="translate(36, 142)">
+    <rect width="256" height="68" rx="10" fill="#eef5fc" stroke="#005A9C" stroke-width="1.6"/>
+    <text x="16" y="27" class="box-title" fill="#003B68">Fluorescence / Live Microscopy</text>
+    <text x="16" y="47" class="box-sub">Cultured cells, organelles, brightfield</text>
+
+    <line x1="256" y1="34" x2="306" y2="34" stroke="#005A9C" stroke-width="2" marker-end="url(#ar-b)"/>
+
+    <rect x="312" y="4" width="286" height="60" rx="10" fill="#ffffff" stroke="#bfd8ec" stroke-width="1.4"/>
+    <text x="328" y="28" class="box-title">Cell or organelle segmentation</text>
+    <text x="328" y="47" class="box-sub">Touching irregular shapes / mixed assays</text>
+
+    <line x1="598" y1="34" x2="656" y2="34" stroke="#005A9C" stroke-width="2" marker-end="url(#ar-b)"/>
+
+    <rect x="662" y="0" width="466" height="68" rx="10" fill="#ffffff" stroke="#005A9C" stroke-width="1.6"/>
+    <text x="678" y="24" class="tool" fill="#005A9C">Cellpose · CellSAM · ESPRESSO</text>
+    <text x="678" y="43" class="box-sub">Cellpose default; CellSAM for mixed modalities; ESPRESSO for organelles</text>
+    <text x="678" y="59" class="caveat">⚠ Check Cellpose v4 API changes (CellposeModel) before scripting.</text>
+  </g>
+
+  <!-- ROW 2 (2 branches): H&E Whole-Slide Histology -->
+  <g transform="translate(36, 224)">
+    <rect y="14" width="256" height="114" rx="10" fill="#fdf4f7" stroke="#b86b11" stroke-width="1.8"/>
+    <text x="16" y="46" class="box-title" fill="#7c4709">H&amp;E Whole-Slide</text>
+    <text x="16" y="66" class="box-title" fill="#7c4709">Histopathology (WSI)</text>
+    <text x="16" y="88" class="box-sub">20–40× gigapixel slides</text>
+    <text x="16" y="105" class="box-sub">(patient-level or paired ST)</text>
+
+    <!-- Branch 2A -->
+    <path d="M 256 50 C 284 50, 282 32, 306 32" fill="none" stroke="#b86b11" stroke-width="2" marker-end="url(#ar-o)"/>
+    <rect x="312" y="0" width="286" height="64" rx="10" fill="#ffffff" stroke="#ebd1a7" stroke-width="1.4"/>
+    <text x="328" y="25" class="box-title">Nuclei, slide diagnosis, discovery</text>
+    <text x="328" y="45" class="box-sub">Classification, MIL, or concept mining</text>
+    <line x1="598" y1="32" x2="656" y2="32" stroke="#b86b11" stroke-width="2" marker-end="url(#ar-o)"/>
+    <rect x="662" y="0" width="466" height="64" rx="10" fill="#fffaf2" stroke="#b86b11" stroke-width="1.6"/>
+    <text x="678" y="24" class="tool" fill="#9a5708">StarDist · UNI · Prov-GigaPath · SPARK</text>
+    <text x="678" y="44" class="box-sub">StarDist for nuclei; UNI/GigaPath for MIL; SPARK for interpretable biomarkers</text>
+
+    <!-- Branch 2B -->
+    <path d="M 256 96 C 284 96, 282 108, 306 108" fill="none" stroke="#b86b11" stroke-width="2" marker-end="url(#ar-o)"/>
+    <rect x="312" y="76" width="286" height="64" rx="10" fill="#ffffff" stroke="#ebd1a7" stroke-width="1.4"/>
+    <text x="328" y="101" class="box-title">Predict virtual RNA / proteins</text>
+    <text x="328" y="121" class="box-sub">Map H&amp;E patches to spatial omics</text>
+    <line x1="598" y1="108" x2="656" y2="108" stroke="#b86b11" stroke-width="2" marker-end="url(#ar-o)"/>
+    <rect x="662" y="76" width="466" height="64" rx="10" fill="#fffaf2" stroke="#b86b11" stroke-width="1.6"/>
+    <text x="678" y="100" class="tool" fill="#9a5708">ST-Net · GHIST · OmiCLIP · HEX</text>
+    <text x="678" y="120" class="box-sub">GHIST for single-cell RNA; OmiCLIP for retrieval; HEX for 40 virtual proteins</text>
+  </g>
+
+  <!-- ROW 3: Multiplexed Spatial Omics -->
+  <g transform="translate(36, 378)">
+    <rect width="256" height="70" rx="10" fill="#e6f6ec" stroke="#0d7a40" stroke-width="1.6"/>
+    <text x="16" y="27" class="box-title" fill="#094d29">Multiplexed Spatial Omics</text>
+    <text x="16" y="47" class="box-sub">Xenium · CosMx · MERFISH · CODEX</text>
+
+    <line x1="256" y1="35" x2="306" y2="35" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+
+    <rect x="312" y="4" width="286" height="62" rx="10" fill="#ffffff" stroke="#b9dec8" stroke-width="1.4"/>
+    <text x="328" y="28" class="box-title">Segment, decontaminate &amp; niches</text>
+    <text x="328" y="48" class="box-sub">Domains, relay signaling &amp; QC cleanup</text>
+
+    <line x1="598" y1="35" x2="656" y2="35" stroke="#0d7a40" stroke-width="2" marker-end="url(#ar-g)"/>
+
+    <rect x="662" y="0" width="466" height="70" rx="10" fill="#f3fbf6" stroke="#0d7a40" stroke-width="1.6"/>
+    <text x="678" y="24" class="tool" fill="#0d7a40">Baysor + cellAdmix · BANKSY · Novae · CellNEST</text>
+    <text x="678" y="43" class="box-sub">Baysor for molecule seg; BANKSY/Novae for niches; CellNEST for relay L–R</text>
+    <text x="678" y="59" class="caveat">⚠ Always run cellAdmix after segmentation to strip foreign transcript bleed.</text>
+  </g>
+
+  <!-- ROW 4: Cell Painting / HCS -->
+  <g transform="translate(36, 462)">
+    <rect width="256" height="68" rx="10" fill="#f3effb" stroke="#6d4c9c" stroke-width="1.6"/>
+    <text x="16" y="27" class="box-title" fill="#4a2b78">Cell Painting / HCS</text>
+    <text x="16" y="47" class="box-sub">5-channel morphological screens</text>
+
+    <line x1="256" y1="34" x2="306" y2="34" stroke="#6d4c9c" stroke-width="2" marker-end="url(#ar-p)"/>
+
+    <rect x="312" y="4" width="286" height="60" rx="10" fill="#ffffff" stroke="#d3c5e8" stroke-width="1.4"/>
+    <text x="328" y="28" class="box-title">Embeddings, generation, retrieval</text>
+    <text x="328" y="47" class="box-sub">CRISPR POSH or compound screening</text>
+
+    <line x1="598" y1="34" x2="656" y2="34" stroke="#6d4c9c" stroke-width="2" marker-end="url(#ar-p)"/>
+
+    <rect x="662" y="0" width="466" height="68" rx="10" fill="#faf7fe" stroke="#6d4c9c" stroke-width="1.6"/>
+    <text x="678" y="24" class="tool" fill="#6d4c9c">CP-DINO · IMPA · MolPhenix</text>
+    <text x="678" y="43" class="box-sub">CP-DINO for plate-robust features; IMPA for virtual perturbations; MolPhenix retrieval</text>
+    <text x="678" y="59" class="caveat">⚠ Plate/well batch effects dominate — split evaluation by plate and compound.</text>
+  </g>
+
+  <!-- ROW 5: Volumetric Clinical Scans / Patient Cell Bags -->
+  <g transform="translate(36, 544)">
+    <rect width="256" height="66" rx="10" fill="#f0f4f8" stroke="#2b4c6f" stroke-width="1.6"/>
+    <text x="16" y="26" class="box-title" fill="#18324c">Volumetric CT / Patient Bags</text>
+    <text x="16" y="46" class="box-sub">3D chest CT or scRNA-seq cohorts</text>
+
+    <line x1="256" y1="33" x2="306" y2="33" stroke="#2b4c6f" stroke-width="2" marker-end="url(#ar-n)"/>
+
+    <rect x="312" y="3" width="286" height="60" rx="10" fill="#ffffff" stroke="#b9cadb" stroke-width="1.4"/>
+    <text x="328" y="27" class="box-title">Clinical VLM or patient MIL</text>
+    <text x="328" y="46" class="box-sub">3D diagnosis/reports or cohort disease ID</text>
+
+    <line x1="598" y1="33" x2="656" y2="33" stroke="#2b4c6f" stroke-width="2" marker-end="url(#ar-n)"/>
+
+    <rect x="662" y="0" width="466" height="66" rx="10" fill="#ffffff" stroke="#2b4c6f" stroke-width="1.6"/>
+    <text x="678" y="24" class="tool" fill="#18324c">MedMPT (Chest CT) · PaSCient (scRNA-seq MIL)</text>
+    <text x="678" y="44" class="box-sub">MedMPT: 4-SSL clinical CT VLM; PaSCient: attention-MIL over CELLxGENE cell bags</text>
+  </g>
+</svg>

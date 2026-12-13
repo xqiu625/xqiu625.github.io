@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #a33e00; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #251c19; }
+      .subtitle { font-size: 13px; fill: #5c4b44; }
+      .sec-label { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+      .box-title { font-size: 13.5px; font-weight: 800; fill: #251c19; }
+      .body { font-size: 11.8px; fill: #4a3f3a; }
+      .small { font-size: 10.5px; fill: #665852; }
+      .mono { font-size: 11px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+    </style>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6d4c9c"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="530" rx="14" fill="#fffaf5" stroke="#edd8c4" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 04 · ARCHITECTURE OVER BASE MODEL</text>
+  <text x="36" y="66" class="title">The Verification Scaffold Is the Moat — The Base LLM Is a Swappable Cartridge</text>
+  <text x="36" y="88" class="subtitle">Inside CyteType's 5-agent verification pipeline, low-cost open-weight models reach ~95% of frontier peak performance.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#edd8c4" stroke-width="1"/>
+
+  <!-- TOP SCAFFOLD STRIP: Accurate CyteType 5-Agent Pipeline -->
+  <g transform="translate(36, 120)">
+    <rect width="1128" height="96" rx="12" fill="#f7f4fc" stroke="#6d4c9c" stroke-width="1.6"/>
+    <text x="20" y="24" class="sec-label" fill="#6d4c9c">SHARED SCAFFOLD · CYTETYPE 5-AGENT EVIDENCE PIPELINE (TESTED ACROSS 16 LLMS)</text>
+
+    <g transform="translate(20, 36)">
+      <rect width="194" height="44" rx="8" fill="#ffffff" stroke="#b59fd8" stroke-width="1.3"/>
+      <text x="97" y="19" text-anchor="middle" class="box-title" font-size="12">1. Contextualizer</text>
+      <text x="97" y="35" text-anchor="middle" class="small">Tissue, disease, cohort</text>
+      <line x1="196" y1="22" x2="218" y2="22" stroke="#6d4c9c" stroke-width="1.8" marker-end="url(#ar-p)"/>
+
+      <rect x="224" width="194" height="44" rx="8" fill="#ffffff" stroke="#b59fd8" stroke-width="1.3"/>
+      <text x="321" y="19" text-anchor="middle" class="box-title" font-size="12">2. Annotator</text>
+      <text x="321" y="35" text-anchor="middle" class="small">Competing hypotheses</text>
+      <line x1="420" y1="22" x2="442" y2="22" stroke="#6d4c9c" stroke-width="1.8" marker-end="url(#ar-p)"/>
+
+      <rect x="448" width="194" height="44" rx="8" fill="#ffffff" stroke="#b59fd8" stroke-width="1.3"/>
+      <text x="545" y="19" text-anchor="middle" class="box-title" font-size="12">3. Reviewer</text>
+      <text x="545" y="35" text-anchor="middle" class="small">Full marker-profile check</text>
+      <line x1="644" y1="22" x2="666" y2="22" stroke="#6d4c9c" stroke-width="1.8" marker-end="url(#ar-p)"/>
+
+      <rect x="672" width="194" height="44" rx="8" fill="#ffffff" stroke="#b59fd8" stroke-width="1.3"/>
+      <text x="769" y="19" text-anchor="middle" class="box-title" font-size="12">4. Literature &amp; Clinical</text>
+      <text x="769" y="35" text-anchor="middle" class="small">8 external bio databases</text>
+      <line x1="868" y1="22" x2="890" y2="22" stroke="#6d4c9c" stroke-width="1.8" marker-end="url(#ar-p)"/>
+
+      <rect x="896" width="192" height="44" rx="8" fill="#e6f6ec" stroke="#0d7a40" stroke-width="1.4"/>
+      <text x="992" y="19" text-anchor="middle" class="box-title" font-size="12" fill="#094d29">5. Summarizer</text>
+      <text x="992" y="35" text-anchor="middle" class="small">Label + full audit trail</text>
+    </g>
+  </g>
+
+  <!-- MIDDLE COMPARISON: WITH SCAFFOLD VS SINGLE-PASS BASELINE -->
+  <!-- Left Card: Inside 5-Agent Scaffold -->
+  <g transform="translate(36, 232)">
+    <rect width="632" height="190" rx="12" fill="#ffffff" stroke="#0d7a40" stroke-width="1.6"/>
+    <text x="20" y="26" class="sec-label" fill="#0d7a40">WITH 5-AGENT SCAFFOLD · RELATIVE TO PEAK PERFORMANCE (% OF PEAK)</text>
+
+    <!-- Row 1: GPT-5 -->
+    <g transform="translate(20, 44)">
+      <rect width="154" height="34" rx="7" fill="#fff3e6" stroke="#c95a2a" stroke-width="1.2"/>
+      <text x="12" y="15" class="mono" fill="#a33e00">GPT-5 (Frontier)</text>
+      <text x="12" y="29" class="small">Premium API · $$$</text>
+      <rect x="172" y="6" width="356" height="22" rx="4" fill="#0d7a40"/>
+      <text x="538" y="22" class="mono" fill="#094d29">100% peak</text>
+    </g>
+
+    <!-- Row 2: Kimi K2 -->
+    <g transform="translate(20, 90)">
+      <rect width="154" height="34" rx="7" fill="#eef5fc" stroke="#145DA0" stroke-width="1.2"/>
+      <text x="12" y="15" class="mono" fill="#145DA0">Kimi K2 (Open)</text>
+      <text x="12" y="29" class="small">Open-weight · $</text>
+      <rect x="172" y="6" width="338" height="22" rx="4" fill="#2e935e"/>
+      <text x="520" y="22" class="mono" fill="#0d7a40">~95% peak</text>
+    </g>
+
+    <!-- Row 3: DeepSeek R1 -->
+    <g transform="translate(20, 136)">
+      <rect width="154" height="34" rx="7" fill="#eef5fc" stroke="#145DA0" stroke-width="1.2"/>
+      <text x="12" y="15" class="mono" fill="#145DA0">DeepSeek R1</text>
+      <text x="12" y="29" class="small">Open-weight · $</text>
+      <rect x="172" y="6" width="338" height="22" rx="4" fill="#2e935e"/>
+      <text x="520" y="22" class="mono" fill="#0d7a40">~95% peak</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Without Scaffold (Single-Pass Baseline) -->
+  <g transform="translate(688, 232)">
+    <rect width="476" height="190" rx="12" fill="#ffffff" stroke="#e3b6b2" stroke-width="1.5"/>
+    <text x="20" y="26" class="sec-label" fill="#c0392b">WITHOUT SCAFFOLD · SAME GPT-5 SINGLE-PASS</text>
+
+    <g transform="translate(20, 48)">
+      <rect width="436" height="58" rx="9" fill="#fff4f3" stroke="#e8c0bc" stroke-width="1.2"/>
+      <text x="16" y="23" class="box-title" fill="#8b261d">GPTCellType (single-pass GPT-5 baseline)</text>
+      <rect x="16" y="34" width="74" height="14" rx="3" fill="#c0392b" opacity="0.75"/>
+      <text x="100" y="45" class="mono" fill="#b33939">~20.5% of CyteType score (+388.5% lift!)</text>
+    </g>
+
+    <g transform="translate(20, 118)">
+      <text x="0" y="14" class="body"><tspan font-weight="700" fill="#251c19">Benchmarked lifts across 977 clusters / 20 datasets:</tspan></text>
+      <text x="0" y="35" class="body">• <tspan class="mono" fill="#0d7a40">+388.5%</tspan> vs GPTCellType (same GPT-5 backbone)</text>
+      <text x="0" y="54" class="body">• <tspan class="mono" fill="#0d7a40">+267.9%</tspan> vs CellTypist  ·  <tspan class="mono" fill="#0d7a40">+100.7%</tspan> vs SingleR</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM LESSON BANNER -->
+  <g transform="translate(36, 438)">
+    <rect width="1128" height="68" rx="10" fill="#fff3e6" stroke="#e2a973" stroke-width="1.4"/>
+    <text x="20" y="27" class="box-title" fill="#8f3a1a">Engineering Takeaway: Invest in Verification Loops Before Paying 10× for a Larger Base Model</text>
+    <text x="20" y="49" class="body">Same pattern in SPARK (Nat Med 2026): orchestrating o1 + Claude Sonnet 3.5 over a structured WSI object discovers 1,115 verified concepts (CRC MSI AUROC 0.933) for ~€4K total.</text>
+  </g>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #005A9C; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #0d2137; }
+      .subtitle { font-size: 13px; fill: #4a5d70; }
+      .rung-num { font-size: 13px; font-weight: 800; fill: #ffffff; }
+      .rung-title { font-size: 14.5px; font-weight: 800; fill: #0d2137; }
+      .rung-desc { font-size: 12px; fill: #425466; }
+      .tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+      .note { font-size: 11.5px; font-weight: 700; }
+      .small { font-size: 11px; fill: #5a6b7c; }
+    </style>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#005A9C"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="540" rx="14" fill="#f8fbff" stroke="#d5e4f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 03 · EVIDENCE HIERARCHY</text>
+  <text x="36" y="66" class="title">The 5-Rung Causal Evidence Ladder in Single-Cell Biology</text>
+  <text x="36" y="88" class="subtitle">Causal inference is the discipline of moving a claim up this ladder — from a screening correlation to a drug-target nomination.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#d5e4f0" stroke-width="1"/>
+
+  <!-- Left upward strength arrow -->
+  <g transform="translate(56, 128)">
+    <line x1="16" y1="364" x2="16" y2="12" stroke="#005A9C" stroke-width="3" marker-end="url(#arr-up)"/>
+    <text x="-188" y="6" transform="rotate(-90)" text-anchor="middle" class="tag" fill="#005A9C">STRONGER CAUSAL EVIDENCE</text>
+  </g>
+
+  <!-- 5 ASCENDING RUNGS (stepped right-to-left or widening bottom-to-top? Staircase stepping right as evidence rises!) -->
+  <!-- Rung 5 (Top - strongest) -->
+  <g transform="translate(116, 126)">
+    <rect width="748" height="66" rx="10" fill="#e6f6ec" stroke="#0d7a40" stroke-width="2"/>
+    <circle cx="34" cy="33" r="17" fill="#0d7a40"/>
+    <text x="34" y="38" text-anchor="middle" class="rung-num">5</text>
+    <text x="64" y="27" class="rung-title" fill="#094d29">Cross-Context Validated Intervention</text>
+    <text x="64" y="47" class="rung-desc">CRISPR / drug perturbation replicated across primary donors, niches, and assays</text>
+    <rect x="596" y="18" width="138" height="28" rx="14" fill="#0d7a40"/>
+    <text x="665" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">DRUG-TARGET GRADE</text>
+  </g>
+
+  <!-- Rung 4 -->
+  <g transform="translate(116, 204)">
+    <rect width="748" height="66" rx="10" fill="#eef9f4" stroke="#2d9663" stroke-width="1.6"/>
+    <circle cx="34" cy="33" r="17" fill="#2d9663"/>
+    <text x="34" y="38" text-anchor="middle" class="rung-num">4</text>
+    <text x="64" y="27" class="rung-title">Single-Context Experimental Intervention</text>
+    <text x="64" y="47" class="rung-desc">Perturb-seq / CRISPRi / CRISPRa in one cell line or organoid (DCDI, ENCO, CausalBench, FCR)</text>
+    <rect x="618" y="18" width="114" height="28" rx="14" fill="#d3f0e0"/>
+    <text x="675" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d7a40">CONTEXT-BOUND</text>
+  </g>
+
+  <!-- Rung 3 -->
+  <g transform="translate(116, 282)">
+    <rect width="748" height="66" rx="10" fill="#f3effb" stroke="#6d4c9c" stroke-width="1.6"/>
+    <circle cx="34" cy="33" r="17" fill="#6d4c9c"/>
+    <text x="34" y="38" text-anchor="middle" class="rung-num">3</text>
+    <text x="64" y="27" class="rung-title">Natural Genetic Instruments (Quasi-Experimental)</text>
+    <text x="64" y="47" class="rung-desc">Single-cell cis-eQTL / Mendelian randomization / GWAS burden (Airqtl, Gene → Program → Trait)</text>
+    <rect x="610" y="18" width="122" height="28" rx="14" fill="#e7dcf7"/>
+    <text x="671" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#523180">CHECK PLEIOTROPY</text>
+  </g>
+
+  <!-- Rung 2 -->
+  <g transform="translate(116, 360)">
+    <rect width="748" height="66" rx="10" fill="#eef5fc" stroke="#4a80b0" stroke-width="1.5"/>
+    <circle cx="34" cy="33" r="17" fill="#4a80b0"/>
+    <text x="34" y="38" text-anchor="middle" class="rung-num">2</text>
+    <text x="64" y="27" class="rung-title">Prior-Anchored / Temporal Observational</text>
+    <text x="64" y="47" class="rung-desc">TF motif + scATAC-seq accessibility, RNA velocity, or spatial niche covariates (SIMVI, scTenifoldKnk)</text>
+    <rect x="616" y="18" width="116" height="28" rx="14" fill="#dcebf8"/>
+    <text x="674" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#005A9C">STILL CONFOUNDED</text>
+  </g>
+
+  <!-- Rung 1 (Bottom - weakest) -->
+  <g transform="translate(116, 438)">
+    <rect width="748" height="66" rx="10" fill="#fff5f4" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="34" cy="33" r="17" fill="#c0392b"/>
+    <text x="34" y="38" text-anchor="middle" class="rung-num">1</text>
+    <text x="64" y="27" class="rung-title" fill="#8b261d">Co-Expression / Observational Correlation Only</text>
+    <text x="64" y="47" class="rung-desc">Pearson / Spearman / MI / obs-only DAGs (NOTEARS, DAGMA without do(X))</text>
+    <rect x="604" y="18" width="130" height="28" rx="14" fill="#fce4e2"/>
+    <text x="669" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b33939">HYPOTHESIS ONLY</text>
+  </g>
+
+  <!-- RIGHT REGIME BRACKETS & ANNOTATIONS -->
+  <!-- Interventional bracket (Rungs 4–5) -->
+  <g transform="translate(884, 126)">
+    <path d="M 0 6 L 14 6 L 14 138 L 0 138" fill="none" stroke="#0d7a40" stroke-width="2.2"/>
+    <rect x="26" y="16" width="254" height="112" rx="10" fill="#ffffff" stroke="#b9dec8" stroke-width="1.4"/>
+    <text x="40" y="38" class="tag" fill="#0d7a40">INTERVENTIONAL REGIME</text>
+    <text x="40" y="58" class="note" fill="#0d2137">Arrow direction directly tested</text>
+    <text x="40" y="78" class="small">Breaks Markov equivalence; watch</text>
+    <text x="40" y="94" class="small">for guide efficiency, off-target edits,</text>
+    <text x="40" y="110" class="small">and cell-line vs. primary tissue shift.</text>
+  </g>
+
+  <!-- Quasi-experimental bracket (Rung 3) -->
+  <g transform="translate(884, 282)">
+    <path d="M 0 6 L 14 6 L 14 60 L 0 60" fill="none" stroke="#6d4c9c" stroke-width="2.2"/>
+    <rect x="26" y="0" width="254" height="66" rx="10" fill="#ffffff" stroke="#d3c5e8" stroke-width="1.4"/>
+    <text x="40" y="22" class="tag" fill="#6d4c9c">HUMAN-ANCHORED IV</text>
+    <text x="40" y="40" class="small">Bridges directly to human traits;</text>
+    <text x="40" y="55" class="small">requires valid IV assumptions.</text>
+  </g>
+
+  <!-- Observational bracket (Rungs 1–2) -->
+  <g transform="translate(884, 360)">
+    <path d="M 0 6 L 14 6 L 14 138 L 0 138" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+    <rect x="26" y="16" width="254" height="112" rx="10" fill="#ffffff" stroke="#e8c4c0" stroke-width="1.4"/>
+    <text x="40" y="38" class="tag" fill="#c0392b">OBSERVATIONAL REGIME</text>
+    <text x="40" y="58" class="note" fill="#8b261d">Where most GRN edges live</text>
+    <text x="40" y="78" class="small">Fast &amp; genome-wide for hypothesis</text>
+    <text x="40" y="94" class="small">generation, but cannot separate</text>
+    <text x="40" y="110" class="small">causal targets from biomarkers.</text>
+  </g>
+</svg>

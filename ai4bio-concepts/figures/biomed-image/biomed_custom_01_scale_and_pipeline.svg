@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #005A9C; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #0d2137; }
+      .subtitle { font-size: 13px; fill: #4a5d70; }
+      .sec-label { font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+      .card-title { font-size: 13px; font-weight: 800; fill: #0d2137; }
+      .body { font-size: 11.5px; fill: #425466; }
+      .small { font-size: 10.5px; fill: #5a6b7c; }
+      .mono { font-size: 11px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+      .step-num { font-size: 12px; font-weight: 800; fill: #ffffff; }
+    </style>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#005A9C"/>
+    </marker>
+    <marker id="ar-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" rx="14" fill="#f8fbff" stroke="#d5e4f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 01 · PHYSICAL SCALE &amp; ERROR CASCADE</text>
+  <text x="36" y="66" class="title">From Subcellular Pixels to Clinical Inference — Scale Gap &amp; Error Propagation</text>
+  <text x="36" y="88" class="subtitle">Why off-the-shelf ImageNet models break on biological images, and why Stage 1 segmentation errors contaminate every downstream claim.</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#d5e4f0" stroke-width="1"/>
+
+  <!-- TOP PANEL: LOG PHYSICAL SCALE RULER -->
+  <g transform="translate(36, 120)">
+    <rect width="1128" height="226" rx="12" fill="#ffffff" stroke="#c8dceb" stroke-width="1.4"/>
+    <text x="20" y="26" class="sec-label" fill="#005A9C">A. SPATIAL SCALE &amp; PIXEL VOLUME (IMAGENET VS. BIOMEDICAL MODALITIES)</text>
+
+    <!-- Scale bar track -->
+    <line x1="56" y1="74" x2="1072" y2="74" stroke="#bfd8ec" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- 5 Scale stops -->
+    <!-- Stop 1: Organelles -->
+    <g transform="translate(34, 46)">
+      <circle cx="88" cy="28" r="8" fill="#6d4c9c"/>
+      <text x="88" y="14" text-anchor="middle" class="mono" fill="#6d4c9c">~0.2 µm</text>
+      <rect x="0" y="48" width="176" height="112" rx="8" fill="#faf7fe" stroke="#d6c8eb" stroke-width="1.2"/>
+      <!-- Mini organelle icon -->
+      <ellipse cx="88" cy="70" rx="22" ry="10" fill="#e5d9f7" stroke="#6d4c9c" stroke-width="1.4"/>
+      <path d="M 73 70 Q 80 65 88 70 Q 96 75 103 70" fill="none" stroke="#6d4c9c" stroke-width="1.3"/>
+      <text x="88" y="96" text-anchor="middle" class="card-title">Subcellular / Organelles</text>
+      <text x="88" y="114" text-anchor="middle" class="small">Hyperspectral confocal</text>
+      <text x="88" y="130" text-anchor="middle" class="small">3D live-cell z-stacks</text>
+      <text x="88" y="148" text-anchor="middle" class="mono" fill="#6d4c9c">ESPRESSO</text>
+    </g>
+
+    <!-- Stop 2: Single Cells & Transcripts -->
+    <g transform="translate(230, 46)">
+      <circle cx="96" cy="28" r="8" fill="#005A9C"/>
+      <text x="96" y="14" text-anchor="middle" class="mono" fill="#005A9C">~10 µm · 700K mRNA</text>
+      <rect x="0" y="48" width="192" height="112" rx="8" fill="#f3f9fe" stroke="#bcd8ee" stroke-width="1.2"/>
+      <!-- Mini cell + dots -->
+      <circle cx="96" cy="70" r="14" fill="#d7eaf9" stroke="#005A9C" stroke-width="1.4"/>
+      <circle cx="96" cy="70" r="5" fill="#003B68"/>
+      <circle cx="88" cy="64" r="1.8" fill="#0d7a40"/><circle cx="104" cy="66" r="1.8" fill="#c0392b"/><circle cx="92" cy="78" r="1.8" fill="#0d7a40"/>
+      <text x="96" y="96" text-anchor="middle" class="card-title">Cells &amp; Multiplexed FOV</text>
+      <text x="96" y="114" text-anchor="middle" class="small">Fluorescence · Cell Painting</text>
+      <text x="96" y="130" text-anchor="middle" class="small">Xenium · CosMx · MERFISH</text>
+      <text x="96" y="148" text-anchor="middle" class="mono" fill="#005A9C">Cellpose · Baysor · CP-DINO</text>
+    </g>
+
+    <!-- Stop 3: Spatial Spots -->
+    <g transform="translate(442, 46)">
+      <circle cx="94" cy="28" r="8" fill="#0d7a40"/>
+      <text x="94" y="14" text-anchor="middle" class="mono" fill="#0d7a40">55–100 µm spots</text>
+      <rect x="0" y="48" width="188" height="112" rx="8" fill="#f3fbf6" stroke="#bce0ca" stroke-width="1.2"/>
+      <!-- Mini hex spot grid -->
+      <circle cx="78" cy="70" r="6" fill="#c6ecd6" stroke="#0d7a40" stroke-width="1.2"/>
+      <circle cx="94" cy="70" r="6" fill="#0d7a40" opacity="0.7"/>
+      <circle cx="110" cy="70" r="6" fill="#c6ecd6" stroke="#0d7a40" stroke-width="1.2"/>
+      <text x="94" y="96" text-anchor="middle" class="card-title">Spot-Level Spatial</text>
+      <text x="94" y="114" text-anchor="middle" class="small">Multi-cell spot averaging</text>
+      <text x="94" y="130" text-anchor="middle" class="small">~3.4K UMIs/spot in ST</text>
+      <text x="94" y="148" text-anchor="middle" class="mono" fill="#0d7a40">ST-Net · GHIST · OmiCLIP</text>
+    </g>
+
+    <!-- Stop 4: Gigapixel WSI -->
+    <g transform="translate(650, 46)">
+      <circle cx="112" cy="28" r="8" fill="#b86b11"/>
+      <text x="112" y="14" text-anchor="middle" class="mono" fill="#b86b11">100,000² px (50K+ cells)</text>
+      <rect x="0" y="48" width="224" height="112" rx="8" fill="#fff9f0" stroke="#ebd1a7" stroke-width="1.2"/>
+      <!-- WSI tiled grid vs tiny ImageNet square -->
+      <rect x="44" y="56" width="52" height="24" rx="3" fill="#f7e3c4" stroke="#b86b11" stroke-width="1.2"/>
+      <line x1="57" y1="56" x2="57" y2="80" stroke="#b86b11" stroke-width="0.7"/>
+      <line x1="70" y1="56" x2="70" y2="80" stroke="#b86b11" stroke-width="0.7"/>
+      <line x1="83" y1="56" x2="83" y2="80" stroke="#b86b11" stroke-width="0.7"/>
+      <line x1="44" y1="68" x2="96" y2="68" stroke="#b86b11" stroke-width="0.7"/>
+      <!-- Tiny ImageNet callout -->
+      <rect x="112" y="62" width="12" height="12" fill="#c0392b"/>
+      <text x="130" y="72" font-size="9.5" font-weight="700" fill="#c0392b">ImageNet 224²</text>
+      <text x="112" y="96" text-anchor="middle" class="card-title">Whole-Slide H&amp;E (WSI)</text>
+      <text x="112" y="114" text-anchor="middle" class="small">200,000× more pixels than ImageNet</text>
+      <text x="112" y="130" text-anchor="middle" class="small">Bag-level clinical labels → needs MIL</text>
+      <text x="112" y="148" text-anchor="middle" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#9a5708">UNI · Prov-GigaPath · HEX · SPARK</text>
+    </g>
+
+    <!-- Stop 5: Volumetric Clinical CT -->
+    <g transform="translate(894, 46)">
+      <circle cx="100" cy="28" r="8" fill="#003B68"/>
+      <text x="100" y="14" text-anchor="middle" class="mono" fill="#003B68">3D CT · 512³ voxels</text>
+      <rect x="0" y="48" width="200" height="112" rx="8" fill="#f0f5fa" stroke="#a8c4dc" stroke-width="1.2"/>
+      <!-- 3D stacked slices icon -->
+      <rect x="78" y="62" width="34" height="18" rx="3" fill="#d0e2f2" stroke="#003B68" stroke-width="1.2"/>
+      <rect x="84" y="57" width="34" height="18" rx="3" fill="#e8f3fa" stroke="#003B68" stroke-width="1.2"/>
+      <text x="100" y="96" text-anchor="middle" class="card-title">Volumetric Clinical Scans</text>
+      <text x="100" y="114" text-anchor="middle" class="small">3D chest CT + radiology reports</text>
+      <text x="100" y="130" text-anchor="middle" class="small">Curated pairs beat web scale</text>
+      <text x="100" y="148" text-anchor="middle" class="mono" fill="#003B68">MedMPT</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM PANEL: 5-STAGE PIPELINE + ERROR PROPAGATION -->
+  <g transform="translate(36, 362)">
+    <rect width="1128" height="234" rx="12" fill="#ffffff" stroke="#c8dceb" stroke-width="1.4"/>
+    <text x="20" y="26" class="sec-label" fill="#003B68">B. FIVE-STAGE IMAGE-AI PIPELINE &amp; DOWNSTREAM ERROR COMPOUNDING</text>
+
+    <!-- 5 Pipeline Boxes -->
+    <!-- Stage 1 -->
+    <g transform="translate(20, 44)">
+      <rect width="194" height="104" rx="10" fill="#eef5fc" stroke="#005A9C" stroke-width="1.8"/>
+      <circle cx="22" cy="22" r="12" fill="#005A9C"/><text x="22" y="26" text-anchor="middle" class="step-num">1</text>
+      <text x="42" y="26" class="card-title" fill="#003B68">Segment</text>
+      <text x="14" y="48" class="body">Per-pixel / transcript</text>
+      <text x="14" y="64" class="body">cell &amp; nucleus masks</text>
+      <text x="14" y="88" font-size="10.2" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#005A9C">Cellpose · CellSAM · Baysor</text>
+    </g>
+    <line x1="216" y1="96" x2="238" y2="96" stroke="#005A9C" stroke-width="2.2" marker-end="url(#ar-b)"/>
+
+    <!-- Stage 2 -->
+    <g transform="translate(244, 44)">
+      <rect width="194" height="104" rx="10" fill="#f3f9fe" stroke="#4a80b0" stroke-width="1.5"/>
+      <circle cx="22" cy="22" r="12" fill="#4a80b0"/><text x="22" y="26" text-anchor="middle" class="step-num">2</text>
+      <text x="42" y="26" class="card-title">Classify</text>
+      <text x="14" y="48" class="body">Cell types, spatial niches,</text>
+      <text x="14" y="64" class="body">or slide/patient state</text>
+      <text x="14" y="88" class="mono" fill="#2c5d87">StarDist · BANKSY · Novae</text>
+    </g>
+    <line x1="440" y1="96" x2="462" y2="96" stroke="#005A9C" stroke-width="2.2" marker-end="url(#ar-b)"/>
+
+    <!-- Stage 3 -->
+    <g transform="translate(468, 44)">
+      <rect width="194" height="104" rx="10" fill="#f3fbf6" stroke="#0d7a40" stroke-width="1.5"/>
+      <circle cx="22" cy="22" r="12" fill="#0d7a40"/><text x="22" y="26" text-anchor="middle" class="step-num">3</text>
+      <text x="42" y="26" class="card-title">Predict Modality</text>
+      <text x="14" y="48" class="body">Map H&amp;E pixels to virtual</text>
+      <text x="14" y="64" class="body">RNA or 40-plex proteins</text>
+      <text x="14" y="88" class="mono" fill="#0d7a40">ST-Net · GHIST · HEX</text>
+    </g>
+    <line x1="664" y1="96" x2="686" y2="96" stroke="#005A9C" stroke-width="2.2" marker-end="url(#ar-b)"/>
+
+    <!-- Stage 4 -->
+    <g transform="translate(692, 44)">
+      <rect width="194" height="104" rx="10" fill="#faf7fe" stroke="#6d4c9c" stroke-width="1.5"/>
+      <circle cx="22" cy="22" r="12" fill="#6d4c9c"/><text x="22" y="26" text-anchor="middle" class="step-num">4</text>
+      <text x="42" y="26" class="card-title">Generate / Retrieve</text>
+      <text x="14" y="48" class="body">Perturbed cell morphology</text>
+      <text x="14" y="64" class="body">or molecule ↔ image search</text>
+      <text x="14" y="88" class="mono" fill="#6d4c9c">IMPA · MolPhenix · OmiCLIP</text>
+    </g>
+    <line x1="888" y1="96" x2="910" y2="96" stroke="#005A9C" stroke-width="2.2" marker-end="url(#ar-b)"/>
+
+    <!-- Stage 5 -->
+    <g transform="translate(916, 44)">
+      <rect width="192" height="104" rx="10" fill="#fff8eb" stroke="#b86b11" stroke-width="1.6"/>
+      <circle cx="22" cy="22" r="12" fill="#b86b11"/><text x="22" y="26" text-anchor="middle" class="step-num">5</text>
+      <text x="42" y="26" class="card-title">Agentic Diagnose</text>
+      <text x="14" y="48" class="body">LLM agents discover and</text>
+      <text x="14" y="64" class="body">verify clinical biomarkers</text>
+      <text x="14" y="88" class="mono" fill="#9a5708">SPARK · MedMPT</text>
+    </g>
+
+    <!-- Error Cascade Red Banner underneath -->
+    <g transform="translate(20, 166)">
+      <rect width="1088" height="50" rx="8" fill="#fff4f3" stroke="#e3a8a3" stroke-width="1.4"/>
+      <rect x="12" y="12" width="166" height="26" rx="13" fill="#c0392b"/>
+      <text x="95" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">ERROR PROPAGATION</text>
+      <text x="194" y="22" class="card-title" fill="#8b261d">Stage 1 mistakes compound across every downstream stage:</text>
+      <text x="194" y="40" class="body" fill="#6e2c26">5% mask bleed (Stage 1) → foreign transcripts inside cells (cellAdmix) → ~25% spurious DIALOGUE/scITD factors &amp; inflated L–R calls (Stages 2–5).</text>
+    </g>
+  </g>
+</svg>

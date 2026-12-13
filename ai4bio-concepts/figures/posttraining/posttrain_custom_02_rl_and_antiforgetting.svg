@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+  <defs>
+    <style>
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; fill: #a33e00; text-transform: uppercase; }
+      .title { font-size: 22px; font-weight: 800; fill: #251c19; }
+      .subtitle { font-size: 13px; fill: #5c4b44; }
+      .panel-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+      .panel-title { font-size: 15.5px; font-weight: 800; fill: #251c19; }
+      .body { font-size: 12px; fill: #4a3f3a; }
+      .small { font-size: 10.8px; fill: #665852; }
+      .mono { font-size: 11px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+      .formula { font-size: 12.5px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 800; }
+    </style>
+    <marker id="ar-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#a33e00"/>
+    </marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d7a40"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#145DA0"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" rx="14" fill="#fffaf5" stroke="#edd8c4" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="eyebrow">CONCEPT DIAGRAM 02 · RL ELICITATION &amp; ANTI-FORGETTING</text>
+  <text x="36" y="66" class="title">How Bio-RL Improves Sequences &amp; Reasoning Without Erasing the Pretrained Prior</text>
+  <text x="36" y="88" class="subtitle">Two dominant critic-free RL recipes in biology: REINVENT augmented likelihood (ProteinRL) and group-relative rollouts (GRPO in Cell-o1 / Gene-R1).</text>
+  <line x1="36" y1="104" x2="1164" y2="104" stroke="#edd8c4" stroke-width="1"/>
+
+  <!-- LEFT PANEL: ProteinRL Dual-Model Augmented Likelihood -->
+  <g transform="translate(36, 122)">
+    <rect width="552" height="352" rx="12" fill="#ffffff" stroke="#e8c3a3" stroke-width="1.6"/>
+    <rect width="552" height="6" rx="3" fill="#a33e00"/>
+    <text x="20" y="30" class="panel-tag" fill="#a33e00">A. PRIOR-REGULARISED RL · PROTEINRL (REINVENT LOSS)</text>
+    <text x="20" y="52" class="panel-title">Two Copies of ProGen2-764M: One Trains, One Anchors</text>
+
+    <!-- Agent Box -->
+    <g transform="translate(20, 70)">
+      <rect width="194" height="84" rx="10" fill="#fff3e6" stroke="#c95a2a" stroke-width="1.8"/>
+      <text x="97" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c95a2a">AGENT PLM · TRAINABLE ▲</text>
+      <text x="97" y="44" text-anchor="middle" class="mono" fill="#251c19">P_Agent(seq; θ)</text>
+      <text x="97" y="64" text-anchor="middle" class="small">Samples sequences &amp; updates θ</text>
+    </g>
+
+    <!-- Spring connector between Agent and Prior -->
+    <g transform="translate(218, 94)">
+      <path d="M 0 18 L 12 6 L 24 30 L 36 6 L 48 30 L 60 6 L 72 30 L 84 6 L 96 30 L 108 18" fill="none" stroke="#6d4c9c" stroke-width="2.2"/>
+      <text x="54" y="-4" text-anchor="middle" font-size="10" font-weight="800" fill="#6d4c9c">Prior Anchor</text>
+    </g>
+
+    <!-- Frozen Prior Box -->
+    <g transform="translate(334, 70)">
+      <rect width="198" height="84" rx="10" fill="#f3f0eb" stroke="#8a7f75" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <text x="99" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6b5e55">PRIOR PLM · FROZEN ❄</text>
+      <text x="99" y="44" text-anchor="middle" class="mono" fill="#251c19">P_Prior(seq)</text>
+      <text x="99" y="64" text-anchor="middle" class="small">Snapshot at t=0; preserves fold</text>
+    </g>
+
+    <!-- Sample arrow down from Agent -->
+    <line x1="117" y1="156" x2="117" y2="180" stroke="#a33e00" stroke-width="2" marker-end="url(#ar-o)"/>
+    <text x="128" y="172" class="small">sample candidate seq</text>
+
+    <!-- 3 Computable Reward Dials -->
+    <g transform="translate(20, 186)">
+      <rect width="512" height="62" rx="9" fill="#fffaf0" stroke="#e2c07a" stroke-width="1.3"/>
+      <text x="14" y="18" font-size="10" font-weight="800" fill="#9a6400">COMPUTABLE MULTI-OBJECTIVE REWARD r(seq) (WEIGHTED GEOMETRIC MEAN)</text>
+      <rect x="14" y="26" width="152" height="26" rx="6" fill="#ffffff" stroke="#d8b56c"/>
+      <text x="90" y="43" text-anchor="middle" class="mono" fill="#251c19">Charge (+18 / −39)</text>
+      <rect x="178" y="26" width="156" height="26" rx="6" fill="#ffffff" stroke="#d8b56c"/>
+      <text x="256" y="43" text-anchor="middle" class="mono" fill="#251c19">ESMFold pLDDT (89)</text>
+      <rect x="346" y="26" width="152" height="26" rx="6" fill="#ffffff" stroke="#d8b56c"/>
+      <text x="422" y="43" text-anchor="middle" class="mono" fill="#251c19">p_express (95%)</text>
+    </g>
+
+    <!-- Exact REINVENT Loss Formula Box -->
+    <g transform="translate(20, 262)">
+      <rect width="512" height="72" rx="9" fill="#fff3e6" stroke="#c95a2a" stroke-width="1.6"/>
+      <text x="16" y="21" font-size="10" font-weight="800" fill="#a33e00">EXACT AUGMENTED-LIKELIHOOD OBJECTIVE</text>
+      <text x="16" y="44" class="formula" fill="#251c19">L(θ) = [ log P_Agent(seq) − ( log P_Prior(seq) + σ · r(seq) ) ]²</text>
+      <text x="16" y="63" class="small">Shifts Agent toward high-reward sequences while σ controls stiffness back to natural protein grammar.</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: GRPO Critic-Free Group Rollouts -->
+  <g transform="translate(612, 122)">
+    <rect width="552" height="352" rx="12" fill="#ffffff" stroke="#b9dec8" stroke-width="1.6"/>
+    <rect width="552" height="6" rx="3" fill="#0d7a40"/>
+    <text x="20" y="30" class="panel-tag" fill="#0d7a40">B. GROUP-RELATIVE RL · GRPO (CELL-O1 · GENE-R1 · C2S-SCALE)</text>
+    <text x="20" y="52" class="panel-title">No Critic Network — Sibling Rollouts Form the Baseline</text>
+
+    <!-- Prompt Box -->
+    <g transform="translate(20, 74)">
+      <rect width="124" height="74" rx="10" fill="#eef5fc" stroke="#145DA0" stroke-width="1.5"/>
+      <text x="62" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#145DA0">PROMPT x</text>
+      <text x="62" y="45" text-anchor="middle" class="small">Batch of cells</text>
+      <text x="62" y="60" text-anchor="middle" class="small">or gene set</text>
+    </g>
+
+    <!-- Fan-out arrows to 4 rollouts -->
+    <path d="M 146 111 C 166 111, 162 84, 184 84" fill="none" stroke="#145DA0" stroke-width="1.6" marker-end="url(#ar-b)"/>
+    <path d="M 146 111 C 166 111, 162 118, 184 118" fill="none" stroke="#145DA0" stroke-width="1.6" marker-end="url(#ar-b)"/>
+    <path d="M 146 111 C 166 111, 162 152, 184 152" fill="none" stroke="#145DA0" stroke-width="1.6" marker-end="url(#ar-b)"/>
+    <path d="M 146 111 C 166 111, 162 186, 184 186" fill="none" stroke="#145DA0" stroke-width="1.6" marker-end="url(#ar-b)"/>
+
+    <!-- 4 Sibling Rollouts + Rewards + Advantages -->
+    <g transform="translate(190, 68)">
+      <!-- Rollout 1 (winner) -->
+      <rect y="0" width="152" height="28" rx="6" fill="#e6f6ec" stroke="#0d7a40" stroke-width="1.4"/>
+      <text x="12" y="18" class="mono" fill="#094d29">o₁: valid + exact</text>
+      <text x="164" y="18" class="mono" fill="#0d7a40">r₁ = 1.0  →  A₁ &gt; 0 ▲</text>
+
+      <!-- Rollout 2 (loser) -->
+      <rect y="34" width="152" height="28" rx="6" fill="#fff4f3" stroke="#e0a9a4" stroke-width="1.2"/>
+      <text x="12" y="52" class="mono" fill="#8b261d">o₂: swapped types</text>
+      <text x="164" y="52" class="mono" fill="#c0392b">r₂ = 0.0  →  A₂ &lt; 0 ▼</text>
+
+      <!-- Rollout 3 (winner) -->
+      <rect y="68" width="152" height="28" rx="6" fill="#e6f6ec" stroke="#0d7a40" stroke-width="1.4"/>
+      <text x="12" y="86" class="mono" fill="#094d29">o₃: valid + exact</text>
+      <text x="164" y="86" class="mono" fill="#0d7a40">r₃ = 1.0  →  A₃ &gt; 0 ▲</text>
+
+      <!-- Rollout 4 (loser) -->
+      <rect y="102" width="152" height="28" rx="6" fill="#fff4f3" stroke="#e0a9a4" stroke-width="1.2"/>
+      <text x="12" y="120" class="mono" fill="#8b261d">o₄: format error</text>
+      <text x="164" y="120" class="mono" fill="#c0392b">r₄ = 0.0  →  A₄ &lt; 0 ▼</text>
+    </g>
+
+    <!-- Group Advantage Formula Box -->
+    <g transform="translate(20, 214)">
+      <rect width="512" height="120" rx="9" fill="#f3fbf6" stroke="#0d7a40" stroke-width="1.5"/>
+      <text x="16" y="22" font-size="10" font-weight="800" fill="#0d7a40">WITHIN-GROUP ADVANTAGE + KL ANCHOR TO REFERENCE POLICY</text>
+      <text x="16" y="46" class="formula" fill="#094d29">A_i = ( r_i − mean(r_1…r_G) ) / std(r_1…r_G)</text>
+      <text x="16" y="70" class="body">• Drops PPO's learned value-function critic → ~50% less GPU memory.</text>
+      <text x="16" y="89" class="body">• KL term β·D_KL(π_θ ‖ π_ref) stops policy collapse on small bio datasets.</text>
+      <text x="16" y="108" class="small">Cell-o1: +73% batch accuracy vs o1 · Gene-R1: +133% ROUGE-L over Llama3-8B.</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM STRIP: 4 ANTI-FORGETTING ANCHORS ACROSS THE STACK -->
+  <g transform="translate(36, 492)">
+    <rect width="1128" height="86" rx="12" fill="#ffffff" stroke="#e8cfb8" stroke-width="1.4"/>
+    <text x="20" y="23" class="panel-tag" fill="#6d4c9c">C. MANDATORY ANTI-FORGETTING ANCHORS — EVERY SUCCESSFUL BIO POST-TRAINING RECIPE USES AT LEAST ONE</text>
+
+    <g transform="translate(20, 34)">
+      <rect width="262" height="40" rx="8" fill="#eef5fc" stroke="#145DA0" stroke-width="1.2"/>
+      <text x="12" y="17" class="mono" fill="#145DA0">1. Frozen Backbone (PEFT)</text>
+      <text x="12" y="32" class="small">scPEFT · LoRA (&lt;5% params trained)</text>
+
+      <rect x="275" width="262" height="40" rx="8" fill="#fff3e6" stroke="#c95a2a" stroke-width="1.2"/>
+      <text x="287" y="17" class="mono" fill="#a33e00">2. Frozen Prior / KL Term</text>
+      <text x="287" y="32" class="small">ProteinRL · GRPO β·D_KL anchor</text>
+
+      <rect x="550" width="262" height="40" rx="8" fill="#f3effb" stroke="#6d4c9c" stroke-width="1.2"/>
+      <text x="562" y="17" class="mono" fill="#6d4c9c">3. 4-bit Frozen Base (QLoRA)</text>
+      <text x="562" y="32" class="small">Geneformer-Scaling (r = 0.998)</text>
+
+      <rect x="825" width="263" height="40" rx="8" fill="#eef9f1" stroke="#0d7a40" stroke-width="1.2"/>
+      <text x="837" y="17" class="mono" fill="#0d7a40">4. Zero-Gradient Orchestration</text>
+      <text x="837" y="32" class="small">GeneAgent · CASSIA · AMIE · SPARK</text>
+    </g>
+  </g>
+</svg>
