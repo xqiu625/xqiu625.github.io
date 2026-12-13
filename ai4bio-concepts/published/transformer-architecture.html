@@ -176,7 +176,7 @@
         .guide-step-content p  { margin: 0; font-size: .9rem; color: #475569; }
 
         /* ── RELATED MODULES ── */
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; margin-top: 16px; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px,100%),1fr)); gap: 14px; margin-top: 16px; }
         .related-card {
             background: rgba(255,255,255,.85); border: 1px solid rgba(99,102,241,.18);
             border-radius: 12px; padding: 16px; transition: all .2s;
@@ -215,7 +215,7 @@
         .story-section { background: var(--sport-soft, #fbf7ff); border: 1.5px solid var(--sport-pale, #f4ecfa); }
         .story-quote { font-size: 1.15em; font-weight: 700; color: var(--sport-dark, #3B276E); border-left: 4px solid var(--sport-primary, #7A5FB8); padding-left: 16px; margin: 6px 0 14px; }
         .story-intro { max-width: 82ch; line-height: 1.75; }
-        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 24px 0 6px; }
+        .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px,100%),1fr)); gap: 18px; margin: 24px 0 6px; }
         .library-card { background: #fff; border: 1px solid var(--sport-pale, #f4ecfa); border-left: 5px solid var(--sport-primary, #7A5FB8); border-radius: 8px; padding: 20px; box-shadow: 2px 2px 0 rgba(59,39,110,.10); transition: transform .25s ease, box-shadow .25s ease; }
         .library-card:hover { transform: translateY(-4px); box-shadow: 4px 6px 0 rgba(59,39,110,.15); }
         .library-card .book-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72em; letter-spacing: .1em; text-transform: uppercase; color: var(--sport-primary, #7A5FB8); }
@@ -252,6 +252,17 @@
             transition: all .2s;
         }
         .theme-toggle:hover { background: rgba(37,99,235,.08); }
+        .arch-scroll { overflow-x:auto; }
+        .arch-scroll > svg { min-width:900px; }
+        .arch-scroll > table { min-width:680px; }
+        .content-section { overflow-wrap:anywhere; }
+        #mask-demo { margin:1.4rem 0; padding:1rem; border:1px solid #8598b9; border-radius:12px; }
+        #mask-demo label { display:inline-block; margin:.3rem 1rem .5rem 0; }
+        #mask-demo select { font:inherit; padding:.3rem; }
+        #weights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; margin:.7rem 0; }
+        #weights span { padding:.65rem .1rem; border-radius:6px; text-align:center; background:linear-gradient(to top,rgba(64,140,218,.3) var(--weight),transparent var(--weight)); border:1px solid #8598b9; }
+        #weights b { display:block; font-variant-numeric:tabular-nums; }
+        @media(max-width:900px) { body[data-sport] main [id] { scroll-margin-top:140px; } }
     </style>
     <link rel="stylesheet" href="../../theme.css" data-theme-asset="css">
     <script src="../../theme.js" data-theme-asset="js"></script>
@@ -265,6 +276,7 @@
                 <li><a href="https://xqiu625.github.io/ai4bio-concepts/" class="home-link"><i class="fas fa-book"></i> Back to Learning Hub</a></li>
                 <li><a href="https://xqiu625.github.io/"><i class="fas fa-home"></i> Homepage</a></li>
                 <li><a href="#lego-powerbrick"><i class="fas fa-book-open"></i> Story</a></li>
+                <li><a href="#cheat-sheet"><i class="fas fa-th-large"></i> Cheat Sheet</a></li>
                 <li><a href="#concepts"><i class="fas fa-brain"></i> Concepts</a></li>
                 <li><a href="#applications"><i class="fas fa-layer-group"></i> Methods</a></li>
                 <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
@@ -283,9 +295,9 @@
     </header>
 
     <div class="stats-bar">
-        <div class="stat-item"><div class="stat-number">5</div><div class="stat-label">Core Architectures</div></div>
-        <div class="stat-item"><div class="stat-number">20+</div><div class="stat-label">Biology Models</div></div>
-        <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">Biological Domains</div></div>
+        <div class="stat-item"><div class="stat-number">5</div><div class="stat-label">Visual Guides</div></div>
+        <div class="stat-item"><div class="stat-number">19</div><div class="stat-label">Models Compared</div></div>
+        <div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Model Tables</div></div>
         <div class="stat-item"><div class="stat-number">2017–2026</div><div class="stat-label">Year Range</div></div>
     </div>
 
@@ -320,31 +332,31 @@
                 <div class="book-meta">Part 2 · 电线 Wires</div>
                 <h4>Residual connection</h4>
                 <p class="plot">Wires carry power from one unit to the next and link the pieces together — a "shortcut" so current from the battery box reaches the motor no matter how the build is arranged in between.</p>
-                <p class="echo"><strong>Residual connections.</strong> Carries information from one layer straight to the next, a shortcut that keeps signal from being lost as it passes through deep stacks. <a href="#concept-block">See residuals ↓</a></p>
+                <p class="echo"><strong>Residual connection.</strong> Add a sublayer’s update to its input. This gives information and gradients a direct path around the transformation.</p>
             </div>
             <div class="library-card">
                 <div class="book-meta">Part 3 · 马达 Motor</div>
                 <h4>Self-attention</h4>
                 <p class="plot">The motor turns electricity into motion — the core driving force of the whole build. Everything downstream depends on what the motor decides to do with the power it's given.</p>
-                <p class="echo"><strong>Self-attention.</strong> Lets every position interact with every other position, deciding what to "pay attention to" — the core dynamic force of a Transformer. <a href="#concept-block">See attention ↓</a></p>
+                <p class="echo"><strong>Self-attention.</strong> Each token combines information from the positions its mask allows. The weights depend on the query and keys.</p>
             </div>
             <div class="library-card">
                 <div class="book-meta">Part 4 · 齿轮组 Gears</div>
                 <h4>Feed-forward network (MLP)</h4>
                 <p class="plot">The gear train regulates speed and torque, controlling exactly how the motor's output actually reaches the wheels.</p>
-                <p class="echo"><strong>Feed-forward network.</strong> Linear → Activation → Linear. Applies a non-linear transform to the attention output, boosting the model's representational power — accelerating and regulating the flow of information. <a href="#concept-block">See the FFN ↓</a></p>
+                <p class="echo"><strong>Feed-forward network.</strong> The same small network transforms each position independently. It mixes features within a token.</p>
             </div>
             <div class="library-card">
                 <div class="book-meta">Part 5 · 结构框架 Technic frame</div>
                 <h4>Layer normalization</h4>
                 <p class="plot">The frame holds every part in its place and keeps the overall structure steady — without it, the whole assembly would rattle apart under its own vibration.</p>
-                <p class="echo"><strong>Layer normalization.</strong> Stabilizes every layer's output so the signal never blows up or vanishes, letting the whole model run steadily. <a href="#concept-block">See normalization ↓</a></p>
+                <p class="echo"><strong>Layer normalization.</strong> Each token’s features are centered and rescaled. This can stabilize optimization. RMSNorm rescales without subtracting the mean.</p>
             </div>
             <div class="library-card">
                 <div class="book-meta">Part 6 · 完整乐高动力模型 The complete power model</div>
                 <h4>Transformer block × N</h4>
                 <p class="plot">All the units working together drive the vehicle forward. Pull out any single part and the whole build stalls — no wires, no motor, no motion.</p>
-                <p class="echo"><strong>Transformer.</strong> Self-attention → Add &amp; Norm → Feed-forward → Add &amp; Norm, stacked N times: input tokens go in, meaningful output representations come out. <a href="#concept-block">See the full block ↓</a></p>
+                <p class="echo"><strong>Transformer stack.</strong> The original block normalizes after each residual addition. The pre-norm variant below normalizes before attention and before the feed-forward network.</p>
             </div>
         </div>
         <figure class="content-figure">
@@ -372,31 +384,301 @@
                 or biological coordinates.
             </p>
             <p>
-                In biology, this translates to concrete design choices: an encoder-only model sees the whole gene
-                expression profile at once (good for classification), a decoder generates one gene at a time
-                (good for simulation), and an encoder-decoder translates one biological state to another
-                (perturbation prediction, cross-species transfer). Getting this choice wrong is not a minor
-                performance hit — it changes what the model can and cannot represent.
+                A cell classifier may use every observed gene. A next-token model must hide future positions. A reconstruction model can hide selected values while allowing the remaining inputs to communicate in both directions. Check the input, attention mask and prediction target separately. <a href="#mask-demo">Try a three-token example ↓</a>
             </p>
         </div>
-        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:14px; margin-top:20px;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(200px,100%),1fr)); gap:14px; margin-top:20px;">
             <div class="highlight-box">
                 <h4>&#x1F4D6; Encoder-Only</h4>
-                <p style="font-size:.88rem; color:#475569; margin:0;">Bidirectional context. Best for <strong>understanding / representation</strong>. Geneformer, DNABERT-2, ESM2.</p>
+                <p style="font-size:.88rem; color:#475569; margin:0;">Bidirectional context for token or sequence representations. Geneformer, DNABERT-2, ESM2.</p>
             </div>
             <div class="highlight-box">
                 <h4>&#x270F; Decoder-Only</h4>
-                <p style="font-size:.88rem; color:#475569; margin:0;">Causal / autoregressive. Best for <strong>generation &amp; simulation</strong>. TranscriptFormer, scGPT.</p>
+                <p style="font-size:.88rem; color:#475569; margin:0;">Causal attention supports next-token prediction. Examples include TranscriptFormer and CellGemma.</p>
             </div>
             <div class="highlight-box">
                 <h4>&#x21C4; Encoder-Decoder</h4>
-                <p style="font-size:.88rem; color:#475569; margin:0;">Source → Target. Best for <strong>seq-to-seq translation</strong>. T5, some perturbation models.</p>
+                <p style="font-size:.88rem; color:#475569; margin:0;">The decoder can query encoded source states. T5 is a standard example.</p>
             </div>
             <div class="highlight-box">
                 <h4>&#x1F300; SSM / Hybrid</h4>
-                <p style="font-size:.88rem; color:#475569; margin:0;">Sub-quadratic. Best for <strong>very long genomic sequences</strong>. Mamba, Hyena, Evo 2.</p>
+                <p style="font-size:.88rem; color:#475569; margin:0;">Mamba uses state-space scans, HyenaDNA uses convolutions and Evo 2 combines convolutions with attention.</p>
             </div>
         </div>
+    </section>
+
+    <!-- ANIMATED MASTER SUMMARY CHEAT SHEET -->
+    <section class="content-section" id="cheat-sheet">
+        <h2><i class="fas fa-th-large"></i> Visual Cheat Sheet: 10 Core Architecture Mechanisms</h2>
+        <p style="color:#475569; margin-bottom:18px;">
+            Use the ten cards to compare block wiring, attention masks, position signals and sequence costs. The examples show common choices, and the same backbone can support several objectives.
+        </p>
+        <figure style="margin:0;">
+            <div class="arch-scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1168" role="img" aria-labelledby="tf0_title tf0_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="tf0_title">10 Core Mechanisms of Transformer Architectures for Biology</title>
+  <desc id="tf0_desc">Ten-card animated cheat sheet covering the Pre-LN transformer block, block wiring variants, encoder-only, decoder-only, encoder-decoder cross-attention, STACK versus GPT masking, RoPE and ALiBi, set-based order-free models, sequence operators, depth and width.</desc>
+  <defs>
+    <marker id="tf0_arr_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#5E469C"/></marker>
+    <marker id="tf0_arr_blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2457B8"/></marker>
+    <marker id="tf0_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+    <marker id="tf0_arr_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#A8660F"/></marker>
+    <marker id="tf0_arr_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#256D43"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="1166.5" rx="18" fill="#FAF8F3" stroke="#DBD5C9" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="22" width="218" height="24" rx="12" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="137" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#5E469C">ARCHITECTURE CHEAT SHEET</text>
+    <text x="28" y="76" font-size="25" font-weight="800" fill="#1E222B" letter-spacing="-0.4">10 Core Mechanisms of Transformer Architectures</text>
+    <text x="28" y="99" font-size="13" fill="#535C6B">Compare which positions can communicate, what the model predicts and how the sequence length affects cost.</text>
+    <line x1="28" y1="114" x2="932" y2="114" stroke="#DBD5C9" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(28,128)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E469C">01</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Pre-LN Transformer Block</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#5E469C">MODULE</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Residual highway wraps LN → MHA and LN → FFN</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <path d="M22,42 L22,16 L180,16 L180,32" fill="none" stroke="#5E469C" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <path d="M180,42 L180,64 L348,64 L348,50" fill="none" stroke="#2457B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <circle r="2.8" fill="#5E469C" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.0s" begin="0.01s" repeatCount="indefinite" path="M22,16 L180,16"/></circle>
+      <rect x="8" y="30" width="38" height="24" rx="5" fill="#EDF3FC" stroke="#2457B8" stroke-width="1.1"/><text x="27" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#2457B8">x</text>
+      <rect x="56" y="30" width="42" height="24" rx="5" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.1"/><text x="77" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#5E469C">LN</text>
+      <rect x="106" y="30" width="54" height="24" rx="5" fill="#0F7A8A"/><text x="133" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">MHA</text>
+      <circle cx="180" cy="42" r="10" fill="#FFFFFF" stroke="#5E469C" stroke-width="1.4"/><text x="180" y="46" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="800" fill="#5E469C">+</text>
+      <rect x="200" y="30" width="42" height="24" rx="5" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.1"/><text x="221" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#5E469C">LN</text>
+      <rect x="250" y="30" width="76" height="24" rx="5" fill="#5E469C"/><text x="288" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">SwiGLU</text>
+      <circle cx="348" cy="42" r="10" fill="#FFFFFF" stroke="#2457B8" stroke-width="1.4"/><text x="348" y="46" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="800" fill="#2457B8">+</text>
+      <rect x="368" y="30" width="38" height="24" rx="5" fill="#ECF6F0" stroke="#256D43" stroke-width="1.1"/><text x="387" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#256D43">out</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#5E469C">Pre-norm leaves an additive path around both sublayers.</text>
+  </g>
+
+  <g transform="translate(490,128)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#EDF3FC" stroke="#B1C8EF" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2457B8">02</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Block Wiring Variants</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#EDF3FC" stroke="#B1C8EF" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#2457B8">VARIANTS</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Post-LN, Pre-LN, Parallel FFN+Attn, and SwiGLU</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      <rect x="8" y="14" width="92" height="48" rx="7" fill="#EDF3FC" stroke="#2457B8" stroke-width="1.2"/><text x="54" y="34" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#2457B8">Post-LN</text><text x="54" y="50" text-anchor="middle" font-size="8.5" fill="#535C6B">LN after +</text><rect x="108" y="14" width="92" height="48" rx="7" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/><text x="154" y="34" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#5E469C">Pre-LN</text><text x="154" y="50" text-anchor="middle" font-size="8.5" fill="#535C6B">LN before</text><rect x="208" y="14" width="92" height="48" rx="7" fill="#EAF6F8" stroke="#0F7A8A" stroke-width="1.2"/><text x="254" y="34" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#0F7A8A">Parallel</text><text x="254" y="50" text-anchor="middle" font-size="8.5" fill="#535C6B">MHA || FFN</text><rect x="308" y="14" width="92" height="48" rx="7" fill="#ECF6F0" stroke="#256D43" stroke-width="1.2"/><text x="354" y="34" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#256D43">SwiGLU</text><text x="354" y="50" text-anchor="middle" font-size="8.5" fill="#535C6B">Gated MLP</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#2457B8">Normalization placement and FFN gating are separate choices.</text>
+  </g>
+
+  <g transform="translate(28,332)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#EDF3FC" stroke="#B1C8EF" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2457B8">03</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Encoder-Only (Bidirectional)</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#EDF3FC" stroke="#B1C8EF" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#2457B8">UNDERSTAND</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Here each real token can use both left and right context</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <rect x="18" y="14" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="32" y="14" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="46" y="14" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="60" y="14" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="18" y="26" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="32" y="26" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="46" y="26" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="60" y="26" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="18" y="38" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="32" y="38" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="46" y="38" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="60" y="38" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="18" y="50" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="32" y="50" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="46" y="50" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/><rect x="60" y="50" width="11" height="9" rx="2" fill="#2457B8" opacity="0.82"/>
+      <text x="46" y="70" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#2457B8">all pairs lit</text>
+      <line x1="84" y1="38" x2="112" y2="38" stroke="#2457B8" stroke-width="1.6" marker-end="url(#tf0_arr_blue)"/>
+      <rect x="120" y="14" width="284" height="50" rx="7" fill="#EDF3FC" stroke="#B1C8EF" stroke-width="1.2"/>
+      <text x="262" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2457B8">[G1] ↔ [MASK] ↔ [G3] ↔ [G4]</text>
+      <text x="262" y="51" text-anchor="middle" font-size="9" fill="#1E222B">Masked-token prediction with context on both sides</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#2457B8">Contextual embeddings: Geneformer, ESM2, UCE, DNABERT-2.</text>
+  </g>
+
+  <g transform="translate(490,332)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F7A8A">04</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Decoder-Only (Causal Mask)</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F7A8A">GENERATE</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Upper triangle = −∞; token i sees only positions ≤ i</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <rect x="18" y="14" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="32" y="14" width="11" height="9" rx="2" fill="#EDEAE4" opacity="0.9"/><rect x="46" y="14" width="11" height="9" rx="2" fill="#EDEAE4" opacity="0.9"/><rect x="60" y="14" width="11" height="9" rx="2" fill="#EDEAE4" opacity="0.9"/><rect x="18" y="26" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="32" y="26" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="46" y="26" width="11" height="9" rx="2" fill="#EDEAE4" opacity="0.9"/><rect x="60" y="26" width="11" height="9" rx="2" fill="#EDEAE4" opacity="0.9"/><rect x="18" y="38" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="32" y="38" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="46" y="38" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="60" y="38" width="11" height="9" rx="2" fill="#EDEAE4" opacity="0.9"/><rect x="18" y="50" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="32" y="50" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="46" y="50" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/><rect x="60" y="50" width="11" height="9" rx="2" fill="#0F7A8A" opacity="0.88"/>
+      <text x="46" y="70" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#0F7A8A">lower tri</text>
+      <line x1="84" y1="38" x2="112" y2="38" stroke="#0F7A8A" stroke-width="1.6" marker-end="url(#tf0_arr_teal)"/>
+      <circle r="2.8" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.2s"/><animateMotion dur="2.0s" begin="0.2s" repeatCount="indefinite" path="M84,38 L110,38"/></circle>
+      <rect x="120" y="14" width="284" height="50" rx="7" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1.2"/>
+      <text x="262" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F7A8A">[G1] → [G2] → [G3] → P(G4 | ≤3)</text>
+      <text x="262" y="51" text-anchor="middle" font-size="9" fill="#1E222B">Next-token prediction (TranscriptFormer)</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#0F7A8A">Causal examples: TranscriptFormer and CellGemma.</text>
+  </g>
+
+  <g transform="translate(28,536)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A8660F">05</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Encoder-Decoder &amp; Cross-Attn</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#A8660F">TRANSLATE</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Bidirectional encoder feeds K,V to target decoder Q</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <rect x="8" y="14" width="122" height="48" rx="7" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.3"/>
+      <text x="69" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5E469C">ENCODER</text>
+      <text x="69" y="49" text-anchor="middle" font-size="8.5" fill="#535C6B">Source tokens</text>
+      <line x1="134" y1="38" x2="210" y2="38" stroke="#A8660F" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#tf0_arr_amb)"/>
+      <circle r="3.0" fill="#A8660F" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.0s" begin="0.01s" repeatCount="indefinite" path="M134,38 L208,38"/></circle>
+      <text x="172" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#A8660F">K, V</text>
+      <text x="172" y="52" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#535C6B">cross-attn</text>
+      <rect x="218" y="14" width="186" height="48" rx="7" fill="#FCF6EA" stroke="#A8660F" stroke-width="1.3"/>
+      <text x="311" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#A8660F">DECODER (queries Q)</text>
+      <text x="311" y="49" text-anchor="middle" font-size="8.5" fill="#1E222B">Target tokens</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#A8660F">T5 uses cross-attention. Reconstruction heads can differ.</text>
+  </g>
+
+  <g transform="translate(490,536)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B83248">06</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">STACK vs. GPT Masking</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#B83248">CONTRAST</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Rectangular corruption tarp vs. causal build order</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <rect x="8" y="10" width="192" height="56" rx="7" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/>
+      <text x="104" y="26" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#5E469C">STACK Rectangular Mask</text>
+      <rect x="34" y="32" width="140" height="24" rx="4" fill="#FFFFFF" stroke="#C9BFE6" stroke-width="1"/>
+      <rect x="78" y="33" width="46" height="22" rx="2" fill="#B83248" opacity="0.75"/>
+      <text x="101" y="47" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" font-weight="700" fill="#FFFFFF">MASK</text>
+      <text x="56" y="47" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#5E469C">↔</text>
+      <text x="148" y="47" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#5E469C">↔</text>
+
+      <rect x="212" y="10" width="194" height="56" rx="7" fill="#FDF0F2" stroke="#B83248" stroke-width="1.2"/>
+      <text x="309" y="26" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#B83248">GPT Causal Mask</text>
+      <text x="309" y="43" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#1E222B">t₁ → t₂ → t₃ | ✗ t₄, t₅</text>
+      <text x="309" y="57" text-anchor="middle" font-size="8" fill="#535C6B">Future keys are blocked</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#B83248">Same word ('mask'), two mechanisms: repair vs. next-token flow.</text>
+  </g>
+
+  <g transform="translate(28,740)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E469C">07</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">RoPE &amp; ALiBi Position</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#5E469C">ORDER</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Rotate Q,K by relative angle or add −m·|i−j| bias</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <circle cx="48" cy="38" r="22" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.5"/>
+      <line x1="48" y1="38" x2="66" y2="28" stroke="#5E469C" stroke-width="2"/>
+      <line x1="48" y1="38" x2="36" y2="20" stroke="#0F7A8A" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <text x="48" y="69" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#5E469C">RoPE angle</text>
+
+      <rect x="92" y="12" width="144" height="52" rx="7" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1.1"/>
+      <text x="164" y="30" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#5E469C">RoPE(q_m, k_n)</text>
+      <text x="164" y="45" text-anchor="middle" font-size="8.5" fill="#1E222B">depends on (m − n)</text>
+      <text x="164" y="57" text-anchor="middle" font-size="8" fill="#535C6B">RoFormer · LLaMA</text>
+
+      <rect x="246" y="12" width="160" height="52" rx="7" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1.1"/>
+      <text x="326" y="30" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">ALiBi: −m·|i − j|</text>
+      <text x="326" y="45" text-anchor="middle" font-size="8.5" fill="#1E222B">linear distance decay</text>
+      <text x="326" y="57" text-anchor="middle" font-size="8" fill="#535C6B">DNABERT-2 · 0 params</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#5E469C">Relative position alone cannot guarantee extrapolation.</text>
+  </g>
+
+  <g transform="translate(490,740)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#256D43">08</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Set-Based / Order-Free Bio</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#256D43">NO ORDER</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Omit physical position for unordered genes or cells</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <rect x="8" y="12" width="184" height="52" rx="7" fill="#ECF6F0" stroke="#256D43" stroke-width="1.2"/>
+      <text x="100" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">Unordered Set (No PE)</text>
+      <circle cx="52" cy="48" r="6" fill="#256D43"/><circle cx="88" cy="48" r="6" fill="#0F7A8A"/><circle cx="124" cy="48" r="6" fill="#5E469C"/><circle cx="158" cy="48" r="6" fill="#A8660F"/>
+      <text x="100" y="61" text-anchor="middle" font-size="7.5" fill="#535C6B">shuffle = identical representation</text>
+
+      <rect x="206" y="12" width="200" height="52" rx="7" fill="#F6FAF7" stroke="#AED4BE" stroke-width="1.2"/>
+      <text x="306" y="30" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">Genes OR Whole Cells</text>
+      <text x="306" y="45" text-anchor="middle" font-size="8.5" fill="#1E222B">No index-dependent signal</text>
+      <text x="306" y="58" text-anchor="middle" font-size="8" fill="#535C6B">vs. Geneformer (rank = expr)</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#256D43">Shuffle tokens → outputs shuffle. Mean pooling stays fixed.</text>
+  </g>
+
+  <g transform="translate(28,944)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F7A8A">09</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Long-Sequence Operators</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F7A8A">LONG DNA</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Compare pairwise attention, scans and convolutions</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+
+      <rect x="8" y="12" width="166" height="52" rx="7" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="1.1"/>
+      <text x="91" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#B83248">Attention: O(N²)</text>
+      <text x="91" y="45" text-anchor="middle" font-size="8.5" fill="#1E222B">Hits wall ~8k tokens</text>
+      <text x="91" y="58" text-anchor="middle" font-size="8" fill="#535C6B">pairwise matrix blows up</text>
+
+      <line x1="178" y1="38" x2="206" y2="38" stroke="#0F7A8A" stroke-width="1.6" marker-end="url(#tf0_arr_teal)"/>
+      <circle r="3.0" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.4s"/><animateMotion dur="2.0s" begin="0.4s" repeatCount="indefinite" path="M178,38 L204,38"/></circle>
+
+      <rect x="214" y="12" width="192" height="52" rx="7" fill="#EAF6F8" stroke="#0F7A8A" stroke-width="1.3"/>
+      <text x="310" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#0F7A8A">Mamba scan: O(N)</text>
+      <text x="310" y="45" text-anchor="middle" font-size="8.5" fill="#1E222B">Scans 1M+ bp genome</text>
+      <text x="310" y="58" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#535C6B">Hyena: long convolutions</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#0F7A8A">Evo 2 combines convolutions with attention.</text>
+  </g>
+
+  <g transform="translate(490,944)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A8660F">10</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#1E222B">Depth and Width</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#A8660F">PRACTICE</text>
+    <text x="14" y="55" font-size="11.5" fill="#535C6B">Compare changes at a matched compute budget</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE6DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      <rect x="8" y="12" width="118" height="52" rx="7" fill="#EDF3FC" stroke="#2457B8" stroke-width="1.2"/><text x="67" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="800" fill="#2457B8">Depth</text><text x="67" y="44" text-anchor="middle" font-size="8.5" fill="#1E222B">more blocks</text><text x="67" y="57" text-anchor="middle" font-size="7.5" fill="#535C6B">compare</text><line x1="128" y1="38" x2="146" y2="38" stroke="#2457B8" stroke-width="1.4" marker-end="url(#tf0_arr_amb)"/><rect x="146" y="12" width="118" height="52" rx="7" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/><text x="205" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="800" fill="#5E469C">Width</text><text x="205" y="44" text-anchor="middle" font-size="8.5" fill="#1E222B">more features</text><text x="205" y="57" text-anchor="middle" font-size="7.5" fill="#535C6B">compare</text><line x1="266" y1="38" x2="284" y2="38" stroke="#5E469C" stroke-width="1.4" marker-end="url(#tf0_arr_amb)"/><rect x="284" y="12" width="118" height="52" rx="7" fill="#FCF6EA" stroke="#A8660F" stroke-width="1.2"/><text x="343" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="800" fill="#A8660F">Context</text><text x="343" y="44" text-anchor="middle" font-size="8.5" fill="#1E222B">more tokens</text><text x="343" y="57" text-anchor="middle" font-size="7.5" fill="#535C6B">compare</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE6DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#A8660F">Use the smallest pretrained backbone that solves the bio task.</text>
+  </g>
+  <text x="480" y="1156" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#757F8E">Transformer Architecture Summary · LEGO Power Unit Lens (Blocks · Masks · Position · SSMs · Depth)</text>
+</svg></div>
+            <figcaption style="margin-top:10px; font-size:.86rem; color:#64748b;">
+                <strong>Reading the poster.</strong> A mask controls which pairs can interact, a training objective defines the prediction, and a sequence operator determines the cost of mixing information.
+            </figcaption>
+        </figure>
     </section>
 
     <!-- CONCEPTS -->
@@ -408,98 +690,105 @@
             <div class="concept-header">
                 <div class="concept-number">1</div>
                 <div>
-                    <div class="concept-title">The Transformer Block — Universal Module</div>
-                    <div class="concept-subtitle">LayerNorm · Multi-Head Attention · FFN · Residual Connection</div>
+                    <div class="concept-title">The Transformer Block</div>
+                    <div class="concept-subtitle">Normalization · Multi-Head Attention · FFN · Residual Connection</div>
                 </div>
             </div>
-            <div class="lego-svg-wrapper">
-                <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;">
-                    <defs>
-                        <marker id="arrowB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                            <polygon points="0 0, 7 3.5, 0 7" fill="#2563eb"/>
-                        </marker>
-                        <linearGradient id="bgBlockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#dbeafe"/>
-                            <stop offset="100%" stop-color="#ede9fe"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- background -->
-                    <rect x="0" y="0" width="620" height="200" fill="url(#bgBlockGrad)" rx="10"/>
-                    <!-- INPUT -->
-                    <rect x="10" y="80" width="64" height="40" rx="8" fill="#2563eb"/>
-                    <text x="42" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="white">Input</text>
-                    <!-- arrow -->
-                    <line x1="74" y1="100" x2="96" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-                    <!-- LAYER NORM 1 -->
-                    <rect x="98" y="80" width="74" height="40" rx="8" fill="#6366f1"/>
-                    <text x="135" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="white">Layer</text>
-                    <text x="135" y="113" text-anchor="middle" font-size="10" font-weight="700" fill="white">Norm</text>
-                    <!-- arrow -->
-                    <line x1="172" y1="100" x2="194" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-                    <!-- MHA -->
-                    <rect x="196" y="72" width="100" height="56" rx="8" fill="#0ea5e9"/>
-                    <text x="246" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="white">Multi-Head</text>
-                    <text x="246" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="white">Attention</text>
-                    <!-- arrow -->
-                    <line x1="296" y1="100" x2="316" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-                    <!-- ADD 1 -->
-                    <circle cx="330" cy="100" r="14" fill="white" stroke="#2563eb" stroke-width="2"/>
-                    <text x="330" y="105" text-anchor="middle" font-size="14" font-weight="900" fill="#2563eb">+</text>
-                    <!-- residual 1 -->
-                    <path d="M 42 80 Q 42 50 330 50 Q 330 80 330 86" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/>
-                    <text x="186" y="44" text-anchor="middle" font-size="9" fill="#64748b">residual</text>
-                    <!-- arrow -->
-                    <line x1="344" y1="100" x2="364" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-                    <!-- LAYER NORM 2 -->
-                    <rect x="366" y="80" width="74" height="40" rx="8" fill="#6366f1"/>
-                    <text x="403" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="white">Layer</text>
-                    <text x="403" y="113" text-anchor="middle" font-size="10" font-weight="700" fill="white">Norm</text>
-                    <!-- arrow -->
-                    <line x1="440" y1="100" x2="460" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-                    <!-- FFN -->
-                    <rect x="462" y="80" width="64" height="40" rx="8" fill="#7c3aed"/>
-                    <text x="494" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="white">FFN</text>
-                    <text x="494" y="113" text-anchor="middle" font-size="9" fill="#c4b5fd">(2-layer)</text>
-                    <!-- arrow -->
-                    <line x1="526" y1="100" x2="546" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-                    <!-- ADD 2 -->
-                    <circle cx="560" cy="100" r="14" fill="white" stroke="#2563eb" stroke-width="2"/>
-                    <text x="560" y="105" text-anchor="middle" font-size="14" font-weight="900" fill="#2563eb">+</text>
-                    <!-- residual 2 -->
-                    <path d="M 330 114 Q 330 155 560 155 Q 560 115 560 115" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/>
-                    <text x="445" y="172" text-anchor="middle" font-size="9" fill="#64748b">residual</text>
-                    <!-- arrow to output -->
-                    <line x1="574" y1="100" x2="600" y2="100" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-                    <text x="608" y="105" text-anchor="middle" font-size="10" fill="#1e293b">Out</text>
-                    <!-- labels -->
-                    <text x="310" y="190" text-anchor="middle" font-size="10" fill="#475569">One transformer block = LayerNorm → MHA → Residual + LayerNorm → FFN → Residual</text>
-                </svg>
-            </div>
+            <figure class="lego-svg-wrapper" style="margin:20px 0 22px;">
+                <div class="arch-scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" role="img" aria-labelledby="tf1_title tf1_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="tf1_title">Inside a Pre-Norm Transformer Block</title>
+  <desc id="tf1_desc">Animated block diagram showing input x flowing through RMSNorm, Multi-Head Attention, residual addition, second RMSNorm, SwiGLU feed-forward network, and second residual addition.</desc>
+  <defs>
+    <marker id="tf1_arr_blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2457B8"/></marker>
+    <marker id="tf1_arr_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#5E469C"/></marker>
+    <marker id="tf1_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="410.5" rx="18" fill="#FAF8F3" stroke="#DBD5C9" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="212" height="22" rx="11" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="134" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5E469C">A COMMON BLOCK (×N)</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#1E222B" letter-spacing="-0.3">Inside a Pre-Norm Block: Residual Paths, Attention and SwiGLU</text>
+    <text x="28" y="86" font-size="12.5" fill="#535C6B">Attention mixes positions, the FFN transforms features and the residual path carries each input forward.</text>
+  </g>
+
+  <!-- Main block flow card -->
+  <rect x="28" y="104" width="904" height="218" rx="12" fill="#FFFFFF" stroke="#D6D0C4" stroke-width="1.4"/>
+
+  <!-- Residual highway 1 (top arc) -->
+  <path d="M84,188 L84,132 L462,132 L462,184" fill="none" stroke="#2457B8" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#tf1_arr_blue)"/>
+  <circle r="3.4" fill="#2457B8" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.6s" begin="0.01s" repeatCount="indefinite" path="M84,188 L84,132 L462,132 L462,182"/></circle>
+  <rect x="210" y="120" width="130" height="22" rx="11" fill="#EDF3FC" stroke="#B1C8EF" stroke-width="1"/>
+  <text x="275" y="135" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">Residual Highway 1</text>
+
+  <!-- Residual highway 2 (bottom arc) -->
+  <path d="M462,226 L462,292 L836,292 L836,232" fill="none" stroke="#5E469C" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#tf1_arr_purp)"/>
+  <circle r="3.4" fill="#5E469C" opacity="0"><set attributeName="opacity" to="1" begin="0.8s"/><animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite" path="M462,226 L462,292 L836,292 L836,234"/></circle>
+  <rect x="582" y="280" width="136" height="22" rx="11" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+  <text x="650" y="295" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#5E469C">Residual Highway 2</text>
+
+  <!-- Main horizontal backbone at y=206 -->
+  <rect x="46" y="184" width="76" height="44" rx="9" fill="#2457B8"/><text x="84" y="204" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">Input</text><text x="84" y="218" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#DCE8FC">x_l</text>
+  <line x1="124" y1="206" x2="152" y2="206" stroke="#2457B8" stroke-width="2" marker-end="url(#tf1_arr_blue)"/>
+
+  <rect x="158" y="184" width="82" height="44" rx="9" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.5"/><text x="199" y="203" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#5E469C">Pre-norm</text><text x="199" y="218" text-anchor="middle" font-size="8.5" fill="#535C6B">RMSNorm</text>
+  <line x1="242" y1="206" x2="268" y2="206" stroke="#0F7A8A" stroke-width="2" marker-end="url(#tf1_arr_teal)"/>
+
+  <rect x="274" y="174" width="136" height="64" rx="10" fill="#0F7A8A"/><text x="342" y="199" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Multi-Head</text><text x="342" y="215" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Attention</text><text x="342" y="230" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#D5F1F5">mixes tokens</text>
+  <line x1="412" y1="206" x2="438" y2="206" stroke="#0F7A8A" stroke-width="2" marker-end="url(#tf1_arr_teal)"/>
+  <circle r="3.2" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.2s"/><animateMotion dur="2.2s" begin="0.2s" repeatCount="indefinite" path="M124,206 L436,206"/></circle>
+
+  <!-- Add 1 -->
+  <circle cx="462" cy="206" r="18" fill="#FFFFFF" stroke="#2457B8" stroke-width="2.2"/>
+  <text x="462" y="212" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="17" font-weight="800" fill="#2457B8">+</text>
+  <line x1="482" y1="206" x2="512" y2="206" stroke="#5E469C" stroke-width="2" marker-end="url(#tf1_arr_purp)"/>
+
+  <rect x="518" y="184" width="82" height="44" rx="9" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.5"/><text x="559" y="203" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#5E469C">Pre-norm</text><text x="559" y="218" text-anchor="middle" font-size="8.5" fill="#535C6B">RMSNorm</text>
+  <line x1="602" y1="206" x2="628" y2="206" stroke="#5E469C" stroke-width="2" marker-end="url(#tf1_arr_purp)"/>
+
+  <rect x="634" y="174" width="150" height="64" rx="10" fill="#5E469C"/><text x="709" y="199" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">SwiGLU FFN</text><text x="709" y="215" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#E6DFF8">(W₁x ⊙ SiLU(W₂x))W₃</text><text x="709" y="230" text-anchor="middle" font-size="8.5" fill="#D5C8F5">per-token MLP</text>
+  <line x1="786" y1="206" x2="812" y2="206" stroke="#5E469C" stroke-width="2" marker-end="url(#tf1_arr_purp)"/>
+  <circle r="3.2" fill="#5E469C" opacity="0"><set attributeName="opacity" to="1" begin="1.0s"/><animateMotion dur="2.2s" begin="1.0s" repeatCount="indefinite" path="M482,206 L810,206"/></circle>
+
+  <!-- Add 2 -->
+  <circle cx="836" cy="206" r="18" fill="#FFFFFF" stroke="#5E469C" stroke-width="2.2"/>
+  <text x="836" y="212" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="17" font-weight="800" fill="#5E469C">+</text>
+  <line x1="856" y1="206" x2="878" y2="206" stroke="#2457B8" stroke-width="2" marker-end="url(#tf1_arr_blue)"/>
+  <text x="902" y="210" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="800" fill="#256D43">x_l+1</text>
+
+  <!-- Bottom 4-variant strip -->
+  <g transform="translate(28,338)">
+    <rect x="0" y="0" width="904" height="56" rx="10" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1.2"/>
+    <text x="16" y="20" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#5E469C">FOUR BLOCK WIRING VARIANTS</text>
+    <text x="16" y="40" font-size="11.2" fill="#1E222B">Post-LN normalizes after addition · Pre-LN normalizes before each sublayer · Parallel branches share inputs · SwiGLU gates the FFN</text>
+  </g>
+</svg></div>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Pre-norm block.</strong> For input X, compute H = X + Attention(Norm(X)), then Y = H + FFN(Norm(H)). This example uses RMSNorm. Standard LayerNorm also subtracts the feature mean. See <a href="https://arxiv.org/abs/2002.04745">normalization placement</a> and <a href="https://arxiv.org/abs/1910.07467">RMSNorm</a>.</figcaption>
+            </figure>
             <p class="concept-text">
                 Every transformer in biology — from BERT to GPT to AlphaFold2 — is built by stacking this same module
                 repeatedly (6×, 12×, 24× ...). The block has two sub-layers: Multi-Head Attention (which lets tokens
                 talk to each other) and a Feed-Forward Network (which transforms each token independently). Both are
                 wrapped with <strong>Layer Normalization</strong> and a <strong>residual connection</strong> that adds the
-                input directly to the sub-layer output. The residual is what allows very deep networks to train stably.
+                input directly to the sublayer output. This additive path can help gradients propagate.
             </p>
             <div class="analogy-box">
                 <strong>LEGO analogy:</strong> Think of the transformer block as a <em>universal LEGO adapter brick</em>.
                 Every LEGO creation uses the same adapter regardless of what it's building — a spaceship or a castle.
                 The MHA is the part that checks how each brick connects to every other brick in the build; the FFN is
-                the part that reshapes each individual brick. The residual is the guarantee that you can always
-                snap the original brick back on if the reshaping goes wrong.
+                the part that reshapes each individual brick. The residual adds the original signal to the update.
             </div>
-            <table class="subtype-table">
+            <div class="arch-scroll" tabindex="0"><table class="subtype-table">
                 <thead><tr><th>Variant</th><th>What changes</th><th>When to use</th><th>Bio example</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>Post-LN</strong> (original)</td><td>LayerNorm after residual add</td><td>Original BERT/GPT; needs careful LR warmup</td><td>Original Transformer (Vaswani 2017)</td></tr>
-                    <tr><td><strong>Pre-LN</strong></td><td>LayerNorm before each sub-layer</td><td>More stable training; default in modern models</td><td>Geneformer, scGPT, most 2022+ models</td></tr>
-                    <tr><td><strong>Parallel FFN+Attn</strong></td><td>FFN and MHA run simultaneously</td><td>Faster training at scale; ~15% throughput gain</td><td>GPT-J, some large protein models</td></tr>
-                    <tr><td><strong>SwiGLU FFN</strong></td><td>Gated linear unit replaces ReLU</td><td>Better representation learning per param</td><td>LLaMA, ESM3, many 2024+ FMs</td></tr>
+                    <tr><td>Post-LN</td><td>Normalize after addition</td><td>Norm(X + F(X))</td><td>Original Transformer, BERT</td></tr>
+                    <tr><td>Pre-LN</td><td>Normalize before the sublayer</td><td>X + F(Norm(X))</td><td>GPT-2</td></tr>
+                    <tr><td>Parallel branches</td><td>Attention and FFN share the same input stage</td><td>Changes dependencies within a block</td><td>GPT-J</td></tr>
+                    <tr><td>SwiGLU</td><td>A SiLU gate modulates a second projection</td><td>Can be combined with pre-norm</td><td>LLaMA</td></tr>
                 </tbody>
-            </table>
+            </table></div>
             <figure class="content-figure">
-                <img src="../figures/lego-block-variant-mapping.webp" width="1312" height="1199" loading="lazy" decoding="async" alt="Three-column table comparing four Transformer block variants through a LEGO Power Unit wiring lens: Post-LN wires the frame (layer norm) after the residual add; Pre-LN wires the frame before the motor; Parallel FFN+Attn runs the motor and gear-train off the same splitter simultaneously; SwiGLU FFN adds a gate lever to the gear-train that lets a controlled fraction of power through">
+                <img src="../figures/lego-block-variant-mapping.webp" width="1312" height="1199" loading="lazy" decoding="async" alt="LEGO wiring diagrams compare normalization placement, parallel branches and feed-forward gating.">
                 <figcaption><strong>Same block, four wiring diagrams.</strong> 乐高动力单元接线方式 (LEGO Power Unit Wiring) vs Transformer Block Variant vs 作用与特点 (Role &amp; Intuition) — Post-LN, Pre-LN, Parallel FFN+Attn, and SwiGLU FFN, side by side.</figcaption>
             </figure>
         </div>
@@ -510,50 +799,84 @@
                 <div class="concept-number">2</div>
                 <div>
                     <div class="concept-title">Encoder-Only Architecture</div>
-                    <div class="concept-subtitle">Bidirectional self-attention — every token sees every other token</div>
+                    <div class="concept-subtitle">Bidirectional self-attention can use context on either side of a token</div>
                 </div>
             </div>
-            <div class="lego-svg-wrapper">
-                <svg viewBox="0 0 580 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;">
-                    <defs>
-                        <linearGradient id="encGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#ede9fe"/>
-                        </linearGradient>
-                        <marker id="arrowE" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                            <polygon points="0 0, 7 3.5, 0 7" fill="#2563eb"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="580" height="210" fill="url(#encGrad)" rx="10"/>
-                    <!-- Input tokens -->
-                    <text x="290" y="22" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">INPUT TOKENS</text>
-                    <rect x="30" y="30" width="80" height="34" rx="8" fill="#2563eb"/><text x="70" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="white">Gene A</text>
-                    <rect x="135" y="30" width="80" height="34" rx="8" fill="#2563eb"/><text x="175" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="white">Gene B</text>
-                    <rect x="240" y="30" width="80" height="34" rx="8" fill="#2563eb"/><text x="280" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="white">Gene C</text>
-                    <rect x="345" y="30" width="80" height="34" rx="8" fill="#2563eb"/><text x="385" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="white">Gene D</text>
-                    <rect x="450" y="30" width="80" height="34" rx="8" fill="#2563eb"/><text x="490" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="white">Gene E</text>
-                    <!-- Bidirectional attention arrows (selected for clarity) -->
-                    <line x1="110" y1="47" x2="135" y2="47" stroke="#0ea5e9" stroke-width="1.5" marker-end="url(#arrowE)"/>
-                    <line x1="135" y1="52" x2="110" y2="52" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arrowE)"/>
-                    <line x1="215" y1="47" x2="240" y2="47" stroke="#0ea5e9" stroke-width="1.5" marker-end="url(#arrowE)"/>
-                    <line x1="240" y1="52" x2="215" y2="52" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arrowE)"/>
-                    <!-- Long-range arrows -->
-                    <path d="M 70 30 Q 175 10 280 30" stroke="#0ea5e9" stroke-width="1.5" fill="none" marker-end="url(#arrowE)"/>
-                    <path d="M 280 30 Q 385 10 490 30" stroke="#0ea5e9" stroke-width="1.5" fill="none" marker-end="url(#arrowE)"/>
-                    <path d="M 70 28 Q 280 -2 490 28" stroke="#6366f1" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
-                    <!-- Stacked layers label -->
-                    <rect x="20" y="80" width="540" height="40" rx="8" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.25)" stroke-width="1.5"/>
-                    <text x="290" y="100" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="700">N × Transformer Blocks (each sees full bidirectional context)</text>
-                    <text x="290" y="114" text-anchor="middle" font-size="10" fill="#64748b">All pairs of tokens can attend to each other at every layer</text>
-                    <!-- Output tokens -->
-                    <text x="290" y="142" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">OUTPUT REPRESENTATIONS</text>
-                    <rect x="30" y="150" width="80" height="34" rx="8" fill="#6366f1"/><text x="70" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="white">Rep A</text>
-                    <rect x="135" y="150" width="80" height="34" rx="8" fill="#6366f1"/><text x="175" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="white">Rep B</text>
-                    <rect x="240" y="150" width="80" height="34" rx="8" fill="#6366f1"/><text x="280" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="white">Rep C</text>
-                    <rect x="345" y="150" width="80" height="34" rx="8" fill="#6366f1"/><text x="385" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="white">Rep D</text>
-                    <rect x="450" y="150" width="80" height="34" rx="8" fill="#6366f1"/><text x="490" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="white">Rep E</text>
-                    <text x="290" y="200" text-anchor="middle" font-size="9" fill="#94a3b8">Each representation is contextualized by ALL other tokens</text>
-                </svg>
-            </div>
+            <figure class="lego-svg-wrapper" style="margin:20px 0 22px;">
+                <div class="arch-scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 392" role="img" aria-labelledby="tf2_title tf2_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="tf2_title">Encoder-Only Bidirectional Architecture and UCE Protein Tokens</title>
+  <desc id="tf2_desc">Animated diagram showing full bidirectional attention into a masked gene token alongside an unmasked 5-by-5 attention matrix and UCE zero-shot cross-species protein-embedding tokens.</desc>
+  <defs>
+    <marker id="tf2_arr_blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2457B8"/></marker>
+    <marker id="tf2_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="390.5" rx="18" fill="#FAF8F3" stroke="#DBD5C9" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="218" height="22" rx="11" fill="#EDF3FC" stroke="#B1C8EF" stroke-width="1"/>
+    <text x="137" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2457B8">ENCODER-ONLY · BIDIRECTIONAL</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#1E222B" letter-spacing="-0.3">Every Token Sees Every Other Token (Full Context + MLM)</text>
+    <text x="28" y="86" font-size="12.5" fill="#535C6B">Ideal for biological understanding: cell annotation, dosage scoring, protein folding, and zero-shot cross-species embeddings.</text>
+  </g>
+
+  <!-- LEFT: Bidirectional flow to [MASK] -->
+  <g transform="translate(28,104)">
+    <rect x="0" y="0" width="444" height="264" rx="12" fill="#FFFFFF" stroke="#B1C8EF" stroke-width="1.5"/>
+    <text x="18" y="25" font-size="13.5" font-weight="800" fill="#2457B8">1. Bidirectional Context Into [MASK]</text>
+
+    <!-- 5 Input gene tokens -->
+    <rect x="18" y="68" width="72" height="36" rx="7" fill="#2457B8"/><text x="54" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Gene A</text>
+    <rect x="102" y="68" width="72" height="36" rx="7" fill="#2457B8"/><text x="138" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Gene B</text>
+    <rect x="186" y="68" width="72" height="36" rx="7" fill="#B83248"/><text x="222" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#FFFFFF">[MASK]</text>
+    <rect x="270" y="68" width="72" height="36" rx="7" fill="#2457B8"/><text x="306" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Gene D</text>
+    <rect x="354" y="68" width="72" height="36" rx="7" fill="#2457B8"/><text x="390" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Gene E</text>
+
+    <!-- Bidirectional curved context arcs from left & right into [MASK] -->
+    <path d="M54,68 Q138,34 216,66" fill="none" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#tf2_arr_teal)"/>
+    <path d="M138,68 Q180,46 218,66" fill="none" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#tf2_arr_teal)"/>
+    <path d="M306,68 Q264,46 226,66" fill="none" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#tf2_arr_teal)"/>
+    <path d="M390,68 Q306,34 228,66" fill="none" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#tf2_arr_teal)"/>
+    <circle r="3.0" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.2s" begin="0.01s" repeatCount="indefinite" path="M54,68 Q138,34 216,66"/></circle>
+    <circle r="3.0" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.6s"/><animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite" path="M390,68 Q306,34 228,66"/></circle>
+
+    <!-- N x Encoder block -->
+    <rect x="18" y="122" width="408" height="44" rx="8" fill="#EDF3FC" stroke="#2457B8" stroke-width="1.3"/>
+    <text x="222" y="141" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#2457B8">N × Bidirectional Encoder Blocks</text>
+    <text x="222" y="156" text-anchor="middle" font-size="9.5" fill="#535C6B">Geneformer · ESM2 · DNABERT-2 · UCE (33 layers)</text>
+
+    <!-- Output contextualized reps -->
+    <rect x="18" y="182" width="72" height="32" rx="6" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/><text x="54" y="202" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5E469C">h_A</text>
+    <rect x="102" y="182" width="72" height="32" rx="6" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/><text x="138" y="202" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5E469C">h_B</text>
+    <rect x="186" y="182" width="72" height="32" rx="6" fill="#ECF6F0" stroke="#256D43" stroke-width="1.5"/><text x="222" y="202" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#256D43">Gene C ✓</text>
+    <rect x="270" y="182" width="72" height="32" rx="6" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/><text x="306" y="202" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5E469C">h_D</text>
+    <rect x="354" y="182" width="72" height="32" rx="6" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/><text x="390" y="202" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5E469C">h_E</text>
+
+    <text x="222" y="242" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2457B8">Every output h_i sees ALL other tokens — great for scoring, cannot auto-generate.</text>
+  </g>
+
+  <!-- RIGHT: Full 5x5 Mask + UCE Spotlight -->
+  <g>
+    <rect x="490" y="104" width="442" height="264" rx="12" fill="#FFFFFF" stroke="#C9BFE6" stroke-width="1.5"/>
+    <text x="508" y="129" font-size="13.5" font-weight="800" fill="#5E469C">2. Full Attention Mask &amp; UCE Protein-Token Trick</text>
+    <text x="508" y="147" font-size="11" fill="#535C6B">All 25 pairs are allowed here. UCE uses protein-derived features.</text>
+
+    <text x="542" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">A</text><text x="514" y="190" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">A</text><rect x="528" y="176" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="562" y="176" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="596" y="176" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="630" y="176" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="664" y="176" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><text x="576" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">B</text><text x="514" y="216" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">B</text><rect x="528" y="202" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="562" y="202" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="596" y="202" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="630" y="202" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="664" y="202" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><text x="610" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#B83248">M</text><text x="514" y="242" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#B83248">M</text><rect x="528" y="228" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="562" y="228" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="596" y="228" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="630" y="228" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="664" y="228" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><text x="644" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">D</text><text x="514" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">D</text><rect x="528" y="254" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="562" y="254" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="596" y="254" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="630" y="254" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="664" y="254" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><text x="678" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">E</text><text x="514" y="294" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">E</text><rect x="528" y="280" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="562" y="280" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="596" y="280" width="28" height="20" rx="4" fill="#B83248" opacity="0.82"/><rect x="630" y="280" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/><rect x="664" y="280" width="28" height="20" rx="4" fill="#2457B8" opacity="0.55"/>
+
+    <!-- UCE Spotlight card on the right of matrix -->
+    <rect x="708" y="172" width="208" height="136" rx="9" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.3"/>
+    <text x="812" y="192" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#5E469C">UCE (Nature 2026)</text>
+    <text x="720" y="212" font-size="10" fill="#1E222B">• Gene token = ESM2</text>
+    <text x="720" y="227" font-size="10" fill="#1E222B">  protein embedding</text>
+    <text x="720" y="246" font-size="10" fill="#1E222B">• Is this gene</text>
+    <text x="720" y="261" font-size="10" fill="#1E222B">expressed in the cell?</text>
+    <text x="720" y="280" font-size="10" font-weight="700" fill="#256D43">• Test transfer to</text>
+    <text x="720" y="295" font-size="10" font-weight="700" fill="#256D43">held-out species</text>
+
+    <text x="711" y="346" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#535C6B">25 allowed pairs · weights vary by query</text>
+  </g>
+</svg></div>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Two different masks.</strong> The middle input is corrupted for prediction. The attention matrix still allows every query to use every key in this unpadded example. UCE illustrates a separate choice about gene identity.</figcaption>
+            </figure>
             <p class="concept-text">
                 In an encoder-only model, every token can attend to every other token in <em>both</em> directions —
                 past and future. The output is a dense representation of each input token that encodes its
@@ -566,32 +889,23 @@
                 examines every brick in the context of every other brick simultaneously — before deciding what anything
                 means. Gene A's representation knows about Gene E because the expert could see them both at the same time.
             </div>
-            <table class="subtype-table">
+            <div class="arch-scroll" tabindex="0"><table class="subtype-table">
                 <thead><tr><th>Variant</th><th>Pretraining objective</th><th>Key biology models</th><th>Typical task</th></tr></thead>
                 <tbody>
                     <tr><td><strong>BERT-style MLM</strong></td><td>Predict masked tokens (15%)</td><td>DNABERT, DNABERT-2, scBERT, ESM1</td><td>Classification, embeddings</td></tr>
                     <tr><td><strong>Gene-rank encoding</strong></td><td>Rank by expression → MLM on rank tokens</td><td>Geneformer</td><td>Network dosage sensitivity, cell type annotation</td></tr>
                     <tr><td><strong>Protein LM</strong></td><td>MLM on amino acid sequences</td><td>ESM2, ProtBERT, Ankh</td><td>Structure prediction, function classification</td></tr>
-                    <tr><td><strong>Whole-genome</strong></td><td>MLM on overlapping k-mers</td><td>Nucleotide Transformer, HyenaDNA (encoder variant)</td><td>Variant effect, regulatory grammar</td></tr>
-                    <tr><td><strong>Protein-embedding tokens</strong></td><td>Predict whether a sampled protein was expressed in the cell</td><td>UCE (Rosen/Roohani et al. 2026, <em>Nature</em>)</td><td>Cross-species zero-shot cell embedding, atlas building</td></tr>
+                    <tr><td>Genomic sequences</td><td>Masked sequence units</td><td>DNABERT uses overlapping k-mers. Nucleotide Transformer uses non-overlapping 6-mers with fallback bases.</td><td>Sequence representation</td></tr>
+                    <tr><td><strong>Protein-embedding tokens</strong></td><td>Predict whether a sampled gene was expressed in the cell</td><td>UCE (Rosen/Roohani et al. 2026, <em>Nature</em>)</td><td>Cross-species zero-shot cell embedding, atlas building</td></tr>
                 </tbody>
-            </table>
+            </table></div>
             <div class="highlight-box" style="margin-top:16px;">
                 <h4>&#x1F9EC; Case study: UCE's genome-agnostic tokenizer</h4>
                 <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
-                    <strong>Universal Cell Embedding (UCE)</strong> is a 33-layer, 650M-parameter encoder trained
-                    self-supervised on 36M cells spanning 8 species (CellXGene corpus). Its trick isn't in the
-                    attention mechanism — it's in the token itself. Instead of a learned per-gene embedding table
-                    (which only knows genes seen during training), each gene token <em>is</em> its ESM2 protein-language-model
-                    embedding, with genes grouped by chromosome and sorted by genomic location, then sampled
-                    with replacement weighted by expression level. The masked objective is binary, not regression:
-                    "was protein G<sub>p</sub> expressed in cell C?"
+                    <a href="https://www.nature.com/articles/s41586-026-10689-z">UCE</a> uses protein-derived features to represent gene identity. It samples expressed genes with replacement using expression-dependent weights, groups them by chromosome and orders them by genomic location within each group. Chromosome order is randomized. Its binary objective asks whether a gene was expressed in the cell.
                 </p>
                 <p style="font-size:.9rem; color:#475569; margin:0;">
-                    Because any gene's identity is defined by what its protein <em>looks like</em> rather than an
-                    arbitrary vocabulary index, UCE embeds species it never trained on — green monkey, naked mole
-                    rat, chicken, even <em>Drosophila</em> — with no fine-tuning, and this zero-shot embedding
-                    space is what powers the paper's 36M-cell Integrated Mega-scale Atlas (IMA).
+                    The protein features can support transfer to species outside training. The chromosome grouping also illustrates why the absence of a fixed column order in the original matrix does not imply an order-free model.
                 </p>
             </div>
         </div>
@@ -602,101 +916,121 @@
                 <div class="concept-number">3</div>
                 <div>
                     <div class="concept-title">Decoder-Only Architecture</div>
-                    <div class="concept-subtitle">Causal self-attention — each token sees only tokens to its left</div>
+                    <div class="concept-subtitle">Causal self-attention allows the current position and earlier positions</div>
                 </div>
             </div>
-            <div class="lego-svg-wrapper">
-                <svg viewBox="0 0 580 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;">
-                    <defs>
-                        <linearGradient id="decGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#dbeafe"/>
-                        </linearGradient>
-                        <marker id="arrowD" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                            <polygon points="0 0, 7 3.5, 0 7" fill="#0ea5e9"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="580" height="210" fill="url(#decGrad)" rx="10"/>
-                    <!-- Causal mask grid -->
-                    <text x="290" y="22" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">CAUSAL ATTENTION (each token sees only past tokens)</text>
-                    <!-- tokens -->
-                    <rect x="30" y="32" width="72" height="32" rx="7" fill="#0ea5e9"/><text x="66" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="white">Gene 1</text>
-                    <rect x="122" y="32" width="72" height="32" rx="7" fill="#0ea5e9"/><text x="158" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="white">Gene 2</text>
-                    <rect x="214" y="32" width="72" height="32" rx="7" fill="#0ea5e9"/><text x="250" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="white">Gene 3</text>
-                    <rect x="306" y="32" width="72" height="32" rx="7" fill="#0ea5e9"/><text x="342" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="white">Gene 4</text>
-                    <!-- next token (generated) -->
-                    <rect x="398" y="32" width="72" height="32" rx="7" fill="white" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5,3"/>
-                    <text x="434" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#0ea5e9">Gene 5?</text>
-                    <!-- Arrows: causal left-to-right only -->
-                    <line x1="102" y1="48" x2="122" y2="48" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowD)"/>
-                    <line x1="194" y1="48" x2="214" y2="48" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowD)"/>
-                    <line x1="286" y1="48" x2="306" y2="48" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowD)"/>
-                    <line x1="378" y1="48" x2="398" y2="48" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowD)"/>
-                    <!-- long-range causal arrows -->
-                    <path d="M 66 32 Q 158 15 250 32" stroke="#2563eb" stroke-width="1.2" fill="none" marker-end="url(#arrowD)"/>
-                    <path d="M 66 30 Q 250 5 342 30" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
-                    <!-- blocked arrows (cannot see future) -->
-                    <line x1="250" y1="48" x2="160" y2="48" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,3"/>
-                    <text x="205" y="44" text-anchor="middle" font-size="9" fill="#ef4444">✗ blocked</text>
-                    <!-- layer stack -->
-                    <rect x="20" y="80" width="540" height="38" rx="8" fill="rgba(14,165,233,0.08)" stroke="rgba(14,165,233,0.25)" stroke-width="1.5"/>
-                    <text x="290" y="99" text-anchor="middle" font-size="11" fill="#1e293b" font-weight="700">N × Transformer Blocks (causal mask — upper triangle = -∞)</text>
-                    <text x="290" y="112" text-anchor="middle" font-size="10" fill="#64748b">Token at position i can only attend to positions ≤ i</text>
-                    <!-- Generation process -->
-                    <text x="290" y="142" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">AUTOREGRESSIVE GENERATION</text>
-                    <rect x="20" y="150" width="250" height="34" rx="8" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.2)"/>
-                    <text x="145" y="172" text-anchor="middle" font-size="10" fill="#334155">Context: [BOS][Gene1][Gene2][Gene3]</text>
-                    <line x1="272" y1="167" x2="305" y2="167" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowD)"/>
-                    <rect x="307" y="150" width="245" height="34" rx="8" fill="rgba(14,165,233,0.10)" stroke="rgba(14,165,233,0.3)"/>
-                    <text x="430" y="168" text-anchor="middle" font-size="10" fill="#0369a1" font-weight="700">P(next gene | context) → sample</text>
-                    <text x="290" y="200" text-anchor="middle" font-size="9" fill="#94a3b8">Repeat until EOS token — generates a complete gene expression profile</text>
-                </svg>
-            </div>
+            <figure class="lego-svg-wrapper" style="margin:20px 0 22px;">
+                <div class="arch-scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" role="img" aria-labelledby="tf3_title tf3_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="tf3_title">Decoder-Only Causal Masking and CellGemma Prompt Architecture</title>
+  <desc id="tf3_desc">Animated two-panel diagram illustrating lower-triangular causal masking for autoregressive generation on the left, and CellGemma's unmodified Gemma 4 backbone with 19,881 dedicated gene tokens on the right.</desc>
+  <defs>
+    <marker id="tf3_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+    <marker id="tf3_arr_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#256D43"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="402.5" rx="18" fill="#FAF8F3" stroke="#DBD5C9" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="222" height="22" rx="11" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="139" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F7A8A">DECODER-ONLY · CAUSAL MASK</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#1E222B" letter-spacing="-0.3">Left-to-Right Autoregressive Generation &amp; CellGemma's Context Budget</text>
+    <text x="28" y="86" font-size="12.5" fill="#535C6B">Masking the upper triangle (−∞) lets one model generate new cells, trajectories, or signed perturbation residuals token by token.</text>
+  </g>
+
+  <!-- LEFT: Causal Mask + Next-Token Step -->
+  <g>
+    <rect x="28" y="104" width="446" height="276" rx="12" fill="#FFFFFF" stroke="#A7D4DC" stroke-width="1.5"/>
+    <text x="46" y="129" font-size="13.5" font-weight="800" fill="#0F7A8A">1. Lower-Triangular Causal Mask (j ≤ i)</text>
+    <text x="46" y="147" font-size="11" fill="#535C6B">Upper triangle set to −∞ before softmax — future tokens hidden.</text>
+
+    <text x="94" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G1</text><text x="64" y="190" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G1</text><rect x="80" y="176" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="114" y="176" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="128" y="190" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><rect x="148" y="176" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="162" y="190" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><rect x="182" y="176" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="196" y="190" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><rect x="216" y="176" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="230" y="190" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><text x="128" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G2</text><text x="64" y="216" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G2</text><rect x="80" y="202" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="114" y="202" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="148" y="202" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="162" y="216" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><rect x="182" y="202" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="196" y="216" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><rect x="216" y="202" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="230" y="216" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><text x="162" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G3</text><text x="64" y="242" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G3</text><rect x="80" y="228" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="114" y="228" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="148" y="228" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="182" y="228" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="196" y="242" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><rect x="216" y="228" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="230" y="242" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><text x="196" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G4</text><text x="64" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G4</text><rect x="80" y="254" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="114" y="254" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="148" y="254" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="182" y="254" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="216" y="254" width="28" height="20" rx="4" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="0.9"/><text x="230" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#B83248">−∞</text><text x="230" y="168" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G5</text><text x="64" y="294" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">G5</text><rect x="80" y="280" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="114" y="280" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="148" y="280" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="182" y="280" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/><rect x="216" y="280" width="28" height="20" rx="4" fill="#0F7A8A" opacity="0.85"/>
+
+    <!-- Autoregressive generation loop box -->
+    <rect x="262" y="176" width="196" height="128" rx="9" fill="#EAF6F8" stroke="#0F7A8A" stroke-width="1.3"/>
+    <text x="360" y="196" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#0F7A8A">AUTOREGRESSIVE LOOP</text>
+    <text x="274" y="216" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#1E222B">[BOS] [G1] [G2] [G3]</text>
+    <line x1="360" y1="224" x2="360" y2="244" stroke="#0F7A8A" stroke-width="1.7" marker-end="url(#tf3_arr_teal)"/>
+    <circle r="3.0" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" begin="0.01s" repeatCount="indefinite" path="M360,224 L360,242"/></circle>
+    <rect x="276" y="248" width="168" height="24" rx="5" fill="#FFFFFF" stroke="#0F7A8A" stroke-width="1.2"/>
+    <text x="360" y="264" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">Sample P(G4 | G1..G3)</text>
+    <text x="360" y="292" text-anchor="middle" font-size="9" fill="#535C6B">Repeat until [EOS] token</text>
+
+    <text x="251" y="356" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F7A8A">Check the mask used in each task, including scGPT.</text>
+  </g>
+
+  <!-- RIGHT: CellGemma Case Study (Gemma 4 + 19,881 Gene Tokens) -->
+  <g transform="translate(492,104)">
+    <rect x="0" y="0" width="440" height="276" rx="12" fill="#FFFFFF" stroke="#AED4BE" stroke-width="1.5"/>
+    <text x="18" y="25" font-size="13.5" font-weight="800" fill="#256D43">2. CellGemma: Borrow a Text LLM Whole (2026)</text>
+    <text x="18" y="43" font-size="11" fill="#535C6B">Unmodified Gemma 4 E4B (4.5B, 5:1 local/global) + gene vocabulary.</text>
+
+    <!-- Vocabulary bar -->
+    <rect x="18" y="58" width="240" height="36" rx="7" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1.2"/>
+    <text x="138" y="75" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5E469C">262,144 Text Tokens</text>
+    <text x="138" y="88" text-anchor="middle" font-size="8.5" fill="#535C6B">SMILES · prompts · pathways</text>
+
+    <text x="270" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#256D43">+</text>
+
+    <rect x="282" y="58" width="140" height="36" rx="7" fill="#256D43" opacity="0.92"/>
+    <text x="352" y="75" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#FFFFFF">19,881 Genes</text>
+    <text x="352" y="88" text-anchor="middle" font-size="8.5" fill="#E3F5EA">1 token / HGNC</text>
+
+    <!-- Context packing inside 16,384 window -->
+    <rect x="18" y="108" width="404" height="98" rx="9" fill="#F5FAF7" stroke="#AED4BE" stroke-width="1.2"/>
+    <text x="30" y="126" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#256D43">ONE 16,384-TOKEN PROMPT (5× COMPRESSION)</text>
+
+    <rect x="30" y="136" width="90" height="32" rx="5" fill="#EAF6F8" stroke="#0F7A8A" stroke-width="1.2"/>
+    <text x="75" y="151" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0F7A8A">Source Cell</text>
+    <text x="75" y="163" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#535C6B">1k tokens</text>
+
+    <rect x="128" y="136" width="94" height="32" rx="5" fill="#FCF6EA" stroke="#A8660F" stroke-width="1.2"/>
+    <text x="175" y="151" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#A8660F">Ref Mean-Shift</text>
+    <text x="175" y="163" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#535C6B">1k tokens</text>
+
+    <rect x="230" y="136" width="84" height="32" rx="5" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/>
+    <text x="272" y="151" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#5E469C">Drug SMILES</text>
+    <text x="272" y="163" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#535C6B">text prompt</text>
+
+    <rect x="322" y="136" width="88" height="32" rx="5" fill="#256D43" opacity="0.92"/>
+    <text x="366" y="151" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="800" fill="#FFFFFF">Residual Δ</text>
+    <text x="366" y="163" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#E3F5EA">+CD274 −MYC</text>
+
+    <circle r="3.0" fill="#256D43" opacity="0"><set attributeName="opacity" to="1" begin="0.2s"/><animateMotion dur="2.8s" begin="0.2s" repeatCount="indefinite" path="M30,152 L408,152"/></circle>
+    <text x="220" y="192" text-anchor="middle" font-size="9.5" fill="#1E222B">Text can describe a new condition. Test transfer separately.</text>
+
+    <text x="220" y="252" text-anchor="middle" font-size="10.5" font-weight="600" fill="#256D43">A language backbone with gene tokens and a response objective.</text>
+  </g>
+</svg></div>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Causal lower-triangular mask &amp; CellGemma prompt packing.</strong> Setting the upper triangle to &minus;&infin; enforces left-to-right generation; CellGemma appends 19,881 HGNC gene tokens to Gemma 4 E4B so conditioning lives inside one 16,384-token text prompt.</figcaption>
+            </figure>
             <p class="concept-text">
-                A decoder-only model applies a <strong>causal mask</strong>: token at position <em>i</em> can only
-                attend to positions 1 … <em>i</em>, never to future positions. This makes the model naturally
-                autoregressive — it can generate sequences token by token. For single-cell biology, "generating"
-                means sampling a plausible gene expression profile one gene at a time, or predicting what happens
-                next in a developmental trajectory. Confusingly, scGPT uses a decoder-only architecture despite
-                its "GPT" name primarily being used for masked pretraining — check the attention mask, not the name.
+                In a causal decoder, position <em>i</em> can use positions 1 through <em>i</em> to predict token <em>i + 1</em>. During training the full sequence may already be in memory. The triangular mask prevents leakage while shifted targets let all positions train in parallel. Token order in a generated cell description does not establish developmental time.
             </p>
             <div class="analogy-box">
                 <strong>LEGO analogy:</strong> A LEGO builder who is <em>assembling a set step by step, cover page closed</em>.
                 At step 5, they know what steps 1–4 looked like, but not step 6. They must predict the next brick
                 from what they've placed so far — exactly how a language model generates the next token.
             </div>
-            <table class="subtype-table">
+            <div class="arch-scroll" tabindex="0"><table class="subtype-table">
                 <thead><tr><th>Model</th><th>Biological token</th><th>Generation task</th><th>Notes</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>scGPT</strong></td><td>Gene name + expression bin</td><td>Cell generation, perturbation</td><td>Uses condition tokens; despite name, some tasks use bidirectional pretraining</td></tr>
-                    <tr><td><strong>TranscriptFormer</strong></td><td>ESM2 protein gene embeddings</td><td>Generative cell modeling &amp; cross-species transfer</td><td>Expression-aware attention logit bias + generative next-gene / zero-truncated Poisson count head; trained on 112M cells (12 species)</td></tr>
+                    <tr><td>scGPT (contrast case)</td><td>Gene ID and expression value</td><td>Cell representation</td><td>The <a href="https://github.com/bowang-lab/scGPT/blob/main/scgpt/model/model.py">published cell encoder implementation</a> uses a Transformer encoder with a padding mask. Its masked-value objective does not require a left-to-right order.</td></tr>
+                    <tr><td><a href="https://github.com/czi-ai/transcriptformer">TranscriptFormer</a></td><td>Gene and count information</td><td>Cross-species representation</td><td>Causal attention and count likelihood. The largest reported training set spans 112M cells and 12 species.</td></tr>
                     <tr><td><strong>Cell2Sentence</strong></td><td>Gene name as word</td><td>Chat-style cell queries</td><td>Converts expression to English-like sentences</td></tr>
                     <tr><td><strong>CellGemma</strong></td><td>Dedicated per-gene token (+19,881 added to a Gemma 4 vocabulary)</td><td>Perturbation response as a signed gene sequence</td><td>Repurposed general-purpose LLM; 5:1 local/global attention, RoPE + p-RoPE, 16K context</td></tr>
-                    <tr><td><strong>Evo 2</strong></td><td>Single nucleotide</td><td>Whole-genome generation</td><td>SSM-based (not strictly attention decoder); 1M+ context</td></tr>
+                    <tr><td>Evo 2</td><td>Single nucleotide</td><td>Sequence modeling</td><td>StripedHyena 2 combines Hyena convolutions and attention.</td></tr>
                 </tbody>
-            </table>
+            </table></div>
             <figure class="content-figure">
-                <img src="../figures/lego-decoder-variant-mapping.webp" width="1312" height="1199" loading="lazy" decoding="async" alt="Three-column table comparing four decoder-only variants through a LEGO Power Unit lens: scGPT places one gene-brick at a time with a condition-tag brick steering direction; TranscriptFormer builds along a rail with a rotating dial (RoPE) under each brick; Cell2Sentence uses bricks printed with English gene-name words; Evo 2 replaces the motor and gears with a continuous conveyor-belt drive (state space model) for very long nucleotide sequences">
-                <figcaption><strong>Same motor, four builds.</strong> 马达怎么造车 (How the Motor Builds) vs Decoder Variant vs 作用与特点 (Role &amp; Intuition) — scGPT, TranscriptFormer, Cell2Sentence, and Evo 2, side by side.</figcaption>
+                <img src="../figures/lego-decoder-variant-mapping.webp" width="1312" height="1199" loading="lazy" decoding="async" alt="LEGO examples of gene inputs, serialized cell descriptions and long sequence models. See the comparison notes below.">
+                <figcaption><strong>Reading the LEGO comparison.</strong> These examples use different kinds of generation. The scGPT drawing is a loose analogy. Its standard cell encoder can use both directions. Evo 2 mixes convolutions with attention.</figcaption>
             </figure>
             <div class="highlight-box" style="margin-top:16px;">
                 <h4>&#x1F9EC; Case study: CellGemma borrows a language-model backbone whole</h4>
                 <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
-                    Every decoder above was built for biology. <strong>CellGemma</strong> (Google DeepMind/UPenn 2026)
-                    inverts the question: take <strong>Gemma 4 E4B</strong> &mdash; a general-purpose text LLM, 4.5B
-                    effective parameters, with interleaved local sliding-window and global attention in a 5:1 ratio,
-                    RoPE on local layers and p-RoPE on global ones, RMSNorm pre- and post-norm, QKNorm &mdash; and change
-                    nothing structural. The adaptation is entirely at the <em>vocabulary</em> and <em>objective</em>
-                    layers: 19,881 dedicated gene tokens bolted onto the 262,144-token text vocabulary, and a training
-                    target redefined as a residual.
+                    CellGemma adapts the Gemma 4 E4B backbone with 19,881 dedicated gene tokens and a residual prediction objective. Here “residual” describes a change relative to a reference. It is distinct from a residual connection inside a Transformer block.
                 </p>
                 <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
-                    The architectural payoff is context budget. One gene per token instead of 3&ndash;4 sub-word
-                    fragments gives up to 5&times; compression, so a 16,384-token window holds a 1,000-gene source cell,
-                    a 1,000-gene mean-shift reference cell, a SMILES string or serialised STRING interaction graph,
-                    and the generated response &mdash; all in one prompt. Conditioning that other architectures hard-wire
-                    into the network (one-hot perturbation embeddings, graph message-passing layers) becomes <em>text in
-                    the prompt</em>, which is why CellGemma can express perturbations it never saw in training while
-                    one-hot models structurally cannot.
+                    Giving a covered gene its own token saves space when the text tokenizer would otherwise split the symbol. Actual savings depend on the prompt. The <a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf">CellGemma report</a> describes how context and the response are serialized. An unseen condition can be written into a prompt, but accuracy on unseen conditions requires a held-out test.
                 </p>
                 <p style="font-size:.9rem; color:#475569; margin:0;">
                     <strong>LEGO version:</strong> the other builds machine custom bricks for biology. CellGemma takes the
@@ -716,44 +1050,105 @@
                     <div class="concept-subtitle">Source → Encoded context → Target — cross-attention bridges the two</div>
                 </div>
             </div>
-            <div class="lego-svg-wrapper">
-                <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;">
-                    <defs>
-                        <linearGradient id="edGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ede9fe"/><stop offset="100%" stop-color="#dbeafe"/>
-                        </linearGradient>
-                        <marker id="arrowED" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                            <polygon points="0 0, 7 3.5, 0 7" fill="#7c3aed"/>
-                        </marker>
-                        <marker id="arrowCross" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                            <polygon points="0 0, 7 3.5, 0 7" fill="#f59e0b"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="600" height="230" fill="url(#edGrad)" rx="10"/>
-                    <!-- ENCODER side -->
-                    <rect x="10" y="16" width="250" height="88" rx="10" fill="rgba(99,102,241,0.10)" stroke="rgba(99,102,241,0.35)" stroke-width="1.5"/>
-                    <text x="135" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#6366f1">ENCODER (bidirectional)</text>
-                    <rect x="22" y="42" width="66" height="28" rx="6" fill="#6366f1"/><text x="55" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="white">Source 1</text>
-                    <rect x="97" y="42" width="66" height="28" rx="6" fill="#6366f1"/><text x="130" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="white">Source 2</text>
-                    <rect x="172" y="42" width="66" height="28" rx="6" fill="#6366f1"/><text x="205" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="white">Source 3</text>
-                    <text x="135" y="94" text-anchor="middle" font-size="9" fill="#64748b">Contextualized encoder states</text>
-                    <!-- Arrow from encoder to cross-attention -->
-                    <line x1="260" y1="60" x2="310" y2="115" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowCross)"/>
-                    <text x="295" y="90" font-size="9" fill="#b45309" font-weight="700">cross-attn</text>
-                    <!-- DECODER side -->
-                    <rect x="340" y="100" width="250" height="100" rx="10" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.35)" stroke-width="1.5"/>
-                    <text x="465" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">DECODER (causal + cross-attention)</text>
-                    <rect x="352" y="126" width="66" height="28" rx="6" fill="#2563eb"/><text x="385" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="white">Target 1</text>
-                    <rect x="427" y="126" width="66" height="28" rx="6" fill="#2563eb"/><text x="460" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="white">Target 2</text>
-                    <rect x="502" y="126" width="66" height="28" rx="6" fill="white" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/><text x="535" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#2563eb">Target 3?</text>
-                    <text x="465" y="190" text-anchor="middle" font-size="9" fill="#64748b">Attends causally to targets + fully to encoder outputs</text>
-                    <!-- Biology example -->
-                    <rect x="10" y="170" width="310" height="50" rx="8" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
-                    <text x="165" y="190" text-anchor="middle" font-size="10" fill="#92400e" font-weight="700">Biology use case example</text>
-                    <text x="165" y="205" text-anchor="middle" font-size="9" fill="#78350f">Encoder: control cell expression</text>
-                    <text x="165" y="218" text-anchor="middle" font-size="9" fill="#78350f">Decoder: generates perturbed cell state</text>
-                </svg>
-            </div>
+            <figure class="lego-svg-wrapper" style="margin:20px 0 22px;">
+                <div class="arch-scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 438" role="img" aria-labelledby="tf4_title tf4_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="tf4_title">Encoder-Decoder Cross-Attention and STACK versus GPT Masking</title>
+  <desc id="tf4_desc">Animated diagram showing bidirectional encoder states feeding a decoder via cross-attention, followed by a direct visual comparison of STACK's rectangular corruption mask versus GPT's causal mask.</desc>
+  <defs>
+    <marker id="tf4_arr_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#A8660F"/></marker>
+    <marker id="tf4_arr_blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#2457B8"/></marker>
+    <marker id="tf4_arr_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#5E469C"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="436.5" rx="18" fill="#FAF8F3" stroke="#DBD5C9" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="248" height="22" rx="11" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="152" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A8660F">ENCODER-DECODER &amp; MASK TYPES</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#1E222B" letter-spacing="-0.3">Cross-Attention Translation &amp; Why STACK's Mask ≠ GPT's Mask</text>
+    <text x="28" y="86" font-size="12.5" fill="#535C6B">Cross-attention bridges source to target; meanwhile STACK's encoder-decoder uses a bidirectional corruption mask, not a causal one.</text>
+  </g>
+
+  <!-- TOP: Classic Encoder -> Cross-Attention -> Decoder -->
+  <g transform="translate(28,104)">
+    <rect x="0" y="0" width="904" height="122" rx="12" fill="#FFFFFF" stroke="#E6CB9A" stroke-width="1.5"/>
+
+    <!-- Encoder box -->
+    <rect x="18" y="18" width="290" height="86" rx="9" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.4"/>
+    <text x="163" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#5E469C">ENCODER (Bidirectional Source)</text>
+    <rect x="34" y="48" width="76" height="26" rx="5" fill="#5E469C"/><text x="72" y="65" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">Src 1</text>
+    <rect x="122" y="48" width="76" height="26" rx="5" fill="#5E469C"/><text x="160" y="65" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">Src 2</text>
+    <rect x="210" y="48" width="76" height="26" rx="5" fill="#5E469C"/><text x="248" y="65" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">Src 3</text>
+    <text x="163" y="94" text-anchor="middle" font-size="9" fill="#535C6B">Source text with missing spans</text>
+
+    <!-- Cross-Attention Bridge -->
+    <line x1="312" y1="61" x2="540" y2="61" stroke="#A8660F" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#tf4_arr_amb)"/>
+    <circle r="3.5" fill="#A8660F" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.2s" begin="0.01s" repeatCount="indefinite" path="M312,61 L538,61"/></circle>
+    <rect x="352" y="32" width="148" height="58" rx="9" fill="#FCF6EA" stroke="#A8660F" stroke-width="1.4"/>
+    <text x="426" y="54" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#A8660F">CROSS-ATTENTION</text>
+    <text x="426" y="71" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#1E222B">K, V from Enc · Q from Dec</text>
+    <text x="426" y="83" text-anchor="middle" font-size="8" fill="#535C6B">T5 span corruption</text>
+
+    <!-- Decoder box -->
+    <rect x="548" y="18" width="338" height="86" rx="9" fill="#EDF3FC" stroke="#2457B8" stroke-width="1.4"/>
+    <text x="717" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#2457B8">DECODER (Generates Target State)</text>
+    <rect x="564" y="48" width="92" height="26" rx="5" fill="#2457B8"/><text x="610" y="65" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">Target 1</text>
+    <rect x="668" y="48" width="92" height="26" rx="5" fill="#2457B8"/><text x="714" y="65" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">Target 2</text>
+    <rect x="772" y="48" width="98" height="26" rx="5" fill="#FFFFFF" stroke="#2457B8" stroke-width="1.6" stroke-dasharray="4,2"/><text x="821" y="65" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#2457B8">Target 3?</text>
+    <text x="717" y="94" text-anchor="middle" font-size="9" fill="#535C6B">Missing spans and sentinel tokens</text>
+  </g>
+
+  <!-- BOTTOM: STACK Rectangular Mask vs GPT Causal Mask -->
+  <!-- Left: STACK -->
+  <g transform="translate(28,242)">
+    <rect x="0" y="0" width="442" height="176" rx="12" fill="#FFFFFF" stroke="#5E469C" stroke-width="1.5"/>
+    <text x="18" y="25" font-size="13.5" font-weight="800" fill="#5E469C">STACK Rectangular Mask (Corruption &amp; Repair)</text>
+    <text x="18" y="43" font-size="10.8" fill="#535C6B">Hides a gene-module block across every cell; bidirectional repair all at once.</text>
+
+    <!-- 3 cells x 5 modules grid with rectangular crimson mask -->
+    <g transform="translate(24,56)">
+      <text x="0" y="18" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#535C6B">Cell 1</text>
+      <text x="0" y="42" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#535C6B">Cell 2</text>
+      <text x="0" y="66" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#535C6B">Cell 3</text>
+      <!-- visible cols 0,1,4; masked cols 2,3 -->
+      <rect x="48" y="4" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/><rect x="92" y="4" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/><rect x="224" y="4" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/>
+      <rect x="48" y="28" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/><rect x="92" y="28" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/><rect x="224" y="28" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/>
+      <rect x="48" y="52" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/><rect x="92" y="52" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/><rect x="224" y="52" width="38" height="18" rx="3" fill="#F3F0FA" stroke="#C9BFE6"/>
+
+      <!-- Rectangular tarp over cols 2-3 -->
+      <rect x="136" y="2" width="82" height="70" rx="5" fill="#B83248" opacity="0.82"/>
+      <text x="177" y="34" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#FFFFFF">MASKED</text>
+      <text x="177" y="49" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#FFE4E8">genes (toy)</text>
+
+      <!-- Side summary -->
+      <text x="278" y="22" font-size="10" font-weight="700" fill="#5E469C">• Bidirectional ↔</text>
+      <text x="278" y="40" font-size="10" fill="#1E222B">• Intra + inter-cell</text>
+      <text x="278" y="58" font-size="10" fill="#1E222B">• Reconstruct all at once</text>
+    </g>
+    <text x="18" y="158" font-size="10.5" font-weight="600" fill="#5E469C">The reconstruction head can predict many entries together.</text>
+  </g>
+
+  <!-- Right: GPT -->
+  <g transform="translate(490,242)">
+    <rect x="0" y="0" width="442" height="176" rx="12" fill="#FFFFFF" stroke="#B83248" stroke-width="1.5"/>
+    <text x="18" y="25" font-size="13.5" font-weight="800" fill="#B83248">GPT Causal Mask (Information-Flow Constraint)</text>
+    <text x="18" y="43" font-size="10.8" fill="#535C6B">Later positions are blocked even in parallel training.</text>
+
+    <g transform="translate(24,56)">
+      <rect x="0" y="18" width="54" height="32" rx="6" fill="#0F7A8A"/><text x="27" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">tok 1</text>
+      <rect x="64" y="18" width="54" height="32" rx="6" fill="#0F7A8A"/><text x="91" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">tok 2</text>
+      <rect x="128" y="18" width="54" height="32" rx="6" fill="#0F7A8A"/><text x="155" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">tok 3</text>
+      <line x1="194" y1="6" x2="194" y2="68" stroke="#B83248" stroke-width="2.2" stroke-dasharray="4,2"/>
+      <rect x="206" y="18" width="54" height="32" rx="6" fill="#FDF0F2" stroke="#B83248" stroke-width="1.2" stroke-dasharray="3,2"/><text x="233" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#B83248">tok 4?</text>
+
+      <text x="278" y="22" font-size="10" font-weight="700" fill="#B83248">• Left-to-right →</text>
+      <text x="278" y="40" font-size="10" fill="#1E222B">• Next-token loss</text>
+      <text x="278" y="58" font-size="10" fill="#1E222B">• Sequential output</text>
+    </g>
+    <text x="18" y="158" font-size="10.5" font-weight="600" fill="#B83248">Decoder = autoregressive generator (token 1 → token 2 → token 3 …).</text>
+  </g>
+</svg></div>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Cross-attention translation &amp; STACK vs. GPT masking.</strong> Encoder-decoder models pass source K, V to target Q via cross-attention; STACK&rsquo;s rectangular mask is a bidirectional corruption tarp across a cell set, not a causal autoregressive mask.</figcaption>
+            </figure>
             <p class="concept-text">
                 The encoder-decoder architecture (T5 / BART family) separates two concerns: the encoder reads and
                 summarizes the <strong>source</strong> sequence with full bidirectional attention; the decoder generates
@@ -768,38 +1163,24 @@
                 equivalent one step at a time (decoder — causal generation), periodically glancing at the French
                 expert's summary notes (cross-attention) to stay aligned with the source meaning.
             </div>
-            <table class="subtype-table">
-                <thead><tr><th>Model</th><th>Source</th><th>Target</th><th>Cross-attention role</th></tr></thead>
+            <div class="arch-scroll" tabindex="0"><table class="subtype-table">
+                <thead><tr><th>Model</th><th>Source</th><th>Target</th><th>How the output is produced</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>T5 / Flan-T5</strong></td><td>Corrupted text</td><td>Original text</td><td>Decoder queries encoder span representations</td></tr>
+                    <tr><td>T5 pretraining</td><td>Text with spans replaced by sentinels</td><td>Missing spans with sentinels</td><td>Decoder queries encoder states through cross-attention</td></tr>
                     <tr><td><strong>Enformer (hybrid)</strong></td><td>DNA sequence (200kb)</td><td>Regulatory track values</td><td>Transformer encoder for sequence, prediction head for targets</td></tr>
                     <tr><td><strong>scELMo</strong> (not Enc-Dec)</td><td>Gene / cell text descriptions</td><td>Frozen LLM embeddings</td><td>Extracts text embeddings from LLMs rather than acting as an encoder-decoder causal transformer</td></tr>
                     <tr><td><strong>AlphaFold2 (partial)</strong></td><td>MSA + pair features</td><td>3D coordinates</td><td>Evoformer encodes; structure module decodes into 3D</td></tr>
                     <tr><td><strong>scPRINT-2</strong> (Kalfon et al. 2026, bioRxiv)</td><td>Noised/masked gene expression + gene &amp; cell metadata</td><td>Denoised expression, cell embedding, counterfactual expression</td><td>Graph-based encoder feeds an "XPressor" head; a decoder conditions on it for imputation and counterfactual (what-if) generation</td></tr>
                     <tr><td><strong>STACK</strong> (Dong et al. 2026, bioRxiv)</td><td>Cell × gene expression matrix (a whole cell set, rectangular-masked)</td><td>Reconstructed masked expression; counterfactual query-cell expression</td><td>Bidirectional tabular encoder (intra-/inter-cell attention) feeds a reconstruction decoder — no causal mask anywhere</td></tr>
                 </tbody>
-            </table>
+            </table></div>
             <div class="highlight-box" style="margin-top:16px;">
                 <h4>&#x1F52C; Case study: scPRINT-2's additive benchmark</h4>
                 <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
-                    <strong>scPRINT-2</strong> (successor to scPRINT-1) is pretrained on 350M cells across 16
-                    organisms and 300+ tissues — currently the largest published scFM training corpus. Its more
-                    interesting contribution, though, is methodological: rather than proposing one more
-                    architecture in isolation, the authors build an <strong>additive benchmark</strong> — a
-                    "gymnasium" of 42 training runs that switches individual design choices on and off (Post-LN
-                    vs. Pre-LN-style normalization placement, ZiNB vs. MSE reconstruction loss, masked-and-binned
-                    tokens like scGPT vs. continuous log1p expression, contrastive InfoNCE/CCE vs. denoising
-                    objectives) and measures the effect of each swap on denoising, batch correction, cell-type
-                    prediction, and gene-network inference. It's the same question the LEGO wiring comparison
-                    above asks about Post-LN/Pre-LN/Parallel/SwiGLU — just run as a controlled experiment across
-                    an entire model family instead of four hand-picked variants.
+                    The <a href="https://doi.org/10.64898/2025.12.11.693702">scPRINT-2 preprint</a> reports training across 350 million cells and 16 organisms. Its benchmark compares architecture and objective choices across several tasks. For each comparison, check which other settings changed with the component being evaluated.
                 </p>
                 <p style="font-size:.9rem; color:#475569; margin:0;">
-                    The winning combination becomes scPRINT-2: a graph-based encoder paired with a generative
-                    "XPressor" module and decoder, which is what lets an otherwise encoder-flavored scFM also do
-                    expression imputation and counterfactual reasoning ("what would this cell's expression look
-                    like under condition X?") — blurring the encoder-only / encoder-decoder line the same way
-                    AlphaFold2 does above.
+                    Reconstruction accuracy, cell annotation and gene-network inference measure different properties. A component that improves one score may have little effect on another. Compare matched runs and report variation across datasets.
                 </p>
                 <figure class="content-figure" style="margin-top:18px;">
                     <img src="../figures/lego-scprint2-module-mapping.webp" width="1312" height="1199" loading="lazy" decoding="async" alt="Three-column table mapping the LEGO Power Unit build process to scPRINT-2's architecture: a multi-battery input harness with mesh wiring for expression counts, protein sequence, gene location, and multiple cells feeding a graph-based encoder; the motor as the Transformer producing a contextualized representation; a turbocharger attachment (XPressor) splitting output into denoised expression and cell classification via sampling; a trailer hitch and build-arm decoder that assembles a counterfactual car by filling in missing bricks for imputation; and a gymnasium test rig where 42 additive configurations (dropout, classifier size, MVC, XPressor, tokenizer) are switched on and off to find the best-performing combination">
@@ -809,23 +1190,12 @@
             <div class="highlight-box" style="margin-top:16px;">
                 <h4>&#x1F9EC; Case study: STACK's mask is not GPT's mask</h4>
                 <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
-                    <strong>STACK</strong> (Dong et al. 2026, bioRxiv, Arc Institute; pretrained on 149M cells from
-                    scBaseCount) is officially an <strong>encoder-decoder</strong> model, not an encoder-only one.
-                    A learned tokenizer first compresses each cell's expression vector into 100 gene-module
-                    tokens; a <strong>tabular transformer encoder</strong> then runs intra-cellular attention
-                    (a cell's own tokens) and inter-cellular attention (the same token slot compared across every
-                    cell in the set) — fully bidirectional, no causal mask anywhere — before a reconstruction
-                    <strong>decoder</strong> maps the resulting latent representations back to expression space.
+                    <a href="https://github.com/ArcInstitute/stack">STACK</a> processes chunks of a cell-by-gene matrix. A tokenizer compresses gene features into latent tokens. The encoder exchanges information within cells and across cells, and a decoder reconstructs expression values.
                 </p>
                 <p style="font-size:.9rem; color:#475569; margin:0 0 8px;">
-                    The part that's easy to conflate: STACK does use masking and does have a decoder, but neither
-                    is the GPT kind. GPT's causal mask is an <em>information-flow constraint</em> — token 3
-                    physically cannot see tokens 4, 5, 6 because they don't exist yet at that generation step.
-                    STACK's rectangular mask is a <em>corruption objective</em> — a block of genes is hidden
-                    across every cell in the set simultaneously, and the model reconstructs it using every other
-                    visible gene in every cell, in both directions, all at once.
+                    STACK hides selected gene features before tokenization. Its bidirectional attention can use the remaining evidence across cells. A GPT-style causal mask instead blocks future keys at every attention layer. These masks act at different points in the computation.
                 </p>
-                <table class="subtype-table" style="margin:10px 0;">
+                <div class="arch-scroll" tabindex="0"><table class="subtype-table" style="margin:10px 0;">
                     <thead><tr><th></th><th>STACK rectangular mask</th><th>GPT causal mask</th></tr></thead>
                     <tbody>
                         <tr><td><strong>Hides</strong></td><td>A subset of input genes</td><td>Future tokens</td></tr>
@@ -834,7 +1204,7 @@
                         <tr><td><strong>Decoder type</strong></td><td>Reconstruction decoder</td><td>Autoregressive decoder</td></tr>
                         <tr><td><strong>Output</strong></td><td>Masked values reconstructed at once</td><td>Token 1 → token 2 → token 3 …</td></tr>
                     </tbody>
-                </table>
+                </table></div>
                 <p style="font-size:.9rem; color:#475569; margin:0;">
                     <strong>LEGO version:</strong> the rectangular tarp in the diagram below covers battery
                     modules 40–60 on <em>every</em> car at once, and the repair crew reconstructs them from
@@ -859,65 +1229,112 @@
                     <div class="concept-subtitle">How the model knows "where" each token is — or whether order matters at all</div>
                 </div>
             </div>
-            <div class="lego-svg-wrapper">
-                <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;">
-                    <defs>
-                        <linearGradient id="posGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#ede9fe"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="0" y="0" width="600" height="200" fill="url(#posGrad)" rx="10"/>
-                    <!-- Column 1: Absolute -->
-                    <rect x="14" y="10" width="165" height="180" rx="8" fill="rgba(37,99,235,0.07)" stroke="rgba(37,99,235,0.25)" stroke-width="1.5"/>
-                    <text x="96" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">Absolute (sinusoidal)</text>
-                    <rect x="26" y="40" width="50" height="24" rx="5" fill="#2563eb"/><text x="51" y="57" text-anchor="middle" font-size="9" fill="white">pos=1</text>
-                    <rect x="82" y="40" width="50" height="24" rx="5" fill="#2563eb"/><text x="107" y="57" text-anchor="middle" font-size="9" fill="white">pos=2</text>
-                    <rect x="26" y="72" width="50" height="24" rx="5" fill="#3b82f6"/><text x="51" y="89" text-anchor="middle" font-size="9" fill="white">pos=3</text>
-                    <rect x="82" y="72" width="50" height="24" rx="5" fill="#3b82f6"/><text x="107" y="89" text-anchor="middle" font-size="9" fill="white">pos=4</text>
-                    <text x="96" y="115" text-anchor="middle" font-size="9" fill="#475569">Fixed sin/cos vectors</text>
-                    <text x="96" y="128" text-anchor="middle" font-size="9" fill="#475569">added to embeddings</text>
-                    <text x="96" y="148" text-anchor="middle" font-size="9" fill="#0369a1" font-weight="600">BERT, original Transformer</text>
-                    <text x="96" y="162" text-anchor="middle" font-size="9" fill="#475569">No length extrapolation</text>
-                    <text x="96" y="178" text-anchor="middle" font-size="9" fill="#475569">beyond training length</text>
-                    <!-- Column 2: RoPE -->
-                    <rect x="210" y="10" width="175" height="180" rx="8" fill="rgba(99,102,241,0.07)" stroke="rgba(99,102,241,0.25)" stroke-width="1.5"/>
-                    <text x="298" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#6366f1">RoPE</text>
-                    <circle cx="250" cy="75" r="26" fill="none" stroke="#6366f1" stroke-width="2"/>
-                    <line x1="250" y1="75" x2="272" y2="65" stroke="#6366f1" stroke-width="2"/>
-                    <line x1="250" y1="75" x2="228" y2="55" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="3,2"/>
-                    <text x="278" y="60" font-size="8" fill="#6366f1">pos=1</text>
-                    <text x="218" y="52" font-size="8" fill="#0ea5e9">pos=2</text>
-                    <circle cx="348" cy="75" r="26" fill="none" stroke="#6366f1" stroke-width="2"/>
-                    <line x1="348" y1="75" x2="370" y2="58" stroke="#6366f1" stroke-width="2"/>
-                    <text x="374" y="56" font-size="8" fill="#6366f1">pos=3</text>
-                    <text x="298" y="115" text-anchor="middle" font-size="9" fill="#475569">Rotate Q,K vectors by</text>
-                    <text x="298" y="128" text-anchor="middle" font-size="9" fill="#475569">angle ∝ position</text>
-                    <text x="298" y="148" text-anchor="middle" font-size="9" fill="#4338ca" font-weight="600">LLaMA, Geneformer v2</text>
-                    <text x="298" y="162" text-anchor="middle" font-size="9" fill="#475569">TranscriptFormer, ESM3</text>
-                    <text x="298" y="178" text-anchor="middle" font-size="9" fill="#475569">Length extrapolation ✓</text>
-                    <!-- Column 3: No position / set-based -->
-                    <rect x="410" y="10" width="178" height="180" rx="8" fill="rgba(14,165,233,0.07)" stroke="rgba(14,165,233,0.25)" stroke-width="1.5"/>
-                    <text x="498" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">No Position / Set</text>
-                    <rect x="422" y="42" width="50" height="24" rx="5" fill="#0ea5e9"/><text x="447" y="59" text-anchor="middle" font-size="9" fill="white">Gene A</text>
-                    <rect x="480" y="42" width="50" height="24" rx="5" fill="#0ea5e9"/><text x="505" y="59" text-anchor="middle" font-size="9" fill="white">Gene B</text>
-                    <line x1="447" y1="66" x2="447" y2="78" stroke="#0ea5e9" stroke-width="1"/>
-                    <line x1="505" y1="66" x2="505" y2="78" stroke="#0ea5e9" stroke-width="1"/>
-                    <rect x="422" y="80" width="108" height="24" rx="5" fill="rgba(14,165,233,0.15)" stroke="#0ea5e9"/>
-                    <text x="476" y="97" text-anchor="middle" font-size="9" fill="#0369a1">Same (no order)</text>
-                    <text x="498" y="120" text-anchor="middle" font-size="9" fill="#475569">Order-invariant: genes</text>
-                    <text x="498" y="133" text-anchor="middle" font-size="9" fill="#475569">have no "position"</text>
-                    <text x="498" y="148" text-anchor="middle" font-size="9" fill="#0369a1" font-weight="600">scGPT, UCE, scFoundation</text>
-                    <text x="498" y="162" text-anchor="middle" font-size="9" fill="#475569">State, STACK (cell-level)</text>
-                    <text x="498" y="178" text-anchor="middle" font-size="9" fill="#475569">No positional bias ✓</text>
-                </svg>
-            </div>
+            <figure class="lego-svg-wrapper" style="margin:20px 0 22px;">
+                <div class="arch-scroll" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" role="img" aria-labelledby="tf5_title tf5_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="tf5_title">Four Positional Encoding Regimes in Biological Transformers</title>
+  <desc id="tf5_desc">Animated four-panel guide comparing absolute positional encodings, Rotary Positional Embeddings with rotating phase vectors, ALiBi linear distance bias, and set-based or expression-rank encodings for single-cell data.</desc>
+  <defs>
+    <marker id="tf5_arr_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#5E469C"/></marker>
+    <marker id="tf5_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="422.5" rx="18" fill="#FAF8F3" stroke="#DBD5C9" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="218" height="22" rx="11" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="137" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5E469C">INJECTING (OR DROPPING) ORDER</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#1E222B" letter-spacing="-0.3">Four Positional Encoding Regimes Across Biological Modalities</text>
+    <text x="28" y="86" font-size="12.5" fill="#535C6B">Without position signals or asymmetric masks, permuting the input tokens permutes their outputs.</text>
+  </g>
+
+  <!-- 2x2 Grid of Positional Regimes -->
+  <!-- Panel 1: Absolute (Sinusoidal / Learned) -->
+  <g transform="translate(28,104)">
+    <rect x="0" y="0" width="442" height="142" rx="12" fill="#FFFFFF" stroke="#B1C8EF" stroke-width="1.4"/>
+    <text x="16" y="24" font-size="13.5" font-weight="800" fill="#2457B8">1. Absolute (Sinusoidal / Learned)</text>
+    <rect x="336" y="10" width="92" height="20" rx="10" fill="#FDF0F2" stroke="#E8B4BE" stroke-width="1"/>
+    <text x="382" y="23" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#B83248">Absolute</text>
+
+    <rect x="18" y="42" width="64" height="30" rx="6" fill="#2457B8"/><text x="50" y="61" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">pos = 1</text>
+    <rect x="90" y="42" width="64" height="30" rx="6" fill="#2457B8" opacity="0.85"/><text x="122" y="61" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">pos = 2</text>
+    <rect x="162" y="42" width="64" height="30" rx="6" fill="#2457B8" opacity="0.7"/><text x="194" y="61" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">pos = 3</text>
+    <line x1="238" y1="36" x2="238" y2="78" stroke="#B83248" stroke-width="1.8" stroke-dasharray="3,2"/>
+    <text x="332" y="54" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#B83248">Index by slot</text>
+    <text x="332" y="69" text-anchor="middle" font-size="9" fill="#535C6B">BERT (≤512) · Vaswani</text>
+
+    <text x="16" y="102" font-size="11" fill="#1E222B">Adds fixed wave vector or lookup row directly to each input embedding.</text>
+    <text x="16" y="124" font-size="10.5" font-weight="600" fill="#2457B8">A learned table has a size limit. Sinusoids can be evaluated farther.</text>
+  </g>
+
+  <!-- Panel 2: RoPE (Rotary) -->
+  <g transform="translate(490,104)">
+    <rect x="0" y="0" width="442" height="142" rx="12" fill="#FFFFFF" stroke="#C9BFE6" stroke-width="1.4"/>
+    <text x="16" y="24" font-size="13.5" font-weight="800" fill="#5E469C">2. RoPE (Rotary Positional Embedding)</text>
+    <rect x="330" y="10" width="98" height="20" rx="10" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="379" y="23" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#256D43">Relative ✓</text>
+
+    <!-- Rotating clock dials -->
+    <circle cx="52" cy="60" r="22" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.6"/>
+    <line x1="52" y1="60" x2="70" y2="52" stroke="#5E469C" stroke-width="2">
+      <animateTransform attributeName="transform" type="rotate" from="0 52 60" to="360 52 60" dur="8s" repeatCount="indefinite"/>
+    </line>
+    <text x="52" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#5E469C">q_m (mθ)</text>
+
+    <circle cx="122" cy="60" r="22" fill="#EAF6F8" stroke="#0F7A8A" stroke-width="1.6"/>
+    <line x1="122" y1="60" x2="108" y2="43" stroke="#0F7A8A" stroke-width="2">
+      <animateTransform attributeName="transform" type="rotate" from="0 122 60" to="360 122 60" dur="8s" repeatCount="indefinite"/>
+    </line>
+    <text x="122" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#0F7A8A">k_n (nθ)</text>
+
+    <rect x="164" y="38" width="260" height="44" rx="8" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="294" y="56" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5E469C">Relative rotation: R(m)ᵀ R(n) = R(n − m)</text>
+    <text x="294" y="73" text-anchor="middle" font-size="9" fill="#1E222B">RoFormer · LLaMA</text>
+
+    <text x="16" y="124" font-size="10.5" font-weight="600" fill="#5E469C">The score also depends on the content of the query and key.</text>
+  </g>
+
+  <!-- Panel 3: ALiBi -->
+  <g transform="translate(28,262)">
+    <rect x="0" y="0" width="442" height="142" rx="12" fill="#FFFFFF" stroke="#A7D4DC" stroke-width="1.4"/>
+    <text x="16" y="24" font-size="13.5" font-weight="800" fill="#0F7A8A">3. ALiBi (Attention with Linear Biases)</text>
+    <rect x="330" y="10" width="98" height="20" rx="10" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="379" y="23" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#256D43">Fixed slopes</text>
+
+    <!-- Distance penalty ramp -->
+    <rect x="18" y="42" width="180" height="44" rx="7" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="108" y="58" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#0F7A8A">score − m · |i − j|</text>
+    <text x="108" y="75" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#535C6B">0   −1m   −2m   −3m</text>
+
+    <rect x="210" y="42" width="214" height="44" rx="7" fill="#F5FAFB" stroke="#D6D0C4" stroke-width="1"/>
+    <text x="317" y="59" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#1E222B">0 learned parameters</text>
+    <text x="317" y="75" text-anchor="middle" font-size="9" fill="#0F7A8A">DNABERT-2</text>
+
+    <text x="16" y="108" font-size="11" fill="#1E222B">Penalizes distant query–key pairs linearly with head-specific slope m.</text>
+    <text x="16" y="128" font-size="10.5" font-weight="600" fill="#0F7A8A">Check accuracy at each length beyond the training range.</text>
+  </g>
+
+  <!-- Panel 4: None (Set) & Gene-Rank -->
+  <g transform="translate(490,262)">
+    <rect x="0" y="0" width="442" height="142" rx="12" fill="#FFFFFF" stroke="#AED4BE" stroke-width="1.4"/>
+    <text x="16" y="24" font-size="13.5" font-weight="800" fill="#256D43">4. Set-Based (No PE) &amp; Gene-Rank</text>
+    <rect x="330" y="10" width="98" height="20" rx="10" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="379" y="23" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#256D43">Set or rank</text>
+
+    <rect x="18" y="42" width="194" height="44" rx="7" fill="#ECF6F0" stroke="#256D43" stroke-width="1.2"/>
+    <text x="115" y="59" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">No Position (Set)</text>
+    <text x="115" y="75" text-anchor="middle" font-size="8.8" fill="#1E222B">Shared weights</text>
+
+    <rect x="224" y="42" width="200" height="44" rx="7" fill="#FCF6EA" stroke="#A8660F" stroke-width="1.2"/>
+    <text x="324" y="59" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#A8660F">Expression-Rank PE</text>
+    <text x="324" y="75" text-anchor="middle" font-size="8.8" fill="#1E222B">Rank 1 = top scaled score</text>
+
+    <text x="16" y="108" font-size="11" fill="#1E222B">scRNA columns &amp; cells in a tissue have no canonical 1D slot order.</text>
+    <text x="16" y="128" font-size="10.5" font-weight="600" fill="#256D43">Drop physical PE unless order carries real biology (DNA, protein, rank).</text>
+  </g>
+</svg></div>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Where does order enter?</strong> Absolute encodings add position information to the input. <a href="https://arxiv.org/abs/2104.09864">RoPE</a> rotates queries and keys. <a href="https://arxiv.org/abs/2108.12409">ALiBi</a> adds a distance penalty to logits. For sets, check whether the mask, preprocessing or readout introduces an order.</figcaption>
+            </figure>
             <p class="concept-text">
-                Attention itself is <strong>permutation-invariant</strong> — shuffle the tokens and the attention
-                scores change but the mechanism doesn't know they were shuffled. Positional encoding injects
-                order information. In DNA, position matters enormously (base 500 and base 5000 have different
-                regulatory contexts). In scRNA-seq, gene <em>order</em> is largely arbitrary — what matters
-                is the set of expressed genes and their relative levels — so many single-cell models
-                deliberately omit positional encoding or use gene-rank-based alternatives.
+                <strong>Equivariance</strong> means that shuffling rows of X shuffles output rows in the same way. For plain self-attention with no positional signal, dropout or order-dependent mask, F(PX) = PF(X) for a permutation P. The attention matrix becomes PAPᵀ. <strong>Invariance</strong> appears after a symmetric readout such as mean pooling. A fixed causal mask breaks this symmetry.
             </p>
             <div class="analogy-box">
                 <strong>LEGO analogy:</strong> Positional encoding is the <em>slot number</em> printed on each
@@ -926,20 +1343,20 @@
                 whether Gene A is the first or the fifth column in the expression matrix; what matters is its value
                 relative to the other genes.
             </div>
-            <table class="subtype-table">
-                <thead><tr><th>Strategy</th><th>How it works</th><th>Extrapolates?</th><th>Best for</th></tr></thead>
+            <div class="arch-scroll" tabindex="0"><table class="subtype-table">
+                <thead><tr><th>Strategy</th><th>How it works</th><th>Longer inputs</th><th>Best for</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>Sinusoidal</strong></td><td>Fixed sin/cos at each position; added to embeddings</td><td>No</td><td>Text; original transformer</td></tr>
-                    <tr><td><strong>Learned absolute</strong></td><td>Trainable position embedding table</td><td>No</td><td>BERT (≤512 tokens)</td></tr>
-                    <tr><td><strong>RoPE</strong></td><td>Rotate Q,K by position-dependent angle; encodes relative distance in attention score</td><td>Partial (NTK scaling)</td><td>LLMs, genomic FMs, long sequences</td></tr>
-                    <tr><td><strong>ALiBi</strong></td><td>Add linear bias −m·|i−j| to attention score; no learned params</td><td>Yes</td><td>Long sequences; BLOOMZ, some DNA models</td></tr>
+                    <tr><td>Sinusoidal</td><td>Add fixed waves</td><td>Defined at new positions. Accuracy can degrade.</td><td>Original Transformer</td></tr>
+                    <tr><td>Learned absolute</td><td>Add a learned row</td><td>Bounded by the table unless extended</td><td>BERT</td></tr>
+                    <tr><td>RoPE</td><td>Rotate queries and keys</td><td>Evaluate beyond training length</td><td>RoFormer</td></tr>
+                    <tr><td>ALiBi</td><td>Fixed per-head distance penalty</td><td>No position lookup limit. Test transfer.</td><td>DNABERT-2</td></tr>
                     <tr><td><strong>None (set-based)</strong></td><td>No position signal; model treats input as unordered set</td><td>N/A</td><td>scRNA gene sets; cell-level tokenization (State, STACK)</td></tr>
-                    <tr><td><strong>Gene-rank</strong></td><td>Encode rank in expression, not sequence position</td><td>N/A</td><td>Geneformer — rank 1 = most expressed</td></tr>
+                    <tr><td>Expression rank</td><td>Sort by a scaled expression score</td><td>Limited by input slots</td><td>Geneformer</td></tr>
                 </tbody>
-            </table>
+            </table></div>
             <figure class="content-figure">
-                <img src="../figures/lego-positional-variant-mapping.webp" width="1223" height="1286" loading="lazy" decoding="async" alt="Three-column table comparing six positional encoding variants through a LEGO Power Unit rail lens: Sinusoidal is a fixed factory-painted wave stripe capped at the training length; Learned absolute is numbered tags memorized during training with the same cap; RoPE is a rotating dial under each brick encoding relative angle and extrapolating past training length; ALiBi is a friction ramp that decays connection strength linearly with distance and has no learned parameters; None (set-based) is a bag of loose bricks with no rail at all; Gene-rank sorts bricks by expression strength rather than physical slot number">
-                <figcaption><strong>Same rail, six ways to mark it.</strong> 轨道怎么标位置 (How the Rail Marks Position) vs Positional Encoding Variant vs 作用与特点 (Role &amp; Intuition) — Sinusoidal, Learned absolute, RoPE, ALiBi, None (set-based), and Gene-rank, side by side.</figcaption>
+                <img src="../figures/lego-positional-variant-mapping.webp" width="1223" height="1286" loading="lazy" decoding="async" alt="LEGO rails illustrate position tables, sinusoidal features, rotations, distance biases, sets and ranks.">
+                <figcaption><strong>Reading the rail analogy.</strong> A sinusoid can be computed for a new position. A learned position table needs a row for that position. Neither property tells us how well the model will perform at a new length.</figcaption>
             </figure>
         </div>
     </section>
@@ -948,50 +1365,50 @@
     <section class="content-section" id="applications">
         <h2><i class="fas fa-flask"></i> Key Models in Biology by Architecture</h2>
         <h3>Single-Cell Genomics</h3>
-        <table class="comparison-table">
+        <div class="arch-scroll" tabindex="0"><table class="comparison-table">
             <thead><tr><th>Model</th><th>Architecture</th><th>Pretraining</th><th>Scale</th><th>Key use</th></tr></thead>
             <tbody>
-                <tr><td><strong>Geneformer</strong> (Theodoris 2023, Nature)</td><td><span class="tag tag-encoder">Encoder</span></td><td>MLM on rank-ordered genes</td><td>30M cells</td><td>Network dosage sensitivity, cell annotation</td></tr>
+                <tr><td><strong>Geneformer</strong> (Theodoris 2023, Nature)</td><td><span class="tag tag-encoder">Encoder</span></td><td>Masked gene prediction on ranked inputs</td><td>30M cells</td><td>Network dosage sensitivity, cell annotation</td></tr>
                 <tr><td><strong>scBERT</strong></td><td><span class="tag tag-encoder">Encoder</span></td><td>MLM on expression bins</td><td>1M+ cells</td><td>Cell type classification; Performer (linear attn)</td></tr>
-                <tr><td><strong>scGPT</strong> (Cui et al. 2024, Nature Methods)</td><td><span class="tag tag-decoder">Decoder</span></td><td>CLM + masked gene modeling</td><td>33M cells</td><td>Cell generation, perturbation, multi-omics</td></tr>
-                <tr><td><strong>TranscriptFormer</strong> (2025)</td><td><span class="tag tag-decoder">Decoder</span></td><td>Generative next-gene + zero-truncated Poisson count head</td><td>112M cells (12 species)</td><td>ESM2 protein gene embeddings + expression-aware attention logit bias; cross-species cell modeling</td></tr>
-                <tr><td><strong>State</strong> (Adduri et al. 2025, Arc Institute)</td><td><span class="tag tag-encoder">Set Encoder</span></td><td>SE: reconstruction; ST: paired perturbation</td><td>167M + 100M cells</td><td>Perturbation response; cell-as-token</td></tr>
+                <tr><td><strong><a href="https://doi.org/10.1038/s41592-024-02201-0">scGPT</a></strong> (Cui et al. 2024, Nature Methods)</td><td><span class="tag tag-encoder">Encoder with task heads</span></td><td>Masked expression prediction</td><td>33M cells</td><td>Cell generation, perturbation, multi-omics</td></tr>
+                <tr><td><strong>TranscriptFormer</strong> (2025)</td><td><span class="tag tag-decoder">Decoder</span></td><td>Autoregressive modeling with count likelihood</td><td>112M cells (12 species)</td><td>ESM2 protein gene embeddings + expression-aware attention logit bias; cross-species cell modeling</td></tr>
+                <tr><td><strong><a href="https://doi.org/10.1016/j.cell.2026.07.052">State</a></strong> (Adduri et al. 2026)</td><td><span class="tag tag-encoder">Cell encoder + set transition</span></td><td>Cell representation and population transition</td><td>167M + 100M cells</td><td>Perturbation response; cell-as-token</td></tr>
                 <tr><td><strong>STACK</strong> (Dong et al. 2026, bioRxiv, Arc Institute)</td><td><span class="tag tag-encdec">Tabular Encoder-Decoder</span></td><td>Rectangular gene masking across a cell set; bidirectional intra-/inter-cell attention + reconstruction decoder</td><td>149M cells (scBaseCount)</td><td>In-context counterfactual perturbation/donor prediction; built <em>Perturb Sapiens</em> atlas</td></tr>
-                <tr><td><strong>Nicheformer</strong> (2025, Nat Methods)</td><td><span class="tag tag-encoder">Encoder</span></td><td>MLM + spatial masking</td><td>Large spatial + scRNA</td><td>Spatial transcriptomics; niche-aware embeddings</td></tr>
+                <tr><td><strong><a href="https://www.nature.com/articles/s41592-025-02814-z">Nicheformer</a></strong> (2025, Nat Methods)</td><td><span class="tag tag-encoder">Encoder</span></td><td>Masked token prediction</td><td>110M cells</td><td>Spatial transcriptomics; niche-aware embeddings</td></tr>
                 <tr><td><strong>UCE</strong> (Rosen/Roohani et al. 2026, Nature)</td><td><span class="tag tag-encoder">Encoder</span></td><td>Masked "was gene expressed?" on ESM2 protein-embedding tokens</td><td>36M cells, 8 species</td><td>Zero-shot cross-species embedding; Integrated Mega-scale Atlas</td></tr>
                 <tr><td><strong>CellGemma</strong> (Wang, Mahmoudieh et al. 2026)</td><td><span class="tag tag-decoder">Decoder</span></td><td>Cell-sentence CPT, then SFT on residual perturbation responses</td><td>564M cells; 4.5B effective params</td><td>Chemical/genetic/cytokine/clinical perturbation prediction; virtual screens</td></tr>
-                <tr><td><strong>scPRINT-2</strong> (Kalfon et al. 2026, bioRxiv)</td><td><span class="tag tag-hybrid">Encoder + gen. decoder</span></td><td>Denoising (ZiNB) + cell-label + gene-network multitask</td><td>350M cells, 16 organisms</td><td>Expression imputation, counterfactual generation, GRN inference</td></tr>
+                <tr><td><strong>scPRINT-2</strong> (Kalfon et al. 2026, bioRxiv)</td><td><span class="tag tag-hybrid">Encoder + gen. decoder</span></td><td>Denoising (ZINB) + cell-label + gene-network multitask</td><td>350M cells, 16 organisms</td><td>Expression imputation, counterfactual generation, GRN inference</td></tr>
             </tbody>
-        </table>
+        </table></div>
 
         <h3 style="margin-top:28px;">Genomic Sequence Models</h3>
-        <table class="comparison-table">
+        <div class="arch-scroll" tabindex="0"><table class="comparison-table">
             <thead><tr><th>Model</th><th>Architecture</th><th>Context length</th><th>Tokenization</th><th>Key use</th></tr></thead>
             <tbody>
-                <tr><td><strong>DNABERT-2</strong> (Zhou 2023)</td><td><span class="tag tag-encoder">Encoder</span></td><td>Variable (ALiBi removes 512-token limit)</td><td>BPE on DNA</td><td>Variant effect, regulatory element classification</td></tr>
+                <tr><td><strong>DNABERT-2</strong> (Zhou 2023)</td><td><span class="tag tag-encoder">Encoder</span></td><td>Variable, with ALiBi</td><td>BPE on DNA</td><td>Variant effect, regulatory element classification</td></tr>
                 <tr><td><strong>Nucleotide Transformer</strong> (2023)</td><td><span class="tag tag-encoder">Encoder</span></td><td>6kb / 12kb</td><td>Non-overlapping 6-mers</td><td>Multi-species regulatory prediction</td></tr>
                 <tr><td><strong>Enformer</strong> (DeepMind 2021)</td><td><span class="tag tag-hybrid">Hybrid CNN+Enc</span></td><td>200kb</td><td>Single-nucleotide</td><td>Regulatory track prediction from sequence</td></tr>
-                <tr><td><strong>HyenaDNA</strong> (2023)</td><td><span class="tag tag-ssm">SSM</span></td><td>1M bases</td><td>Single-nucleotide</td><td>Long-range genomic dependencies</td></tr>
-                <tr><td><strong>Evo 2</strong> (Brixi et al. 2025)</td><td><span class="tag tag-ssm">SSM (StripedHyena)</span></td><td>1M+ bases</td><td>Single-nucleotide</td><td>Whole-genome generation, variant scoring</td></tr>
+                <tr><td><strong><a href="https://arxiv.org/abs/2306.15794">HyenaDNA</a></strong> (2023)</td><td><span class="tag tag-ssm">Long convolutions</span></td><td>1M bases</td><td>Single-nucleotide</td><td>Long-range genomic dependencies</td></tr>
+                <tr><td><strong><a href="https://doi.org/10.1038/s41586-026-10176-5">Evo 2</a></strong> (Brixi et al. 2026)</td><td><span class="tag tag-ssm">StripedHyena 2 hybrid</span></td><td>Up to 1M bases</td><td>Single-nucleotide</td><td>Whole-genome generation, variant scoring</td></tr>
             </tbody>
-        </table>
+        </table></div>
 
         <h3 style="margin-top:28px;">Protein Models</h3>
-        <table class="comparison-table">
+        <div class="arch-scroll" tabindex="0"><table class="comparison-table">
             <thead><tr><th>Model</th><th>Architecture</th><th>Pretraining</th><th>Scale</th><th>Key use</th></tr></thead>
             <tbody>
                 <tr><td><strong>ESM2</strong> (Lin et al. 2023, Science)</td><td><span class="tag tag-encoder">Encoder</span></td><td>MLM on AA sequences</td><td>Up to 15B params, ~65M unique seqs (UniRef50)</td><td>Structure prediction (ESMFold), function</td></tr>
-                <tr><td><strong>ESM3</strong> (Hayes et al. 2024)</td><td><span class="tag tag-hybrid">Multi-modal Enc</span></td><td>Sequence + structure + function masking</td><td>98B params</td><td>Protein generation, design, reasoning</td></tr>
-                <tr><td><strong>AlphaFold2</strong> (Jumper et al. 2021)</td><td><span class="tag tag-encdec">Enc (Evoformer) + Decoder</span></td><td>Structure supervised</td><td>—</td><td>3D structure prediction from sequence</td></tr>
-                <tr><td><strong>ProteinMPNN</strong> (Dauparas et al. 2022)</td><td><span class="tag tag-decoder">Decoder-like</span></td><td>Sequence design on fixed backbones</td><td>—</td><td>Inverse folding: backbone → sequence</td></tr>
+                <tr><td><strong>ESM3</strong> (Hayes et al. 2025, Science)</td><td><span class="tag tag-hybrid">Multi-modal Enc</span></td><td>Sequence + structure + function masking</td><td>98B params</td><td>Protein generation, design, reasoning</td></tr>
+                <tr><td><strong>AlphaFold2</strong> (Jumper et al. 2021)</td><td><span class="tag tag-encdec">Evoformer + structure module</span></td><td>Structure supervised</td><td>—</td><td>3D structure prediction from sequence</td></tr>
+                <tr><td><strong>ProteinMPNN (graph model)</strong> (Dauparas et al. 2022)</td><td><span class="tag tag-decoder">Graph encoder–decoder</span></td><td>Sequence design on fixed backbones</td><td>—</td><td>Inverse folding: backbone → sequence</td></tr>
             </tbody>
-        </table>
+        </table></div>
     </section>
 
     <!-- COMPARISON -->
     <section class="content-section" id="comparison">
         <h2><i class="fas fa-table"></i> Architecture Comparison &amp; Trade-offs</h2>
-        <table class="comparison-table">
+        <div class="arch-scroll" tabindex="0"><table class="comparison-table">
             <thead>
                 <tr>
                     <th>Property</th>
@@ -1002,25 +1419,26 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td><strong>Attention mask</strong></td><td>Bidirectional (all pairs)</td><td>Causal (left only)</td><td>Enc: bidirectional; Dec: causal + cross</td><td>Varies; often sub-quadratic</td></tr>
+                <tr><td><strong>Attention mask</strong></td><td>Bidirectional (all pairs)</td><td>Current and earlier keys</td><td>Enc: bidirectional; Dec: causal + cross</td><td>Depends on the mixing operator</td></tr>
                 <tr><td><strong>Primary output</strong></td><td>Contextual embeddings</td><td>Next-token distribution</td><td>Sequence of target tokens</td><td>Long-range sequence representations</td></tr>
-                <tr><td><strong>Best biological task</strong></td><td>Classification, representation, zero-shot scoring</td><td>Generation, simulation, in-context learning</td><td>Seq-to-seq translation, perturbation prediction</td><td>Very long DNA/RNA sequences (&gt;100kb)</td></tr>
-                <tr><td><strong>Complexity</strong></td><td>O(n²) attention</td><td>O(n²) attention</td><td>O(n² + m² + n·m)</td><td>O(n) or O(n log n)</td></tr>
+                <tr><td><strong>Example uses</strong></td><td>Classification, representation, zero-shot scoring</td><td>Generation, simulation, in-context learning</td><td>Seq-to-seq translation, perturbation prediction</td><td>Very long DNA/RNA sequences</td></tr>
+                <tr><td><strong>Complexity</strong></td><td>O(n²) attention</td><td>O(n²) attention</td><td>O(n² + m² + n·m)</td><td>Linear scans or long convolutions. Dense attention layers still cost O(n²).</td></tr>
                 <tr><td><strong>Fine-tuning paradigm</strong></td><td>Append classification head</td><td>Prompt / instruction tuning</td><td>Seq-to-seq fine-tuning</td><td>Same as encoder or decoder</td></tr>
-                <tr><td><strong>Biology models</strong></td><td>Geneformer, ESM2, State</td><td>scGPT, TranscriptFormer</td><td>T5, AlphaFold2 (partial), STACK</td><td>Evo 2, HyenaDNA</td></tr>
-                <tr><td><strong>Key limitation</strong></td><td>Cannot generate; requires task head</td><td>Left-to-right order assumption may not fit biology</td><td>More complex; slower inference</td><td>Less interpretable; hardware-specific</td></tr>
+                <tr><td>Examples</td><td>Geneformer, ESM2</td><td>TranscriptFormer, CellGemma</td><td>T5 (autoregressive), STACK (reconstruction)</td><td><a href="https://arxiv.org/abs/2312.00752">Mamba</a>, Evo 2</td></tr>
+                <tr><td>What to check</td><td>Is the target visible in the input?</td><td>Does serialization impose an arbitrary order?</td><td>Does the decoder generate or reconstruct?</td><td>Which layers dominate memory and runtime?</td></tr>
             </tbody>
-        </table>
+        </table></div>
+        <p>These costs describe one full pass at fixed width and layer count. Here n is source length and m is target length. Cross-attention adds m × n scores per head. With a key–value cache, one new decoder query attends to the stored prefix, so its attention cost grows linearly with prefix length.</p>
 
-        <h3 style="margin-top:28px;">Depth vs Width: How stacking changes behavior</h3>
-        <table class="comparison-table">
-            <thead><tr><th>Depth (layers)</th><th>What is learned</th><th>Biology analogy</th></tr></thead>
+        <h3 style="margin-top:28px;">Depth, width and context length</h3>
+        <div class="arch-scroll" tabindex="0"><table class="comparison-table">
+            <thead><tr><th>Change</th><th>What grows</th><th>How to test it</th></tr></thead>
             <tbody>
-                <tr><td>Early layers (1–4)</td><td>Local syntax, token-level features</td><td>Identifying individual gene expression levels, codon-level patterns</td></tr>
-                <tr><td>Middle layers (4–8)</td><td>Compositional features, sub-structure</td><td>Gene modules, regulatory motifs, secondary structure elements</td></tr>
-                <tr><td>Late layers (8+)</td><td>Task-relevant, global context</td><td>Cell type identity, pathway activation states, 3D protein contacts</td></tr>
+                <tr><td>More layers</td><td>More sequential transformations</td><td>Probe several layers on the same held-out samples. Local and global features have no universal layer numbers.</td></tr>
+                <tr><td>Wider hidden states</td><td>More features per token and larger projection matrices</td><td>Compare at matched parameter or compute budgets.</td></tr>
+                <tr><td>More tokens</td><td>More context and more attention pairs</td><td>Check whether distant evidence improves predictions for the same examples.</td></tr>
             </tbody>
-        </table>
+        </table></div>
     </section>
 
     <!-- PRACTICAL GUIDE -->
@@ -1030,35 +1448,35 @@
             <div class="guide-step-num">1</div>
             <div class="guide-step-content">
                 <h4>Define your biological question first</h4>
-                <p>Is the task about <strong>understanding</strong> (classifying, scoring, representing) or <strong>generating</strong> (simulating, designing, predicting a new sequence)? Understanding → encoder-only. Generating → decoder-only. Both → encoder-decoder or decoder with conditioning.</p>
+                <p>Write down the input and output shapes and which observations are available at inference. A classifier might pool token embeddings. A next-token predictor must prevent future context from leaking into its inputs.</p>
             </div>
         </div>
         <div class="guide-step">
             <div class="guide-step-num">2</div>
             <div class="guide-step-content">
                 <h4>Does biological order matter for your tokens?</h4>
-                <p>DNA/protein sequences: yes, use positional encoding (RoPE for long sequences). scRNA gene sets: usually no, omit or use gene-rank encoding. Single cells in a population: no — treat as a set (State, STACK model).</p>
+                <p>Sequence positions, genomic coordinates and expression ranks carry different information. For a set, permute the input rows together with their metadata and check whether the pooled prediction stays fixed.</p>
             </div>
         </div>
         <div class="guide-step">
             <div class="guide-step-num">3</div>
             <div class="guide-step-content">
-                <h4>Check sequence length against O(n²) budget</h4>
-                <p>If your input exceeds ~4,000–8,000 tokens, pure attention becomes expensive. Options: sliding window attention (Longformer style), linear attention (Performer / scBERT), or switch to SSM (HyenaDNA, Evo 2) for very long genomic sequences (&gt;50kb).</p>
+                <h4>Estimate the cost of the actual attention pattern</h4>
+                <p>A dense 4,096 × 4,096 score matrix takes 32 MiB at two bytes per entry for one head and one example. At 8,192 tokens it takes 128 MiB. These figures describe one materialized matrix. <a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> avoids storing it in full while retaining the quadratic arithmetic of exact dense attention.</p>
             </div>
         </div>
         <div class="guide-step">
             <div class="guide-step-num">4</div>
             <div class="guide-step-content">
                 <h4>Choose a pretrained model before training from scratch</h4>
-                <p>For scRNA: start from Geneformer or scGPT. For DNA: DNABERT-2 (&lt;1kb) or Nucleotide Transformer (multi-species). For protein: ESM2 (structure) or ESM3 (multimodal). Training from scratch requires tens of millions of samples and weeks of GPU time — almost always unnecessary for biology.</p>
+                <p>Compare input vocabulary, normalization, organism coverage and usable context with the intended dataset. Check for overlap with the evaluation cohort before interpreting transfer performance.</p>
             </div>
         </div>
         <div class="guide-step">
             <div class="guide-step-num">5</div>
             <div class="guide-step-content">
                 <h4>Use the minimal architecture that solves the task</h4>
-                <p>A 6-layer encoder is often sufficient for cell type annotation. A 24-layer decoder is overkill for a 5-class classification task. Larger models require more data to avoid overfitting; smaller fine-tuned models often outperform larger frozen ones on small biological datasets.</p>
+                <p>Compare a simple baseline, a frozen encoder with a linear head and a fine-tuned model on the same split. Report memory, latency and held-out performance together.</p>
             </div>
         </div>
     </section>
@@ -1066,7 +1484,41 @@
     <!-- HANDS-ON -->
     <section class="content-section" id="hands-on">
         <h2><i class="fas fa-wrench"></i> Hands-On Resources</h2>
-        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:16px;">
+        <div id="mask-demo">
+            <h3>Which values can reach this query?</h3>
+            <p>For one head, <strong>A = softmax(QKᵀ / √dₖ + M)</strong> and <strong>Y = AV</strong>. Each query gets a row of scores, one per key. Add 0 for allowed pairs and −∞ for blocked pairs, then normalize each row. Every query needs at least one allowed key. See <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</p>
+            <p>Try scalar queries [1, 1, 1], keys [0, 1, 2] and values [2, 4, 8]. With dₖ = 1, every row starts with logits [0, 1, 2]. Only visibility changes. Switch query 2 from causal to full attention and watch how its output changes.</p>
+            <label>Query <select id="query-index"><option>1</option><option selected>2</option><option>3</option></select></label>
+            <label>Visibility <select id="visibility"><option value="causal">Causal</option><option value="full">Full</option><option value="padding">Key 3 padded</option></select></label>
+            <div id="weights"></div>
+            <output id="attention-result" aria-live="polite"></output>
+            <p>Padding masks suppress keys. If the query itself is padding, exclude its output from pooling and loss. A large weight describes this head’s mixture of values. It cannot establish a causal relationship between genes.</p>
+        </div>
+        <script>
+        (() => {
+            const query = document.getElementById('query-index');
+            const mode = document.getElementById('visibility');
+            const values = [2, 4, 8];
+            function updateAttention() {
+                const limit = mode.value === 'full' ? 3 : mode.value === 'padding' ? 2 : Number(query.value);
+                const scores = [0, 1, 2].map((x, i) => i < limit ? x : -Infinity);
+                const peak = Math.max(...scores);
+                const exp = scores.map(x => Math.exp(x - peak));
+                const sum = exp.reduce((a, b) => a + b);
+                const weights = exp.map(x => x / sum);
+                const y = weights.reduce((acc, w, i) => acc + w * values[i], 0);
+                document.getElementById('weights').innerHTML = weights.map((w, i) =>
+                    '<span style="--weight:' + (100 * w) + '%">V' + (i + 1) + '<b>' +
+                    (w ? (100 * w).toFixed(1) + '%' : 'Blocked') + '</b></span>').join('');
+                document.getElementById('attention-result').textContent =
+                    'Query ' + query.value + ' output ≈ ' + y.toFixed(3) +
+                    (mode.value === 'padding' && query.value === '3' ? ' (discard this padded output)' : '');
+            }
+            query.onchange = mode.onchange = updateAttention;
+            updateAttention();
+        })();
+        </script>
+        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(260px,100%),1fr)); gap:16px;">
             <div class="highlight-box">
                 <h4><i class="fas fa-book"></i> Illustrated Transformer</h4>
                 <p style="font-size:.88rem; color:#475569; margin:0 0 10px;">Jay Alammar's visual walkthrough of the encoder-decoder architecture — start here for the block diagram.</p>
@@ -1079,12 +1531,12 @@
             </div>
             <div class="highlight-box">
                 <h4><i class="fas fa-code"></i> scGPT Tutorial</h4>
-                <p style="font-size:.88rem; color:#475569; margin:0 0 10px;">End-to-end notebook covering scGPT tokenization, pretraining, and cell annotation — decoder-only in practice.</p>
+                <p style="font-size:.88rem; color:#475569; margin:0 0 10px;">The repository includes cell annotation and integration examples. Inspect the attention mask used by each task.</p>
                 <a href="https://github.com/bowang-lab/scGPT" target="_blank" rel="noopener" style="color:var(--primary); font-size:.85rem; font-weight:700;">github.com/bowang-lab/scGPT ↗</a>
             </div>
             <div class="highlight-box">
                 <h4><i class="fas fa-code"></i> ESM2 Protein Embeddings</h4>
-                <p style="font-size:.88rem; color:#475569; margin:0 0 10px;">Extract residue-level and protein-level embeddings from ESM2 — the encoder-only gold standard for proteins.</p>
+                <p style="font-size:.88rem; color:#475569; margin:0 0 10px;">The archived ESM repository illustrates residue representations and sequence pooling.</p>
                 <a href="https://github.com/facebookresearch/esm" target="_blank" rel="noopener" style="color:var(--primary); font-size:.85rem; font-weight:700;">github.com/facebookresearch/esm ↗</a>
             </div>
         </div>
@@ -1100,7 +1552,7 @@
             </a>
             <a href="attention-mechanisms.html" class="related-card">
                 <h4><i class="fas fa-network-wired"></i> Attention Mechanisms</h4>
-                <p>The core MHA, cross-attention, and graph attention operators that live inside every transformer block.</p>
+                <p>How queries, keys, values and masks determine information flow within and between sequences.</p>
             </a>
             <a href="../drafts/unverified/pretraining.html" class="related-card">
                 <h4><i class="fas fa-graduation-cap"></i> Pretraining Strategies</h4>
@@ -1112,7 +1564,7 @@
             </a>
             <a href="perturbation-prediction_modeling.html" class="related-card">
                 <h4><i class="fas fa-vial"></i> Perturbation Prediction</h4>
-                <p>GEARS, scGPT, State, and STACK — transformer architectures applied to predicting cellular responses.</p>
+                <p>Compare graph-based and attention-based approaches to modeling cellular response.</p>
             </a>
         </div>
     </section>
@@ -1121,7 +1573,7 @@
 <footer style="text-align: center;">
     <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
     <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
-    <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated September 2026</p>
+    <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated December 2026</p>
     <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">&#x1F512; Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>&copy; 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome &mdash; see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
 </footer>
 

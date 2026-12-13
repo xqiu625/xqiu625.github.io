@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Comprehensive guide to single-cell perturbation modeling and prediction methods">
+    <meta name="description" content="How to read single-cell perturbation benchmarks. Compare held-out tasks, baseline predictions, change scores and distribution metrics with a worked example.">
     <title>Single-Cell Perturbation Modeling & Prediction - Single-Cell &amp; AI Notes</title>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSMFMG4TD5"></script>
@@ -444,7 +444,14 @@
             text-decoration: underline;
         }
 
-        /* ===== RESPONSIVE DESIGN ===== */
+        .content-section, .paper-card, .library-card { min-width: 0; overflow-wrap: anywhere; }
+        .content-section, .paper-card { scroll-margin-top: 110px; }
+        #hands-on pre { overflow-x: auto; padding: 18px; background: #1b1e2b; color: #f5f5fa; border-radius: 10px; }
+        #hands-on pre code { color: inherit; background: transparent; }
+        .score-example { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 16px; }
+        .score-example .highlight-box { margin: 0; padding: 18px; }
+        .score-example meter { display: block; width: 100%; height: 22px; }
+        @media (max-width: 768px) { body[data-sport] .content-section .library-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
             .story-hero { float: none; width: min(320px, 82%); margin: 0 auto 18px; }
 
@@ -497,6 +504,7 @@
                 <li><a href="#tennis-rally"><i class="fas fa-book-open"></i> Story</a></li>
                 <li><a href="#foundations"><i class="fas fa-brain"></i> Concepts</a></li>
                 <li><a href="#methods"><i class="fas fa-layer-group"></i> Methods</a></li>
+                <li><a href="#benchmarks">Metrics</a></li>
                 <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
             </ul>
         </div>
@@ -506,14 +514,12 @@
     <main class="container">
         <!-- Header Section -->
         <header class="header">
-            <h1>🧬 Single-Cell Perturbation Modeling & Prediction</h1>
+            <h1>🧬 Single-Cell Perturbation Modeling &amp; Prediction</h1>
             <div class="subtitle">
-                Computational Methods for Predicting Cellular Responses to Genetic & Chemical Perturbations
+                How well does a model predict what changes?
             </div>
             <p class="description">
-                A comprehensive guide to state-of-the-art approaches combining single-cell transcriptomics,
-                CRISPR screens, and machine learning to predict how cells respond to perturbations.
-                Covering methods from 2016-2026, including recent critical evaluations of foundation models.
+                A model that predicts no change can score a correlation of 0.9982 in the <a href="#hands-on" style="color:inherit">worked example</a> below. Learn how to spot this failure by reading the split, the baseline and the metric together.
             </p>
         </header>
 
@@ -525,7 +531,7 @@
             <div class="casework-copy">
                 <div class="kicker">Tennis lens · perturbation modeling</div>
                 <h2>发球出预测，回球见真章。</h2>
-                <p>Perturbation modeling is a rally between model and lab — played across four very different courts. The model serves a prediction, the wet lab returns the measured response, and the gap between them is the loss, the benchmark, and the next drill. 四大满贯，四种场地，同一个问题：your prediction only counts if it holds on every surface.</p>
+                <p>Healshu calls where the return will land before the ball crosses the net. A good score on a familiar court leaves one question open. Will the prediction hold up on a different surface?</p>
             </div>
         </section>
 
@@ -536,192 +542,509 @@
             </figure>
             <h2><i class="fas fa-table-tennis-paddle-ball"></i> Read the Rally.</h2>
             <p class="story-quote">「读懂发球，才接得住回球。」</p>
-            <p class="story-intro">Every perturbation experiment is a rally: the model serves a predicted response, the cell returns the measured one. And the tour never stays on one surface — hard court, clay, grass, and night sessions each change how the ball behaves, the way new cell types, platforms, and conditions change how a perturbation reads out. Six moments from the practice courts, re-read as the concepts this module's methods and benchmarks formalize.</p>
+            <p class="story-intro">The four Grand Slam tournaments use three surfaces. The Australian Open and US Open both use hard courts, yet conditions differ. Two datasets can likewise share a cell type and still differ in donor composition or measurement platform.</p>
             <div class="library-grid">
                 <div class="library-card">
                     <div class="book-meta">Scene 1 · 发球权在你手上</div>
                     <h4>You choose the serve</h4>
                     <p class="plot">On the practice court you pick the serve — flat, slice, topspin — and the drill is only as informative as the serves you bother to practice.</p>
-                    <p class="echo"><strong>Perturbation design.</strong> The intervention is the serve: gene knockout, drug, dose, combination. CRISPR screens are the cataloged serve drills — thousands of serves, one court. <a href="#foundations">See the task ↓</a></p>
+                    <p class="echo"><strong>Define the case.</strong> A condition is the serve. The court represents its context. The response is the return. <a href="#foundations">Define the outcome ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Scene 2 · 出手前报落点</div>
                     <h4>Call the landing spot</h4>
                     <p class="plot">A rally player calls the return before the ball crosses the net — from the serve's spin, speed, and the opponent's stance, not from watching it land.</p>
-                    <p class="echo"><strong>Response prediction.</strong> Given control state + serve, call the perturbed state: control + Δ = perturbed. The whole task is calling the Δ before the experiment returns it. <a href="#foundations">See the formulation ↓</a></p>
+                    <p class="echo"><strong>Predict a population.</strong> A mean response describes many returns. It cannot tell you where each individual ball would have landed.</p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Scene 3 · 只会一招的对手</div>
                     <h4>The one-play opponent</h4>
                     <p class="plot">On clay at Roland Garros you meet the grinder: serves that look wild but all land in the same corner. Stand in that corner and you look like a genius predictor — until the tour moves to a different surface.</p>
-                    <p class="echo"><strong>Systematic variation &amp; the mean baseline.</strong> Any perturbation shifts the whole transcriptome in one direction, so predicting the perturbed-group mean scores like SOTA without learning anything per-gene. Always check what the corner-stander scores. <a href="#benchmarking">See the critique ↓</a></p>
+                    <p class="echo"><strong>Baseline performance.</strong> Shared expression patterns can make a constant prediction look accurate. <a href="#hands-on">Try the numbers ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Scene 4 · 没见过的旋转</div>
                     <h4>The unseen spin</h4>
                     <p class="plot">Drilling a hundred known serves on hard court is not the Championships. The first morning on grass, the ball skids through low and late — a serve you have never seen, and your read has to travel.</p>
-                    <p class="echo"><strong>Unseen-perturbation generalization.</strong> The hard split is not random cells but new genes, new combinations, new doses. Most methods' scores drop sharply here; this is the split that counts. <a href="#benchmarks">See benchmarks ↓</a></p>
+                    <p class="echo"><strong>Generalization.</strong> A new serve on a familiar court and a familiar serve on grass test different abilities. <a href="#comparison">Compare the splits ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Scene 5 · 名将输给基本功</div>
                     <h4>The star loses to fundamentals</h4>
                     <p class="plot">A highlight-reel champion with no footwork loses to the club player who simply returns every ball deep. Reputation is not a return game.</p>
-                    <p class="echo"><strong>Foundation models vs simple baselines.</strong> On standard perturbation benchmarks, large pretrained models often fail to beat train-mean or linear baselines. Scale is not mechanism; check the fundamentals first. <a href="#benchmarking">See the evidence ↓</a></p>
+                    <p class="echo"><strong>Compare like with like.</strong> In one benchmark of gene expression changes, simple linear models matched or beat several larger models. <a href="#benchmarking">Read the scope ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Scene 6 · 赛后复盘</div>
                     <h4>The match debrief</h4>
                     <p class="plot">Good players debrief every rally — which reads were wrong, by how much, on which serve — and choose tomorrow's drill from the errors, not from the highlight reel.</p>
-                    <p class="echo"><strong>Honest metrics + active learning.</strong> Debrief with centroid-referenced metrics (top-DEG Δ, E-distance), then spend the next experiment where the error is largest: optimal intervention design closes the loop. <a href="#hands-on">See the loop ↓</a></p>
+                    <p class="echo"><strong>Check the score.</strong> How far off was each call? Could Healshu distinguish one return from another? <a href="#benchmarks">Compare error and rank ↓</a></p>
                 </div>
             </div>
             <figure class="content-figure comic-figure">
                 <img src="../animations/tennis-rally-four-panel-comic-plush.webp" width="887" height="887" loading="lazy" decoding="async" alt="Healshu predicts a landing, sees a machine repeat the same shot, encounters unfamiliar spin and reviews the results.">
                 <figcaption><strong>One player, four courts.</strong> Call it before it lands (hard-court prediction) · every ball in one corner (the clay grinder = the mean baseline) · a spin never seen (first time on grass = an unseen perturbation) · debrief, then drill (honest metrics under the lights).</figcaption>
             </figure>
-            <p class="library-footnote">每一杆都是实验，每个回合都在校准 — every serve is a prediction, every return a measurement; the rally is the loop.</p>
+            <p class="library-footnote">每一次回球，都是检验预测的机会。</p>
         </section>
 
         <!-- Statistics Bar -->
         <div class="stats-bar">
             <div class="stat-item">
-                <span class="stat-number">19</span>
-                <span class="stat-label">Curated Papers &amp; Resources</span>
+                <span class="stat-number">20</span>
+                <span class="stat-label">Reading Cards</span>
             </div>
             <div class="stat-item">
                 <span class="stat-number">5</span>
                 <span class="stat-label">Method Categories</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number">8</span>
-                <span class="stat-label">Datasets &amp; Benchmarks</span>
+                <span class="stat-number">9</span>
+                <span class="stat-label">Data Resources &amp; Benchmarks</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number">2016-2026</span>
-                <span class="stat-label">Years Covered</span>
+                <span class="stat-number">2019–2026</span>
+                <span class="stat-label">Publication Years</span>
             </div>
         </div>
+
+        <!-- 10-Card Master Summary SVG -->
+        <section class="content-section" id="cheat-sheet">
+            <h2>🗺️ At a Glance: All 10 Perturbation Modeling &amp; Evaluation Mechanisms</h2>
+            <p>Before diving into the five modeling families and benchmark traps below, here is the entire perturbation prediction workflow on one animated poster &mdash; from population shifts, VAEs, GNNs, Neural OT, and in-context Transformers (<code>01</code>&ndash;<code>06</code>), to honest splits, the <code>0.9982</code> mirage, mode-collapse ranking, and distributional distances (<code>07</code>&ndash;<code>10</code>).</p>
+            <div style="max-width: 960px; margin: 22px auto 6px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1168" role="img" aria-label="Animated 10-card visual summary of single-cell perturbation modeling and evaluation: Population Shift, Latent Shift VAEs, Graph Sharing GNN, Neural Optimal Transport, Transformers and In-Context Learning, GRN and Linear Response, Honest Split Ladder, 0.9982 Correlation Mirage, Mode Collapse and Perturbation Rank, and Distributional Metrics" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="pm-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#189177"/>
+    </marker>
+    <marker id="pm-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C84B31"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="1164" rx="18" fill="#f8faf9" stroke="#cde0da" stroke-width="1.5"/>
+
+  <text x="480" y="48" text-anchor="middle" fill="#0f2922" font-size="25" font-weight="800" letter-spacing="-0.3">10 Key Mechanisms in Perturbation Modeling &amp; Evaluation</text>
+  <text x="480" y="72" text-anchor="middle" fill="#4b635c" font-size="13" font-weight="600">From CRISPR/drug shifts to honest benchmarks — ten checkpoints separating real prediction from baseline mirages</text>
+  <line x1="26" y1="90" x2="934" y2="90" stroke="#cde0da" stroke-width="1.2"/>
+
+  <!-- Card 01: Population Shift -->
+  <g transform="translate(26, 108)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">01</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Population Shift</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">Δ = μ₁ − μ₀</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Control &amp; perturbed snapshots are different cells</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <rect x="0" y="12" width="112" height="60" rx="7" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="56" y="29" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="800">Control μ₀</text>
+      <text x="56" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#64748b" font-size="9.2">[10, 20, 30]</text>
+      <text x="56" y="61" text-anchor="middle" fill="#94a3b8" font-size="8">cells set A</text>
+
+      <line x1="114" y1="42" x2="156" y2="42" stroke="#189177" stroke-width="2" marker-end="url(#pm-arr-teal)"/>
+      <circle r="3.2" fill="#5eead4" stroke="#0f766e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 114 42 L 156 42"/></circle>
+      <text x="135" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8.6" font-weight="800">+Δ</text>
+
+      <rect x="160" y="12" width="112" height="60" rx="7" fill="#edf8f5" stroke="#189177" stroke-width="1.5"/>
+      <text x="216" y="29" text-anchor="middle" fill="#0f766e" font-size="9.5" font-weight="800">Perturbed μ₁</text>
+      <text x="216" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9.2">[12, 18, 30]</text>
+      <text x="216" y="61" text-anchor="middle" fill="#189177" font-size="8">cells set B (unpaired)</text>
+
+      <rect x="286" y="12" width="114" height="60" rx="7" fill="#fff8f1" stroke="#ea580c"/>
+      <text x="343" y="31" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9a3412" font-size="10.2" font-weight="800">Δ = μ₁ − μ₀</text>
+      <text x="343" y="48" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="9.2">[+2, −2, 0]</text>
+      <text x="343" y="63" text-anchor="middle" fill="#7c2d12" font-size="8">target shift</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Model group shifts &amp; distributions, not paired cells</text>
+  </g>
+  <!-- Card 02: Latent Shift VAEs -->
+  <g transform="translate(488, 108)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">02</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Latent Shift VAEs</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">scGen / CPA</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Add learned perturbation vector δ_p in latent space</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(20, 68)">
+      <rect x="0" y="14" width="66" height="54" rx="6" fill="#1e293b"/><text x="33" y="38" text-anchor="middle" fill="#fff" font-size="9.4" font-weight="800">Cell x</text><text x="33" y="53" text-anchor="middle" fill="#94a3b8" font-size="8">Enc →</text>
+      <line x1="68" y1="41" x2="94" y2="41" stroke="#189177" stroke-width="1.6" marker-end="url(#pm-arr-teal)"/>
+      <rect x="98" y="18" width="66" height="46" rx="6" fill="#edf8f5" stroke="#189177"/><text x="131" y="39" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9.8" font-weight="800">z_base</text><text x="131" y="54" text-anchor="middle" fill="#64748b" font-size="7.8">basal state</text>
+      <text x="176" y="45" text-anchor="middle" fill="#C84B31" font-size="14" font-weight="800">+</text>
+      <rect x="188" y="18" width="76" height="46" rx="6" fill="#fef2f2" stroke="#C84B31" stroke-width="1.5"/><text x="226" y="39" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="9.6" font-weight="800">δ_p (sparse)</text><text x="226" y="54" text-anchor="middle" fill="#b91c1c" font-size="7.8">perturb shift</text>
+      <line x1="266" y1="41" x2="294" y2="41" stroke="#189177" stroke-width="1.8" marker-end="url(#pm-arr-teal)"/>
+      <circle r="3" fill="#fbbf24" stroke="#9a3412" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.9s" repeatCount="indefinite" path="M 266 41 L 294 41"/></circle>
+      <rect x="298" y="14" width="104" height="54" rx="6" fill="#189177"/><text x="350" y="36" text-anchor="middle" fill="#fff" font-size="9.6" font-weight="800">Decode x̂₁</text><text x="350" y="52" text-anchor="middle" fill="#ccfbf1" font-size="8">scGen · CPA · SAMS</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Encode basal state, add shift, decode new transcriptome</text>
+  </g>
+  <!-- Card 03: Graph Sharing (GNN) -->
+  <g transform="translate(26, 314)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">03</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Graph Sharing (GNN)</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">GEARS</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Propagate perturbation info over gene/GO prior graph</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(26, 66)">
+      <!-- Gene graph propagating to unseen node -->
+      <line x1="48" y1="24" x2="112" y2="46" stroke="#189177" stroke-width="2.4"/>
+      <line x1="48" y1="68" x2="112" y2="46" stroke="#189177" stroke-width="2.4"/>
+      <line x1="112" y1="46" x2="180" y2="46" stroke="#C84B31" stroke-width="2.8" marker-end="url(#pm-arr-red)"/>
+      <circle r="3.4" fill="#fbbf24" stroke="#9a3412" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2s" repeatCount="indefinite" path="M 48 24 L 112 46 L 180 46"/></circle>
+      <circle cx="44" cy="24" r="13" fill="#edf8f5" stroke="#189177" stroke-width="1.5"/><text x="44" y="28" text-anchor="middle" fill="#0f766e" font-size="8.6" font-weight="800">g₁</text>
+      <circle cx="44" cy="68" r="13" fill="#edf8f5" stroke="#189177" stroke-width="1.5"/><text x="44" y="72" text-anchor="middle" fill="#0f766e" font-size="8.6" font-weight="800">g₂</text>
+      <circle cx="112" cy="46" r="14" fill="#189177"/><text x="112" y="50" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">GO</text>
+      <circle cx="198" cy="46" r="18" fill="#fef2f2" stroke="#C84B31" stroke-width="2"/><text x="198" y="44" text-anchor="middle" fill="#991b1b" font-size="7.6" font-weight="800">Unseen</text><text x="198" y="55" text-anchor="middle" fill="#C84B31" font-size="8" font-weight="800">g*</text>
+      <!-- Right badge -->
+      <rect x="234" y="14" width="160" height="64" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="314" y="33" text-anchor="middle" fill="#0f766e" font-size="9.8" font-weight="800">GEARS Prior Graph</text>
+      <text x="314" y="49" text-anchor="middle" fill="#475569" font-size="8.5">Shares info to 0/2, 1/2,</text>
+      <text x="314" y="63" text-anchor="middle" fill="#475569" font-size="8.5">2/2 seen gene combos</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Share signal to unseen genes &amp; novel combinations</text>
+  </g>
+  <!-- Card 04: Neural OT -->
+  <g transform="translate(488, 314)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">04</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Neural OT</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">CellOT</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Learn optimal transport map T* between cell distributions</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(24, 68)">
+      <rect x="0" y="10" width="104" height="66" rx="8" fill="#edf8f5" stroke="#189177"/>
+      <text x="52" y="25" text-anchor="middle" fill="#0f766e" font-size="9.2" font-weight="800">Control P₀</text>
+      <circle cx="28" cy="42" r="4.5" fill="#189177"/><circle cx="62" cy="39" r="4.5" fill="#189177"/><circle cx="42" cy="58" r="4.5" fill="#189177"/><circle cx="76" cy="56" r="4.5" fill="#189177"/>
+
+      <path d="M 106 36 Q 158 18, 210 36" fill="none" stroke="#189177" stroke-width="2.2" marker-end="url(#pm-arr-teal)"/>
+      <path d="M 106 56 Q 158 72, 210 54" fill="none" stroke="#C84B31" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#pm-arr-red)"/>
+      <text x="158" y="16" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9" font-weight="800">Map T*(x)</text>
+      <circle r="3.2" fill="#5eead4" stroke="#0f766e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2s" repeatCount="indefinite" path="M 106 36 Q 158 18, 210 36"/></circle>
+
+      <rect x="214" y="10" width="104" height="66" rx="8" fill="#fef2f2" stroke="#C84B31"/>
+      <text x="266" y="25" text-anchor="middle" fill="#991b1b" font-size="9.2" font-weight="800">Treated P₁</text>
+      <circle cx="242" cy="42" r="4.5" fill="#C84B31"/><circle cx="276" cy="39" r="4.5" fill="#C84B31"/><circle cx="258" cy="58" r="4.5" fill="#C84B31"/><circle cx="290" cy="56" r="4.5" fill="#C84B31"/>
+
+      <rect x="328" y="16" width="72" height="54" rx="7" fill="#fff8f1" stroke="#e4cbb7"/>
+      <text x="364" y="37" text-anchor="middle" fill="#9a3412" font-size="9.4" font-weight="800">CellOT</text>
+      <text x="364" y="53" text-anchor="middle" fill="#64748b" font-size="8">full dist.</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Match entire response distributions, not just means</text>
+  </g>
+  <!-- Card 05: Transformers &amp; ICL -->
+  <g transform="translate(26, 520)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">05</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Transformers &amp; ICL</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">State / STACK</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Attention across cell sets; in-context examples at test</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <!-- Context table rows (STACK) -->
+      <rect x="0" y="8" width="166" height="72" rx="7" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="83" y="22" text-anchor="middle" fill="#334155" font-size="9.2" font-weight="800">Context Rows (At Inference)</text>
+      <rect x="10" y="28" width="146" height="13" rx="3" fill="#edf8f5" stroke="#189177"/><text x="83" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8">Ctrl cell + Label → Expr</text>
+      <rect x="10" y="45" width="146" height="13" rx="3" fill="#edf8f5" stroke="#189177"/><text x="83" y="55" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8">Pert cell + Label → Expr</text>
+      <rect x="10" y="62" width="146" height="13" rx="3" fill="#fef2f2" stroke="#C84B31"/><text x="83" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="8" font-weight="800">Query cell + Target → ?</text>
+
+      <line x1="168" y1="44" x2="212" y2="44" stroke="#189177" stroke-width="2" marker-end="url(#pm-arr-teal)"/>
+      <circle r="3.2" fill="#5eead4" stroke="#0f766e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.9s" repeatCount="indefinite" path="M 168 44 L 212 44"/></circle>
+
+      <rect x="218" y="10" width="182" height="68" rx="8" fill="#189177"/>
+      <text x="309" y="31" text-anchor="middle" fill="#fff" font-size="10.2" font-weight="800">Set / Tabular Attention</text>
+      <text x="309" y="48" text-anchor="middle" fill="#ccfbf1" font-size="8.6">State (SE+ST) · STACK (ICL)</text>
+      <text x="309" y="64" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fef08a" font-size="8.2">Count inference context!</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Count inference-time context examples in the budget</text>
+  </g>
+  <!-- Card 06: GRN &amp; Linear Resp. -->
+  <g transform="translate(488, 520)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">06</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">GRN &amp; Linear Resp.</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">CellOracle/CIPHER</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Simulate TF cascade on GRN or via covariance Σ</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <!-- Left: Directed GRN (CellOracle) -->
+      <rect x="0" y="8" width="190" height="72" rx="7" fill="#edf8f5" stroke="#5eead4"/>
+      <text x="95" y="23" text-anchor="middle" fill="#0f766e" font-size="9.6" font-weight="800">Directed GRN (CellOracle)</text>
+      <circle cx="38" cy="52" r="12" fill="#C84B31"/><text x="38" y="56" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="800">TF</text>
+      <line x1="52" y1="52" x2="88" y2="52" stroke="#0f766e" stroke-width="2" marker-end="url(#pm-arr-teal)"/>
+      <circle cx="102" cy="52" r="12" fill="#fff" stroke="#0f766e" stroke-width="1.5"/><text x="102" y="56" text-anchor="middle" fill="#0f766e" font-size="8.6" font-weight="800">G₁</text>
+      <line x1="116" y1="52" x2="150" y2="52" stroke="#0f766e" stroke-width="2" marker-end="url(#pm-arr-teal)"/>
+      <circle cx="164" cy="52" r="12" fill="#fff" stroke="#0f766e" stroke-width="1.5"/><text x="164" y="56" text-anchor="middle" fill="#0f766e" font-size="8.6" font-weight="800">G₂</text>
+      <circle r="2.8" fill="#fbbf24" stroke="#9a3412" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 52 52 L 150 52"/></circle>
+
+      <!-- Right: Linear Response (CIPHER) -->
+      <rect x="204" y="8" width="196" height="72" rx="7" fill="#fff8f1" stroke="#e4cbb7"/>
+      <text x="302" y="23" text-anchor="middle" fill="#9a3412" font-size="9.6" font-weight="800">Linear Response (CIPHER)</text>
+      <text x="302" y="46" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="10.2" font-weight="800">Δμ ≈ Σ · f_perturb</text>
+      <text x="302" y="66" text-anchor="middle" fill="#64748b" font-size="8.2">Covariance Σ alone ≠ causal arrow</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Neither GRN nor covariance alone proves causal edges</text>
+  </g>
+  <!-- Card 07: Honest Split Ladder -->
+  <g transform="translate(26, 726)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">07</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Honest Split Ladder</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">6 Scenarios</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Hold out donors, genes, combos, or context × gene</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <!-- 4 escalating difficulty steps -->
+      <rect x="0" y="56" width="88" height="24" rx="4" fill="#e2e8f0"/><text x="44" y="71" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">1. Rand Cells</text>
+      <rect x="98" y="42" width="92" height="38" rx="4" fill="#ccfbf1" stroke="#14b8a6"/><text x="144" y="59" text-anchor="middle" fill="#0f766e" font-size="8.5" font-weight="800">2. New Context</text><text x="144" y="72" text-anchor="middle" fill="#0f766e" font-size="7.6">seen gene</text>
+      <rect x="200" y="26" width="94" height="54" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="247" y="47" text-anchor="middle" fill="#92400e" font-size="8.5" font-weight="800">3. Unseen Gene</text><text x="247" y="61" text-anchor="middle" fill="#b45309" font-size="7.6">/ Combo</text>
+      <rect x="304" y="8" width="96" height="72" rx="4" fill="#C84B31"/><text x="352" y="34" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="800">4. Zero-Shot</text><text x="352" y="49" text-anchor="middle" fill="#fef08a" font-size="7.8">New Context ×</text><text x="352" y="62" text-anchor="middle" fill="#fef08a" font-size="7.8">New Gene</text>
+      <path d="M 10 46 L 288 12" stroke="#C84B31" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#pm-arr-red)"/>
+      <text x="128" y="18" fill="#C84B31" font-size="8.5" font-weight="800">Harder generalization →</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Never evaluate unseen-gene skill on random cell splits</text>
+  </g>
+  <!-- Card 08: 0.9982 Mirage -->
+  <g transform="translate(488, 726)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">08</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">0.9982 Mirage</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">Baseline Trap</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Predicting zero change scores 0.9982 raw correlation</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <!-- Left: Raw r = 0.9982 bar (deceptive) -->
+      <rect x="0" y="8" width="188" height="72" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="94" y="24" text-anchor="middle" fill="#991b1b" font-size="9.6" font-weight="800">Predict Zero Change (μ₀)</text>
+      <text x="14" y="46" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7f1d1d" font-size="9">Raw r:</text>
+      <rect x="64" y="36" width="110" height="12" rx="3" fill="#fee2e2"/>
+      <rect x="64" y="36" width="108" height="12" rx="3" fill="#C84B31"/>
+      <text x="118" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" font-size="8.4" font-weight="800">0.9982!</text>
+      <text x="94" y="69" text-anchor="middle" fill="#b91c1c" font-size="8.2" font-weight="700">98% unchanged genes hide error</text>
+      <!-- Right: Honest Delta + Baseline -->
+      <rect x="204" y="8" width="196" height="72" rx="7" fill="#edf8f5" stroke="#189177"/>
+      <text x="302" y="24" text-anchor="middle" fill="#0f766e" font-size="9.6" font-weight="800">Fix: Score Δ &amp; Baselines</text>
+      <text x="218" y="44" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8.8" font-weight="700">• Δ-r / Δ-RMSE on DEGs</text>
+      <text x="218" y="59" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8.8" font-weight="700">• Beat linear &amp; train-mean</text>
+      <text x="218" y="73" fill="#475569" font-size="8">Ahlmann-Eltze et al. 2025</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Always evaluate Δ-scores vs control-mean &amp; linear</text>
+  </g>
+  <!-- Card 09: Mode Collapse &amp; Rank -->
+  <g transform="translate(26, 932)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">09</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Mode Collapse &amp; Rank</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">PerturBench</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Rank forecasts by distance to each observed query</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <!-- Left: Collapse tie -->
+      <rect x="0" y="8" width="188" height="72" rx="7" fill="#fff8f1" stroke="#f59e0b"/>
+      <text x="94" y="24" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">Collapsed Mean Forecast</text>
+      <circle cx="52" cy="48" r="7" fill="#94a3b8"/><circle cx="62" cy="48" r="7" fill="#94a3b8" opacity="0.7"/>
+      <text x="128" y="46" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b45309" font-size="9" font-weight="800">All tie →</text>
+      <text x="128" y="61" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b45309" font-size="9" font-weight="800">Rank (N+1)/2</text>
+      <!-- Right: Distinct rank 1.0 -->
+      <rect x="204" y="8" width="196" height="72" rx="7" fill="#edf8f5" stroke="#189177" stroke-width="1.4"/>
+      <text x="302" y="24" text-anchor="middle" fill="#0f766e" font-size="9.5" font-weight="800">Distinct Forecast (Rank 1.0)</text>
+      <circle cx="242" cy="42" r="5.5" fill="#189177"/><line x1="250" y1="42" x2="294" y2="42" stroke="#189177" stroke-width="1.8" marker-end="url(#pm-arr-teal)"/><circle cx="304" cy="42" r="5.5" fill="#189177"/>
+      <circle cx="242" cy="64" r="5.5" fill="#C84B31"/><line x1="250" y1="64" x2="294" y2="64" stroke="#C84B31" stroke-width="1.8" marker-end="url(#pm-arr-red)"/><circle cx="304" cy="64" r="5.5" fill="#C84B31"/>
+      <text x="356" y="56" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9.6" font-weight="800">✓ Match</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Mean-collapsed predictions tie; honest models rank 1.0</text>
+  </g>
+  <!-- Card 10: Distributional Scores -->
+  <g transform="translate(488, 932)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#edf8f5" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f2922" font-size="12.5" font-weight="800">10</text>
+    <text x="56" y="29" fill="#0f172a" font-size="14.5" font-weight="800">Distributional Scores</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c706a" font-size="10.5" font-weight="600">E-stat / W₂</text>
+    <text x="16" y="51" fill="#475569" font-size="10.8" font-weight="600">Compare full cell spreads when means alone coincide</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#e2ece9" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <!-- Two distributions with SAME mean = 1, different spread -->
+      <line x1="16" y1="62" x2="188" y2="62" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- Broad bimodal (0, 2) -->
+      <path d="M 24 62 Q 52 14, 80 62 M 116 62 Q 144 14, 172 62" fill="#fee2e2" fill-opacity="0.55" stroke="#C84B31" stroke-width="2"/>
+      <!-- Sharp unimodal (1, 1) -->
+      <path d="M 74 62 Q 98 8, 122 62" fill="#ccfbf1" fill-opacity="0.65" stroke="#189177" stroke-width="2.2"/>
+      <line x1="98" y1="14" x2="98" y2="64" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="98" y="76" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e293b" font-size="8.4" font-weight="800">Same mean = 1.0!</text>
+
+      <rect x="206" y="8" width="194" height="70" rx="7" fill="#edf8f5" stroke="#189177"/>
+      <text x="303" y="25" text-anchor="middle" fill="#0f766e" font-size="9.6" font-weight="800">Distribution Distances</text>
+      <text x="220" y="43" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8.8" font-weight="700">• Energy distance (E-stat)</text>
+      <text x="220" y="57" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8.8" font-weight="700">• Wasserstein W₂</text>
+      <text x="220" y="71" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="8.8" font-weight="700">• Kernel MMD</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#e2ece9" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#1e293b" font-size="11.6" font-weight="700">Energy distance, W₂ &amp; MMD capture cell heterogeneity</text>
+  </g>
+
+  <text x="480" y="1148" text-anchor="middle" fill="#5c706a" font-size="10.8" font-weight="600">Modeling Families (01–06)  ·  Splits, Baselines &amp; Honest Metrics (07–10)</text>
+</svg>
+            </div>
+        </section>
 
         <!-- Core Concepts Section -->
         <section id="foundations" class="content-section">
             <h2>🎯 Core Concepts</h2>
 
-            <h3>The Challenge</h3>
-            <p>
-                Understanding how cells respond to perturbations (genetic knockouts, drug treatments, etc.) is
-                fundamental to biology and medicine. However:
-            </p>
+            <h3>What is the prediction target?</h3>
+            <p>In a typical single-cell study, the control and exposed groups contain different cells. The data give us two snapshots. We can compare their averages or distributions, but we do not observe both possible outcomes of any one cell.</p>
+            <div class="highlight-box">
+                <h4>One context, two group means</h4>
+                <p>Let μ₀ be the control mean and μ₁ the observed mean for a condition, on the same measurement scale. The observed change is <strong>Δ = μ₁ − μ₀</strong>. A forecast of the condition mean gives a predicted change <strong>Δ̂ = μ̂₁ − μ₀</strong>.</p>
+                <p>If the means are 10 and 12 and the forecast is 11, the observed change is +2 and the predicted change is +1. Predicting 10 is the no-change baseline.</p>
+            </div>
+            <h3>Why can two studies disagree?</h3>
             <ul>
-                <li>
-                    <strong>Experimental Limitations:</strong> Testing all possible perturbations is prohibitively
-                    expensive and time-consuming
-                </li>
-                <li>
-                    <strong>Combinatorial Explosion:</strong> For <em>n</em> genes, pairwise combinations grow
-                    quadratically as <em>n</em>(<em>n</em>&minus;1)/2 (~200M pairs for 20,000 genes), while
-                    higher-order multi-gene combinations grow exponentially (2<sup><em>n</em></sup>)
-                </li>
-                <li>
-                    <strong>Cellular Heterogeneity:</strong> Individual cells respond differently to the same
-                    perturbation
-                </li>
-                <li>
-                    <strong>Context-Dependence:</strong> Effects vary across cell types, conditions, and genetic
-                    backgrounds
-                </li>
-                <li>
-                    <strong>Data Quality:</strong> Single-cell data is sparse, noisy, and affected by batch effects
-                </li>
+                <li><strong>Population composition.</strong> A shift in the proportions of two cell states can move the overall mean even if neither state changes internally. Report which population the summary represents.</li>
+                <li><strong>Measurement scale.</strong> The average of logged values generally differs from the log of the average. A mean of normalized cells and a sum of raw counts within a replicate answer different questions.</li>
+                <li><strong>Independent observations.</strong> A large cell count can improve the precision of a sample mean while leaving uncertainty across donors unresolved. Identify the unit assigned to each condition.</li>
+                <li><strong>Coverage.</strong> An observed difference between groups may reflect batch, sampling or context. If a condition occurs in only one batch, the data may not distinguish these explanations.</li>
             </ul>
-
-            <h3>Key Biological Facts</h3>
-            <ul>
-                <li>
-                    <strong>Sparse transcriptome-wide effects:</strong> In the genome-wide K562 CRISPRi screen
-                    (Replogle et al., 2022), roughly <strong>~32% of targeted genes</strong> (~3,138 / 9,867)
-                    produced strong transcriptional phenotypes (&ge;10 differentially expressed genes; up to
-                    ~40% under looser thresholds)
-                </li>
-                <li>
-                    <strong>Heavy-tailed effect sizes:</strong> Most non-essential gene perturbations alter only
-                    dozens of transcripts with small fold changes, whereas essential regulators (e.g., ribosome,
-                    spliceosome, transcription machinery) can shift <strong>&gt;500 genes</strong>
-                </li>
-                <li>
-                    <strong>Mixture distributions:</strong> Incomplete knockdown and variable guide efficiency
-                    mean a substantial fraction of cells in a perturbed group can escape perturbation entirely
-                </li>
-                <li>
-                    <strong>Network locality matters:</strong> Direct regulatory targets (1-hop neighbors in a
-                    gene regulatory network) exhibit far stronger and more consistent expression shifts than
-                    distant genes, making biological priors useful for unseen-gene transfer
-                </li>
-            </ul>
-
-            <h3>The Opportunity</h3>
-            <p>Computational prediction methods aim to:</p>
-            <ul>
-                <li>Predict cellular responses to <strong>unseen perturbations</strong> without experiments</li>
-                <li>
-                    Model <strong>combinatorial perturbations</strong> (e.g., gene pairs) trained only on
-                    single perturbations
-                </li>
-                <li>
-                    Enable <strong>rational experimental design</strong> by prioritizing promising perturbations
-                </li>
-                <li>Uncover <strong>mechanisms of action</strong> and genetic interactions</li>
-                <li><strong>Accelerate drug discovery</strong> by predicting compound effects</li>
-            </ul>
-
-            <h3>Experimental Primer: How CRISPRa &amp; CRISPRi Generate Perturb-seq Data</h3>
-            <p>
-                Most modern genetic Perturb-seq benchmarks use catalytically dead Cas9 (<strong>dCas9</strong>)
-                to modulate transcription without introducing double-strand breaks: <strong>CRISPRa</strong>
-                (e.g., Norman et al. 2019) recruits transcriptional activators upstream of the TSS
-                (&minus;400 to &minus;50 bp), while <strong>CRISPRi</strong> (e.g., Replogle et al. 2022,
-                X-Atlas/Orion) recruits KRAB/KAP1/SETDB1 downstream of the TSS (+25 to +75 bp) to deposit
-                repressive H3K9me3 marks and physically block RNA Pol II elongation.
-            </p>
-            <figure class="content-figure diagram-figure">
-                <img src="../figures/perturbation-crispra-crispri-mechanism.jpg" width="2000" height="1400" loading="lazy" decoding="async" alt="Schematic comparing CRISPRa and CRISPRi targeting windows relative to TSS, U6 sgRNA expression cassette, dCas9-VP64 transcriptional activation, and dCas9-KRAB heterochromatin repression with RNA Pol II steric roadblock">
-                <figcaption><strong>CRISPRa vs. CRISPRi molecular mechanisms and targeting windows.</strong> Optimal sgRNA targeting windows flank the transcription start site (TSS +1). Note: the 20–21 nt cassette label denotes the <em>spacer</em> sequence (including an optional 5&prime; G for U6 Pol III initiation) within the ~100 nt full-length sgRNA (~20 nt spacer + ~80 nt scaffold); modern Perturb-seq CRISPRa screens often amplify activation using SunTag-VP64, VPR, or SAM effectors.</figcaption>
-            </figure>
-
-            <h3>End-to-End Perturb-seq &amp; Perturbation Prediction Workflow</h3>
-            <p>
-                Before any machine learning model is trained, raw Perturb-seq reads must be jointly quantified
-                into matched gene-expression and guide-barcode matrices, filtered for cell quality and
-                perturbation efficacy, and split <em>by perturbation</em> (never by random cells) so models are
-                evaluated head-to-head against mandatory simple baselines.
-            </p>
-            <figure class="content-figure diagram-figure">
-                <img src="../figures/perturbation-prediction-workflow.jpg" width="1248" height="832" loading="lazy" decoding="async" alt="Four-stage Single-Cell Perturb-seq and Perturbation Prediction Workflow: 1. Sequencing and Joint Quantification (mRNA and sgRNA FASTQ to Cell x Gene and Cell x Guide matrices), 2. Cell QC and Perturbation Filtering (UMI/mito, MOI/Gini, guide assignment, Mixscape/Mixscale), 3. Unseen-Perturbation Split feeding both Mandatory Baselines and Predictive Models, and 4. Honest Evaluation with Top-DEG MSE/Pearson delta, Rank metrics, and CRISPRa ceiling / CRISPRi floor limits">
-                <figcaption><strong>End-to-end single-cell perturbation modeling workflow.</strong> Holding out unseen perturbations—rather than random cells—and evaluating against both control-mean and perturbed train-mean baselines with rank-based metrics are essential for separating genuine generalization from mode collapse.</figcaption>
-            </figure>
+            <h3>Prediction, intervention and mechanism</h3>
+            <p>CRISPR activation (CRISPRa) and interference (CRISPRi) refer to increasing and repressing transcription, respectively. A study label records the intended intervention. Its measured response can vary across cells. Even a well-predicted group contrast does not establish a direct regulatory link.</p>
+            <p>For an effect of assignment, the comparison includes all assigned units. Restricting the analysis to cells selected using their observed response changes the population and can introduce selection bias.</p>
         </section>
 
         <!-- Method Categories Section -->
         <section id="methods" class="content-section">
             <h2>📊 Method Categories</h2>
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 365" role="img" aria-label="Animated overview of the five single-cell perturbation modeling families: Latent VAEs, Gene-Graph GNNs, Neural Optimal Transport, Transformers and In-Context Learning, and GRN or Linear Response" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="q1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#189177"/>
+    </marker>
+    <linearGradient id="q1-hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#edf8f5"/><stop offset="100%" stop-color="#d8f0e8"/>
+    </linearGradient>
+    <filter id="q1-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f2922" flood-opacity="0.08"/>
+    </filter>
+  </defs>
 
-            <h3>1. Variational Autoencoder (VAE) Approaches</h3>
+  <rect x="2" y="2" width="956" height="361" rx="18" fill="#fbfcfb" stroke="#cde0da" stroke-width="1.5"/>
+  <rect x="18" y="14" width="924" height="44" rx="10" fill="url(#q1-hdr)" stroke="#b5ddd0"/>
+  <text x="34" y="34" fill="#0f5c4b" font-size="14.5" font-weight="800">FIVE PERTURBATION MODELING FAMILIES: Different Assumptions, Same Goal</text>
+  <text x="34" y="50" fill="#475569" font-size="11.2" font-weight="600">Given control cells x₀ and perturbation p, how does each architecture predict the shifted expression x̂₁?</text>
+
+  <!-- 5 vertical cards: width=174, gap=13, X = 18, 205, 392, 579, 766 -->
+  <!-- 1. VAEs -->
+  <g transform="translate(18, 72)" filter="url(#q1-sh)">
+    <rect x="0" y="0" width="174" height="232" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <rect x="0" y="0" width="174" height="34" rx="12" fill="#189177"/><rect x="0" y="18" width="174" height="16" fill="#189177"/>
+    <text x="87" y="22" text-anchor="middle" fill="#fff" font-size="11.2" font-weight="800">1. Latent VAEs</text>
+    <rect x="34" y="50" width="106" height="24" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="87" y="66" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#334155" font-size="9">z₀ = Enc(x₀)</text>
+    <text x="87" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="10.5" font-weight="800">+ δ_p (shift)</text>
+    <rect x="34" y="102" width="106" height="24" rx="5" fill="#edf8f5" stroke="#189177"/><text x="87" y="118" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9" font-weight="800">x̂₁ = Dec(z₁)</text>
+    <text x="87" y="152" text-anchor="middle" fill="#0f5c4b" font-size="9.4" font-weight="800">scGen · CPA · SAMS</text>
+    <text x="87" y="174" text-anchor="middle" fill="#64748b" font-size="8.5">Best for: compositional</text>
+    <text x="87" y="187" text-anchor="middle" fill="#64748b" font-size="8.5">combos of seen labels</text>
+    <rect x="12" y="200" width="150" height="22" rx="5" fill="#f8fafc"/><text x="87" y="214" text-anchor="middle" fill="#991b1b" font-size="8" font-weight="700">Limit: brand-new gene IDs</text>
+  </g>
+
+  <!-- 2. GNNs -->
+  <g transform="translate(205, 72)" filter="url(#q1-sh)">
+    <rect x="0" y="0" width="174" height="232" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <rect x="0" y="0" width="174" height="34" rx="12" fill="#005A9C"/><rect x="0" y="18" width="174" height="16" fill="#005A9C"/>
+    <text x="87" y="22" text-anchor="middle" fill="#fff" font-size="11.2" font-weight="800">2. Gene-Graph GNN</text>
+    <line x1="46" y1="68" x2="87" y2="96" stroke="#005A9C" stroke-width="1.8"/><line x1="128" y1="68" x2="87" y2="96" stroke="#005A9C" stroke-width="1.8"/><line x1="87" y1="96" x2="87" y2="122" stroke="#C84B31" stroke-width="2.2"/>
+    <circle cx="46" cy="64" r="10" fill="#eef5fc" stroke="#005A9C"/><circle cx="128" cy="64" r="10" fill="#eef5fc" stroke="#005A9C"/>
+    <circle cx="87" cy="96" r="11" fill="#005A9C"/><circle cx="87" cy="124" r="10" fill="#fef2f2" stroke="#C84B31" stroke-width="1.6"/>
+    <circle r="3" fill="#fbbf24" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2s" repeatCount="indefinite" path="M 46 64 L 87 96 L 87 124"/></circle>
+    <text x="87" y="152" text-anchor="middle" fill="#003B68" font-size="9.4" font-weight="800">GEARS</text>
+    <text x="87" y="174" text-anchor="middle" fill="#64748b" font-size="8.5">Best for: unseen genes</text>
+    <text x="87" y="187" text-anchor="middle" fill="#64748b" font-size="8.5">via GO / co-expr priors</text>
+    <rect x="12" y="200" width="150" height="22" rx="5" fill="#f8fafc"/><text x="87" y="214" text-anchor="middle" fill="#991b1b" font-size="8" font-weight="700">Limit: prior graph quality</text>
+  </g>
+
+  <!-- 3. Optimal Transport -->
+  <g transform="translate(392, 72)" filter="url(#q1-sh)">
+    <rect x="0" y="0" width="174" height="232" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+    <rect x="0" y="0" width="174" height="34" rx="12" fill="#b45309"/><rect x="0" y="18" width="174" height="16" fill="#b45309"/>
+    <text x="87" y="22" text-anchor="middle" fill="#fff" font-size="11.2" font-weight="800">3. Neural OT</text>
+    <circle cx="42" cy="76" r="18" fill="#edf8f5" stroke="#189177"/><text x="42" y="80" text-anchor="middle" fill="#0f766e" font-size="9" font-weight="800">P₀</text>
+    <path d="M 62 76 Q 87 58, 112 76" fill="none" stroke="#b45309" stroke-width="2.2"/>
+    <circle r="3.2" fill="#fbbf24" stroke="#92400e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.3s"/><animateMotion dur="2s" begin="0.3s" repeatCount="indefinite" path="M 62 76 Q 87 58, 112 76"/></circle>
+    <circle cx="132" cy="76" r="18" fill="#fef3c7" stroke="#b45309"/><text x="132" y="80" text-anchor="middle" fill="#92400e" font-size="9" font-weight="800">P₁</text>
+    <text x="87" y="118" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#92400e" font-size="9" font-weight="700">min W₂(T#P₀, P₁)</text>
+    <text x="87" y="152" text-anchor="middle" fill="#92400e" font-size="9.4" font-weight="800">CellOT</text>
+    <text x="87" y="174" text-anchor="middle" fill="#64748b" font-size="8.5">Best for: full population</text>
+    <text x="87" y="187" text-anchor="middle" fill="#64748b" font-size="8.5">heterogeneity &amp; spread</text>
+    <rect x="12" y="200" width="150" height="22" rx="5" fill="#f8fafc"/><text x="87" y="214" text-anchor="middle" fill="#991b1b" font-size="8" font-weight="700">Limit: pairings not unique</text>
+  </g>
+
+  <!-- 4. Transformers & ICL -->
+  <g transform="translate(579, 72)" filter="url(#q1-sh)">
+    <rect x="0" y="0" width="174" height="232" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
+    <rect x="0" y="0" width="174" height="34" rx="12" fill="#6C4F9E"/><rect x="0" y="18" width="174" height="16" fill="#6C4F9E"/>
+    <text x="87" y="22" text-anchor="middle" fill="#fff" font-size="11.2" font-weight="800">4. Transformers / ICL</text>
+    <rect x="24" y="52" width="126" height="16" rx="4" fill="#f5f3ff" stroke="#8b5cf6"/><text x="87" y="63" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5b21b6" font-size="8">Context cells + Query</text>
+    <rect x="24" y="76" width="126" height="22" rx="5" fill="#6C4F9E"/><text x="87" y="91" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="800">Cross-Cell Attention</text>
+    <rect x="24" y="106" width="126" height="18" rx="4" fill="#ede9fe"/><text x="87" y="118" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#4c1d95" font-size="8.4">Zero-shot transfer</text>
+    <text x="87" y="152" text-anchor="middle" fill="#4c1d95" font-size="9.4" font-weight="800">scGPT · State · STACK</text>
+    <text x="87" y="174" text-anchor="middle" fill="#64748b" font-size="8.5">Best for: cross-context</text>
+    <text x="87" y="187" text-anchor="middle" fill="#64748b" font-size="8.5">transfer across atlases</text>
+    <rect x="12" y="200" width="150" height="22" rx="5" fill="#f8fafc"/><text x="87" y="214" text-anchor="middle" fill="#991b1b" font-size="8" font-weight="700">Limit: disclose ICL data</text>
+  </g>
+
+  <!-- 5. GRN & Linear Response -->
+  <g transform="translate(766, 72)" filter="url(#q1-sh)">
+    <rect x="0" y="0" width="174" height="232" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+    <rect x="0" y="0" width="174" height="34" rx="12" fill="#C84B31"/><rect x="0" y="18" width="174" height="16" fill="#C84B31"/>
+    <text x="87" y="22" text-anchor="middle" fill="#fff" font-size="11.2" font-weight="800">5. GRN &amp; Linear Resp.</text>
+    <rect x="24" y="54" width="126" height="28" rx="5" fill="#fef2f2" stroke="#C84B31"/><text x="87" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="8.8" font-weight="800">TF → Target cascade</text>
+    <rect x="24" y="92" width="126" height="28" rx="5" fill="#fff8f1" stroke="#ea580c"/><text x="87" y="110" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9a3412" font-size="8.8" font-weight="800">Δμ ≈ Σ · f (physics)</text>
+    <text x="87" y="152" text-anchor="middle" fill="#991b1b" font-size="9.4" font-weight="800">CellOracle · CIPHER</text>
+    <text x="87" y="174" text-anchor="middle" fill="#64748b" font-size="8.5">Best for: interpretable</text>
+    <text x="87" y="187" text-anchor="middle" fill="#64748b" font-size="8.5">trajectories &amp; fast theory</text>
+    <rect x="12" y="200" width="150" height="22" rx="5" fill="#f8fafc"/><text x="87" y="214" text-anchor="middle" fill="#991b1b" font-size="8" font-weight="700">Limit: Σ ≠ causal graph</text>
+  </g>
+
+  <rect x="18" y="318" width="924" height="32" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="480" y="338" text-anchor="middle" fill="#1e293b" font-size="10.8" font-weight="700">Always benchmark all five families against <tspan fill="#C84B31" font-weight="800">Control-Mean</tspan>, <tspan fill="#b45309" font-weight="800">Perturbed Train-Mean</tspan>, and <tspan fill="#189177" font-weight="800">Linear / Additive</tspan> baselines.</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #555; text-align: center;">Architectural overview of all five perturbation modeling families — their core assumptions, flagship models, and primary failure boundaries.</figcaption>
+            </figure>
+
+
+            <h3>1. Autoencoders and latent representations</h3>
             <div class="paper-grid">
                 <!-- scGen Card -->
-                <article class="paper-card">
+                <article id="scgen" class="paper-card">
                     <h4>scGen - Latent Space Arithmetic</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2019</span>
                         <span class="meta-badge journal-badge">Nature Methods</span>
                         <span class="meta-badge type-badge">VAE</span>
                     </div>
-                    <p class="paper-description">
-                        Pioneering VAE-based approach using vector arithmetic in latent space for perturbation
-                        prediction. Assumes homogeneous responses and additive perturbation effects.
-                    </p>
+                    <p class="paper-description">scGen represents a condition by a difference between groups in a learned latent space. Decoding that shift can produce different expression changes in different cells.</p>
                     <ul class="key-contributions">
-                        <li>First to use VAEs for perturbation prediction</li>
-                        <li>Simple latent arithmetic: perturbed = control + perturbation_vector</li>
-                        <li>Struggles with cell-type-specific and heterogeneous responses</li>
+                        <li>Does a shift observed in one cell population carry over to another?</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41592-019-0494-8">
@@ -734,24 +1057,19 @@
                 </article>
 
                 <!-- SAMS-VAE Card -->
-                <article class="paper-card">
+                <article id="sams" class="paper-card">
                     <h4>SAMS-VAE - Sparse Additive Mechanism Shifts</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2023</span>
                         <span class="meta-badge journal-badge">NeurIPS</span>
                         <span class="meta-badge type-badge">VAE</span>
                     </div>
-                    <p class="paper-description">
-                        Combines compositionality, disentanglement, and interpretability through sparse global
-                        perturbation variables. Each perturbation targets sparse subset of latent dimensions.
-                    </p>
+                    <p class="paper-description">SAMS-VAE represents differences between conditions as sparse additive shifts in latent variables. A nonlinear decoder maps those variables to observations.</p>
                     <ul class="key-contributions">
-                        <li>Sparse additive latent perturbation: z_perturbed = z_control + Σ sparse_effects</li>
-                        <li>Disentangled perturbation-specific latent subspaces</li>
-                        <li>Outperforms CPA on combinatorial perturbation tasks</li>
+                        <li>Sparsity in a latent representation does not imply that only a few measured features change.</li>
                     </ul>
                     <div class="paper-links">
-                        <a href="https://arxiv.org/abs/2311.02794">
+                        <a href="https://papers.neurips.cc/paper_files/paper/2023/hash/0001ca33ba34ce0351e4612b744b3936-Abstract-Conference.html">
                             <i class="fas fa-file-alt"></i> Paper
                         </a>
                         <a href="https://github.com/insitro/sams-vae">
@@ -761,23 +1079,16 @@
                 </article>
 
                 <!-- CPA Card -->
-                <article class="paper-card">
+                <article id="cpa" class="paper-card">
                     <h4>CPA - Compositional Perturbation Autoencoder</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2023</span>
                         <span class="meta-badge journal-badge">Mol Sys Bio</span>
-                        <span class="meta-badge type-badge">VAE</span>
+                        <span class="meta-badge type-badge">Compositional autoencoder</span>
                     </div>
-                    <p class="paper-description">
-                        Adversarial autoencoder with additive composition of perturbation and covariate
-                        embeddings, using adversarial discriminators to disentangle basal cell state from
-                        perturbation effects. Requires training data for each perturbation.
-                    </p>
+                    <p class="paper-description">CPA separates a latent representation of basal cell state from condition and covariate embeddings. It composes these representations before decoding.</p>
                     <ul class="key-contributions">
-                        <li>Compositional: combines perturbation + cell-type + dose embeddings</li>
-                        <li>Predicts full distributions, not just means</li>
-                        <li>First method to model combinatorial drug perturbations with continuous dose and covariate information</li>
-
+                        <li>A new combination of familiar labels differs from a label with no examples at all.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.embopress.org/doi/full/10.15252/msb.202211517">
@@ -793,25 +1104,16 @@
             <h3>2. Graph Neural Network Methods</h3>
             <div class="paper-grid">
                 <!-- GEARS Card -->
-                <article class="paper-card">
-                    <h4>GEARS - Graph-Enhanced Gene Activation/Repression Simulator</h4>
+                <article id="gears" class="paper-card">
+                    <h4>GEARS · Graph-based prediction</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">Nature Biotechnology</span>
                         <span class="meta-badge type-badge">GNN</span>
                     </div>
-                    <p class="paper-description">
-                        Integrates dual knowledge graphs (gene coexpression + Gene Ontology perturbation network)
-                        with deep learning. 
-                    </p>
+                    <p class="paper-description">GEARS uses relationships among genes to share information across conditions. The original paper distinguishes combinations by how many components were previously observed.</p>
                     <ul class="key-contributions">
-                        <li>Dual GNN architecture: gene coexpression graph + GO perturbation graph</li>
-                        <li>40% higher precision in predicting genetic interaction subtypes vs baselines</li>
-                        <li>Autofocus direction-aware loss + Bayesian uncertainty quantification</li>
-                        <li>
-                            <strong>Limitation:</strong> Requires genes in GO knowledge graph; degrades for poorly
-                            connected genes
-                        </li>
+                        <li>A score averaged across these subsets can hide poor performance on the least familiar cases.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41587-023-01905-6">
@@ -828,22 +1130,16 @@
             <h3>3. Optimal Transport Approaches</h3>
             <div class="paper-grid">
                 <!-- CellOT Card -->
-                <article class="paper-card">
+                <article id="cellot" class="paper-card">
                     <h4>CellOT - Neural Optimal Transport</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2023</span>
                         <span class="meta-badge journal-badge">Nature Methods</span>
                         <span class="meta-badge type-badge">Optimal Transport</span>
                     </div>
-                    <p class="paper-description">
-                        Uses Input Convex Neural Networks (ICNNs) to learn transport maps between unpaired control
-                        and perturbed cell distributions. Predicts single-cell-level responses.
-                    </p>
+                    <p class="paper-description">CellOT estimates a transport map between unpaired populations. It provides one way to relate the two distributions under modeling assumptions.</p>
                     <ul class="key-contributions">
-                        <li>ICNNs ensure convexity of transport maps for guaranteed optimality</li>
-                        <li>Handles unpaired data - doesn't need matched control/treated cells</li>
-                        <li>Predicts individual cell trajectories, not just population means</li>
-                        <li>Generalizes to holdout patients and cross-species transfer</li>
+                        <li>Different maps can reproduce the same population distribution. A fitted pairing is a hypothesis about individual cells.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41592-023-01969-x">
@@ -856,23 +1152,19 @@
                 </article>
             </div>
 
-            <h3>4. Transformer & Foundation Models</h3>
+            <h3>4. Transformers and foundation models</h3>
             <div class="paper-grid">
                 <!-- scGPT Card -->
-                <article class="paper-card">
+                <article id="scgpt" class="paper-card">
                     <h4>scGPT - Generative Pretrained Transformer for scRNA-seq</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">Nature Methods</span>
                         <span class="meta-badge type-badge">Transformer</span>
                     </div>
-                    <p class="paper-description">
-                        Foundation model pretrained on 33+ million cells. Uses masked gene modeling with binned
-                        expression values. Fine-tuned for perturbation prediction with adapter layers.
-                    </p>
+                    <p class="paper-description">scGPT learns representations from single-cell profiles and evaluates them on several downstream tasks. The perturbation results concern a specific adaptation and evaluation setting.</p>
                     <ul class="key-contributions">
-                        <li>~51M parameters (12-layer Transformer), generative pretraining on 33M+ cells</li>
-                        <li>Gene-specific embeddings + expression value binning</li>
+                        <li>Which data were available during pretraining and downstream adaptation?</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41592-024-02201-0">
@@ -885,20 +1177,16 @@
                 </article>
 
                 <!-- scFoundation Card -->
-                <article class="paper-card">
+                <article id="scfoundation" class="paper-card">
                     <h4>scFoundation - 100M Parameter Foundation Model</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">Nature Methods</span>
                         <span class="meta-badge type-badge">Transformer</span>
                     </div>
-                    <p class="paper-description">
-                        Large-scale foundation model with read-depth-aware pretraining on 50M cells.
-                        Designed for multiple downstream tasks including perturbation prediction.
-                    </p>
+                    <p class="paper-description">scFoundation studies how a large pretrained expression model transfers to downstream analyses. A prediction score reflects both the representation and the downstream model.</p>
                     <ul class="key-contributions">
-                        <li>100M parameters trained on diverse cell types and tissues</li>
-                        <li>Read-depth normalization incorporated into architecture</li>
+                        <li>Does a comparison keep the prediction head and evaluation set fixed?</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41592-024-02305-7">
@@ -911,26 +1199,19 @@
                 </article>
 
                 <!-- State Card -->
-                <article class="paper-card">
-                    <h4>State: Predicting Cellular Responses Across Diverse Contexts</h4>
+                <article id="state" class="paper-card">
+                    <h4>State · Predicting cellular responses across contexts</h4>
                     <div class="paper-meta">
-                        <span class="meta-badge year-badge">2025</span>
-                        <span class="meta-badge journal-badge">bioRxiv (June 2025)</span>
+                        <span class="meta-badge year-badge">2026</span>
+                        <span class="meta-badge journal-badge">Cell</span>
                         <span class="meta-badge type-badge">Transformer</span>
                     </div>
-                    <p class="paper-description">
-                        Set-based transformer trained on 100M+ perturbation cells across 70 cell lines and
-                        167M observational cells. Arc Institute's first virtual cell model using bidirectional
-                        attention over cell populations.
-                    </p>
+                    <p class="paper-description">State represents collections of cells and models differences across cellular contexts. Its evaluation includes transfer to contexts with limited observations.</p>
                     <ul class="key-contributions">
-                        <li>State Embedding (SE) + State Transition (ST) architecture</li>
-                        <li>50%+ improvement in perturbation effect discrimination on Tahoe-100M</li>
-                        <li>2× accuracy in identifying true differentially expressed genes</li>
-                        <li><strong>NOTE:</strong> Preprint released June 2025; independent cross-lab benchmarking ongoing alongside Virtual Cell Challenge 2026</li>
+                        <li>What information about the test context did the model receive?</li>
                     </ul>
                     <div class="paper-links">
-                        <a href="https://www.biorxiv.org/content/10.1101/2025.06.26.661135v2">
+                        <a href="https://doi.org/10.1016/j.cell.2026.07.052">
                             <i class="fas fa-file-alt"></i> Paper
                         </a>
                         <a href="https://github.com/ArcInstitute/state">
@@ -940,24 +1221,16 @@
                 </article>
 
                 <!-- STACK Card -->
-                <article class="paper-card">
+                <article id="stack" class="paper-card">
                     <h4>STACK: In-Context Learning of Single-Cell Biology</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2026</span>
                         <span class="meta-badge journal-badge">bioRxiv</span>
                         <span class="meta-badge type-badge">In-Context Learning</span>
                     </div>
-                    <p class="paper-description">
-                        Tabular-attention foundation model trained on 149M cells that performs true in-context
-                        learning at the cell-set level, reframing perturbation prediction as prompting rather
-                        than fine-tuning: give the model a labelled prompt cell-set at inference time and it
-                        predicts the response to a new, unseen perturbation with no weight updates.
-                    </p>
+                    <p class="paper-description">The Stack preprint studies in-context learning with sets of cells. Examples supplied at inference can change predictions while weights stay fixed.</p>
                     <ul class="key-contributions">
-                        <li>Ranks 1st in 28/31 in-context-learning evaluations, spanning zero-shot perturbation, donor, and condition transfer</li>
-                        <li>Releases Perturb-Sapiens: 513,870 cells, 28 tissues, 40 cell classes, 201 perturbations with cross-tissue validation</li>
-                        <li>Directly targets the field's fine-tuning-data bottleneck — no per-dataset training loop required</li>
-                        <li>See the <a href="../drafts/unverified/pretraining.html">Foundation Models module</a> for the pretraining recipe behind STACK</li>
+                        <li>Count those examples when comparing information budgets across models.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.64898/2026.01.09.698608">
@@ -970,33 +1243,21 @@
                 </article>
             </div>
 
-            <p style="margin-top: 18px;">
-                <em>Both State and STACK are 2025–2026 transformer approaches, but they represent opposite
-                adaptation paradigms: State fine-tunes a set-based transformer on the target task, while STACK
-                uses in-context learning with no weight updates. For the pretraining objectives, tokenisation
-                choices, and scaling laws behind these and other foundation models, see the
-                <a href="../drafts/unverified/pretraining.html">Pretraining &amp; Foundation Models module</a>.</em>
-            </p>
+            <p>For both State and Stack, distinguish information supplied through model weights from examples available at prediction time. See <a href="post-training.html">Post-training</a> for that distinction.</p>
 
-            <h3>5. GRN-Based & Physics-Inspired Methods</h3>
+            <h3>5. Regulatory networks and linear response</h3>
             <div class="paper-grid">
                 <!-- CellOracle Card -->
-                <article class="paper-card">
+                <article id="celloracle" class="paper-card">
                     <h4>CellOracle - GRN-Based Perturbation Prediction</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2023</span>
                         <span class="meta-badge journal-badge">Nature</span>
                         <span class="meta-badge type-badge">GRN</span>
                     </div>
-                    <p class="paper-description">
-                        Two-stage pipeline: (1) infer base GRN from scATAC-seq, (2) refine with scRNA-seq
-                        using Bayesian/Bagging Ridge regression. Linear propagation through GRN.
-                    </p>
+                    <p class="paper-description">CellOracle uses inferred regulatory relationships to describe potential changes in cell state. Its interpretation depends on the network and the observed states.</p>
                     <ul class="key-contributions">
-                        <li>Integrates chromatin accessibility (scATAC-seq) for regulatory links</li>
-                        <li>Successfully predicted zebrafish embryogenesis trajectories</li>
-                        <li>Linear assumption: effect propagates through GRN edges</li>
-                        <li>Interpretable - directly maps to biological regulatory networks</li>
+                        <li>Agreement with a broad trajectory does not validate every edge in the inferred network.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41586-022-05688-9">
@@ -1009,22 +1270,16 @@
                 </article>
 
                 <!-- CIPHER Card -->
-                <article class="paper-card">
+                <article id="cipher" class="paper-card">
                     <h4>CIPHER - Linear Response Theory for Perturbations</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">bioRxiv</span>
                         <span class="meta-badge type-badge">Statistical Physics</span>
                     </div>
-                    <p class="paper-description">
-                        Physics-inspired approach using linear response theory: Δx = Σu where Σ is covariance
-                        matrix from control cell fluctuations. Bayesian inference with Horseshoe priors.
-                    </p>
+                    <p class="paper-description">CIPHER uses linear response theory to relate variation in expression to mean responses. Covariance is central to its formulation.</p>
                     <ul class="key-contributions">
-                        <li>Covariance matrix Σ_ij = ⟨δx_i δx_j⟩ from control cells</li>
-                        <li>R² up to 1.0 on synthetic networks with known ground truth</li>
-                        <li>Soft mode analysis reveals ~3 dominant regulatory modules</li>
-                        <li>Interpretable - connects to equilibrium statistical mechanics</li>
+                        <li>Correlated measurements may share an upstream cause. A covariance matrix alone cannot orient causal edges.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1101/2025.06.27.661814">
@@ -1037,46 +1292,31 @@
                 </article>
             </div>
 
-            <p style="margin-top: 18px;">
-                <em>CellOracle and CIPHER predict perturbation responses <strong>through</strong> a fixed or
-                inferred regulatory graph. For methods that instead <strong>discover</strong> the underlying
-                causal graph from perturbation data (DCDI, ENCO, and related structure-learning approaches), see
-                the <a href="../drafts/verified/causal-inference.html">Causal Inference module</a>
-                — the two problems share data (Perturb-seq screens) but answer different questions: this module
-                asks "what will happen," causal inference asks "what regulates what."</em>
-            </p>
+            <p>These approaches use different assumptions. A regulatory network encodes proposed directed relationships. Covariance describes joint variation. Neither representation alone identifies a causal mechanism.</p>
         </section>
 
         <!-- Large-Scale Datasets Section -->
         <section class="content-section">
-            <h2>📈 Large-Scale Datasets &amp; Platforms (2022–2025)</h2>
+            <h2>📈 Datasets, repositories and measurement studies</h2>
             <p>
-                Industrial-scale perturbation atlases provide massive training data for foundation models.
-                These represent significant experimental advances in scale and throughput.
+                Count cells, independent samples, distinct contexts and conditions separately. The publication year on each card refers to the linked paper or preprint, using journal issue years where applicable.
             </p>
 
             <div class="paper-grid">
                 <!-- Tahoe-100M Card -->
-                <article class="paper-card">
-                    <h4>Tahoe-100M: Giga-Scale Single-Cell Perturbation Atlas</h4>
+                <article id="tahoe" class="paper-card">
+                    <h4>Tahoe-100M · Drug-induced molecular phenotypes</h4>
                     <div class="paper-meta">
-                        <span class="meta-badge year-badge">2025</span>
-                        <span class="meta-badge journal-badge">bioRxiv (Feb 2025)</span>
+                        <span class="meta-badge year-badge">2026</span>
+                        <span class="meta-badge journal-badge">Cell</span>
                         <span class="meta-badge type-badge">Dataset (100M cells)</span>
                     </div>
-                    <p class="paper-description">
-                        Largest public perturbation atlas: 100M cells, 50 cancer cell lines, 1,100 drugs.
-                        Vevo Therapeutics' Mosaic platform with Parse GigaLab sequencing. Open-sourced on
-                        Arc Virtual Cell Atlas and HuggingFace.
-                    </p>
+                    <p class="paper-description">The Cell article reports 100 million transcriptomes from 50 cancer cell lines across 1,100 drug–dose conditions.</p>
                     <ul class="key-contributions">
-                        <li>SNP-based genetic demultiplexing (>98% accuracy)</li>
-                        <li>1,786 sublibraries, 1.4 trillion reads</li>
-                        <li>Context-dependent drug response across diverse cancer backgrounds</li>
-                        <li>Openly accessible via Arc Virtual Cell Atlas and HuggingFace</li>
+                        <li>A condition includes a dose. Counting each condition as a distinct compound overstates chemical diversity.</li>
                     </ul>
                     <div class="paper-links">
-                        <a href="https://doi.org/10.1101/2025.02.20.639398">
+                        <a href="https://doi.org/10.1016/j.cell.2026.08.035">
                             <i class="fas fa-file-alt"></i> Paper
                         </a>
                         <a href="https://huggingface.co/datasets/tahoebio/Tahoe-100M">
@@ -1086,22 +1326,16 @@
                 </article>
 
                 <!-- scPerturb Card -->
-                <article class="paper-card">
+                <article id="scperturb" class="paper-card">
                     <h4>scPerturb: Harmonized Single-Cell Perturbation Data</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">Nature Methods</span>
                         <span class="meta-badge type-badge">Repository</span>
                     </div>
-                    <p class="paper-description">
-                        Harmonized repository of 44 datasets from 25 publications: 32 CRISPR + 9 drug + 3 datasets
-                        from other perturbation/readout modalities, average 160K cells per dataset. Introduces
-                        Energy statistics for perturbation quantification.
-                    </p>
+                    <p class="paper-description">The scPerturb paper harmonized 44 public datasets with molecular readouts. It also examined energy distance as a measure of population differences.</p>
                     <ul class="key-contributions">
-                        <li>Standardized processing across diverse experimental platforms</li>
-                        <li>E-statistics framework for perturbation effect quantification</li>
-                        <li>Unified access through scperturb.org</li>
+                        <li>A shared file format leaves differences in study design, processing and biological context.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41592-023-02144-y">
@@ -1114,22 +1348,16 @@
                 </article>
 
                 <!-- Replogle et al. Card -->
-                <article class="paper-card">
+                <article id="replogle" class="paper-card">
                     <h4>Replogle et al. 2022: Genome-Wide Perturb-seq</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2022</span>
                         <span class="meta-badge journal-badge">Cell</span>
                         <span class="meta-badge type-badge">Dataset</span>
                     </div>
-                    <p class="paper-description">
-                        Landmark genome-wide study: K562 (&gt;2.5M cells, 9,867 genes targeted with CRISPRi) and
-                        RPE1 Essential. Key finding: roughly one-third (~32%, &ge;10 DE genes) of perturbations
-                        produce strong transcriptome-wide phenotypes.
-                    </p>
+                    <p class="paper-description">Replogle and colleagues report more than 2.5 million cells across the study. Published benchmarks often use different subsets.</p>
                     <ul class="key-contributions">
-                        <li>First genome-wide single-cell perturbation screen</li>
-                        <li>Revealed sparsity of perturbation effects</li>
-                        <li>Established standards for large-scale Perturb-seq</li>
+                        <li>Check whether a reported count describes the whole study, one screen or a filtered benchmark.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1016/j.cell.2022.05.013">
@@ -1142,21 +1370,16 @@
                 </article>
 
                 <!-- X-Atlas/Orion Card -->
-                <article class="paper-card">
+                <article id="orion" class="paper-card">
                     <h4>X-Atlas/Orion: Genome-Wide Perturb-seq via FiCS Platform</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">bioRxiv</span>
-                        <span class="meta-badge type-badge">Platform (8M cells)</span>
+                        <span class="meta-badge type-badge">Atlas</span>
                     </div>
-                    <p class="paper-description">
-                        Fix-Cryopreserve-ScRNAseq platform achieving 8M cells targeting all human protein-coding genes.
-                        sgRNA abundance as dose-dependent proxy (R=0.91 with KD efficiency).
-                    </p>
+                    <p class="paper-description">X-Atlas/Orion is a large genetic perturbation resource associated with the FiCS platform. Its scale and sampling structure differ from earlier collections.</p>
                     <ul class="key-contributions">
-                        <li>DSP fixation + superloading (5x throughput)</li>
-                        <li>Hamilton automation removes operator variability</li>
-                        <li>140+ day cryopreservation stability</li>
+                        <li>Record the release and identify repeated conditions before interpreting cross-study results.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1101/2025.06.11.659105">
@@ -1169,21 +1392,16 @@
                 </article>
 
                 <!-- Mixscale Card -->
-                <article class="paper-card">
+                <article id="mixscale" class="paper-card">
                     <h4>Mixscale: Systematic Reconstruction of Molecular Pathway Signatures</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Nature Cell Biology</span>
                         <span class="meta-badge type-badge">Method + Dataset</span>
                     </div>
-                    <p class="paper-description">
-                        Continuous quantification of perturbation strength replacing binary classification. Systematic
-                        pathway profiling across 6 cell lines × 5 signaling contexts (2.6M cells).
-                    </p>
+                    <p class="paper-description">Mixscale addresses variation in response strength among cells with the same assigned condition.</p>
                     <ul class="key-contributions">
-                        <li>Mixscale scoring: <em>s</em><sub><em>i</em></sub> = <strong>p</strong><sub><em>i</em></sub> &middot; (<strong>p&#772;</strong><sub><em>r</em></sub> &minus; <strong>p&#772;</strong><sub>NT</sub>) (projection of cell <em>i</em> onto the perturbation shift vector)</li>
-                        <li>Weighted differential expression (wmvReg)</li>
-                        <li>93% replication rate vs 84-89% (standard methods)</li>
+                        <li>A response score derived from expression is an inferred quantity. Using it as independent ground truth risks circular evaluation.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41556-025-01622-z">
@@ -1195,32 +1413,29 @@
                     </div>
                 </article>
             </div>
+            <h3>Two earlier datasets behind common comparisons</h3>
+            <ul>
+                <li><a href="https://doi.org/10.1126/science.aax4438">Norman et al. · Science, 2019</a> measured single and combined genetic conditions. Counts in derived benchmarks can differ because individual guide labels and distinct genetic conditions are different units.</li>
+                <li><a href="https://doi.org/10.1126/science.aax6234">Srivatsan et al. · Science, 2020</a> reported about 650,000 profiles in a sci-Plex study covering 188 compounds across three cancer cell lines. Compare compound counts with other compound counts, and distinguish them from the drug–dose pairs reported for Tahoe.</li>
+            </ul>
         </section>
 
         <!-- Benchmarking Section -->
         <section class="content-section" id="benchmarking">
-            <h2>📊 Benchmarking & Evaluation (2024-2026)</h2>
+            <h2>📊 Benchmark studies and competitions</h2>
 
             <div class="paper-grid">
                 <!-- Critical Benchmark Card -->
-                <article class="paper-card">
-                    <h4>Ahlmann-Eltze, Huber & Anders: Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines</h4>
+                <article id="linear" class="paper-card">
+                    <h4>Ahlmann-Eltze, Huber &amp; Anders · The linear baseline test</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Nature Methods</span>
                         <span class="meta-badge type-badge">Benchmark</span>
                     </div>
-                    <p class="paper-description">
-                        Systematic benchmark pitting five foundation models plus two additional deep-learning
-                        methods against deliberately simple linear/additive baselines for single- and
-                        double-gene-perturbation transcriptome prediction. None of the deep models beat the
-                        baselines.
-                    </p>
+                    <p class="paper-description">The authors compared five foundation models and two other deep learning methods with simple baselines. In their evaluation of single and double perturbations, the deep models did not outperform the simple alternatives.</p>
                     <ul class="key-contributions">
-                        <li>Linear additive model often has LOWER MSE than foundation models</li>
-                        <li>Detected mode collapse: predictions don't vary across perturbations</li>
-                        <li>For double perturbations, additive baseline outperformed all deep learning</li>
-                        <li><strong>Changed how field evaluates perturbation prediction methods</strong></li>
+                        <li>This conclusion concerns the tested tasks and metrics. It does not establish a universal ranking for distribution prediction or unseen cell contexts.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://www.nature.com/articles/s41592-025-02772-6">
@@ -1233,28 +1448,19 @@
                 </article>
 
                 <!-- Virtual Cell Challenge Card -->
-                <article class="paper-card">
+                <article id="vcc" class="paper-card">
                     <h4>Virtual Cell Challenge</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025-2026</span>
-                        <span class="meta-badge journal-badge">Cell (Commentary)</span>
+                        <span class="meta-badge journal-badge">Cell commentary &amp; Arc reports</span>
                         <span class="meta-badge type-badge">Competition</span>
                     </div>
-                    <p class="paper-description">
-                        Arc Institute's recurring benchmark competition for perturbation prediction, aiming to
-                        establish rigorous, CASP-style standards for the field. The inaugural 2025 challenge
-                        (H1 hESC context generalization) closed with results in early 2026; the 2026 edition
-                        raises the bar to zero-shot CRISPRi-response prediction across six held-out cell lines
-                        with no released training set.
-                    </p>
+                    <p class="paper-description">Team BM_xTVC won the 2025 Virtual Cell Challenge with a hybrid approach. The 2026 announcement describes a zero-shot evaluation in six cell lines, without a challenge training set.</p>
                     <ul class="key-contributions">
-                        <li>2025 winner: Team BM_xTVC (BioMap Research) with xTrimoSCPerturb, combining deep learning with classical statistical features — 5,000+ participants across 114 countries, 1,200+ teams, 300+ final submissions</li>
-                        <li>Even the winning approach needed hand-engineered statistical features layered on deep learning — pure end-to-end learning has not yet solved the problem</li>
-                        <li>2026 edition: $100K grand prize (NVIDIA, 10x Genomics, Ultima Genomics); harder zero-shot generalization task, no released training data</li>
-                        <li>Adopts PerturBench's rank-based metrics as part of the evaluation standard</li>
+                        <li>The editions differ in available information. A change in leaderboard score across years cannot be interpreted as model progress on a fixed test.</li>
                     </ul>
                     <div class="paper-links">
-                        <a href="https://www.cell.com/cell/fulltext/S0092-8674(25)00675-0">
+                        <a href="https://doi.org/10.1016/j.cell.2025.06.008">
                             <i class="fas fa-file-alt"></i> Paper
                         </a>
                         <a href="https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up">
@@ -1267,25 +1473,19 @@
                 </article>
 
                 <!-- PerturBench Card -->
-                <article class="paper-card">
+                <article id="perturbench" class="paper-card">
                     <h4>PerturBench: Benchmarking Machine Learning Models for Cellular Perturbation Analysis</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
-                        <span class="meta-badge journal-badge">NeurIPS / Nat Methods 2025</span>
+                        <span class="meta-badge journal-badge">arXiv</span>
                         <span class="meta-badge type-badge">Benchmark Framework</span>
                     </div>
-                    <p class="paper-description">
-                        Standardized benchmarking framework from Altos Labs — unified data loaders, biologically
-                        meaningful train/test splits, a modular model zoo, and rank-based metrics designed to
-                        complement (and expose the limits of) standard RMSE/R² fit measures.
-                    </p>
+                    <p class="paper-description">Wu and colleagues compare prediction methods using both profile error and ranking. A prediction close to the average profile can have low error yet fail to distinguish conditions.</p>
                     <ul class="key-contributions">
-                        <li>Rank-based metrics later adopted as part of the Virtual Cell Challenge's evaluation standard</li>
-                        <li>Shows simpler architectures often match complex ones and surfaces mode-collapse failure modes across published models</li>
-                        <li>Modular model zoo + diverse datasets at multiple scales enable apples-to-apples comparison across methods</li>
+                        <li>Check which profiles are queried, which form the candidate pool and how ties are counted.</li>
                     </ul>
                     <div class="paper-links">
-                        <a href="https://doi.org/10.1038/s41592-025-02980-0">
+                        <a href="https://arxiv.org/abs/2408.10609">
                             <i class="fas fa-file-alt"></i> Paper
                         </a>
                         <a href="https://github.com/altoslabs/perturbench">
@@ -1293,567 +1493,487 @@
                         </a>
                     </div>
                 </article>
+                <article id="scperturbench" class="paper-card">
+                    <h4>scPerturBench · Generalization across studies</h4>
+                    <div class="paper-meta">
+                        <span class="meta-badge year-badge">2026</span>
+                        <span class="meta-badge journal-badge">Nature Methods</span>
+                        <span class="meta-badge type-badge">Benchmark</span>
+                    </div>
+                    <p class="paper-description">This separate study compares 27 methods on 29 datasets using six metrics. The journal issue appeared in 2026 following online publication in 2025.</p>
+                    <ul class="key-contributions">
+                        <li>Inspect the results for the relevant generalization scenario before interpreting an overall rank.</li>
+                    </ul>
+                    <div class="paper-links">
+                        <a href="https://doi.org/10.1038/s41592-025-02980-0"><i class="fas fa-file-alt"></i> Paper</a>
+                        <a href="https://github.com/bm2-lab/scPerturBench"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- Key Datasets & Benchmarks Summary -->
         <section id="benchmarks" class="content-section">
-            <h2>📈 Key Datasets & Benchmarks (Summary)</h2>
+            <h2>📈 What does the score measure?</h2>
+            <p>Suppose the forecast for every test case is exactly the control mean. Its average raw correlation in our example is <strong>0.9982</strong>. It predicts zero change for both cases. Here is how other scores reveal the difference.</p>
+            <div class="score-example">
+                <div class="highlight-box">
+                    <h4>Always predict the control</h4>
+                    <label>Raw correlation · 0.9982<meter min="-1" max="1" value="0.9982">0.9982</meter></label>
+                    <label>Mean RMSE · 0.7071<meter min="0" max="1" value="0.7071">0.7071</meter></label>
+                    <p>Mean rank <strong>1.5</strong> · Both candidates tie.</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Predict half the change</h4>
+                    <label>Raw correlation · 0.9996<meter min="-1" max="1" value="0.9996">0.9996</meter></label>
+                    <label>Mean RMSE · 0.3536<meter min="0" max="1" value="0.3536">0.3536</meter></label>
+                    <p>Mean rank <strong>1.0</strong> · Both matches are correct.</p>
+                </div>
+            </div>
+            <p>The bars show correlation on [−1, 1] and error on a 0–1 display scale for this example. RMSE has no fixed upper bound. Lower error and lower rank are better. <a href="#hands-on">Reproduce these values ↓</a></p>
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" role="img" aria-label="Animated two-panel diagram explaining why predicting zero change scores 0.9982 raw Pearson correlation due to shared baseline expression, and how delta scores, perturbation rank, and distribution distances expose collapsed predictions" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="q2-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#189177"/>
+    </marker>
+    <marker id="q2-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C84B31"/>
+    </marker>
+    <filter id="q2-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f2922" flood-opacity="0.08"/>
+    </filter>
+  </defs>
 
-            <h3>Major Perturbation Datasets</h3>
+  <rect x="2" y="2" width="956" height="401" rx="18" fill="#fbfcfb" stroke="#cde0da" stroke-width="1.5"/>
+
+  <!-- LEFT PANEL: Why Zero Change Earns r = 0.9982 -->
+  <g transform="translate(20, 18)" filter="url(#q2-sh)">
+    <rect x="0" y="0" width="452" height="318" rx="14" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="44" rx="14" fill="#C84B31"/><rect x="0" y="24" width="452" height="20" fill="#C84B31"/>
+    <text x="18" y="27" fill="#fff" font-size="13.2" font-weight="800">A. Why "No Change" Scores Raw r = 0.9982</text>
+
+    <!-- 4 Gene Bars: Base (10,20,30,40) vs Observed (11,19,30,40) -->
+    <text x="226" y="66" text-anchor="middle" fill="#475569" font-size="10.2" font-weight="700">Raw Expression: shared staircase (10, 20, 30, 40) dwarfs the ±1 change!</text>
+    <line x1="40" y1="172" x2="420" y2="172" stroke="#94a3b8" stroke-width="1.2"/>
+    <!-- Gene 1: 10 vs 11 -->
+    <rect x="64" y="148" width="24" height="24" rx="3" fill="#cbd5e1"/><rect x="92" y="145" width="24" height="27" rx="3" fill="#189177"/>
+    <text x="90" y="186" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569" font-size="9">g₁ (+1)</text>
+    <!-- Gene 2: 20 vs 19 -->
+    <rect x="156" y="124" width="24" height="48" rx="3" fill="#cbd5e1"/><rect x="184" y="127" width="24" height="45" rx="3" fill="#C84B31"/>
+    <text x="182" y="186" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569" font-size="9">g₂ (−1)</text>
+    <!-- Gene 3: 30 vs 30 -->
+    <rect x="248" y="100" width="24" height="72" rx="3" fill="#cbd5e1"/><rect x="276" y="100" width="24" height="72" rx="3" fill="#94a3b8"/>
+    <text x="274" y="186" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569" font-size="9">g₃ (0)</text>
+    <!-- Gene 4: 40 vs 40 -->
+    <rect x="340" y="76" width="24" height="96" rx="3" fill="#cbd5e1"/><rect x="368" y="76" width="24" height="96" rx="3" fill="#94a3b8"/>
+    <text x="366" y="186" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#475569" font-size="9">g₄ (0)</text>
+
+    <!-- Subtract Control Box -->
+    <rect x="22" y="202" width="408" height="98" rx="9" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="226" y="222" text-anchor="middle" fill="#991b1b" font-size="10.4" font-weight="800">Subtract Control μ₀ → The Truth Appears Immediately:</text>
+    <text x="38" y="244" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9.6" font-weight="700">True Δ (Case 1):      [ +1.0, −1.0,  0.0,  0.0 ]</text>
+    <text x="38" y="262" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="9.6" font-weight="800">No-Change Forecast:   [  0.0,  0.0,  0.0,  0.0 ]  → Δ-r undefined!</text>
+    <text x="38" y="282" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#189177" font-size="9.6" font-weight="800">Partial Forecast:     [ +0.5, −0.5,  0.0,  0.0 ]  → RMSE halved!</text>
+  </g>
+
+  <!-- RIGHT PANEL: Perturbation Rank Test + Same Mean / Different Spread -->
+  <g transform="translate(488, 18)" filter="url(#q2-sh)">
+    <rect x="0" y="0" width="452" height="318" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="44" rx="14" fill="#189177"/><rect x="0" y="24" width="452" height="20" fill="#189177"/>
+    <text x="18" y="27" fill="#fff" font-size="13.2" font-weight="800">B. Catching Mode Collapse (Rank) &amp; Spread (W₂ / E-stat)</text>
+
+    <!-- Top Half: Perturbation Rank Matching -->
+    <rect x="18" y="56" width="416" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="226" y="74" text-anchor="middle" fill="#0f5c4b" font-size="10.2" font-weight="800">1. Perturbation Rank: Can the Model Tell Case 1 Apart From Case 2?</text>
+
+    <!-- Observed Queries -->
+    <rect x="34" y="88" width="112" height="32" rx="6" fill="#edf8f5" stroke="#189177"/><text x="90" y="108" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9" font-weight="800">Obs 1 (+1, −1)</text>
+    <rect x="34" y="132" width="112" height="32" rx="6" fill="#fef2f2" stroke="#C84B31"/><text x="90" y="152" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="9" font-weight="800">Obs 2 (−1, +1)</text>
+
+    <!-- Correct 1-to-1 matching arrows -->
+    <line x1="148" y1="104" x2="226" y2="104" stroke="#189177" stroke-width="2.4" marker-end="url(#q2-arr-teal)"/>
+    <line x1="148" y1="148" x2="226" y2="148" stroke="#C84B31" stroke-width="2.4" marker-end="url(#q2-arr-red)"/>
+    <circle r="3.4" fill="#5eead4" stroke="#0f766e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 148 104 L 226 104"/></circle>
+    <circle r="3.4" fill="#fca5a5" stroke="#991b1b" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.5s"/><animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M 148 148 L 226 148"/></circle>
+
+    <!-- Candidate Forecasts -->
+    <rect x="232" y="88" width="118" height="32" rx="6" fill="#189177"/><text x="291" y="108" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" font-size="8.8" font-weight="800">Pred 1 (+0.5,−0.5)</text>
+    <rect x="232" y="132" width="118" height="32" rx="6" fill="#C84B31"/><text x="291" y="152" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fff" font-size="8.8" font-weight="800">Pred 2 (−0.5,+0.5)</text>
+
+    <text x="392" y="108" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#0f766e" font-size="9.5" font-weight="800">Rank 1.0</text>
+    <text x="392" y="144" text-anchor="middle" fill="#64748b" font-size="8">Constant ties</text>
+    <text x="392" y="157" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b45309" font-size="8.6" font-weight="800">at 1.5!</text>
+
+    <!-- Bottom Half: Mean-Only Blindspot ((0, 2) vs (1, 1)) -->
+    <rect x="18" y="190" width="416" height="110" rx="9" fill="#edf8f5" stroke="#5eead4"/>
+    <text x="226" y="209" text-anchor="middle" fill="#0f5c4b" font-size="10.2" font-weight="800">2. Beyond Means: {0, 2} vs {1, 1} Share Identical Mean = 1.0</text>
+
+    <!-- Mini distribution comparison -->
+    <g transform="translate(36, 222)">
+      <line x1="0" y1="54" x2="176" y2="54" stroke="#64748b" stroke-width="1.2"/>
+      <path d="M 10 54 Q 36 12, 62 54 M 114 54 Q 140 12, 166 54" fill="#fee2e2" fill-opacity="0.6" stroke="#C84B31" stroke-width="2.2"/>
+      <path d="M 62 54 Q 88 6, 114 54" fill="#ccfbf1" fill-opacity="0.7" stroke="#189177" stroke-width="2.2"/>
+      <line x1="88" y1="8" x2="88" y2="56" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="36" y="68" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="8.6" font-weight="800">0</text>
+      <text x="88" y="68" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#189177" font-size="8.6" font-weight="800">1 (mean)</text>
+      <text x="140" y="68" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="8.6" font-weight="800">2</text>
+    </g>
+
+    <g transform="translate(232, 226)">
+      <text x="0" y="14" fill="#991b1b" font-size="9.2" font-weight="800">Mean-only RMSE = 0.0 (blind!)</text>
+      <text x="0" y="34" fill="#0f766e" font-size="9.2" font-weight="800">Energy dist / W₂ / MMD &gt; 0 ✓</text>
+      <text x="0" y="52" fill="#475569" font-size="8.4">Captures bimodal escape vs</text>
+      <text x="0" y="64" fill="#475569" font-size="8.4">uniform partial response</text>
+    </g>
+  </g>
+
+  <rect x="20" y="350" width="920" height="36" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="480" y="372" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">Always read 3 numbers together: <tspan fill="#189177" font-weight="800">Δ-error / Δ-correlation</tspan> (magnitude &amp; direction) · <tspan fill="#C84B31" font-weight="800">Perturbation Rank</tspan> (distinctness) · <tspan fill="#005A9C" font-weight="800">E-stat / W₂</tspan> (spread).</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #555; text-align: center;">Left: why predicting zero change scores 0.9982 raw Pearson correlation while failing completely on Δ. Right: how Perturbation Rank catches mode collapse and Energy distance / W₂ / MMD catch hidden spread differences.</figcaption>
+            </figure>
+
+            <h3>Magnitude and direction</h3>
             <ul>
-                <li>
-                    <strong>Tahoe-100M (2025):</strong> Largest public chemical perturbation atlas to date —
-                    100M cells across 50 cancer cell lines and 1,100 drugs.
-                </li>
-                <li>
-                    <strong>X-Atlas/Orion (2025):</strong> 8M-cell genome-wide CRISPRi Perturb-seq atlas
-                    targeting all human protein-coding genes via the FiCS platform.
-                </li>
-                <li>
-                    <strong>Replogle et al. 2022 (Cell):</strong> Landmark genome-wide CRISPRi Perturb-seq
-                    benchmark — K562 Genome-Wide (&gt;2.5M cells, 9,867 targeted genes), K562 Essential
-                    (~400K cells), RPE1 Essential (~300K cells). Roughly one-third of perturbations show strong
-                    transcriptome-wide effects (&ge;10 DE genes).
-                </li>
-                <li>
-                    <strong>Norman et al. 2019 (Science):</strong> K562 CRISPRa screen — 236 non-control
-                    perturbations (105 single-gene + 131 double-gene combinations; 287 total screen conditions
-                    including controls/guides), 19,264 genes measured. Primary benchmark for combinatorial
-                    perturbations.
-                </li>
-                <li>
-                    <strong>Srivatsan et al. 2020 sci-Plex (Science):</strong> Chemical perturbations, 188 compounds
-                    &times; 4 doses, K562/A549/MCF-7 cell lines, ~650K cells total.
-                </li>
-                <li>
-                    <strong>scPerturb</strong> (Peidli et al., Nature Methods 2024): Harmonized repository of 44
-                    datasets from 25 publications — 32 CRISPR + 9 drug + 3 other-modality datasets — average
-                    160K cells per dataset.
-                </li>
+                <li><strong>Root mean squared error (RMSE).</strong> Square each feature error, average, then take the square root. Subtracting the same control from both profiles leaves every error unchanged. A change from raw to delta RMSE alone cannot fix a weak evaluation.</li>
+                <li><strong>Delta correlation.</strong> Pearson correlation across features between Δ̂ and Δ measures agreement in the pattern of changes. It is undefined for a constant vector, including a zero prediction. A forecast of half the true change has correlation 1 whenever the true vector varies.</li>
+                <li><strong>R².</strong> For a nonconstant observed vector, subtract the ratio of residual sum of squares to total sum of squares from 1. Negative scores indicate higher squared error than predicting the observed mean. Squaring Pearson correlation gives a different quantity in general.</li>
             </ul>
-
-            <h3>Standard Evaluation Metrics</h3>
-            <p><strong>Population-Level (Fit-Based):</strong></p>
+            <h3>Can a model tell conditions apart?</h3>
+            <p>Use each observed profile as a query and sort all forecasts by distance to it. Rank 1 means the matching forecast is uniquely closest. With N identical forecasts the average tied rank is (N + 1) / 2. Swapping queries and candidates can change the result. Report pool size, distance, tie handling and whether the score is normalized.</p>
+            <h3>When the output is a distribution</h3>
+            <p>Two groups can share a mean and differ in spread. For example, {0, 2} and {1, 1} both average 1. A mean-only evaluation gives them zero distance.</p>
             <ul>
-                <li>MSE/RMSE on top 20–100 differentially expressed genes (or top 1,000–2,000 HVGs)</li>
-                <li>Pearson Correlation (PCC) between predicted and observed profiles (can be inflated by shared baseline)</li>
-                <li>Pearson Delta (<em>r</em>): cor(&#x177; &minus; <em>y</em><sub>control</sub>, <em>y</em> &minus; <em>y</em><sub>control</sub>) — correlation of change vectors (&isin; [&minus;1, 1], distinct from <em>R</em><sup>2</sup>)</li>
-                <li><em>R</em><sup>2</sup> Score: Standard regression explained variance</li>
+                <li><strong>Energy statistic.</strong> For independent draws X, X′ from one distribution and Y, Y′ from the other, one convention is 2E‖X−Y‖ − E‖X−X′‖ − E‖Y−Y′‖. Some implementations take its square root. State the convention and sample estimator.</li>
+                <li><strong>Wasserstein distance.</strong> W₂ is the square root of the minimum expected squared distance over couplings of the two distributions. Specify the representation and ground distance.</li>
+                <li><strong>Maximum mean discrepancy (MMD).</strong> This kernel comparison depends on the kernel and its scale. Report both, along with sample sizes and whether the estimate is squared.</li>
             </ul>
-
-            <p><strong>Distribution-Based:</strong></p>
-            <ul>
-                <li>Energy Distance: 2&middot;E[||X&minus;Y||] &minus; E[||X&minus;X'||] &minus; E[||Y&minus;Y'||]</li>
-                <li>Wasserstein Distance (W2): Optimal transport cost</li>
-                <li>MMD (Maximum Mean Discrepancy): With RBF kernel</li>
-            </ul>
-
-            <p><strong>Rank-Based (Critical for Mode Collapse Detection):</strong></p>
-            <ul>
-                <li><strong>Rank metric (Perturbation Discrimination):</strong> Measures where a perturbation's predicted pseudobulk profile ranks among all true perturbation profiles by distance to its target — collapsing all predictions to one mean yields chance-level (~0.5) rank</li>
-                <li><strong>Transposed-Rank:</strong> Reverse matching (given a true perturbation, rank its own prediction among all model predictions)</li>
-                <li><strong>Matrix Distance:</strong> Similarity-matrix divergence between predicted and observed perturbation-by-perturbation geometries</li>
-                <li><em>These metrics are ESSENTIAL — many papers only report MSE/R<sup>2</sup>, which miss mode collapse</em></li>
-            </ul>
-
-           
+            <p>A point forecast of a group mean contains no estimate of within-group variability. Treating copies of it as simulated cells would imply zero variability.</p>
         </section>
 
         <!-- Emerging Trends Section -->
         <section id="trends" class="content-section">
-            <h2>🔄 Emerging Trends & Future Directions</h2>
-
+            <h2>🔄 How evaluation questions evolved</h2>
             <div class="timeline">
                 <article class="timeline-item">
-                    <h3>2016-2018: Foundation Era</h3>
-                    <p>
-                        Perturb-seq (Dixit 2016, Adamson 2016) establishes experimental paradigm for pooled
-                        perturbation screens with single-cell readouts. CROP-seq (Datlinger 2017) provides
-                        alternative guide capture method. ~200K cells per study.
-                    </p>
+                    <h3>2019 · Can a response transfer between populations?</h3>
+                    <p><a href="#scgen">scGen</a> examines whether a shift learned in one population can describe changes in another.</p>
                 </article>
-
                 <article class="timeline-item">
-                    <h3>2019-2022: First Computational Methods</h3>
-                    <p>
-                        scGen (2019) pioneers the VAE latent-arithmetic approach. Norman et al. (2019) provide
-                        the canonical combinatorial perturbation benchmark. Replogle et al. (2022) scale
-                        Perturb-seq to genome-wide coverage with &gt;2.5M cells.
-                    </p>
+                    <h3>2022–2024 · What information survives aggregation?</h3>
+                    <p>The <a href="#replogle">Replogle study</a> illustrates the scale of single-cell measurement. <a href="#cellot">CellOT</a> and <a href="#scperturb">scPerturb</a> draw attention to differences between distributions.</p>
                 </article>
-
                 <article class="timeline-item">
-                    <h3>2023: Diverse Methodological Advances</h3>
-                    <p>
-                        Neural OT (CellOT), adversarial/sparse VAEs (CPA, SAMS-VAE), and GRN-based simulation
-                        (CellOracle) broaden the modeling toolkit. Each method claims superiority on different
-                        metrics and datasets.
-                    </p>
+                    <h3>2025 · Does complexity earn its keep?</h3>
+                    <p>The <a href="#linear">linear baseline comparison</a> asks how much predictive value remains once a simpler model has captured shared structure.</p>
                 </article>
-
                 <article class="timeline-item">
-                    <h3>2024: Foundation Models & GNNs Reach Journal Publication</h3>
-                    <p>
-                        GEARS (dual knowledge-graph GNN) reaches Nature Biotechnology. scFoundation and scGPT
-                        are adapted for perturbation tasks.
-                    </p>
+                    <h3>2026 · What does the model know about the new context?</h3>
+                    <p><a href="#stack">Stack</a> and the <a href="#vcc">Virtual Cell Challenge</a> illustrate why a study should disclose exactly which examples are visible at prediction time.</p>
                 </article>
-
-                <article class="timeline-item">
-                    <h3>2025: Consolidation & New Directions</h3>
-                    <p>
-                        100M+ cell datasets emerging — Tahoe-100M, X-Atlas/Orion, and Mixscale all
-                        released. Physics-inspired methods (CIPHER) and biological
-                        priors (<a href="https://doi.org/10.1101/2024.12.04.626878" target="_blank" rel="noopener noreferrer">scLAMBDA</a> with LLM embeddings, <a href="https://github.com/gefeiwang/scLAMBDA" target="_blank" rel="noopener noreferrer">code</a>) show up. Field recognizes need for
-                        proper baselines and evaluation.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <h3>2026: Scaling, In-Context Learning, and the First Challenge Results</h3>
-                    <p>
-                        The Virtual Cell Challenge's inaugural 2025 competition wraps up — the first CASP-style
-                        blind evaluation for perturbation prediction — and reveals that even the winning approach
-                        needed hand-engineered statistical features layered on deep learning; the harder,
-                        zero-shot 2026 edition launches immediately after. STACK (bioRxiv) reframes perturbation
-                        prediction as in-context learning: no fine-tuning, just a labelled prompt cell-set at
-                        inference time. <a href="https://doi.org/10.1038/s43588-026-00972-4" target="_blank" rel="noopener noreferrer">Geneformer-scaling</a> (Chen et al., <em>Nat Comput Sci</em> 2026) brings 4-bit QLoRA quantization to
-                        genome-scale virtual knockout screens, cutting a 316M-parameter screen from $25k/33 days
-                        to &lt;$5k/6 days. The field converges on rank-based metrics and mandatory linear
-                        baselines following the Ahlmann-Eltze benchmark.
-                    </p>
-                </article>
-            </div>
-
-            <div class="highlight-box">
-                <h4>🚀 Key Research Frontiers</h4>
-                <ul>
-                    <li>
-                        <strong>Understanding Why Deep Models Underperform:</strong> Fundamental question - why do
-                        foundation models with 100M+ parameters often fail to beat linear regression?
-                    </li>
-                    <li>
-                        <strong>Proper Evaluation Standards:</strong> Field needs to adopt rank-based metrics and
-                        mandatory baseline comparisons
-                    </li>
-                    <li>
-                        <strong>Temporal Dynamics:</strong> Most methods focus on static endpoints; trajectory-aware
-                        models needed for perturbation kinetics
-                    </li>
-                    <li>
-                        <strong>Combinatorial Perturbations:</strong> Scaling from single-gene to multi-target
-                        perturbations remains challenging
-                    </li>
-                    <li>
-                        <strong>Multi-Modal Integration:</strong> Combining transcriptomics, proteomics, imaging,
-                        and spatial data in unified frameworks
-                    </li>
-                    <li>
-                        <strong>Mechanistic Interpretability:</strong> Moving beyond correlation to causal
-                        understanding of perturbation effects
-                    </li>
-                    <li>
-                        <strong>Primary Tissues:</strong> Most validation on cell lines; primary cells and
-                        in vivo models underexplored
-                    </li>
-                </ul>
             </div>
         </section>
 
         <!-- Method Comparison Table -->
         <section class="content-section" id="comparison">
-            <h2>📚 Method Comparison</h2>
-            <div class="table-wrap">
+            <h2>📚 Method comparison by evaluation question</h2>
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 365" role="img" aria-label="Animated 2D Context by Perturbation generalization matrix showing the escalating hardness from random cells to unseen contexts, unseen genes, unseen combinations, and true zero-shot unseen context by unseen condition" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <filter id="q3-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f2922" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="361" rx="18" fill="#fbfcfb" stroke="#cde0da" stroke-width="1.5"/>
+
+  <text x="32" y="34" fill="#0f5c4b" font-size="14.5" font-weight="800">GENERALIZATION SPLIT MAP: What Exactly Was Held Out From Training?</text>
+  <text x="32" y="51" fill="#475569" font-size="11" font-weight="600">Two papers reporting "perturbation accuracy" often live in completely different quadrants of this Context × Perturbation grid</text>
+
+  <!-- LEFT: 2D Split Matrix (x=150..590, y=88..288) -->
+  <g transform="translate(26, 72)" filter="url(#q3-sh)">
+    <rect x="0" y="0" width="594" height="240" rx="12" fill="#ffffff" stroke="#cde0da" stroke-width="1.4"/>
+
+    <!-- Column headers -->
+    <text x="206" y="24" text-anchor="middle" fill="#0f766e" font-size="10.2" font-weight="800">Seen Perturbations</text>
+    <text x="358" y="24" text-anchor="middle" fill="#b45309" font-size="10.2" font-weight="800">Unseen Combos</text>
+    <text x="504" y="24" text-anchor="middle" fill="#C84B31" font-size="10.2" font-weight="800">Unseen Genes / Drugs</text>
+
+    <!-- Row headers -->
+    <text x="120" y="76" text-anchor="end" fill="#0f766e" font-size="10.2" font-weight="800">Seen Contexts</text>
+    <text x="120" y="90" text-anchor="end" fill="#64748b" font-size="8.6">(familiar cell line / donor)</text>
+
+    <text x="120" y="168" text-anchor="end" fill="#C84B31" font-size="10.2" font-weight="800">Unseen Contexts</text>
+    <text x="120" y="182" text-anchor="end" fill="#64748b" font-size="8.6">(new donor / tissue / site)</text>
+
+    <!-- Row 1 Cells -->
+    <!-- (Seen Context, Seen Pert) = TRAIN / Random cell split -->
+    <rect x="134" y="38" width="144" height="82" rx="8" fill="#edf8f5" stroke="#189177" stroke-width="1.6"/>
+    <text x="206" y="64" text-anchor="middle" fill="#0f5c4b" font-size="10.5" font-weight="800">TRAIN SET</text>
+    <text x="206" y="81" text-anchor="middle" fill="#475569" font-size="8.8">Random-cell split</text>
+    <text x="206" y="96" text-anchor="middle" fill="#64748b" font-size="8.2">easiest (donor leakage risk)</text>
+
+    <!-- (Seen Context, Unseen Combo) -->
+    <rect x="286" y="38" width="144" height="82" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="358" y="62" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">Unseen Combo</text>
+    <text x="358" y="79" text-anchor="middle" fill="#b45309" font-size="8.6">0/2, 1/2, or 2/2 seen</text>
+    <text x="358" y="96" text-anchor="middle" fill="#64748b" font-size="8.2">CPA · GEARS · Linear add</text>
+
+    <!-- (Seen Context, Unseen Gene) -->
+    <rect x="438" y="38" width="140" height="82" rx="8" fill="#fff3e6" stroke="#ea580c" stroke-width="1.6"/>
+    <text x="508" y="62" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="800">Unseen Gene</text>
+    <text x="508" y="79" text-anchor="middle" fill="#c2410c" font-size="8.6">needs prior / FM / ICL</text>
+    <text x="508" y="96" text-anchor="middle" fill="#64748b" font-size="8.2">GEARS · scGPT · STACK</text>
+
+    <!-- Row 2 Cells -->
+    <!-- (Unseen Context, Seen Pert) -->
+    <rect x="134" y="130" width="144" height="82" rx="8" fill="#eef5fc" stroke="#005A9C" stroke-width="1.5"/>
+    <text x="206" y="154" text-anchor="middle" fill="#003B68" font-size="10" font-weight="800">Context Transfer</text>
+    <text x="206" y="171" text-anchor="middle" fill="#005A9C" font-size="8.6">same drug, new cell type</text>
+    <text x="206" y="188" text-anchor="middle" fill="#64748b" font-size="8.2">scGen · State (w/ ctrl?)</text>
+
+    <!-- (Unseen Context, Unseen Combo) -->
+    <rect x="286" y="130" width="144" height="82" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="358" y="154" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="800">Double OOD</text>
+    <text x="358" y="171" text-anchor="middle" fill="#b91c1c" font-size="8.6">new context + combo</text>
+    <text x="358" y="188" text-anchor="middle" fill="#64748b" font-size="8.2">scPerturBench</text>
+
+    <!-- (Unseen Context, Unseen Gene) = HARDEST ZERO-SHOT -->
+    <rect x="438" y="130" width="140" height="82" rx="8" fill="#C84B31"/>
+    <text x="508" y="154" text-anchor="middle" fill="#fff" font-size="10.2" font-weight="800">TRUE ZERO-SHOT</text>
+    <text x="508" y="171" text-anchor="middle" fill="#fef08a" font-size="8.6" font-weight="700">New Context × New Gene</text>
+    <text x="508" y="188" text-anchor="middle" fill="#fed7aa" font-size="8.2">VCC 2026 · hardest tier</text>
+    <rect x="435" y="127" width="146" height="88" rx="10" fill="none" stroke="#f59e0b" stroke-width="2">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- RIGHT: 3 Audit Questions Box -->
+  <g transform="translate(638, 72)" filter="url(#q3-sh)">
+    <rect x="0" y="0" width="300" height="240" rx="12" fill="#ffffff" stroke="#d5e2ee" stroke-width="1.4"/>
+    <rect x="0" y="0" width="300" height="36" rx="12" fill="#1e293b"/><rect x="0" y="20" width="300" height="16" fill="#1e293b"/>
+    <text x="150" y="23" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">3 Leak Checks Before Reading a Score</text>
+
+    <g transform="translate(16, 48)">
+      <rect x="0" y="0" width="268" height="52" rx="7" fill="#edf8f5" stroke="#a7f3d0"/>
+      <text x="12" y="18" fill="#0f5c4b" font-size="9.8" font-weight="800">1. Matched controls given at test?</text>
+      <text x="12" y="34" fill="#475569" font-size="8.6">Knowing test μ₀ makes predicting μ₁ far easier</text>
+      <text x="12" y="46" fill="#475569" font-size="8.6">than predicting from scratch.</text>
+
+      <rect x="0" y="62" width="268" height="52" rx="7" fill="#fff8f1" stroke="#fdba74"/>
+      <text x="12" y="80" fill="#9a3412" font-size="9.8" font-weight="800">2. In-context examples (ICL) used?</text>
+      <text x="12" y="96" fill="#475569" font-size="8.6">STACK reads context cells at inference —</text>
+      <text x="12" y="108" fill="#475569" font-size="8.6">disclose them in the information budget.</text>
+
+      <rect x="0" y="124" width="268" height="52" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="12" y="142" fill="#991b1b" font-size="9.8" font-weight="800">3. DEGs chosen on held-out test?</text>
+      <text x="12" y="158" fill="#475569" font-size="8.6">Picking top-20 DEGs using test outcomes is</text>
+      <text x="12" y="170" fill="#475569" font-size="8.6">retrospective — also report a fixed gene set.</text>
+    </g>
+  </g>
+
+  <rect x="26" y="322" width="912" height="28" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="482" y="340" text-anchor="middle" fill="#334155" font-size="10.4" font-weight="700">Note: Withholding only the intersection (Context × Gene) still lets each identity appear separately in training — disclose exact split rules.</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #555; text-align: center;">2D Context × Perturbation generalization matrix showing escalating evaluation difficulty and three leak checks to inspect before comparing leaderboard scores.</figcaption>
+            </figure>
+
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Generalization scenarios">
             <table class="comparison-table">
-                <thead>
-                    <tr>
-                        <th>Method</th>
-                        <th>Year</th>
-                        <th>Architecture</th>
-                        <th>Scale</th>
-                        <th>Key Innovation</th>
-                    </tr>
-                </thead>
+                <thead><tr><th>Question</th><th>Held out</th><th>Interpretation</th><th>Related reading</th></tr></thead>
                 <tbody>
-                    <tr>
-                        <td>Perturb-Seq</td>
-                        <td>2016</td>
-                        <td>Experimental</td>
-                        <td>~10K-200K cells</td>
-                        <td>CRISPR + scRNA-seq pooled screens</td>
-                    </tr>
-                    <tr>
-                        <td>scGen</td>
-                        <td>2019</td>
-                        <td>VAE</td>
-                        <td>~50K cells</td>
-                        <td>Latent space vector arithmetic</td>
-                    </tr>
-                    <tr>
-                        <td>CellOT</td>
-                        <td>2023</td>
-                        <td>Neural OT</td>
-                        <td>~50K cells</td>
-                        <td>ICNN transport maps, single-cell predictions</td>
-                    </tr>
-                    <tr>
-                        <td>SAMS-VAE</td>
-                        <td>2023</td>
-                        <td>VAE</td>
-                        <td>~120K cells</td>
-                        <td>Sparse additive mechanism shifts</td>
-                    </tr>
-                    <tr>
-                        <td>CPA</td>
-                        <td>2023</td>
-                        <td>Adversarial AE</td>
-                        <td>~100K cells</td>
-                        <td>Compositional perturbation + covariates</td>
-                    </tr>
-                    <tr>
-                        <td>CellOracle</td>
-                        <td>2023</td>
-                        <td>GRN</td>
-                        <td>~100K cells</td>
-                        <td>scATAC-seq informed GRN inference</td>
-                    </tr>
-                    <tr>
-                        <td>GEARS</td>
-                        <td>2024</td>
-                        <td>GNN</td>
-                        <td>~600K cells</td>
-                        <td>Dual knowledge graphs (GO + coexpression)</td>
-                    </tr>
-                    <tr>
-                        <td>scGPT</td>
-                        <td>2024</td>
-                        <td>Transformer (~51M)</td>
-                        <td>33M cells pretrain</td>
-                        <td>Generative pretraining (often trails linear baselines)</td>
-                    </tr>
-                    <tr>
-                        <td>scFoundation</td>
-                        <td>2024</td>
-                        <td>Transformer (100M)</td>
-                        <td>50M cells</td>
-                        <td>Read-depth-aware (mode collapse issues reported)</td>
-                    </tr>
-                    <tr>
-                        <td>CIPHER</td>
-                        <td>2025</td>
-                        <td>Statistical Physics</td>
-                        <td>~1.4M cells</td>
-                        <td>Linear response theory (&Delta;x = &Sigma;u)</td>
-                    </tr>
-                    <tr>
-                        <td>State</td>
-                        <td>2025</td>
-                        <td>Transformer (Set-based)</td>
-                        <td>100M+ cells pretrain</td>
-                        <td>State Embedding + State Transition, bidirectional attention over cell populations</td>
-                    </tr>
-                    <tr>
-                        <td>STACK</td>
-                        <td>2026</td>
-                        <td>Transformer (ICL)</td>
-                        <td>149M cells pretrain</td>
-                        <td>True in-context learning — no fine-tuning, no weight updates</td>
-                    </tr>
+                    <tr><td>New cells in familiar groups</td><td>Cells</td><td>Random splits measure within-study performance. Shared donors may make the estimate optimistic.</td><td><a href="#mixscale">Mixscale</a> · response variability</td></tr>
+                    <tr><td>Known condition in a new context</td><td>A donor, site or cell type</td><td>Disclose whether controls from the new context are available.</td><td><a href="#scgen">scGen</a>, <a href="#state">State</a></td></tr>
+                    <tr><td>Unseen condition</td><td>All observations with the held-out label</td><td>Distinguish withheld labels from labels already seen in pretraining.</td><td><a href="#gears">GEARS</a></td></tr>
+                    <tr><td>Unseen combination</td><td>A particular combination</td><td>Report how many components appeared individually. An additive comparison assumes single-component observations are available.</td><td><a href="#cpa">CPA</a>, <a href="#linear">linear benchmark</a></td></tr>
+                    <tr><td>New context and new condition</td><td>Both context and condition identities</td><td>Withholding only their intersection still permits each identity to appear separately.</td><td><a href="#scperturbench">Benchmark scenarios</a></td></tr>
+                    <tr><td>Distributional agreement</td><td>Independent samples from each population</td><td>A good distribution score cannot establish individual pairings.</td><td><a href="#cellot">CellOT</a></td></tr>
                 </tbody>
             </table>
             </div>
-
-            <p style="margin-top: 20px;">
-                <em><strong>Note:</strong> Publication years reflect official journal publication dates.
-                Some papers (e.g., GEARS) appeared online earlier than print publication.</em>
-            </p>
+            <p>These rows describe questions a reader can ask. The linked papers use their own splits and are not scores from a shared leaderboard.</p>
         </section>
 
         <!-- Practical Implementation Guide -->
         <section class="content-section">
-            <h2>💡 Practical Implementation Guide</h2>
-
-            <h3>Choosing the Right Method</h3>
+            <h2>💡 A checklist for reading reported results</h2>
+            <ol>
+                <li><strong>Define the comparison.</strong> Which independent samples contribute controls? Is the reported target an average profile, a change vector or a distribution? Is the control available at the time of prediction?</li>
+                <li><strong>Check for leakage.</strong> Look for repeated donors or conditions on both sides of a split. Learned preprocessing and model selection should exclude the final test outcomes. Record split identities as well as random seeds.</li>
+                <li><strong>Read the feature list.</strong> Selecting the most differentially expressed genes using held-out responses gives a retrospective subset score. Label it explicitly and include results on a prespecified feature set. Never use that subset to tune the model.</li>
+                <li><strong>Identify the baseline.</strong> Predicting the matched control means zero change. Predicting the average change across training conditions captures shared shifts. The observed test-group mean would leak the answer.</li>
+                <li><strong>Inspect the averaging rule.</strong> Equal weight per condition and equal weight per cell can produce different conclusions. Report paired model differences on the same cases and include the number of independent units.</li>
+                <li><strong>Quantify uncertainty.</strong> For donor generalization, compare results by donor and resample whole donors for uncertainty intervals when there are enough independent donors. Resampling cells alone misses between-donor variation.</li>
+            </ol>
             <div class="highlight-box">
-                <h4>Decision Framework</h4>
-
-                <p><strong>Step 1: Always implement simple baselines first:</strong></p>
-                <ul>
-                    <li>Additive model: Δ_combo = Δ_gene1 + Δ_gene2</li>
-                    <li>Linear regression with gene features</li>
-                    <li>Mean prediction (no-change model)</li>
-                </ul>
-
-                <p><strong>For Drug Response Prediction:</strong></p>
-                <ul>
-                    <li>Chemical perturbations → CellOT (single-cell), CPA if have dose info</li>
-                    <li>Cross-cell-type generalization → Test on multiple cell lines</li>
-                    <li>Dose-response modeling → Methods that model continuous covariates</li>
-                </ul>
-
-                <p><strong>For Genetic Perturbations:</strong></p>
-                <ul>
-                    <li>Single-gene → GEARS (if genes in GO), CIPHER, or simple linear models</li>
-                    <li>Combinatorial → Test additive baseline first, then GEARS or SAMS-VAE</li>
-                    <li>Genome-wide screens &rarr; Start with linear / train-mean baselines; benchmark foundation models (State, STACK, scGPT, scFoundation) with rank-based metrics to verify real gains over simple baselines</li>
-                </ul>
-
-                <p><strong>For Interpretability:</strong></p>
-                <ul>
-                    <li>Mechanistic understanding → CIPHER (covariance), CellOracle (GRN)</li>
-                    <li>Uncertainty quantification → GEARS (Bayesian), CIPHER (Horseshoe priors)</li>
-                    <li>Avoid black-box transformers if interpretability is priority</li>
-                </ul>
-
-                <p><strong>For Zero-Shot / Few-Shot Transfer (no fine-tuning):</strong></p>
-                <ul>
-                    <li>STACK's in-context-learning recipe → provide a labelled prompt cell-set at inference time, no weight updates. Strongest for cross-tissue and cross-perturbation transfer, but requires a model pretrained on cell-set-level inputs in the first place — not a free downstream choice for arbitrary architectures.</li>
-                    <li>Zero-shot in-silico knockout via a pretrained scFM's attention/embedding perturbation (e.g., Geneformer) → cheaper than full fine-tuning if you only need a coarse ranked target list.</li>
-                    <li>If adaptation is still needed &rarr; <a href="https://doi.org/10.1038/s43588-026-00972-4" target="_blank" rel="noopener noreferrer">Geneformer-scaling</a>'s 4-bit QLoRA recipe fits a full 316M-parameter fine-tune on a single consumer GPU, making genome-scale in-silico screens far more affordable (&lt;$5k vs $25k for a 30K-cell &times; 4K-gene screen).</li>
-                </ul>
+                <h4>How weighting can reverse the conclusion</h4>
+                <p>Two conditions contain 90 and 10 observations. Model A has mean absolute errors of 1 and 9. Model B has 3 and 3. Weighting by observation gives A an error of 1.8 versus 3 for B. Giving each condition equal weight gives A an error of 5 versus 3 for B. The preferred model depends on the population of interest.</p>
             </div>
+            <h3>What does a Gini coefficient tell us?</h3>
+            <p>A Lorenz curve plots cumulative share of observations against the cumulative fraction of groups ordered by size. The Gini coefficient summarizes inequality in those counts. It cannot show which group is missing or whether an imbalance reflects the study design. Compare the group definitions and inclusion of zero counts before interpreting a difference.</p>
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 365" role="img" aria-label="Animated two-panel diagram illustrating how observation-weighted versus condition-weighted averaging reverses which model wins on the left, and how the Lorenz curve and Gini coefficient measure library representation skew on the right" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <filter id="q4-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f2922" flood-opacity="0.08"/>
+    </filter>
+  </defs>
 
-            <h3>Common Pitfalls & Best Practices</h3>
-            <ul>
-                <li>
-                    <strong>Data Quality:</strong> Ensure high UMI counts (>1000), proper doublet removal,
-                    batch correction before modeling. Use established pipelines (Scanpy, Seurat).
-                </li>
-                <li>
-                    <strong>Evaluation:</strong> Use held-out PERTURBATIONS, not held-out cells from
-                    training perturbations. This tests generalization properly.
-                </li>
-                <li>
-                    <strong>Baseline Comparisons:</strong> Always compare against simple linear models.
-                </li>
-                <li>
-                    <strong>Mode Collapse Detection:</strong> Use rank metrics, visualize prediction distributions.
-                    If all predictions look similar, model has collapsed.
-                </li>
-                <li>
-                    <strong>Generalization:</strong> Test cross-dataset, cross-cell-type, and out-of-distribution
-                    generalization. Don't just report in-distribution performance.
-                </li>
-                <li>
-                    <strong>Reproducibility:</strong> Report all hyperparameters, random seeds, preprocessing steps,
-                    and provide code. Use version control.
-                </li>
-                <li>
-                    <strong>Biological Validation:</strong> Computational predictions should be validated with
-                    targeted experiments on key predictions.
-                </li>
-            </ul>
+  <rect x="2" y="2" width="956" height="361" rx="18" fill="#fbfcfb" stroke="#cde0da" stroke-width="1.5"/>
 
-            <h3>Upstream Library Representation QC (Lorenz Curve &amp; Gini Coefficient)</h3>
-            <p>
-                Even before single-cell filtering, severe skew in the underlying sgRNA library causes rare
-                guides to drop out and leaves many perturbations under-sampled for modeling. Plotting the
-                <strong>Lorenz curve</strong> of sorted guide read counts and computing the
-                <strong>Gini coefficient</strong> quantifies library uniformity: healthy plasmid/baseline
-                libraries sit near 0.10–0.20 (or &lt;0.10 for plasmid DNA), whereas values above 0.40 signal
-                bottlenecks or heavy skew that must be interpreted alongside the screen's selection design.
-            </p>
-            <figure class="content-figure diagram-figure">
-                <img src="../figures/perturbation-lorenz-gini-qc.jpg" width="2000" height="1400" loading="lazy" decoding="async" alt="Lorenz curve geometry and Gini coefficient formula A / (A + B) comparing a healthy low-Gini plasmid library (0.10 to 0.20) with a skewed high-Gini post-selection bottleneck (>0.40)">
-                <figcaption><strong>Lorenz curve geometry &amp; Gini coefficient for CRISPR library QC.</strong> A curve bowing sharply beneath the 45&deg; equality line (high Gini) reflects severe guide dropout and skew, reducing per-perturbation cell counts and statistical power in downstream modeling.</figcaption>
+  <!-- LEFT PANEL: Weighting Reverses Winner -->
+  <g transform="translate(20, 18)" filter="url(#q4-sh)">
+    <rect x="0" y="0" width="452" height="284" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="42" rx="14" fill="#189177"/><rect x="0" y="22" width="452" height="20" fill="#189177"/>
+    <text x="18" y="26" fill="#fff" font-size="13" font-weight="800">A. How Averaging Rule Reverses the Winner</text>
+
+    <!-- Two conditions summary -->
+    <rect x="18" y="54" width="200" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="118" y="72" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="800">Cond 1 (90 obs · Big)</text>
+    <text x="118" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#189177" font-size="9.4" font-weight="700">Model A: 1.0  |  B: 3.0</text>
+    <text x="118" y="104" text-anchor="middle" fill="#64748b" font-size="8.2">A shines on big group</text>
+
+    <rect x="234" y="54" width="200" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="334" y="72" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="800">Cond 2 (10 obs · Rare)</text>
+    <text x="334" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="9.4" font-weight="700">Model A: 9.0  |  B: 3.0</text>
+    <text x="334" y="104" text-anchor="middle" fill="#b91c1c" font-size="8.2">A fails on rare group!</text>
+
+    <!-- Bar comparison: Obs-weighted vs Cond-weighted -->
+    <g transform="translate(22, 128)">
+      <!-- Row 1: Obs-weighted -->
+      <text x="0" y="14" fill="#334155" font-size="10" font-weight="800">1. Equal weight per cell (90% C1 + 10% C2):</text>
+      <text x="0" y="34" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#189177" font-size="9.2" font-weight="800">Model A = 1.8 ✓</text>
+      <rect x="120" y="24" width="72" height="14" rx="4" fill="#189177"/>
+      <text x="0" y="54" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#64748b" font-size="9.2" font-weight="700">Model B = 3.0</text>
+      <rect x="120" y="44" width="120" height="14" rx="4" fill="#94a3b8"/>
+      <rect x="290" y="24" width="114" height="32" rx="7" fill="#edf8f5" stroke="#189177"/>
+      <text x="347" y="44" text-anchor="middle" fill="#0f5c4b" font-size="9.8" font-weight="800">A wins (lower MAE)</text>
+
+      <!-- Row 2: Condition-weighted -->
+      <text x="0" y="86" fill="#334155" font-size="10" font-weight="800">2. Equal weight per condition (50% C1 + 50% C2):</text>
+      <text x="0" y="106" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C84B31" font-size="9.2" font-weight="800">Model A = 5.0</text>
+      <rect x="120" y="96" width="150" height="14" rx="4" fill="#C84B31">
+        <animate attributeName="opacity" values="1;0.55;1" dur="2.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="0" y="126" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#189177" font-size="9.2" font-weight="800">Model B = 3.0 ✓</text>
+      <rect x="120" y="116" width="90" height="14" rx="4" fill="#189177"/>
+      <rect x="290" y="96" width="114" height="32" rx="7" fill="#fef2f2" stroke="#C84B31"/>
+      <text x="347" y="116" text-anchor="middle" fill="#991b1b" font-size="9.8" font-weight="800">B wins (flips!)</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: Lorenz Curve & Gini Coefficient -->
+  <g transform="translate(488, 18)" filter="url(#q4-sh)">
+    <rect x="0" y="0" width="452" height="284" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="42" rx="14" fill="#1e293b"/><rect x="0" y="22" width="452" height="20" fill="#1e293b"/>
+    <text x="18" y="26" fill="#fff" font-size="13" font-weight="800">B. Lorenz Curve &amp; Gini Coefficient (Library Skew)</text>
+
+    <!-- Plot area: origin (66, 232), width 170, height 160 -> top-right (236, 72) -->
+    <line x1="66" y1="232" x2="244" y2="232" stroke="#475569" stroke-width="1.4"/>
+    <line x1="66" y1="232" x2="66" y2="66" stroke="#475569" stroke-width="1.4"/>
+    <!-- Shaded inequality area A between diagonal and Lorenz curve -->
+    <path d="M 66 232 L 236 72 Q 198 206, 66 232 Z" fill="#fef2f2" stroke="none"/>
+    <!-- Equality diagonal -->
+    <line x1="66" y1="232" x2="236" y2="72" stroke="#189177" stroke-width="2" stroke-dasharray="5,3"/>
+    <!-- Skewed Lorenz curve -->
+    <path d="M 66 232 Q 198 206, 236 72" fill="none" stroke="#C84B31" stroke-width="3"/>
+    <!-- Animated point tracing Lorenz curve -->
+    <circle r="4.2" fill="#fbbf24" stroke="#991b1b" stroke-width="1.2" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.01s"/>
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 66 232 Q 198 206, 236 72"/>
+    </circle>
+
+    <text x="156" y="176" text-anchor="middle" fill="#C84B31" font-size="13" font-weight="800">A</text>
+    <text x="206" y="218" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="700">B</text>
+    <text x="130" y="114" fill="#189177" font-size="8.6" font-weight="800" transform="rotate(-43 130 114)">Perfect equality</text>
+    <text x="152" y="252" text-anchor="middle" fill="#475569" font-size="9" font-weight="700">Cumulative % of guides / groups →</text>
+    <text x="24" y="152" text-anchor="middle" fill="#475569" font-size="9" font-weight="700" transform="rotate(-90 24 152)">Cumulative % of cells →</text>
+
+    <!-- Right explanation cards -->
+    <g transform="translate(262, 68)">
+      <rect x="0" y="0" width="172" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="86" y="21" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="11" font-weight="800">Gini = A / (A + B)</text>
+      <text x="86" y="38" text-anchor="middle" fill="#7f1d1d" font-size="8.6">0 = perfectly uniform</text>
+      <text x="86" y="51" text-anchor="middle" fill="#7f1d1d" font-size="8.6">1 = extreme skew (1 group)</text>
+
+      <rect x="0" y="70" width="172" height="58" rx="8" fill="#edf8f5" stroke="#a7f3d0"/>
+      <text x="86" y="89" text-anchor="middle" fill="#0f5c4b" font-size="9.4" font-weight="800">QC Rule (CRISPR screens)</text>
+      <text x="86" y="105" text-anchor="middle" fill="#475569" font-size="8.4">Low Gini (&lt;0.1–0.2) signals</text>
+      <text x="86" y="118" text-anchor="middle" fill="#475569" font-size="8.4">balanced guide coverage</text>
+
+      <rect x="0" y="140" width="172" height="56" rx="8" fill="#fff8f1" stroke="#fdba74"/>
+      <text x="86" y="159" text-anchor="middle" fill="#9a3412" font-size="9.2" font-weight="800">⚠ Caveat</text>
+      <text x="86" y="174" text-anchor="middle" fill="#7c2d12" font-size="8.2">Cannot show which group is</text>
+      <text x="86" y="187" text-anchor="middle" fill="#7c2d12" font-size="8.2">missing or zero-count rules</text>
+    </g>
+  </g>
+
+  <rect x="20" y="316" width="920" height="32" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="480" y="336" text-anchor="middle" fill="#1e293b" font-size="10.8" font-weight="700">Always report both <tspan fill="#189177" font-weight="800">per-condition</tspan> and <tspan fill="#C84B31" font-weight="800">per-cell</tspan> averages alongside sample counts and donor-level uncertainty.</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #555; text-align: center;">Left: worked example showing how observation-weighted vs. condition-weighted averaging flips the winning model (A vs. B). Right: Lorenz curve and Gini coefficient geometry for CRISPR library skew.</figcaption>
             </figure>
 
-            <h3>Software Ecosystem</h3>
-            <ul>
-                <li><strong><a href="https://scanpy.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">Scanpy</a>:</strong> Standard preprocessing, analysis, visualization (Python)</li>
-                <li><strong><a href="https://scvi-tools.org/" target="_blank" rel="noopener noreferrer">scvi-tools</a>:</strong> Deep generative modeling ecosystem supporting scVI, scGen, and CPA</li>
-                <li><strong><a href="https://pertpy.readthedocs.io/" target="_blank" rel="noopener noreferrer">Pertpy</a>:</strong> Perturbation-specific analysis (<a href="https://pertpy.readthedocs.io/en/stable/tutorials/notebooks/mixscape.html" target="_blank" rel="noopener noreferrer">Mixscape</a>, <a href="https://github.com/neurorestore/Augur" target="_blank" rel="noopener noreferrer">Augur</a>, Energy-distance tests)</li>
-                <li><strong>Method-specific repos:</strong> GEARS, CellOT, SAMS-VAE, State, STACK, scGPT, scFoundation, and CIPHER on GitHub</li>
-                <li><strong><a href="https://github.com/altoslabs/perturbench" target="_blank" rel="noopener noreferrer">PerturBench</a>:</strong> Standardized benchmarking framework (Altos Labs, 2024–2025)</li>
-            </ul>
         </section>
 
         <!-- Related Modules -->
         <section class="content-section" id="related">
             <h2>🔗 Related Modules in This Hub</h2>
             <ul>
-                <li><a href="../drafts/verified/causal-inference.html">Causal Inference</a> — the discovery counterpart to this module's prediction: "what regulates what" (DAG/GRN structure) vs. "what will happen" (perturbation response). CellOracle and CIPHER predict through a graph; the causal-inference module recovers that graph in the first place.</li>
-                <li><a href="optimal-transport-and-wasserstein-distance.html">Optimal Transport &amp; Wasserstein Distance</a> — the matching/distribution machinery behind CellOT and distribution-level perturbation distances (Wasserstein and Energy distance in scPerturb).</li>
-                <li><a href="../drafts/unverified/pretraining.html">Pretraining &amp; Foundation Models</a> — the training paradigms (masked pretraining, in-context learning, scaling laws) behind State, STACK, scGPT, and scFoundation.</li>
+                <li><a href="optimal-transport-and-wasserstein-distance.html">Optimal transport and Wasserstein distance</a> · Why population matching can have multiple solutions.</li>
+                <li><a href="post-training.html">Post-training</a> · How adaptation and evaluation differ.</li>
+                <li><a href="transformer-architecture.html">Transformer architecture</a> · How attention represents relationships among inputs.</li>
             </ul>
         </section>
 
         <!-- Hands-On Practice -->
         <section class="content-section" id="hands-on">
             <h2>🛠️ Hands-On Practice</h2>
-            <p>The walkthrough below runs a complete, purely computational perturbation-prediction experiment end to end: load a Perturb-seq dataset (Norman 2019 CRISPRa or Adamson 2016 CRISPRi), split it so that entire <em>perturbations</em> — not cells — are held out, train GEARS on the seen perturbations, predict post-perturbation expression for the unseen ones, and score the predictions with MSE on the top differentially expressed genes plus Pearson delta against a control-mean baseline. Everything is retrospective: no new experiments, only re-analysis of published screens.</p>
+            <h3>How a constant forecast earns a correlation of 0.9982</h3>
+            <p>Use Python 3.10 or later. This example needs only the standard library. Two invented cases share a large background pattern. Their small changes point in opposite directions. The second forecast deliberately captures half of each change to isolate what the metrics measure.</p>
+            <p>Each row is one case. Compute correlation across features within each row, then average over cases. For ranking, compare each observation with both forecasts. This is an illustrative unnormalized rank, independent of any competition scoring package.</p>
+            <pre tabindex="0" aria-label="Synthetic example in Python"><code>from math import isclose, sqrt
+from statistics import correlation, mean
 
-            <h3>Environment &amp; packages</h3>
-            <p>GEARS pins an older PyTorch Geometric stack, so give it its own environment rather than sharing one with scGPT or scvi-tools. Install PyTorch (matching your CUDA version) first, then the PyG companion wheels, then GEARS. scGen and CPA live in the scvi-tools ecosystem and can share a second environment; pertpy provides the dataset loaders and the differential-expression utilities used for scoring.</p>
-            <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code># conda / mamba recommended
-conda create -n pertpred python=3.10 -y
-conda activate pertpred
+# Two synthetic test cases, each with four features.
+base = (10, 20, 30, 40)
+observed = [(11, 19, 30, 40), (9, 21, 30, 40)]
+constant = [base, base]
+partial = [(10.5, 19.5, 30, 40), (9.5, 20.5, 30, 40)]
 
-# 1. PyTorch first — pin the exact version so it matches the PyG wheel below
-pip install torch==2.1.0 --index-url https://download.pytorch.org/whl/cu121
+def delta(row):
+    return [v - b for v, b in zip(row, base, strict=True)]
 
-# 2. PyTorch Geometric + companion wheels (GEARS' graph backend).
-#    The wheel URL is locked to torch 2.1.0+cu121 — if you install a
-#    different torch/CUDA combo above, update this URL to match
-#    (see https://data.pyg.org/whl/ for the available combinations).
-pip install torch_geometric
-pip install torch_scatter torch_sparse \
-    -f https://data.pyg.org/whl/torch-2.1.0+cu121.html
+def rmse(a, b):
+    return sqrt(mean((x - y)**2 for x, y in zip(a, b, strict=True)))
 
-# 3. Core stack
-pip install cell-gears scanpy anndata pertpy
+def score(predictions):
+    pairs = list(zip(predictions, observed, strict=True))
+    raw_r = mean(correlation(p, y) for p, y in pairs)
+    error = mean(rmse(delta(p), delta(y)) for p, y in pairs)
+    # Rank 1 is best. Tied candidates share the average rank.
+    ranks = []
+    for p, y in pairs:
+        distances = [rmse(y, q) for q in predictions]
+        own = rmse(y, p)
+        tied = sum(isclose(d, own, abs_tol=1e-12) for d in distances)
+        better = sum(d &lt; own and not isclose(d, own, abs_tol=1e-12)
+                     for d in distances)
+        ranks.append(1 + better + (tied - 1) / 2)
+    return raw_r, error, mean(ranks)
 
-# Separate env for the VAE/latent-arithmetic family (scvi-tools pins conflict)
-# conda create -n pertvae python=3.10 -y &amp;&amp; conda activate pertvae
-# pip install scgen cpa-tools scvi-tools scanpy</code></pre>
-            <p><strong>Hardware.</strong> Norman 2019 (~110k cells, 236 non-control perturbations) trains on a single 16 GB GPU in roughly 1–2 hours for 20 epochs; CPU-only training is possible but an order of magnitude slower. Peak host RAM is dominated by the dense gene &times; perturbation tensors GEARS builds — budget 32–64 GB. Genome-scale Replogle K562 (&gt;2.5M cells) needs a compute node with 128 GB+ RAM and is usually subsampled before any exploratory run.</p>
+for name, rows in [(&quot;constant&quot;, constant), (&quot;partial&quot;, partial)]:
+    print(name, *(round(x, 4) for x in score(rows)))
 
-            <h3>Data structures &amp; formats</h3>
-            <ul>
-                <li><strong><code>AnnData</code></strong> — <code>adata.X</code> holds normalized, log1p-transformed expression (GEARS expects log-space, not raw counts); <code>adata.obs</code> carries the perturbation label; <code>adata.var</code> must contain a <code>gene_name</code> column so perturbation identifiers can be matched to measured genes.</li>
-                <li><strong>Perturbation label convention</strong> — GEARS parses <code>adata.obs["condition"]</code> as <code>"GENE+ctrl"</code> for singles, <code>"GENEA+GENEB"</code> for doubles, and the literal string <code>"ctrl"</code> for unperturbed cells. Malformed labels are the single most common load failure.</li>
-                <li><strong>Gene co-expression / GO knowledge graph</strong> — two graphs are auto-built by <code>PertData</code>: a gene–gene co-expression graph over the measured transcriptome, and a perturbation–perturbation similarity graph derived from Gene Ontology term overlap. The GO graph is what lets GEARS place a <em>never-seen</em> perturbed gene near functionally related seen genes and thus emit a non-trivial prediction for it.</li>
-                <li><strong>Split dictionary</strong> — <code>pert_data.set2conditions</code> maps <code>train</code>/<code>val</code>/<code>test</code> to lists of condition strings. This is the object to inspect (and to save alongside results) when you want the split to be reproducible.</li>
-                <li><strong>DE gene index</strong> — <code>adata.uns["rank_genes_groups_cov_all"]</code> stores, per condition, the ranked list of differentially expressed genes versus control. All headline metrics are computed on the top 20 of these, not on the full transcriptome.</li>
-                <li><strong>Model outputs</strong> — <code>model.predict([["GENE"], ["GENEA", "GENEB"]])</code> returns a dict keyed by condition, each value a length-<em>n_genes</em> vector of predicted mean post-perturbation expression in log space.</li>
-            </ul>
-
-            <h3>Minimal code walkthrough</h3>
-            <p>Load Norman 2019 through the GEARS dataloader, create a split that holds out entire unseen perturbations, train, predict, and evaluate. The evaluation block is the part worth reading closely: it computes MSE on the top-20 DE genes, Pearson delta, and both the <em>control-mean</em> and <em>perturbed train-mean</em> baselines in the same loop so the model is always judged against the baselines that catch mode collapse.</p>
-            <pre style="background:#1b1e2b;color:#e7e7f2;padding:18px 20px;border-radius:6px;overflow-x:auto;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:14px 0;"><code>import numpy as np
-from scipy.stats import pearsonr
-from gears import PertData, GEARS
-
-# 1. Load a published Perturb-seq screen. "norman" = Norman et al. 2019
-#    (K562, CRISPRa, 105 singles + 131 doubles); "adamson" = Adamson et al.
-#    2016 (K562, CRISPRi, single-gene only). PertData downloads the h5ad,
-#    normalizes/log1p's it, and builds the gene co-expression graph.
-pert_data = PertData("./data")
-pert_data.load(data_name="norman")
-
-# 2. Hold out entire PERTURBATIONS, not cells. Held-out cells from a
-#    perturbation the model already trained on measure nothing but denoising.
-#    split="simulation" mimics the realistic case: some test perturbations
-#    involve genes never perturbed during training (unseen singles), and some
-#    doubles combine a seen gene with an unseen one (0/1/2-seen subgroups).
-pert_data.prepare_split(split="simulation", seed=1, train_gene_set_size=0.75)
-pert_data.get_dataloader(batch_size=32, test_batch_size=128)
-
-print({k: len(v) for k, v in pert_data.set2conditions.items()})
-
-# 3. Train. GEARS embeds each perturbed gene via the GO-derived perturbation
-#    graph, so an unseen gene inherits signal from its functional neighbours
-#    instead of falling back to the training mean.
-model = GEARS(pert_data, device="cuda")
-model.model_initialize(hidden_size=64)
-model.train(epochs=20, lr=1e-3)
-model.save_model("gears_norman")
-
-# 4. Predict post-perturbation expression for held-out conditions.
-#    Normalize condition strings ("GENE+ctrl" or "ctrl+GENE" -&gt; ["GENE"];
-#    "GENEA+GENEB" -&gt; ["GENEA", "GENEB"]) and map GEARS' "_" dict keys back.
-def parse_cond(cond):
-    return [g for g in cond.split("+") if g != "ctrl"]
-
-test_conds = [c for c in pert_data.set2conditions["test"] if c != "ctrl"]
-cond_to_genes = {c: parse_cond(c) for c in test_conds}
-preds = model.predict(list(cond_to_genes.values()))   # keys are "_".join(genes)
-
-# 5. Reference quantities from the AnnData:
-#    - ctrl_mean  : unperturbed "no-change" baseline
-#    - train_mean : average across all perturbed training conditions (catches
-#                   systematic perturbation shifts &amp; mode collapse)
-adata = pert_data.adata
-ctrl_mean = np.asarray(
-    adata[adata.obs["condition"] == "ctrl"].X.mean(axis=0)
-).ravel()
-train_pert_conds = [c for c in pert_data.set2conditions["train"] if c != "ctrl"]
-train_mean = np.mean([
-    np.asarray(adata[adata.obs["condition"] == c].X.mean(axis=0)).ravel()
-    for c in train_pert_conds
-], axis=0)
-
-var_names = adata.var_names.values
-gene_names = adata.var["gene_name"].values
-de_map = adata.uns["rank_genes_groups_cov_all"]   # e.g. "K562_CEBPE+ctrl_1+1"
-
-def lookup_de_idx(cond, k=20):
-    # Match GEARS' cell-type-prefixed key (or exact condition key)
-    key = next((dk for dk in de_map if dk == cond or f"_{cond}_" in dk), None)
-    if key is None:
-        return np.array([], dtype=int)
-    de_genes = list(de_map[key][:k])
-    id_to_pos = {g: i for i, g in enumerate(var_names)}
-    idx = [id_to_pos[g] for g in de_genes if g in id_to_pos]
-    if not idx:
-        name_to_pos = {g: i for i, g in enumerate(gene_names)}
-        idx = [name_to_pos[g] for g in de_genes if g in name_to_pos]
-    return np.asarray(idx, dtype=int)
-
-# 6. Evaluate. Report model alongside BOTH baselines:
-#      (a) MSE on top-20 DE genes
-#      (b) Pearson delta          — cor(pred - ctrl, true - ctrl)
-#      (c) control-mean baseline  — "predict no change"
-#      (d) train-mean baseline    — "predict average training perturbation"
-rows = []
-for cond, genes in cond_to_genes.items():
-    pred_key = "_".join(genes)
-    if pred_key not in preds:
-        continue
-    idx = lookup_de_idx(cond, k=20)
-    if len(idx) &lt; 2:
-        continue
-    true_mean = np.asarray(
-        adata[adata.obs["condition"] == cond].X.mean(axis=0)
-    ).ravel()
-    pred_mean = np.asarray(preds[pred_key]).ravel()
-
-    mse_de    = np.mean((pred_mean[idx]  - true_mean[idx]) ** 2)
-    mse_ctrl  = np.mean((ctrl_mean[idx]  - true_mean[idx]) ** 2)
-    mse_train = np.mean((train_mean[idx] - true_mean[idx]) ** 2)
-
-    # Pearson DELTA, not raw Pearson. Raw cor(pred, true) over all genes runs
-    # ~0.98 for essentially any model, because most genes do not respond to
-    # the perturbation and both vectors are dominated by the shared baseline
-    # expression profile. Subtracting the control mean removes that shared
-    # component and scores only the direction and magnitude of the CHANGE.
-    r_delta = pearsonr(pred_mean[idx] - ctrl_mean[idx],
-                       true_mean[idx] - ctrl_mean[idx])[0]
-    r_raw   = pearsonr(pred_mean[idx], true_mean[idx])[0]
-
-    rows.append((cond, mse_de, mse_ctrl, mse_train, r_delta, r_raw))
-
-assert rows, "No test conditions matched preds/DE keys — check condition formatting."
-mse_de, mse_ctrl, mse_train, r_delta, r_raw = (
-    np.nanmean([r[i] for r in rows]) for i in (1, 2, 3, 4, 5)
-)
-print(f"MSE (top-20 DE)          : {mse_de:.4f}")
-print(f"MSE control-mean baseline: {mse_ctrl:.4f}   &lt;- must beat this")
-print(f"MSE train-mean baseline  : {mse_train:.4f}   &lt;- catches mode collapse")
-print(f"Pearson delta (r)        : {r_delta:.3f}")
-print(f"Pearson raw (inflated)   : {r_raw:.3f}")
-
-# 7. Break the score out by generalization difficulty. A model can look strong
-#    overall while being useless on the only split that matters.
-subgroups = pert_data.subgroup["test_subgroup"]   # e.g. unseen_single, combo_seen0/1/2
-for grp, conds in subgroups.items():
-    sub = [r for r in rows if r[0] in set(conds)]
-    if sub:
-        print(f"{grp:15s} n={len(sub):3d}  "
-              f"Pearson delta={np.nanmean([r[4] for r in sub]):.3f}")</code></pre>
-
-            <h3>GEARS &amp; Perturb-seq Implementation Gotchas</h3>
-            <ul>
-                <li><strong>Score DE genes, not all genes.</strong> Averaging MSE over ~19,000 measured genes buries the few dozen that actually respond; the metric then mostly rewards reproducing the baseline transcriptome. Restrict headline MSE and correlation to the top 20–100 DE genes per condition, and state the gene set explicitly — results are not comparable across papers that use different ones.</li>
-                <li><strong>Report both control-mean and perturbed train-mean baselines.</strong> "Predict no change" (control-mean) and "predict the average training perturbation" (train-mean) are deceptively strong baselines: on Replogle only roughly one-third of perturbations induce strong transcriptome-wide shifts, and systematic screen-wide responses inflate scores for models that collapse to a single mean. Always print both baseline MSEs next to model MSE.</li>
-                <li><strong>Pearson delta, never raw Pearson.</strong> Raw cor(predicted, observed) sits near 0.98 for almost any model because both vectors are dominated by shared baseline expression. Only cor(pred &minus; ctrl, true &minus; ctrl) scores the change itself, and it typically drops to 0.3–0.6 — that gap is the honest measure of what the model learned.</li>
-                <li><strong>Unseen-single and unseen-double splits are different problems.</strong> Predicting a double knockout where both genes were seen individually is largely an additivity test that a simple &Delta;<sub>A</sub>&nbsp;+&nbsp;&Delta;<sub>B</sub> model handles well. Predicting a perturbation of a gene never seen in training requires genuine transfer through the GO/co-expression graph and is far harder. Report the subgroups separately (combo_seen0/1/2, unseen_single); a pooled average hides the failure mode.</li>
-                <li><strong>Weak knockdown looks identical to model failure.</strong> CRISPRi efficiency varies substantially per guide, and a target that was only partially repressed produces a near-null expression profile. The model is then penalized for predicting a real effect that the experiment never induced. Filter test perturbations to those with a verified on-target knockdown (or a significant Energy-distance/E-test effect versus control) before scoring, and report how many conditions were dropped.</li>
-                <li><strong>Batch and cell-line confounding travels with the screen.</strong> Norman/Adamson/Replogle are K562-dominated and each has its own 10x chemistry, depth, and gRNA library. A model trained on one and evaluated on another is measuring batch transfer as much as perturbation biology; check that predicted deltas are not simply reproducing the donor/lane axis, and integrate or regress out batch before cross-dataset claims.</li>
-                <li><strong>MOI determines how noisy your labels are.</strong> Low-MOI screens give near-clean one-guide-per-cell assignment; high-MOI designs boost combinatorial coverage but leave ambiguous or multiply-assigned cells. Run Mixscape (pertpy) to drop cells with no detectable perturbation signature, and treat guide-assignment confidence as a filter, not as ground truth.</li>
-                <li><strong>Keep the split file, not just the seed.</strong> <code>prepare_split</code> behavior can change across GEARS versions; save <code>pert_data.set2conditions</code> to disk with the results so the same held-out perturbations can be re-scored later by a different method.</li>
-            </ul>
+assert score(constant)[2] == 1.5
+assert score(partial)[2] == 1
+assert isclose(score(partial)[1], score(constant)[1] / 2)</code></pre>
+            <h3>Expected output</h3>
+            <p>Each line gives the forecast name, mean raw correlation, mean RMSE and mean rank, in that order.</p>
+            <pre tabindex="0"><code>constant 0.9982 0.7071 1.5
+partial 0.9996 0.3536 1.0</code></pre>
+            <p><strong>Try a failure case.</strong> Reverse the order of the two partial forecasts with <code>score(partial[::-1])</code>. Both matches now rank second, yet mean raw correlation is still 0.9960. This is why an evaluation should test whether predictions match the right cases.</p>
         </section>
     </main>
 
@@ -1861,8 +1981,8 @@ for grp, conds in subgroups.items():
     <footer style="text-align: center;">
         <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
         <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
-        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2025 · Updated July 2026</p>
-        <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
+        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2025 · Updated December 2026</p>
+        <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
     </footer>
 </body>
 </html>

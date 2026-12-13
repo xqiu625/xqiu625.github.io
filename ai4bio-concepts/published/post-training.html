@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Post-training for biological foundation models — SFT, PEFT/LoRA, RL elicitation, multi-agent verification, active learning, and quantization recipes">
+    <meta name="description" content="Compare SFT, LoRA, PPO, DPO and GRPO for biological models. Explore 22 papers, a single-cell evaluation example and a CPU demo.">
     <title>Post-Training for Biological Foundation Models - Single-Cell &amp; AI Notes</title>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSMFMG4TD5"></script>
@@ -199,8 +199,8 @@
         /* ===== SIDE-BY-SIDE ===== */
         .sbs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 24px 0; }
         .sbs-col { border-radius: 14px; padding: 24px; color: #fff; }
-        .sbs-col.col-a { background: linear-gradient(150deg, #0f6f6a 0%, #14958e 100%); }
-        .sbs-col.col-b { background: linear-gradient(150deg, #a8620a 0%, #d9821a 100%); }
+        .sbs-col.col-a { background: linear-gradient(150deg, #0f6f6a 0%, #0c625c 100%); }
+        .sbs-col.col-b { background: linear-gradient(150deg, #903908 0%, #80380a 100%); }
         .sbs-col.col-c { background: linear-gradient(150deg, #492311 0%, #9b400c 100%); }
         body[data-sport] .content-section .sbs-col h4 { color: white !important; margin: 0 0 4px; font-size: 1.2em; }
         .sbs-col .sbs-sub { font-size: .85em; opacity: .9; margin-bottom: 16px; }
@@ -233,7 +233,12 @@
         footer a { color: var(--sport-primary, #a33e00); text-decoration: none; font-weight: bold; }
         footer a:hover { text-decoration: underline; }
 
-        /* ===== RESPONSIVE ===== */
+        .table-scroll { overflow-x: auto; }
+        .comparison-table { min-width: 620px; }
+        .paper-card, .library-card, .sbs-col, .content-section { min-width: 0; overflow-wrap: anywhere; }
+        .content-section { scroll-margin-top: 100px; }
+        .sbs-col .sbs-step strong { color: inherit !important; }
+        .sbs-col .sbs-step code { background: transparent; color: inherit; padding: 0; }
         @media (max-width: 900px) { .sbs-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
             .paper-grid, .stats-bar, .library-grid, .glossary-grid { grid-template-columns: 1fr; }
@@ -263,6 +268,7 @@
                 <li><a href="#kpop-trainee"><i class="fas fa-book-open"></i> Story</a></li>
                 <li><a href="#core-concepts"><i class="fas fa-brain"></i> Concepts</a></li>
                 <li><a href="#families"><i class="fas fa-layer-group"></i> Methods</a></li>
+                <li><a href="#table">Selection</a></li>
                 <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
             </ul>
         </div>
@@ -275,16 +281,10 @@
             <div style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 18px;">Single-Cell &amp; AI Notes · Field Guide</div>
             <h1>Post-Training for Biological Foundation Models</h1>
             <div class="subtitle">
-                The full post-pretraining stack — SFT, PEFT/LoRA, RL elicitation, multi-agent verification, active learning, and quantization
+                When should you update the model, and when should you change how you check its answers?
             </div>
             <p class="description">
-                22 curated papers on what happens <em>after</em> pretraining — the recipes that turn a base scFM, PLM, or
-                general LLM into a tool a wet lab can trust. Spans 2023–2026 and covers supervised fine-tuning protocols
-                (scGPT-Protocol, DANCE, TIME-LLM, CodonFM, C2S-Scale), parameter-efficient adapters (scPEFT, PEFT-PLM,
-                ColabSaprot, Geneformer-Scaling QLoRA), RL elicitation of reasoning (ProteinRL, Cell-o1, Gene-R1),
-                multi-agent verification pipelines (GeneAgent, CASSIA, CyteType, SpatialAgent, SPARK), memory,
-                active-learning, and field-review syntheses (Mem0, DeMeo, LLM4Cell, AI Agents in Drug Discovery), and
-                clinical post-training (AMIE).
+                Follow a single-cell annotation task from a frozen baseline to supervised learning and preference feedback. Compare PPO, DPO and GRPO, then use 22 papers to examine what each approach actually measures.
             </p>
         </header>
 
@@ -296,11 +296,11 @@
             </div>
             <div class="stat-item">
                 <span class="stat-number">6</span>
-                <div class="stat-label">Method Families</div>
+                <div class="stat-label">Reading Themes</div>
             </div>
             <div class="stat-item">
                 <span class="stat-number">2017–2026</span>
-                <div class="stat-label">Years Covered</div>
+                <div class="stat-label">Timeline</div>
             </div>
             <div class="stat-item">
                 <span class="stat-number">2</span>
@@ -308,7 +308,7 @@
             </div>
         </div>
 
-        <p class="curation-note">Last reviewed: September 2026 · Inclusion: maintained, benchmarked, or recipe-defining post-training methods for biological foundation models · Found an issue? <a href="https://github.com/xqiu625" target="_blank" rel="noopener noreferrer">Suggest a fix on GitHub</a></p>
+        <p class="curation-note">Reviewed December 2026 · The cards include journal articles, conference papers and preprints. Dates refer to the linked versions or first online publication.</p>
 
         <!-- CASEWORK BANNER (Update · K-pop lens) -->
         <section class="casework-banner" aria-label="K-pop trainee system inspired post-training casework">
@@ -318,7 +318,7 @@
             <div class="casework-copy">
                 <div class="kicker">K-pop lens · post-training</div>
                 <h2>天赋不缺，缺的是点评与纠错。</h2>
-                <p>Pretraining graduates a trainee with raw talent; post-training is the trainee system that turns talent into a debut-ready performer. 训练、点评、小步纠错、再练——SFT 是第一节编舞课，RL 是导师打分制，多智能体验证是出道评审团。</p>
+                <p>Healshu can already sing. Which part of the next rehearsal changes the performance, and which part simply checks it?</p>
             </div>
         </section>
 
@@ -329,43 +329,43 @@
             </figure>
             <h2>🎤 The Trainee System: Post-Training in Six Lessons</h2>
             <p class="story-quote">「天赋练习生满街，出道靠点评循环。」</p>
-            <p class="story-intro">A K-pop trainee has raw talent; the trainee system — practice, evaluation, small corrections, more practice — is what produces a debut. A pretrained model is that trainee; post-training is the system. Six lessons from the practice room, re-read as the post-training stack. <em>(K-pop sparing: no real agencies were harmed.)</em></p>
+            <p class="story-intro">Follow Healshu through six rehearsals. Watch who gives feedback, how it changes the next take, and what the judges can actually verify.</p>
             <div class="library-grid">
                 <div class="library-card">
                     <div class="book-meta">Lesson 1 · 练习生海选 The trainee audition</div>
                     <h4>The pretrained base &amp; SFT</h4>
                     <p class="plot">The audition room is full of kids with perfect pitch and zero stage discipline. The first choreography lesson is pure imitation: watch the curated routine, copy it exactly, a hundred times.</p>
-                    <p class="echo"><strong>SFT.</strong> The pretrained model is raw talent. Supervised fine-tuning is the imitation phase: curated instruction–answer pairs, cross-entropy, until the routine lands — scGPT-Protocol's 99.5% F1 on the retinal atlas is the polished first stage. <a href="#families">Family 1 ↓</a></p>
+                    <p class="echo"><strong>Supervised fine-tuning (SFT).</strong> Each training example pairs an input with a target. The model learns to assign higher probability to that target.</p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Lesson 2 · 导师打分制 The mentor scorecard</div>
                     <h4>Verifiable rewards</h4>
-                    <p class="plot">Every practice run ends with the mentor holding up a score. The rule of the house: the score must be checkable — did the note land, yes or no. Judges who score on "vibe" get gamed by confident trainees.</p>
-                    <p class="echo"><strong>RL needs a checkable reward.</strong> R1-style RL elicitation works when the reward is verifiable — a fold, an exact match, a one-to-one batch constraint. Score on vibes (a neural judge) and the policy reward-hacks. <a href="#compare">PPO vs DPO vs GRPO ↓</a></p>
+                    <p class="plot">The timing display rewards every beat Healshu hits. Then the coach notices that Healshu has stopped singing the difficult notes.</p>
+                    <p class="echo"><strong>Reward design.</strong> A score can be easy to verify and still miss the goal. A perfectly formatted answer can contain the wrong cell label.</p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Lesson 3 · 小步纠错，别改嗓音 Fix the move, keep the voice</div>
                     <h4>Anti-forgetting</h4>
                     <p class="plot">The coach stops a trainee mid-drill: fix the footwork, but do not touch the voice — the tone is why you were signed. Over-correct, and the debut stage loses the one thing that made you special.</p>
-                    <p class="echo"><strong>Frozen prior, backbone, quantized base.</strong> Every successful bio post-training paper has an anti-forgetting mechanism: ProteinRL's fixed Prior PLM, scPEFT's frozen backbone, QLoRA's 4-bit base. Correct the move; keep the voice. <a href="#practical">The zoo ↓</a></p>
+                    <p class="echo"><strong>Forgetting.</strong> Keep an earlier task in the evaluation set. Even a small adapter can change how the combined model performs on familiar inputs.</p>
                 </div>
                 <div class="library-card">
-                    <div class="book-meta">Lesson 4 · 直接给示范 Skip the judge, show the answer</div>
+                    <div class="book-meta">Lesson 4 · 两版选一 Pick the better take</div>
                     <h4>DPO</h4>
-                    <p class="plot">No scorecard this week — just two videos side by side: this run is the keeper, that one is not. Watch both, learn the difference directly, no mentor in the loop.</p>
-                    <p class="echo"><strong>Direct preference optimization.</strong> DPO trains offline on chosen/rejected pairs with the reward implicit in the policy log-ratio — no reward model, no rollouts. The cheapest entry into preference alignment. <a href="#hands-on">DPO walkthrough ↓</a></p>
+                    <p class="plot">The coach plays two takes of the same chorus and marks the one with clearer diction. Healshu studies the pair.</p>
+                    <p class="echo"><strong>Direct preference optimization.</strong> Standard DPO learns from a preferred and a rejected response to the same prompt. The ranking supplies the supervision.</p>
                 </div>
                 <div class="library-card">
-                    <div class="book-meta">Lesson 5 · 组内互评 Score against your own group</div>
+                    <div class="book-meta">Lesson 5 · 同题多次尝试 Compare takes</div>
                     <h4>GRPO</h4>
-                    <p class="plot">New house rule for the month: each trainee performs eight takes, and your score is how far above (or below) the group average you land. No mentor needed — the group is the baseline.</p>
-                    <p class="echo"><strong>Group-relative policy optimization.</strong> GRPO samples a group of completions per prompt and normalizes the advantage within it — no value function, no reward model, just a verifiable score and the group mean. <a href="#compare">See the panel ↓</a></p>
+                    <p class="plot">Healshu sings the same verse four times. The coach scores each take against one rubric, then compares each score with the group average.</p>
+                    <p class="echo"><strong>Group relative policy optimization.</strong> GRPO uses variation within a group to estimate which responses did better. A rule or a learned model can supply the scores.</p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Lesson 6 · 出道评审团 The debut panel</div>
                     <h4>Verification before debut</h4>
-                    <p class="plot">Before the stage lights turn on, a panel of veterans checks every claim against the record books: was that really the highest note, the original move? Confidence scores get calibrated; anything unverified gets sent back.</p>
-                    <p class="echo"><strong>Multi-agent verification.</strong> GeneAgent's database lookups (44% → 19% hallucination), CASSIA's calibrated quality scores, AMIE's 10-domain RCT rubric — the debut panel is what makes the performance trustworthy. <a href="#families">Family 4 ↓</a></p>
+                    <p class="plot">The panel checks the final recording against the score. When two judges disagree, they replay the passage together.</p>
+                    <p class="echo"><strong>Inference-time verification.</strong> Checking a claim against a source can change today’s answer. Updating the model requires a separate learning step.</p>
                 </div>
             </div>
             <figure class="content-figure comic-figure">
@@ -375,64 +375,454 @@
             <p class="library-footnote">「天赋免费，出道靠点评。」 — talent is free; the feedback loop is the product.</p>
         </section>
 
+        <!-- 10-Card Master Summary SVG -->
+        <section class="content-section" id="cheat-sheet">
+            <h2>🗺️ At a Glance: All 10 Post-Training Mechanisms</h2>
+            <p>Before diving into the comparisons and 22 papers below, here is the full post-training map on one animated poster &mdash; from domain pretraining, linear probes, SFT, and LoRA/QLoRA (<code>01</code>&ndash;<code>04</code>), through PPO, DPO, GRPO, and anti-forgetting KL leashes (<code>05</code>&ndash;<code>08</code>), to zero-gradient inference verification and active wet-lab loops (<code>09</code>&ndash;<code>10</code>).</p>
+            <div style="max-width: 960px; margin: 22px auto 6px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1168" role="img" aria-label="Animated 10-card visual summary of post-training mechanisms for biological foundation models: Continued Pretraining, Linear Probe vs Full FT, SFT, LoRA and QLoRA, PPO, DPO, GRPO, KL Leash and Reward Hacking, Zero-Gradient Inference Verification, and Active Wet-Lab Loop" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="pt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#251c19"/>
+    </marker>
+    <marker id="pt-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a33e00"/>
+    </marker>
+    <marker id="pt-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="1164" rx="18" fill="#fbf7f2" stroke="#e6d3c2" stroke-width="1.5"/>
+
+  <text x="480" y="48" text-anchor="middle" fill="#251c19" font-size="25" font-weight="800" letter-spacing="-0.3">10 Key Post-Training Mechanisms for Biological AI</text>
+  <text x="480" y="72" text-anchor="middle" fill="#6b5446" font-size="13" font-weight="600">A pretrained base model walks in — ten levers for teaching, aligning, verifying, and keeping it honest</text>
+  <line x1="26" y1="90" x2="934" y2="90" stroke="#e4d1c0" stroke-width="1.2"/>
+
+  <!-- Card 01: Continued Pretraining -->
+  <g transform="translate(26, 108)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">01</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">Continued Pretraining</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Domain Shift</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Adapt base weights on unlabeled domain corpora first</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <rect x="0" y="14" width="124" height="58" rx="7" fill="#fff8f1" stroke="#e6c8ad"/>
+      <text x="62" y="34" text-anchor="middle" fill="#7c2d12" font-size="9.8" font-weight="800">Unlabeled Bio Data</text>
+      <text x="62" y="50" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="8.6">new tissues / species</text>
+      <text x="62" y="64" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="8.4">codons / scRNA</text>
+      <line x1="126" y1="43" x2="178" y2="43" stroke="#a33e00" stroke-width="2" marker-end="url(#pt-arr-org)"/>
+      <circle r="3.2" fill="#fbbf24" stroke="#a33e00" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.9s" repeatCount="indefinite" path="M 126 43 L 178 43"/></circle>
+      <rect x="184" y="14" width="106" height="58" rx="7" fill="#a33e00"/>
+      <text x="237" y="38" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">Base Model</text>
+      <text x="237" y="55" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fed7aa" font-size="8.6">next/masked token</text>
+      <line x1="292" y1="43" x2="318" y2="43" stroke="#251c19" stroke-width="1.6" marker-end="url(#pt-arr)"/>
+      <rect x="322" y="18" width="78" height="50" rx="7" fill="#f0fdfa" stroke="#0f766e"/>
+      <text x="361" y="39" text-anchor="middle" fill="#0f766e" font-size="9.6" font-weight="800">Domain</text>
+      <text x="361" y="54" text-anchor="middle" fill="#115e59" font-size="9">Adapted</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Update domain vocabulary before supervised labels</text>
+  </g>
+  <!-- Card 02: Linear Probe vs FT -->
+  <g transform="translate(488, 108)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">02</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">Linear Probe vs FT</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Weight Scope</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Train thin head on fixed features vs update entire model</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <!-- Left: Linear Probe -->
+      <rect x="0" y="8" width="186" height="72" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="93" y="23" text-anchor="middle" fill="#334155" font-size="9.8" font-weight="800">Linear Probe (Frozen)</text>
+      <rect x="14" y="32" width="104" height="22" rx="4" fill="#cbd5e1"/><text x="66" y="47" text-anchor="middle" fill="#475569" font-size="8.8" font-weight="700">Frozen Base ❄</text>
+      <line x1="118" y1="43" x2="132" y2="43" stroke="#251c19" stroke-width="1.4"/>
+      <rect x="134" y="32" width="40" height="22" rx="4" fill="#a33e00"/><text x="154" y="47" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">Head</text>
+      <text x="93" y="70" text-anchor="middle" fill="#64748b" font-size="8.4">Zero forgetting · cheap baseline</text>
+      <!-- Right: Full FT -->
+      <rect x="206" y="8" width="194" height="72" rx="7" fill="#fff8f1" stroke="#ea580c"/>
+      <text x="303" y="23" text-anchor="middle" fill="#9a3412" font-size="9.8" font-weight="800">Full Fine-Tuning (All Weights)</text>
+      <rect x="220" y="32" width="114" height="22" rx="4" fill="#ea580c"/><text x="277" y="47" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="800">Backbone Updating</text>
+      <rect x="342" y="32" width="44" height="22" rx="4" fill="#a33e00"/><text x="364" y="47" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">Head</text>
+      <text x="303" y="70" text-anchor="middle" fill="#9a3412" font-size="8.4">Max capacity · high memory/drift</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Start with a frozen probe before touching backbone</text>
+  </g>
+  <!-- Card 03: SFT -->
+  <g transform="translate(26, 314)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">03</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">SFT</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Imitation</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Supervised (prompt, target) pairs maximize target log-prob</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <rect x="0" y="14" width="136" height="58" rx="7" fill="#fff8f1" stroke="#e6c8ad"/>
+      <text x="68" y="33" text-anchor="middle" fill="#7c2d12" font-size="9.6" font-weight="800">Curated (x, y*) Pair</text>
+      <text x="68" y="49" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#5c493e" font-size="8.6">Cell → "Memory B"</text>
+      <text x="68" y="63" text-anchor="middle" fill="#825b41" font-size="8.2">scGPT · C2S-Scale</text>
+      <line x1="138" y1="43" x2="180" y2="43" stroke="#a33e00" stroke-width="2" marker-end="url(#pt-arr-org)"/>
+      <circle r="3.2" fill="#fbbf24" stroke="#a33e00" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 138 43 L 180 43"/></circle>
+      <!-- Probability shift bars -->
+      <rect x="186" y="10" width="214" height="66" rx="7" fill="#ffffff" stroke="#e2d5c8"/>
+      <text x="293" y="25" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="9" font-weight="800">min −log π(y* | x)</text>
+      <text x="200" y="44" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a33e00" font-size="8.6" font-weight="800">y*</text>
+      <rect x="220" y="34" width="144" height="12" rx="3" fill="#f5ece3"/>
+      <rect x="220" y="34" width="118" height="12" rx="3" fill="#a33e00">
+        <animate attributeName="width" values="70;132;70" dur="2.6s" repeatCount="indefinite"/>
+      </rect>
+      <text x="200" y="63" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#94a3b8" font-size="8.4">other</text>
+      <rect x="234" y="53" width="130" height="10" rx="3" fill="#f1f5f9"/>
+      <rect x="234" y="53" width="26" height="10" rx="3" fill="#cbd5e1"/>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Teach format &amp; labels from curated demonstrations</text>
+  </g>
+  <!-- Card 04: LoRA &amp; QLoRA -->
+  <g transform="translate(488, 314)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">04</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">LoRA &amp; QLoRA</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">PEFT</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Freeze W₀ (or 4-bit NF4); train tiny low-rank bypass B·A</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(24, 66)">
+      <!-- Input x -->
+      <rect x="0" y="32" width="38" height="24" rx="5" fill="#251c19"/><text x="19" y="48" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">x</text>
+      <!-- Top frozen branch W0 -->
+      <path d="M 38 44 C 58 44, 58 22, 80 22" fill="none" stroke="#64748b" stroke-width="1.6"/>
+      <rect x="82" y="8" width="136" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+      <text x="150" y="26" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="800">Frozen W₀ (4-bit NF4)</text>
+      <path d="M 218 22 C 242 22, 242 44, 260 44" fill="none" stroke="#64748b" stroke-width="1.6"/>
+      <!-- Bottom low-rank A -> B -->
+      <path d="M 38 44 C 58 44, 58 68, 80 68" fill="none" stroke="#a33e00" stroke-width="2"/>
+      <rect x="82" y="56" width="52" height="24" rx="5" fill="#ea580c"/><text x="108" y="72" text-anchor="middle" fill="#fff" font-size="9.2" font-weight="800">A (d×r)</text>
+      <line x1="134" y1="68" x2="162" y2="68" stroke="#a33e00" stroke-width="1.8" marker-end="url(#pt-arr-org)"/>
+      <rect x="166" y="56" width="52" height="24" rx="5" fill="#a33e00"/><text x="192" y="72" text-anchor="middle" fill="#fff" font-size="9.2" font-weight="800">B (r×d)</text>
+      <path d="M 218 68 C 242 68, 242 44, 260 44" fill="none" stroke="#a33e00" stroke-width="2"/>
+      <circle r="3" fill="#fbbf24" stroke="#a33e00" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2s" repeatCount="indefinite" path="M 38 44 C 58 44, 58 68, 80 68 L 218 68 C 242 68, 242 44, 260 44"/></circle>
+      <!-- Sum circle + stats -->
+      <circle cx="272" cy="44" r="12" fill="#fff3e6" stroke="#a33e00" stroke-width="1.6"/><text x="272" y="48" text-anchor="middle" fill="#a33e00" font-size="13" font-weight="800">+</text>
+      <rect x="296" y="14" width="102" height="60" rx="7" fill="#fff8f1" stroke="#e6c8ad"/>
+      <text x="347" y="34" text-anchor="middle" fill="#a33e00" font-size="10.2" font-weight="800">&gt;96% fewer</text>
+      <text x="347" y="48" text-anchor="middle" fill="#5c493e" font-size="8.6">trainable params</text>
+      <text x="347" y="63" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="8">scPEFT · QLoRA</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Cut trainable params &gt;96% while preserving base</text>
+  </g>
+  <!-- Card 05: PPO -->
+  <g transform="translate(26, 520)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">05</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">PPO</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Actor-Critic</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Online rollouts + reward + Critic baseline + clipped step</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(20, 68)">
+      <rect x="0" y="14" width="74" height="56" rx="7" fill="#0f766e"/><text x="37" y="39" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">Policy π_θ</text><text x="37" y="54" text-anchor="middle" fill="#99f6e4" font-size="8.2">rollout y</text>
+      <line x1="76" y1="30" x2="112" y2="24" stroke="#0f766e" stroke-width="1.6" marker-end="url(#pt-arr-teal)"/>
+      <line x1="76" y1="54" x2="112" y2="60" stroke="#0f766e" stroke-width="1.6" marker-end="url(#pt-arr-teal)"/>
+      <rect x="116" y="8" width="94" height="28" rx="6" fill="#f0fdfa" stroke="#0f766e"/><text x="163" y="26" text-anchor="middle" fill="#0f766e" font-size="9.2" font-weight="800">Reward r(y)</text>
+      <rect x="116" y="46" width="94" height="28" rx="6" fill="#fff8f1" stroke="#ea580c"/><text x="163" y="64" text-anchor="middle" fill="#9a3412" font-size="9.2" font-weight="800">Critic V(x)</text>
+      <path d="M 210 22 L 246 40" stroke="#251c19" stroke-width="1.6" marker-end="url(#pt-arr)"/>
+      <path d="M 210 60 L 246 44" stroke="#251c19" stroke-width="1.6" marker-end="url(#pt-arr)"/>
+      <circle r="3" fill="#fbbf24" stroke="#9a3412" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.9s" repeatCount="indefinite" path="M 210 22 L 246 40"/></circle>
+      <rect x="250" y="14" width="152" height="56" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <text x="326" y="34" text-anchor="middle" fill="#92400e" font-size="9.8" font-weight="800">Clipped Advantage Â</text>
+      <text x="326" y="49" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b45309" font-size="8.6">clip(r_t, 1±ε) − β·KL</text>
+      <text x="326" y="63" text-anchor="middle" fill="#78350f" font-size="8">4 models in GPU memory</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Flexible online RL — heaviest memory (4 models)</text>
+  </g>
+  <!-- Card 06: DPO -->
+  <g transform="translate(488, 520)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">06</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">DPO</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Preference</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Direct logistic loss on fixed (chosen, rejected) pairs</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <rect x="0" y="10" width="112" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+      <text x="56" y="28" text-anchor="middle" fill="#065f46" font-size="9.6" font-weight="800">✓ Chosen y⁺</text>
+      <rect x="0" y="48" width="112" height="28" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+      <text x="56" y="66" text-anchor="middle" fill="#991b1b" font-size="9.6" font-weight="800">✗ Rejected y⁻</text>
+      <line x1="114" y1="24" x2="152" y2="38" stroke="#0f766e" stroke-width="1.8" marker-end="url(#pt-arr-teal)"/>
+      <line x1="114" y1="62" x2="152" y2="48" stroke="#a33e00" stroke-width="1.8" marker-end="url(#pt-arr-org)"/>
+      <circle r="3.2" fill="#34d399" stroke="#065f46" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 114 24 L 152 38"/></circle>
+      <rect x="156" y="10" width="244" height="66" rx="8" fill="#fff8f1" stroke="#a33e00" stroke-width="1.5"/>
+      <text x="278" y="30" text-anchor="middle" fill="#9a3412" font-size="10.2" font-weight="800">Policy π_θ vs Frozen π_ref</text>
+      <text x="278" y="48" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a33e00" font-size="9.5" font-weight="800">min log(1 + exp(−β·Δ))</text>
+      <text x="278" y="65" text-anchor="middle" fill="#6b5e53" font-size="8.6">No critic · No reward model · Offline pairs</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Skip reward model &amp; critic using ranked pairs</text>
+  </g>
+  <!-- Card 07: GRPO -->
+  <g transform="translate(26, 726)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">07</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">GRPO</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Group Relative</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Sample G answers per prompt; normalize within the group</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(20, 68)">
+      <rect x="0" y="26" width="54" height="32" rx="6" fill="#251c19"/><text x="27" y="46" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">Prompt</text>
+      <!-- Fan out to 4 rollouts -->
+      <path d="M 54 42 L 88 16 M 54 42 L 88 34 M 54 42 L 88 52 M 54 42 L 88 70" stroke="#a33e00" stroke-width="1.4"/>
+      <rect x="90" y="6" width="76" height="16" rx="4" fill="#ecfdf5" stroke="#10b981"/><text x="128" y="17" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#065f46" font-size="8.5" font-weight="800">y₁: r=1 (+1)</text>
+      <rect x="90" y="26" width="76" height="16" rx="4" fill="#ecfdf5" stroke="#10b981"/><text x="128" y="37" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#065f46" font-size="8.5" font-weight="800">y₂: r=1 (+1)</text>
+      <rect x="90" y="46" width="76" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5"/><text x="128" y="57" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="8.5" font-weight="700">y₃: r=0 (−1)</text>
+      <rect x="90" y="66" width="76" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5"/><text x="128" y="77" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="8.5" font-weight="700">y₄: r=0 (−1)</text>
+      <line x1="170" y1="44" x2="206" y2="44" stroke="#a33e00" stroke-width="2" marker-end="url(#pt-arr-org)"/>
+      <circle r="3.2" fill="#fbbf24" stroke="#a33e00" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 170 44 L 206 44"/></circle>
+      <rect x="212" y="12" width="190" height="62" rx="8" fill="#fff8f1" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="307" y="32" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9a3412" font-size="9.6" font-weight="800">Âᵢ = (rᵢ − mean) / (std+ε)</text>
+      <text x="307" y="49" text-anchor="middle" fill="#5c493e" font-size="8.8">Group replaces Critic network</text>
+      <text x="307" y="64" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a33e00" font-size="8.4">Cell-o1 · Gene-R1 · DeepSeek</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Group mean replaces critic — watch for tied groups</text>
+  </g>
+  <!-- Card 08: KL Leash &amp; Hacking -->
+  <g transform="translate(488, 726)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">08</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">KL Leash &amp; Hacking</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Anti-Forgetting</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Penalize drift from frozen π_ref to stop proxy hacking</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(24, 68)">
+      <!-- Mini chart: Proxy up vs True Bio down -->
+      <line x1="16" y1="74" x2="188" y2="74" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="16" y1="74" x2="16" y2="10" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- Proxy score shooting up -->
+      <path d="M 20 64 Q 90 42, 180 14" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="4,2"/>
+      <text x="132" y="13" fill="#ea580c" font-size="8.6" font-weight="800">Proxy ↑</text>
+      <!-- True bio quality collapsing -->
+      <path d="M 20 56 Q 94 26, 180 68" fill="none" stroke="#C84B31" stroke-width="2.4"/>
+      <text x="114" y="70" fill="#991b1b" font-size="8.5" font-weight="800">True bio ↓</text>
+      <!-- KL-leashed sweet spot dot -->
+      <circle cx="96" cy="37" r="5" fill="#0f766e" stroke="#fff" stroke-width="1.5">
+        <animate attributeName="r" values="4.5;6.5;4.5" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Right box -->
+      <rect x="206" y="10" width="192" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+      <text x="302" y="29" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="800">KL Leash (Frozen Prior)</text>
+      <text x="302" y="46" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#115e59" font-size="9">r(y) − β · KL(π_θ ‖ π_ref)</text>
+      <text x="302" y="64" text-anchor="middle" fill="#475569" font-size="8.5">ProteinRL · Keep retention evals</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Fix the move without ruining the pretrained voice</text>
+  </g>
+  <!-- Card 09: Inference Verification -->
+  <g transform="translate(26, 932)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">09</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">Inference Verification</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">Zero Gradients</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">DB lookup, retrieval, or multi-agent check on frozen model</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <rect x="0" y="16" width="84" height="54" rx="7" fill="#e2e8f0" stroke="#64748b"/>
+      <text x="42" y="38" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="800">Frozen LLM</text>
+      <text x="42" y="53" text-anchor="middle" fill="#64748b" font-size="8.2">0 grad steps</text>
+      <line x1="86" y1="43" x2="120" y2="43" stroke="#251c19" stroke-width="1.6" marker-end="url(#pt-arr)"/>
+      <!-- Verification Gate -->
+      <rect x="124" y="8" width="146" height="70" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+      <text x="197" y="26" text-anchor="middle" fill="#0f766e" font-size="9.8" font-weight="800">Verify &amp; Revise</text>
+      <text x="197" y="42" text-anchor="middle" fill="#115e59" font-size="8.6">• Domain DB (GeneAgent)</text>
+      <text x="197" y="55" text-anchor="middle" fill="#115e59" font-size="8.6">• Multi-agent (CASSIA)</text>
+      <text x="197" y="68" text-anchor="middle" fill="#115e59" font-size="8.6">• Retrieval (CyteType/AMIE)</text>
+      <line x1="272" y1="43" x2="306" y2="43" stroke="#0f766e" stroke-width="2" marker-end="url(#pt-arr-teal)"/>
+      <circle r="3.2" fill="#34d399" stroke="#0f766e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="1.8s" repeatCount="indefinite" path="M 272 43 L 306 43"/></circle>
+      <rect x="310" y="16" width="90" height="54" rx="7" fill="#0f766e"/>
+      <text x="355" y="39" text-anchor="middle" fill="#fff" font-size="9.8" font-weight="800">Verified</text>
+      <text x="355" y="54" text-anchor="middle" fill="#99f6e4" font-size="8.4">Answer ✓</text>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Improve today's answer without updating weights</text>
+  </g>
+  <!-- Card 10: Active Wet-Lab Loop -->
+  <g transform="translate(488, 932)">
+    <rect x="0" y="0" width="446" height="192" rx="10" fill="#ffffff" stroke="#251c19" stroke-width="1.4"/>
+    <rect x="14" y="13" width="32" height="24" rx="4" fill="#fff3e6" stroke="#251c19" stroke-width="1.2"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="12.5" font-weight="800">10</text>
+    <text x="56" y="29" fill="#251c19" font-size="14.5" font-weight="800">Active Wet-Lab Loop</text>
+    <text x="432" y="28" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#825b41" font-size="10.5" font-weight="600">DeMeo / Mem0</text>
+    <text x="16" y="51" fill="#5c493e" font-size="10.8" font-weight="600">Measure real experimental hits and feed next round/memory</text>
+    <line x1="14" y1="59" x2="432" y2="59" stroke="#f0e2d3" stroke-width="1"/>
+    <g transform="translate(22, 68)">
+      <rect x="0" y="14" width="102" height="44" rx="7" fill="#a33e00"/><text x="51" y="33" text-anchor="middle" fill="#fff" font-size="9.6" font-weight="800">Select Batch</text><text x="51" y="48" text-anchor="middle" fill="#fed7aa" font-size="8.2">DrugReflector</text>
+      <line x1="104" y1="36" x2="146" y2="36" stroke="#a33e00" stroke-width="1.8" marker-end="url(#pt-arr-org)"/>
+      <rect x="150" y="14" width="106" height="44" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/><text x="203" y="33" text-anchor="middle" fill="#0f766e" font-size="9.6" font-weight="800">Wet-Lab Assay</text><text x="203" y="48" text-anchor="middle" fill="#115e59" font-size="8.2">real outcomes</text>
+      <line x1="258" y1="36" x2="294" y2="36" stroke="#0f766e" stroke-width="1.8" marker-end="url(#pt-arr-teal)"/>
+      <rect x="298" y="14" width="102" height="44" rx="7" fill="#fff8f1" stroke="#ea580c" stroke-width="1.4"/><text x="349" y="33" text-anchor="middle" fill="#9a3412" font-size="9.4" font-weight="800">Retrain / Mem0</text><text x="349" y="48" text-anchor="middle" fill="#7c2d12" font-size="8.2">next round</text>
+      <!-- Return loop arrow -->
+      <path d="M 349 60 Q 200 84, 51 60" fill="none" stroke="#a33e00" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#pt-arr-org)"/>
+      <circle r="3.2" fill="#fbbf24" stroke="#a33e00" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.4s" repeatCount="indefinite" path="M 349 60 Q 200 84, 51 60"/></circle>
+    </g>
+    <line x1="14" y1="162" x2="432" y2="162" stroke="#f0e2d3" stroke-width="1"/>
+    <text x="223" y="181" text-anchor="middle" fill="#251c19" font-size="11.6" font-weight="700">Close the loop with real assays or long-term memory</text>
+  </g>
+
+  <text x="480" y="1148" text-anchor="middle" fill="#825b41" font-size="10.8" font-weight="600">Supervision &amp; PEFT (01–04)  ·  RL &amp; Preference Alignment (05–08)  ·  Inference &amp; Wet-Lab Loops (09–10)</text>
+</svg>
+            </div>
+        </section>
+
         <!-- Core Concepts -->
         <section class="content-section" id="core-concepts">
             <h2>🎯 Core Concepts</h2>
 
-            <h3>Why post-training is now where the action is</h3>
-            <p>
-                Pretraining gives you a substrate; post-training gives you a tool. The 2023–2024 wave of biological
-                foundation models — Geneformer, scGPT, scFoundation, ESM-2, Nucleotide Transformer — established that
-                masked-LM, contrastive, and decoder-only objectives can absorb tens to hundreds of millions of cells or
-                sequences. But every downstream application that matters — annotate a disease atlas, predict a
-                perturbation, design a protein, draft a cardiology consult — requires a second training phase: aligning,
-                specialising, verifying, or compressing the base model so it behaves correctly on the actual task.
-            </p>
-            <p>
-                This module is the umbrella view: given a base biological FM, which post-training recipe should you
-                reach for, and why? Focused companions on this hub cover the pieces in depth —
-                <a href="fine-tuning.html">fine-tuning</a> (LoRA/PEFT/adapters),
-                <a href="../drafts/unverified/pretraining.html">pretraining</a> (what comes before),
-                <a href="../drafts/unverified/generative-models.html">generative models</a> (the architectures being post-trained), and
-                <a href="https://xqiu625.github.io/ai4bio-concepts/published/transformer-architecture.html">transformer architecture</a> (the blocks underneath).
-            </p>
-
-            <h3>The post-training stack: 7 composable stages</h3>
+            <h3>Would another training run help?</h3>
+            <p>Suppose a classifier works on familiar donors but misses a rare cell type in a new cohort. First check whether the two studies use the same labels. A subtype in one atlas may be grouped under its parent in another. Resolve that mismatch before treating disagreement as a model error.</p>
+            <h3>Three decisions to keep separate</h3>
             <ul>
-                <li><strong>1 · Supervised fine-tuning (SFT) / domain adaptation.</strong> Update some (or all) base weights on labeled task data. The dominant 2023–2024 pattern: scGPT-Protocol (99.5% F1 retinal annotation), CodonFM continued pretraining, TIME-LLM reprogramming, DANCE dual-modality adaptation.</li>
-                <li><strong>2 · Parameter-efficient fine-tuning (PEFT).</strong> Freeze the base, train &lt;1–5% of parameters via LoRA, prefix tokens, or autoencoders. scPEFT: 96–99.95% parameter reduction with gains over full FT; PEFT-Proteomics: within 10–15% of full FT at 240–395× fewer params.</li>
-                <li><strong>3 · RL elicitation of reasoning.</strong> R1-style: reward verifiable reasoning chains. Cell-o1 (o1 distillation + GRPO, +73% on CellPuzzles), Gene-R1 (3-stage pipeline, +133.1% ROUGE-L and +257.3% ROUGE-2 over base), ProteinRL (prior-regularised policy gradient), C2S-Scale (GRPO + BioBERTScore).</li>
-                <li><strong>4 · Multi-agent verification.</strong> Wrap the base model in structured workflows with database lookups, self-critique, and confidence scoring — "post-training without gradient updates". GeneAgent (44% → 19% hallucination), CASSIA, CyteType, SpatialAgent, SPARK, AMIE.</li>
-                <li><strong>5 · Memory and active learning.</strong> Long-running deployments need a memory layer (Mem0: −91% p95 latency, &gt;90% token-cost reduction) and/or an experimental feedback loop (DeMeo: closed-loop ARL, 17×/13× hit-rate over random).</li>
-                <li><strong>6 · Quantization &amp; compression.</strong> Trade precision for speed and memory. Geneformer-Scaling 4-bit NF4 + double quantization preserves contextual embeddings at r=0.998; in-silico KO screen cost drops $25k → &lt;$5k.</li>
-                <li><strong>7 · Inference-time compute scaling.</strong> Chain-of-thought sampling, best-of-N, MCTS-guided rollout — adapt the model's reasoning budget, not its weights. AMIE's conversational refinement loop <em>is</em> Stage 7 post-training in deployment: zero gradient updates, all the adaptation happens at inference time via multistep reasoning, retrieval, and self-critique. DeepSeek-R1 proved the pattern generalises far beyond biology. Prerequisite: a verifiable scoring function that can tell a better reasoning chain from a worse one — without it, more inference-time compute just samples more confidently wrong answers.</li>
+                <li><strong>What signal teaches the task?</strong> Continued pretraining learns from unlabelled data. SFT uses targets, DPO uses ranked pairs, and online reinforcement learning (RL) scores newly sampled responses.</li>
+                <li><strong>Which parameters change?</strong> A linear probe trains a head on fixed embeddings. Full fine-tuning updates the backbone too. Parameter-efficient fine-tuning (PEFT) can use low-rank adaptation (LoRA) with either SFT or DPO. <a href="https://arxiv.org/abs/2305.14314">QLoRA</a> trains adapters over a frozen 4-bit base. Quantization alone changes numerical precision.</li>
+                <li><strong>What happens at inference?</strong> Retrieving references, consulting a second agent or using external memory can change the answer while model weights stay fixed. Measure their contributions separately.</li>
             </ul>
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="Animated three-pillar diagram separating the three post-training choices: what training signal teaches the task, which model parameters change, and what happens at inference time" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="p1-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a33e00"/>
+    </marker>
+    <marker id="p1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <linearGradient id="p1-hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff4e6"/><stop offset="100%" stop-color="#fde8d2"/>
+    </linearGradient>
+    <filter id="p1-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#251c19" flood-opacity="0.08"/>
+    </filter>
+  </defs>
 
-            <h3>Bio-specific constraints</h3>
-            <ul>
-                <li><strong>Verifiable rewards are rare.</strong> Math has ground truth; biology mostly doesn't. Cell type labels disagree across atlases by ~25%, and mechanism hypotheses have none. The successful bio-RL papers all engineer a verifiable proxy — batch-level one-to-one constraints (Cell-o1), semantic + lexical rewards against curated labels (Gene-R1), or computable properties like charge and pLDDT (ProteinRL). If you can't define one, RL elicitation will reward-hack.</li>
-                <li><strong>Data is small and uneven.</strong> Most biological tasks live in 1K–100K labelled examples — exactly the regime where PEFT beats full fine-tuning, because the full model overwrites itself.</li>
-                <li><strong>Evaluation is expensive and benchmarks lag.</strong> Wet-lab validation takes weeks to months. Multi-agent verification works around it with database lookups and calibrated LLM judging as a cheap proxy — improving the <em>verification surface</em> often matters more than improving base accuracy.</li>
-                <li><strong>Catastrophic forgetting is real.</strong> Fine-tune a 33M-cell scFM on your 5K-cell disease atlas and you can erase the pretrained gene–gene relationships that made it useful. Every successful paper has an explicit anti-forgetting mechanism.</li>
-                <li><strong>The base model is increasingly fungible.</strong> CyteType's finding is that performance is architecture-driven, not LLM-driven — open-weight backbones reach 95% of frontier at a fraction of cost inside a good scaffold. The post-training <em>recipe</em> is now the moat.</li>
-            </ul>
+  <rect x="2" y="2" width="956" height="386" rx="18" fill="#fcfaf7" stroke="#e6d4c3" stroke-width="1.5"/>
+  <rect x="18" y="14" width="924" height="44" rx="10" fill="url(#p1-hdr)" stroke="#edc9a7"/>
+  <text x="34" y="34" fill="#7c2d12" font-size="14.5" font-weight="800">THREE INDEPENDENT LEVERS OF POST-TRAINING (Don't Conflate Them!)</text>
+  <text x="34" y="50" fill="#6b5446" font-size="11.2" font-weight="600">You can combine any training signal (SFT/DPO/RL) with any weight scope (Probe/LoRA/Full) — or skip training and verify at inference</text>
 
-            <figure class="module-figure">
-                <img src="../figures/posttraining/posttrain_custom_01_reward_and_lifecycle.svg" alt="Two-phase biological foundation model lifecycle showing 7 composable post-training stages alongside the verifiable-reward spectrum from computable ground truth (direct RL) through learned proxies (dual rewards) to unverifiable tasks (multi-agent verification or wet-lab loops)" loading="lazy">
-                <figcaption><strong>Post-training lifecycle &amp; the verifiable-reward spectrum.</strong> Pretraining builds the biological substrate; 7 composable post-training layers turn it into a deployed tool. Before picking an RL algorithm, locate your task on the green–yellow–red reward verifiability axis.</figcaption>
+  <!-- Pillar 1: Signal -->
+  <g transform="translate(20, 72)" filter="url(#p1-sh)">
+    <rect x="0" y="0" width="296" height="258" rx="13" fill="#ffffff" stroke="#f0c8a0" stroke-width="1.6"/>
+    <rect x="0" y="0" width="296" height="38" rx="13" fill="#a33e00"/><rect x="0" y="20" width="296" height="18" fill="#a33e00"/>
+    <text x="148" y="24" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">1. What Signal Teaches?</text>
+    <g transform="translate(16, 52)">
+      <rect x="0" y="0" width="264" height="38" rx="7" fill="#fff9f3" stroke="#e8ccb0"/>
+      <text x="12" y="16" fill="#7c2d12" font-size="10.4" font-weight="800">Continued Pretraining</text>
+      <text x="12" y="30" fill="#6b5446" font-size="9">Unlabeled cells / sequences (domain shift)</text>
+
+      <rect x="0" y="48" width="264" height="38" rx="7" fill="#fff3e6" stroke="#ea580c"/>
+      <text x="12" y="64" fill="#9a3412" font-size="10.4" font-weight="800">SFT (Demonstrations)</text>
+      <text x="12" y="78" fill="#6b5446" font-size="9">Curated (x, y*) label or explanation pairs</text>
+
+      <rect x="0" y="96" width="264" height="38" rx="7" fill="#ffedd5" stroke="#c2410c"/>
+      <text x="12" y="112" fill="#9a3412" font-size="10.4" font-weight="800">DPO (Ranked Pairs)</text>
+      <text x="12" y="126" fill="#6b5446" font-size="9">Offline (chosen y⁺ &gt; rejected y⁻) feedback</text>
+
+      <rect x="0" y="144" width="264" height="38" rx="7" fill="#fef2f2" stroke="#C84B31"/>
+      <text x="12" y="160" fill="#991b1b" font-size="10.4" font-weight="800">Online RL (PPO / GRPO)</text>
+      <text x="12" y="174" fill="#6b5446" font-size="9">Sample new answers &amp; score with rule / RM</text>
+    </g>
+  </g>
+
+  <!-- Pillar 2: Parameters -->
+  <g transform="translate(332, 72)" filter="url(#p1-sh)">
+    <rect x="0" y="0" width="296" height="258" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+    <rect x="0" y="0" width="296" height="38" rx="13" fill="#251c19"/><rect x="0" y="20" width="296" height="18" fill="#251c19"/>
+    <text x="148" y="24" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">2. Which Weights Change?</text>
+    <g transform="translate(16, 52)">
+      <rect x="0" y="0" width="264" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="12" y="18" fill="#334155" font-size="10.4" font-weight="800">Linear Probe (0.1% params)</text>
+      <rect x="12" y="26" width="180" height="14" rx="3" fill="#e2e8f0"/><rect x="196" y="26" width="54" height="14" rx="3" fill="#a33e00"/>
+      <text x="102" y="36" text-anchor="middle" fill="#64748b" font-size="8.2" font-weight="700">Frozen base</text>
+      <text x="223" y="36" text-anchor="middle" fill="#fff" font-size="8" font-weight="800">Head</text>
+
+      <rect x="0" y="64" width="264" height="54" rx="7" fill="#fff8f1" stroke="#ea580c"/>
+      <text x="12" y="82" fill="#9a3412" font-size="10.4" font-weight="800">LoRA / QLoRA (1–4% params)</text>
+      <rect x="12" y="91" width="160" height="14" rx="3" fill="#cbd5e1"/><rect x="176" y="91" width="74" height="14" rx="3" fill="#ea580c"/>
+      <text x="92" y="101" text-anchor="middle" fill="#475569" font-size="8.2" font-weight="700">4-bit / FP16 base</text>
+      <text x="213" y="101" text-anchor="middle" fill="#fff" font-size="8" font-weight="800">Adapters</text>
+
+      <rect x="0" y="130" width="264" height="52" rx="7" fill="#fef2f2" stroke="#C84B31"/>
+      <text x="12" y="148" fill="#991b1b" font-size="10.4" font-weight="800">Full Fine-Tuning (100% params)</text>
+      <rect x="12" y="156" width="238" height="14" rx="3" fill="#C84B31">
+        <animate attributeName="opacity" values="0.95;0.65;0.95" dur="2.2s" repeatCount="indefinite"/>
+      </rect>
+      <text x="131" y="166" text-anchor="middle" fill="#fff" font-size="8.2" font-weight="800">All backbone weights updated (watch forgetting!)</text>
+    </g>
+  </g>
+
+  <!-- Pillar 3: Inference Time -->
+  <g transform="translate(644, 72)" filter="url(#p1-sh)">
+    <rect x="0" y="0" width="296" height="258" rx="13" fill="#ffffff" stroke="#99f6e4" stroke-width="1.6"/>
+    <rect x="0" y="0" width="296" height="38" rx="13" fill="#0f766e"/><rect x="0" y="20" width="296" height="18" fill="#0f766e"/>
+    <text x="148" y="24" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">3. Inference-Time Scaffold (0 Grads)</text>
+    <g transform="translate(16, 52)">
+      <rect x="0" y="0" width="264" height="50" rx="7" fill="#f0fdfa" stroke="#5eead4"/>
+      <text x="12" y="18" fill="#0f766e" font-size="10.4" font-weight="800">Domain DB Verification</text>
+      <text x="12" y="34" fill="#115e59" font-size="9">Check claims against GO / KEGG / Atlas</text>
+
+      <rect x="0" y="62" width="264" height="50" rx="7" fill="#f0fdfa" stroke="#5eead4"/>
+      <text x="12" y="80" fill="#0f766e" font-size="10.4" font-weight="800">Multi-Agent Debate &amp; Review</text>
+      <text x="12" y="96" fill="#115e59" font-size="9">Propose → Critique → Consensus (CASSIA)</text>
+
+      <rect x="0" y="124" width="264" height="58" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+      <text x="12" y="142" fill="#065f46" font-size="10.4" font-weight="800">Retrieval + External Memory</text>
+      <text x="12" y="158" fill="#047857" font-size="9">CyteType · Mem0 · AMIE — changes</text>
+      <text x="12" y="171" fill="#047857" font-size="9">context while weights stay 100% frozen</text>
+    </g>
+  </g>
+
+  <!-- Animated connector pulses across the 3 pillars -->
+  <circle r="4.5" fill="#fbbf24" stroke="#a33e00" stroke-width="1.3" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 316 198 L 332 198"/>
+  </circle>
+  <circle r="4.5" fill="#5eead4" stroke="#0f766e" stroke-width="1.3" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.8s"/>
+    <animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite" path="M 628 198 L 644 198"/>
+  </circle>
+
+  <rect x="18" y="342" width="924" height="34" rx="9" fill="#f8f2eb" stroke="#e5d5c5"/>
+  <text x="480" y="363" text-anchor="middle" fill="#4a382e" font-size="11" font-weight="700">Always ablate one lever at a time: hold the workflow fixed to compare models, and hold the model fixed to measure retrieval or adapters.</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #69564b; text-align: center;">Three independent levers of post-training: training signal (what teaches), parameter scope (which weights change), and inference-time verification (zero weight updates).</figcaption>
             </figure>
+
+            <div class="highlight-box">
+                <h4>One label, three checks</h4>
+                <p>For a predicted “memory B cell”, check whether the label exists in the target vocabulary, whether it matches an independently reviewed annotation, and whether the evidence supports the subtype. Only the first check can be settled by a vocabulary lookup.</p>
+            </div>
         </section>
 
         <!-- Timeline -->
         <section class="content-section" id="timeline">
             <h2>🕰 Evolution Timeline</h2>
             <ol class="timeline">
-                <li><span class="tl-year">2017</span> · <strong>PPO and the RL substrate.</strong> Proximal Policy Optimization defines the policy-gradient template every later RL fine-tune uses; <a href="https://doi.org/10.1186/s13321-017-0235-x" target="_blank" rel="noopener noreferrer">REINVENT</a> ports it to chemistry with prior-regularised loss — the direct ancestor of ProteinRL.</li>
-                <li><span class="tl-year">2023</span> · <strong>ProteinRL, the first bio RL fine-tune.</strong> REINVENT-style policy gradient on ProGen2-764M for property-directed protein design — β-lactamase net charge pushed to +18/−39 while preserving fold and active-site residues. Same year, InstructGPT-style RLHF goes mainstream in NLP.</li>
-                <li><span class="tl-year">2024</span> · <strong>PEFT mainstreams; SFT protocols mature.</strong> LoRA comes to ESM-2 with proteomics-specific hyperparameters (r≥4, W_K+W_V); DANCE tackles dual-label-scarcity multi-omics; CodonFM scales codon-level masked LM; TIME-LLM reprograms a frozen Llama-7B with an input head only.</li>
-                <li><span class="tl-year">2025 H1</span> · <strong>Multi-agent verification + RL reasoning land in biology.</strong> scGPT-Protocol standardises full-FT (99.5% F1); Mem0 defines the production memory layer; SpatialAgent launches the autonomous-agent template; Cell-o1 ports o1 distillation + GRPO to single-cell (+73%); GeneAgent cuts hallucination 44% → 19%.</li>
-                <li><span class="tl-year">2025 H2</span> · <strong>PEFT for scLLMs, community ecosystems, active learning.</strong> Gene-R1's 3-stage RL pipeline; ColabSaprot ships SaprotHub community adapters; DeMeo demonstrates closed-loop ARL (17× hit-rate); CyteType proves architecture over model; CASSIA ships 5-agent calibrated annotation; scPEFT systematises four adapter types.</li>
-                <li><span class="tl-year">2026</span> · <strong>Clinical RCTs, quantization-native scFMs, agentic discovery.</strong> AMIE delivers the first RCT-level evidence that inference-time post-training improves cardiologists (46.7% vs 32.7% preferred); Geneformer-Scaling defines scaling laws to 316M and ships 4-bit QLoRA; SPARK runs autonomous concept discovery across 5,400+ patients for ~€4K.</li>
+                <li><span class="tl-year">2017</span> · <a href="https://arxiv.org/abs/1707.06347">PPO</a> · Clipping limits the incentive for large policy changes on sampled actions.</li>
+                <li><span class="tl-year">2022</span> · <a href="https://arxiv.org/abs/2203.02155">InstructGPT</a> · Demonstrations, ranked outputs and reinforcement learning play different roles in one training pipeline.</li>
+                <li><span class="tl-year">2023</span> · <a href="https://arxiv.org/abs/2305.18290">DPO</a> · A pairwise loss trains a policy directly from preference data.</li>
+                <li><span class="tl-year">2024</span> · <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> · GRPO estimates advantages from groups of sampled solutions.</li>
+                <li><span class="tl-year">2025</span> · <a href="https://arxiv.org/abs/2506.02911">Cell-o1</a> · CellPuzzles tests joint assignment of distinct cell labels.</li>
+                <li><span class="tl-year">2026</span> · <a href="#paper-gf-scaling">Geneformer</a> · A study compares quantized and full-precision models on network biology tasks.</li>
             </ol>
         </section>
 
@@ -440,92 +830,220 @@
         <section class="content-section" id="compare">
             <h2>⚖️ Side-by-Side: PPO vs DPO vs GRPO</h2>
             <p>
-                Three ways to turn human or verifiable feedback into a better policy — PPO (online RL with an explicit
-                reward model), DPO (offline, direct preference optimization, no reward model), and GRPO (group-relative
-                policy optimization on verifiable rewards, no reward model, no value function). The same starting point —
-                a base policy <span class="math-inline">π_θ</span> and preference data or a verifiable reward — becomes
-                three very different training pipelines.
+                A policy assigns probabilities to responses. A reward scores a response. A critic estimates expected future reward. These three roles explain why removing a critic still leaves a need for feedback.
             </p>
             <div class="sbs-grid">
                 <div class="sbs-col col-a">
-                    <h4>PPO / ProteinRL</h4>
-                    <div class="sbs-sub">online RL with explicit reward model</div>
+                    <h4>PPO</h4>
+                    <div class="sbs-sub">Proximal policy optimization</div>
                     <div class="sbs-step">
-                        <strong>Define reward (+ reference prior)</strong>
-                        <code>Bradley–Terry RM on (chosen, rejected) pairs; or computable property rewards with a fixed prior PLM log-prob as the regularization prior (ProteinRL)</code>
+                        <strong>Sample and score</strong>
+                        <code>Generate responses with the rollout policy. Use a rule or a learned reward model to score them.</code>
                     </div>
                     <div class="sbs-step">
-                        <strong>Online rollout + advantage</strong>
-                        <code>sample completions, score with RM, clip-ratio PPO gradient; KL vs reference policy</code>
+                        <strong>Estimate the advantage</strong>
+                        <code>A critic typically estimates expected return. The clipped objective compares new and rollout action probabilities.</code>
                     </div>
-                    <div class="sbs-chips"><span>r(y) from RM</span><span>Â = r − V(s)</span></div>
-                    <div class="sbs-foot">online · explicit RM · value baseline · anti-forgetting via frozen prior</div>
+                    <div class="sbs-foot">A separate reference policy can also penalize drift in language-model training.</div>
                 </div>
                 <div class="sbs-col col-b">
                     <h4>DPO</h4>
-                    <div class="sbs-sub">offline, no reward model needed</div>
+                    <div class="sbs-sub">Direct preference optimization</div>
                     <div class="sbs-step">
-                        <strong>Reparameterise reward</strong>
-                        <code>r*(y) ≈ β log [π_θ(y)/π_ref(y)]; reward is implicit in the policy log-ratio</code>
+                        <strong>Start with fixed pairs</strong>
+                        <code>For prompt x, let g(π) = log π(chosen | x) − log π(rejected | x).</code>
                     </div>
                     <div class="sbs-step">
-                        <strong>Offline CE on pairs</strong>
-                        <code>max log σ(β·log-ratio chosen − β·log-ratio rejected); no rollouts needed</code>
+                        <strong>Compare with a frozen reference</strong>
+                        <code>Δ = g(policy) − g(reference). Minimize log(1 + exp(−βΔ)) for β &gt; 0.</code>
                     </div>
-                    <div class="sbs-chips"><span>log-ratio loss</span><span>β KL implicit</span></div>
-                    <div class="sbs-foot">offline · no RM · no value fn · distribution shift if data is stale</div>
+                    <div class="sbs-foot">No separate reward model or online sampling is required for standard DPO.</div>
                 </div>
                 <div class="sbs-col col-c">
                     <h4>GRPO</h4>
-                    <div class="sbs-sub">group-relative, verifiable reward, no value fn</div>
+                    <div class="sbs-sub">Group relative policy optimization</div>
                     <div class="sbs-step">
-                        <strong>Sample G rollouts per prompt</strong>
-                        <code>score each with a verifiable reward (batch accuracy, ROUGE-L, BioBERTScore, format check)</code>
+                        <strong>Generate several answers per prompt</strong>
+                        <code>Score the group with the same rule or learned reward model. DeepSeekMath used a learned reward model.</code>
                     </div>
                     <div class="sbs-step">
-                        <strong>Group-normalised advantage</strong>
-                        <code>Â_i = (r_i − mean(r)) / std(r); the group mean replaces a learned value baseline</code>
+                        <strong>Compare within each group</strong>
+                        <code>For outcome rewards, center each score on the group mean and divide by the group standard deviation plus a small ε.</code>
                     </div>
-                    <div class="sbs-chips"><span>group Â</span><span>KL vs π_ref</span></div>
-                    <div class="sbs-foot">online · no RM · no value fn · reward must be verifiable</div>
+                    <div class="sbs-foot">The group supplies the baseline. This saves critic memory but requires multiple samples.</div>
                 </div>
             </div>
-            <p>
-                The split traces back to one root decision — <strong>whether to learn a separate reward signal or eliminate it</strong>.
-                PPO pays for training and maintaining an RM but handles any preference signal; DPO eliminates the RM by
-                reparameterising the reward as a log-ratio between current and reference policy — purely offline, but
-                vulnerable to distribution shift; GRPO removes both RM and value function by computing advantage within a
-                sampled group, which only works when the reward is checkable without a neural model — exactly the
-                verifiable-reward design criterion that makes Cell-o1, Gene-R1, and C2S-Scale tick in biology.
-            </p>
-            <p style="font-size:.92em; color:#5a6b7c; border-top:1px dashed #cdddec; padding-top:14px; margin-top:18px;">
-                <strong>Three variants worth knowing before picking one of these three.</strong>
-                <a href="https://arxiv.org/abs/2403.07691" target="_blank" rel="noopener noreferrer">ORPO</a> (Hong et al. 2024) drops the reference model entirely and optimises an odds-ratio term added directly to the SFT loss — one training stage instead of SFT-then-DPO, and more stable than DPO in small-data regimes exactly like the &lt;100K-label tasks common in biology.
-                <a href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener noreferrer">SimPO</a> (Meng, Xia &amp; Chen, NeurIPS 2024) is also reference-free, but its fix targets DPO's length bias: it normalises the reward by sequence length so the policy can't win by generating longer (not better) completions — worth checking whenever you eval by win-rate.
-                <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener noreferrer">DAPO</a> (ByteDance Seed, 2025) instead targets GRPO's training instability at scale — Clip-Higher, dynamic sampling, token-level policy-gradient loss, and overlong-reward shaping — and has become the de facto reference recipe for open, reproducible GRPO training since C2S-Scale and Cell-o1-style pipelines were built.
-            </p>
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Animated architectural comparison of PPO using policy, critic, reward, and reference models, DPO using fixed chosen and rejected pairs against a reference policy, and GRPO normalizing rewards across G group samples without a critic" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="p2-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="p2-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a33e00"/>
+    </marker>
+    <marker id="p2-arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#492311"/>
+    </marker>
+    <filter id="p2-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#251c19" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="436" rx="18" fill="#fcfaf7" stroke="#e6d4c3" stroke-width="1.5"/>
+
+  <!-- COLUMN 1: PPO (Teal) -->
+  <g transform="translate(20, 18)" filter="url(#p2-sh)">
+    <rect x="0" y="0" width="296" height="354" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="1.6"/>
+    <rect x="0" y="0" width="296" height="44" rx="14" fill="#0f766e"/><rect x="0" y="24" width="296" height="20" fill="#0f766e"/>
+    <text x="16" y="27" fill="#fff" font-size="13.5" font-weight="800">PPO</text>
+    <text x="280" y="27" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#99f6e4" font-size="10">4 models · Online</text>
+
+    <!-- Flow inside PPO -->
+    <rect x="78" y="58" width="140" height="30" rx="7" fill="#0f766e"/><text x="148" y="77" text-anchor="middle" fill="#fff" font-size="10.2" font-weight="800">Policy π_θ → Rollout y</text>
+    <line x1="112" y1="88" x2="78" y2="118" stroke="#0f766e" stroke-width="1.8" marker-end="url(#p2-arr-teal)"/>
+    <line x1="148" y1="88" x2="148" y2="118" stroke="#0f766e" stroke-width="1.8" marker-end="url(#p2-arr-teal)"/>
+    <line x1="184" y1="88" x2="218" y2="118" stroke="#0f766e" stroke-width="1.8" marker-end="url(#p2-arr-teal)"/>
+
+    <rect x="26" y="122" width="78" height="44" rx="7" fill="#f0fdfa" stroke="#0f766e"/>
+    <text x="65" y="140" text-anchor="middle" fill="#0f766e" font-size="9.3" font-weight="800">Reward RM</text>
+    <text x="65" y="155" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#115e59" font-size="8.6">r(y)</text>
+
+    <rect x="111" y="122" width="78" height="44" rx="7" fill="#fef3c7" stroke="#d97706"/>
+    <text x="150" y="140" text-anchor="middle" fill="#92400e" font-size="9.3" font-weight="800">Critic V_φ</text>
+    <text x="150" y="155" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b45309" font-size="8.6">baseline</text>
+
+    <rect x="196" y="122" width="84" height="44" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="238" y="140" text-anchor="middle" fill="#334155" font-size="9.3" font-weight="800">Frozen π_ref</text>
+    <text x="238" y="155" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#64748b" font-size="8.6">−β·KL</text>
+
+    <path d="M 65 166 L 136 196 M 150 166 L 150 196 M 238 166 L 160 196" stroke="#0f766e" stroke-width="1.6"/>
+    <circle r="3.4" fill="#34d399" stroke="#0f766e" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2s" repeatCount="indefinite" path="M 150 88 L 150 196"/></circle>
+
+    <rect x="28" y="198" width="240" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="148" y="218" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">Advantage Â = r − V(x)</text>
+    <text x="148" y="234" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#047857" font-size="9">Clip ratio ∈ [1−ε, 1+ε]</text>
+
+    <!-- Feedback arrow back to policy (dedicated left lane x=12) -->
+    <path d="M 28 222 C 8 222, 8 73, 74 73" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#p2-arr-teal)"/>
+
+    <rect x="18" y="264" width="260" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="30" y="284" fill="#0f766e" font-size="9.6" font-weight="800">✓ Flexible online exploration</text>
+    <text x="30" y="301" fill="#475569" font-size="9">✗ Heavy GPU memory (trains Critic too)</text>
+    <text x="30" y="318" fill="#475569" font-size="9">✗ Sensitive to reward hacking</text>
+  </g>
+
+  <!-- COLUMN 2: DPO (Burnt Orange) -->
+  <g transform="translate(332, 18)" filter="url(#p2-sh)">
+    <rect x="0" y="0" width="296" height="354" rx="14" fill="#ffffff" stroke="#fdba74" stroke-width="1.6"/>
+    <rect x="0" y="0" width="296" height="44" rx="14" fill="#a33e00"/><rect x="0" y="24" width="296" height="20" fill="#a33e00"/>
+    <text x="16" y="27" fill="#fff" font-size="13.5" font-weight="800">DPO</text>
+    <text x="280" y="27" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fed7aa" font-size="10">2 models · Offline</text>
+
+    <!-- Fixed Preference Pair -->
+    <rect x="20" y="58" width="120" height="36" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+    <text x="80" y="74" text-anchor="middle" fill="#065f46" font-size="9.6" font-weight="800">✓ Chosen y⁺</text>
+    <text x="80" y="87" text-anchor="middle" fill="#047857" font-size="8.2">higher log-prob</text>
+
+    <rect x="156" y="58" width="120" height="36" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="216" y="74" text-anchor="middle" fill="#991b1b" font-size="9.6" font-weight="800">✗ Rejected y⁻</text>
+    <text x="216" y="87" text-anchor="middle" fill="#b91c1c" font-size="8.2">lower log-prob</text>
+
+    <line x1="80" y1="94" x2="80" y2="124" stroke="#a33e00" stroke-width="1.8" marker-end="url(#p2-arr-org)"/>
+    <line x1="216" y1="94" x2="216" y2="124" stroke="#a33e00" stroke-width="1.8" marker-end="url(#p2-arr-org)"/>
+
+    <rect x="20" y="128" width="120" height="40" rx="7" fill="#a33e00"/>
+    <text x="80" y="146" text-anchor="middle" fill="#fff" font-size="9.8" font-weight="800">Policy π_θ</text>
+    <text x="80" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fed7aa" font-size="8.4">g(π_θ)</text>
+
+    <rect x="156" y="128" width="120" height="40" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="216" y="146" text-anchor="middle" fill="#334155" font-size="9.8" font-weight="800">Frozen π_ref</text>
+    <text x="216" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#64748b" font-size="8.4">g(π_ref)</text>
+
+    <line x1="80" y1="168" x2="132" y2="196" stroke="#a33e00" stroke-width="1.8" marker-end="url(#p2-arr-org)"/>
+    <line x1="216" y1="168" x2="164" y2="196" stroke="#64748b" stroke-width="1.8" marker-end="url(#p2-arr-org)"/>
+    <circle r="3.4" fill="#fbbf24" stroke="#a33e00" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.3s"/><animateMotion dur="2s" begin="0.3s" repeatCount="indefinite" path="M 80 168 L 132 196"/></circle>
+
+    <rect x="24" y="198" width="248" height="48" rx="8" fill="#fff8f1" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="148" y="218" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#9a3412" font-size="9.8" font-weight="800">Δ = g(π_θ) − g(π_ref)</text>
+    <text x="148" y="235" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a33e00" font-size="9.4" font-weight="800">L = log(1 + exp(−β·Δ))</text>
+
+    <rect x="18" y="264" width="260" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="30" y="284" fill="#a33e00" font-size="9.6" font-weight="800">✓ Simple supervised-like stability</text>
+    <text x="30" y="301" fill="#475569" font-size="9">✓ LoRA disable = free π_ref (0 extra RAM)</text>
+    <text x="30" y="318" fill="#475569" font-size="9">✗ Fixed pairs — both answers can be wrong</text>
+  </g>
+
+  <!-- COLUMN 3: GRPO (Deep Espresso) -->
+  <g transform="translate(644, 18)" filter="url(#p2-sh)">
+    <rect x="0" y="0" width="296" height="354" rx="14" fill="#ffffff" stroke="#d6b8a2" stroke-width="1.6"/>
+    <rect x="0" y="0" width="296" height="44" rx="14" fill="#492311"/><rect x="0" y="24" width="296" height="20" fill="#492311"/>
+    <text x="16" y="27" fill="#fff" font-size="13.5" font-weight="800">GRPO</text>
+    <text x="280" y="27" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fed7aa" font-size="10">No Critic · Group G</text>
+
+    <!-- Single prompt -> 4 group rollouts -->
+    <rect x="86" y="56" width="124" height="28" rx="7" fill="#492311"/><text x="148" y="74" text-anchor="middle" fill="#fff" font-size="9.8" font-weight="800">1 Prompt → G=4 Takes</text>
+    <path d="M 148 84 L 46 112 M 148 84 L 114 112 M 148 84 L 182 112 M 148 84 L 250 112" stroke="#492311" stroke-width="1.4"/>
+
+    <!-- 4 scored group cards -->
+    <rect x="16" y="114" width="60" height="50" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="46" y="131" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#065f46" font-size="9.2" font-weight="800">r₁ = 1</text>
+    <text x="46" y="152" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#047857" font-size="9" font-weight="800">Â = +1</text>
+
+    <rect x="84" y="114" width="60" height="50" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="114" y="131" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#065f46" font-size="9.2" font-weight="800">r₂ = 1</text>
+    <text x="114" y="152" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#047857" font-size="9" font-weight="800">Â = +1</text>
+
+    <rect x="152" y="114" width="60" height="50" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="182" y="131" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="9.2" font-weight="800">r₃ = 0</text>
+    <text x="182" y="152" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b91c1c" font-size="9" font-weight="800">Â = −1</text>
+
+    <rect x="220" y="114" width="60" height="50" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+    <text x="250" y="131" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#991b1b" font-size="9.2" font-weight="800">r₄ = 0</text>
+    <text x="250" y="152" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b91c1c" font-size="9" font-weight="800">Â = −1</text>
+
+    <path d="M 46 164 L 148 194 M 114 164 L 148 194 M 182 164 L 148 194 M 250 164 L 148 194" stroke="#492311" stroke-width="1.4"/>
+    <circle r="3.4" fill="#fbbf24" stroke="#492311" stroke-width="1" opacity="0"><set attributeName="opacity" to="1" begin="0.6s"/><animateMotion dur="2s" begin="0.6s" repeatCount="indefinite" path="M 114 164 L 148 194"/></circle>
+
+    <rect x="24" y="198" width="248" height="48" rx="8" fill="#fff8f1" stroke="#492311" stroke-width="1.5"/>
+    <text x="148" y="218" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#492311" font-size="9.6" font-weight="800">Âᵢ = (rᵢ − mean) / (std + ε)</text>
+    <text x="148" y="235" text-anchor="middle" fill="#6b5446" font-size="8.8">Group average acts as free baseline</text>
+
+    <rect x="18" y="264" width="260" height="74" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="30" y="284" fill="#065f46" font-size="9.6" font-weight="800">✓ Saves Critic VRAM (Cell-o1, Gene-R1)</text>
+    <text x="30" y="301" fill="#991b1b" font-size="9" font-weight="700">⚠ Tied-group trap: if all r = [0,0,0,0],</text>
+    <text x="30" y="317" fill="#7f1d1d" font-size="8.8">centering yields zero gradient signal!</text>
+  </g>
+
+  <rect x="20" y="386" width="920" height="38" rx="10" fill="#f8f2eb" stroke="#e5d5c5"/>
+  <text x="480" y="409" text-anchor="middle" fill="#251c19" font-size="11.2" font-weight="700">Rule of thumb: Start with <tspan fill="#a33e00" font-weight="800">DPO</tspan> on ranked pairs; use <tspan fill="#492311" font-weight="800">GRPO</tspan> with verifiable rule/reward groups; reserve <tspan fill="#0f766e" font-weight="800">PPO</tspan> for token-level dense critics.</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #69564b; text-align: center;">Animated architecture comparison of PPO (4 models with critic), DPO (2 models on fixed preference pairs), and GRPO (group z-score baseline replacing the critic — watch for all-zero tied groups).</figcaption>
+            </figure>
+
+            <h3>What happens when feedback is ambiguous?</h3>
+            <p><strong>DPO.</strong> If both models give the same preference gap, Δ = 0 and the loss is ln 2 ≈ 0.693. With β = 0.1 and Δ = 2, the loss falls to 0.598. This means the policy favors the chosen answer more strongly relative to the reference. Both answers could still be wrong.</p>
+            <p><strong>GRPO.</strong> Scores of 1, 1, 0, 0 have mean 0.5 and population standard deviation 0.5. Normalized advantages are approximately +1, +1, −1, −1. If all four scores are zero, centering gives no preference signal. Log how often groups tie.</p>
         </section>
 
         <!-- Method Families -->
         <section class="content-section" id="families">
-            <h2>🧩 Method Families</h2>
-            <p>The 22 papers fall into six families by post-training recipe. Some papers fit two — placed in best fit.</p>
+            <h2>🧩 Evidence from 22 papers</h2>
+            <p>The first three groups cover model adaptation. The last three examine how systems use evidence and how people evaluate their outputs. Time-LLM and Mem0 illustrate ideas from outside biology. Card headings abbreviate the linked papers.</p>
 
-            <h3>1 · Supervised Fine-Tuning &amp; Domain Adaptation</h3>
-            <p>Classical post-training: cross-entropy/NLL on labelled task data, updating some or all base-model weights. The workhorse pattern when you have curated labels and a base model in the right modality.</p>
+            <h3>1 · Supervision and transfer</h3>
+            <p>Which parts of the task come from labels, and which come from the input representation?</p>
             <div class="paper-grid">
                 <div class="paper-card" id="paper-scgpt-protocol">
                     <h4>scGPT: End-to-End Protocol for Fine-Tuned Retinal Cell Type Annotation</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Nat Protoc</span>
-                        <span class="meta-badge type-badge">Full SFT protocol</span>
+                        <span class="meta-badge type-badge">Supervised annotation</span>
                     </div>
-                    <p class="paper-description">A standardised, end-to-end protocol for fine-tuning the 33M-cell scGPT foundation model on a 2.9M-cell Human Retina Cell Atlas covering 111 cell types across 10 major classes. Defines preprocessing → fine-tune → inference → evaluation modules — the canonical SFT recipe for scLLMs in a single paper.</p>
+                    <p class="paper-description">The scGPT protocol follows retinal cell annotation from preprocessing through supervised adaptation and evaluation.</p>
                     <ul class="key-contributions">
-                        <li>Type-level F1 99.5% (bipolar cells), class-level F1 99.47%, cross-dataset macro F1 96.10% across 9 independent cohorts</li>
-                        <li>3–13 hour fine-tune on A100 80GB vs weeks from scratch; Cohen's κ = 0.994 for BC annotation</li>
-                        <li>Validated across snRNA-seq, scRNA-seq, multiome, and AMD disease samples — first standard for FM fine-tune in single-cell</li>
+                        <li>Distinguish broad retinal classes from subtypes. A correct parent label can hide a subtype error.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41596-025-01220-1" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -537,13 +1055,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">NeurIPS</span>
-                        <span class="meta-badge type-badge">Semi-supervised SFT</span>
+                        <span class="meta-badge type-badge">Semi-supervised transfer</span>
                     </div>
-                    <p class="paper-description">Post-trains a shared MLP encoder across scRNA-seq and scATAC-seq under <em>dual</em> label scarcity in both source and target modalities. Combines Optimal Transport pseudo-labelling, divide-and-conquer target supervision, and cross-omic multi-sample Mixup to align modality-specific representations without paired measurements.</p>
+                    <p class="paper-description">DANCE combines pseudo-labels and cross-omic mixup when annotations are scarce.</p>
                     <ul class="key-contributions">
-                        <li>Outperforms DAN, CDAN, MCC, FixMatch, scJoint, scNCL, scBridge, Harmony, Seurat across 1%/5%/10% label ratios</li>
-                        <li>Effective reverse transfer scATAC → scRNA; robust to noise, class imbalance, and domain shifts</li>
-                        <li>60-epoch training with SGD lr=3e-3 — minimal-compute alternative to large scLLMs</li>
+                        <li>Compare against a supervised baseline using the same labelled examples. Check which rare labels disappear during transfer.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/47f30d67bce3e9824928267e9355420f-Abstract-Conference.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -555,13 +1071,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">ICLR</span>
-                        <span class="meta-badge type-badge">Reprogramming / frozen LM</span>
+                        <span class="meta-badge type-badge">Frozen backbone</span>
                     </div>
-                    <p class="paper-description">Keeps a Llama-7B frozen and trains only a small input-reprogramming head + Prompt-as-Prefix template to align time-series patches with text-prototype representations. Zero LM gradient updates — all adaptation happens in the wrapper. The template for "specialise without touching base weights".</p>
+                    <p class="paper-description">Time-LLM maps time-series patches into a representation a frozen language model can process. The input mapping and output projection learn the task.</p>
                     <ul class="key-contributions">
-                        <li>Beats PatchTST, FEDformer, Autoformer, GPT4TS, DLinear, TimesNet on ETT/Weather/Electricity/Traffic/ILI</li>
-                        <li>Prompt-as-Prefix injects dataset background + task instructions + input statistics — zero-fine-tune adaptation</li>
-                        <li>Trained on a single A100-80G; reprogramming layer + output projection are the only trainable parameters</li>
+                        <li>Forecasting benchmarks demonstrate a transfer strategy. Its value for transcriptomic data remains a separate question.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2310.01728" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -571,19 +1085,17 @@
                 <div class="paper-card" id="paper-codonfm">
                     <h4>Learning the Language of Codon Translation with CodonFM (EnCodon)</h4>
                     <div class="paper-meta">
-                        <span class="meta-badge year-badge">2024</span>
+                        <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Preprint</span>
-                        <span class="meta-badge type-badge">Continued pretraining + FT</span>
+                        <span class="meta-badge type-badge">Representation learning</span>
                     </div>
-                    <p class="paper-description">A codon-level BERT (80M / 600M / 1B params) pretrained on 130M+ CDS across 22K species, then fine-tuned on gnomAD common-vs-rare missense variants for pathogenicity. Codon-frequency Weighted Masking emphasises rare codons during MLM. The post-training step matches AlphaMissense using sequence alone.</p>
+                    <p class="paper-description">The EnCodon models use codons as the units of a sequence. Their downstream evaluations illustrate how a representation can be reused.</p>
                     <ul class="key-contributions">
-                        <li>ClinVar synonymous variants: −log10(p) = 3.2 (1B-CDWT) vs 1.5 (mRNA-FM) — SOTA on the hardest variant class</li>
-                        <li>DDD missense: −log10(p) = 45 after gnomAD fine-tune, matching/exceeding AlphaMissense</li>
-                        <li>Zero-shot mRNA design: R²=0.50 translation efficiency, ρ=0.70 protein expression — no task-specific FT</li>
+                        <li>A comparison across different vocabularies, model sizes and training corpora cannot isolate the effect of fine-tuning.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://research.nvidia.com/labs/dbr/assets/data/manuscripts/nv-codonfm-preprint.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
-                        <a href="https://github.com/NVIDIA-Digital-Bio/CodonFM" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/NVIDIA-BioNeMo/CodonFM" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
                     </div>
                 </div>
                 <div class="paper-card" id="paper-c2s">
@@ -591,13 +1103,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">bioRxiv</span>
-                        <span class="meta-badge type-badge">SFT + RL elicitation</span>
+                        <span class="meta-badge type-badge">Cell representation</span>
                     </div>
-                    <p class="paper-description">Fine-tunes 410M–27B decoder-only LLMs (Gemma 2, Pythia) on cell-as-sentence representations of 50M+ cells across 800+ datasets — multi-task SFT for prediction, generation, and dataset interpretation. The 27B variant is additionally GRPO-aligned with BioBERTScore rewards — a hybrid SFT + RL elicitation pipeline.</p>
+                    <p class="paper-description">C2S-Scale expresses transcriptomes as ordered gene names, allowing a language model to process cell profiles alongside text and metadata.</p>
                     <ul class="key-contributions">
-                        <li>95.43% cell-type annotation accuracy (vs scGPT 93.1%, Geneformer 94.0%); +3% BERTScore vs GPT-4o on dataset interpretation</li>
-                        <li>GRPO with BioBERTScore reward: +16% scFID on IFN-related genes; +9.2% Kendall τ on L1000</li>
-                        <li>Experimentally validated silmitasertib as IFN-γ-conditional MHC-II inducer (2.1× macrophage induction, p&lt;0.0001)</li>
+                        <li>Compare with and without metadata. A tissue name may reveal much of the expected label.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1101/2025.04.14.648850" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -605,26 +1115,20 @@
                     </div>
                 </div>
             </div>
-            <figure class="module-figure">
-                <img src="../figures/posttraining/posttrain_fig04_adaptation_ladder.svg" alt="Three-rung adaptation escalation ladder: MLP head on frozen embeddings, LoRA/adapters, full fine-tuning — escalate only when the data says you must" loading="lazy">
-                <figcaption><strong>The adaptation escalation ladder — start at the bottom, only escalate when the data says you must.</strong> The cheapest rung wins more often than people expect — on balanced binary PPI an MLP head on frozen ESM2 embeddings beats both LoRA and full FT.</figcaption>
-            </figure>
 
-            <h3>2 · Parameter-Efficient Post-Training (PEFT)</h3>
-            <p>Freeze most of the base model; train low-rank adapters, prefix tokens, or autoencoder bottlenecks. The default recipe when you have &lt;100K labelled examples or a single consumer GPU. Code-level deep-dive in the <a href="fine-tuning.html">fine-tuning module</a>.</p>
+            <h3>2 · Parameter-efficient fine-tuning</h3>
+            <p>Count trainable parameters separately from peak memory. Activations, sequence length and precision also affect the cost of a training run.</p>
             <div class="paper-grid">
                 <div class="paper-card" id="paper-peft-plm">
                     <h4>Democratizing Protein Language Models with Parameter-Efficient Fine-Tuning</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2024</span>
                         <span class="meta-badge journal-badge">PNAS</span>
-                        <span class="meta-badge type-badge">LoRA for PLMs</span>
+                        <span class="meta-badge type-badge">LoRA</span>
                     </div>
-                    <p class="paper-description">Sledzieski et al. adapt LoRA to ESM2-650M for PPI and homooligomer-symmetry prediction, identifying proteomics-specific hyperparameters that diverge from NLP: rank r≥4 (not r=1), target W_K+W_V (not W_Q+W_V), adapt the last 5–12 layers. Within 10–15% of full FT at 240–395× fewer trainable parameters.</p>
+                    <p class="paper-description">The authors compare low-rank adaptation with other ways to reuse protein language models on prediction tasks.</p>
                     <ul class="key-contributions">
-                        <li>PEFT: 369K–658K trainable params, AUPR 0.600 (PPI) / 0.400 (symmetry) vs FT 78–157M params, AUPR 0.623 / 0.489</li>
-                        <li>32GB GPU fits 12-layer PEFT vs 8-layer FT for symmetry — 50% more depth at the same memory</li>
-                        <li>Surprising: MLP on frozen embeddings (88K params) reaches AUPR 0.684 on balanced binary PPI — beats both PEFT and FT</li>
+                        <li>Compare gains at the same split and backbone size. Closely related examples across splits can inflate performance.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1073/pnas.2405840121" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -636,13 +1140,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Nat Mach Intell</span>
-                        <span class="meta-badge type-badge">4-adapter PEFT for scLLMs</span>
+                        <span class="meta-badge type-badge">Single-cell PEFT</span>
                     </div>
-                    <p class="paper-description">Systematises four adapter types for single-cell LLMs: Token Adapter (autoencoder in the tokeniser), Prefix Adapter (learnable task tokens), LoRA (low-rank in Q/V attention), and Encoder Adapter (autoencoder after self-attention). Freezes the scBERT / Geneformer / scGPT / scFoundation backbone and trains only 0.05–3.97% of parameters — gains come from <em>not forgetting</em>.</p>
+                    <p class="paper-description">The scPEFT study reports over 96% fewer trainable parameters and more than a 50% reduction in GPU memory in its comparisons with full fine-tuning.</p>
                     <ul class="key-contributions">
-                        <li>39.7–81.7% accuracy improvement vs native scLLMs (P&lt;0.001); 4.3–15% improvement vs full FT (P&lt;0.05)</li>
-                        <li>96.03–99.95% trainable-parameter reduction; &gt;50% GPU memory reduction</li>
-                        <li>Cross-species transfer: +144.5% C. elegans, +39.3% macaque; uncovers COVID-specific CEBPD/SCART1 in effector memory CD8+</li>
+                        <li>The two percentages measure different resources. Record batch size and sequence length when comparing memory.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s42256-025-01170-z" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -654,13 +1156,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Nat Biotechnol</span>
-                        <span class="meta-badge type-badge">Adapter ecosystem</span>
+                        <span class="meta-badge type-badge">Model sharing</span>
                     </div>
-                    <p class="paper-description">Saprot is a structure-aware PLM (BERT-style, 35M/650M/1.3B) trained on 40M AlphaFold2 structures with a 20×20=400 Structure-Aware alphabet combining amino acids and Foldseek 3Di tokens. ColabSaprot wraps it in one-click LoRA fine-tuning notebooks (~1% of params); SaprotHub is the community adapter repository with model-aggregation gains of 5–10%.</p>
+                    <p class="paper-description">ColabSaprot and SaprotHub support training and sharing task-specific models.</p>
                     <ul class="key-contributions">
-                        <li>Zero-shot mutation: 0.574 Mega-scale, 0.457 ProteinGym, 0.909 ClinVar (vs ESM-2: 0.478 / 0.414 / 0.862)</li>
-                        <li>Protein design: 34–39% sequence recovery on CATH; 16× faster than ProteinMPNN</li>
-                        <li>Wet-lab: xylanase R59S +2.55× activity; TDG 17/20 variants improved editing — community-trained adapter validation</li>
+                        <li>Record the backbone revision, adapter and preprocessing together. A shared adapter depends on a compatible base.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41587-025-02859-7" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -674,12 +1174,9 @@
                         <span class="meta-badge journal-badge">Nat Comput Sci</span>
                         <span class="meta-badge type-badge">4-bit QLoRA</span>
                     </div>
-                    <p class="paper-description">Scales Geneformer to 316M params on Genecorpus-104M (~150B tokens, 55 tissues), defining transcriptomic masked-learning scaling laws. Then layers 4-bit NF4 + double quantization + LoRA (rank 128 gene-level, 32 cell-level) on the pretrained model — the QLoRA recipe brings full-precision-equivalent contextual embeddings to commodity GPUs.</p>
+                    <p class="paper-description">Geneformer experiments compare full precision with a frozen 4-bit NF4 backbone and trainable low-rank adapters on gene-level and cell-level tasks.</p>
                     <ul class="key-contributions">
-                        <li>4-bit QLoRA: fine-tune time = 15% (gene-level) / 21% (cell-level); peak memory = 34% / 38% of FP32</li>
-                        <li>GATA4 in-silico KO embedding shift: Pearson r=0.998 between quantized and full-precision GF-316M</li>
-                        <li>30K-cell × 4,096-gene in-silico KO screen: $25k / 32.8 days → &lt;$5k / 5.9 days on A100</li>
-                        <li>Zero-shot bivalent vs Lys4-only promoter AUC = 0.79; 159 tissue/cell-type classes F1≈0.93, 78 disease classes F1≈0.97</li>
+                        <li>Compare prediction quality, training time and peak memory separately for each task. Similar embeddings alone do not establish equal accuracy.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s43588-026-00972-4" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -688,21 +1185,132 @@
                 </div>
             </div>
 
-            <h3>3 · RL Elicitation of Reasoning</h3>
-            <p>Following the R1 / GRPO template, reward verifiable correctness on structured reasoning traces. Works when you can define a checkable reward — a computable property, an exact-match label, a multi-objective score.</p>
+
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Animated two-panel diagram showing LoRA and 4-bit QLoRA low-rank adapter mechanics on the left, and Reward Hacking versus Frozen-Prior KL Leash in biological RL on the right" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="p3-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a33e00"/>
+    </marker>
+    <marker id="p3-arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/>
+    </marker>
+    <filter id="p3-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#251c19" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="396" rx="18" fill="#fcfaf7" stroke="#e6d4c3" stroke-width="1.5"/>
+
+  <!-- LEFT PANEL: LoRA / QLoRA Low-Rank Bypass -->
+  <g transform="translate(20, 18)" filter="url(#p3-sh)">
+    <rect x="0" y="0" width="452" height="314" rx="14" fill="#ffffff" stroke="#fdba74" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="44" rx="14" fill="#a33e00"/><rect x="0" y="24" width="452" height="20" fill="#a33e00"/>
+    <text x="18" y="27" fill="#fff" font-size="13.2" font-weight="800">A. LoRA &amp; 4-bit QLoRA (scPEFT / Geneformer)</text>
+
+    <!-- Input x -->
+    <rect x="18" y="138" width="54" height="44" rx="8" fill="#251c19"/>
+    <text x="45" y="158" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">x</text>
+    <text x="45" y="173" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fed7aa" font-size="8.2">dim d</text>
+
+    <!-- Top Frozen W0 path -->
+    <path d="M 72 160 C 102 160, 102 100, 134 100" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#p3-arr-gray)"/>
+    <rect x="138" y="68" width="186" height="62" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+    <text x="231" y="92" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">Frozen Base W₀ ❄</text>
+    <text x="231" y="110" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#64748b" font-size="9">d × d (FP16 or 4-bit NF4)</text>
+    <text x="231" y="123" text-anchor="middle" fill="#64748b" font-size="8.2">zero gradients stored</text>
+    <path d="M 324 100 C 354 100, 354 148, 372 152" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#p3-arr-gray)"/>
+
+    <!-- Bottom Trainable Low-Rank A -> B path -->
+    <path d="M 72 160 C 102 160, 102 214, 134 214" fill="none" stroke="#a33e00" stroke-width="2.4" marker-end="url(#p3-arr-org)"/>
+    <rect x="138" y="184" width="76" height="58" rx="9" fill="#fff3e6" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="176" y="206" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="800">A (d×r)</text>
+    <text x="176" y="222" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#c2410c" font-size="8.2">Gaussian</text>
+    <text x="176" y="234" text-anchor="middle" fill="#7c2d12" font-size="7.8">r = 4–16</text>
+
+    <line x1="214" y1="213" x2="244" y2="213" stroke="#a33e00" stroke-width="2.2" marker-end="url(#p3-arr-org)"/>
+
+    <rect x="248" y="184" width="76" height="58" rx="9" fill="#a33e00"/>
+    <text x="286" y="206" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">B (r×d)</text>
+    <text x="286" y="222" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#fed7aa" font-size="8.2">init = 0</text>
+    <text x="286" y="234" text-anchor="middle" fill="#ffedd5" font-size="7.8">trainable</text>
+
+    <path d="M 324 214 C 354 214, 354 170, 372 166" fill="none" stroke="#a33e00" stroke-width="2.4" marker-end="url(#p3-arr-org)"/>
+    <circle r="3.8" fill="#fbbf24" stroke="#a33e00" stroke-width="1.2" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.01s"/>
+      <animateMotion dur="2.2s" repeatCount="indefinite" path="M 72 160 C 102 160, 102 214, 134 214 L 324 214 C 354 214, 354 170, 372 166"/>
+    </circle>
+
+    <!-- Sum output -->
+    <circle cx="388" cy="160" r="16" fill="#fff3e6" stroke="#a33e00" stroke-width="2"/>
+    <text x="388" y="165" text-anchor="middle" fill="#a33e00" font-size="16" font-weight="800">+</text>
+    <text x="424" y="164" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#251c19" font-size="11" font-weight="800">h</text>
+
+    <rect x="18" y="262" width="416" height="38" rx="8" fill="#fff8f1" stroke="#e6c8ad"/>
+    <text x="226" y="285" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#7c2d12" font-size="9.8" font-weight="700">h = W₀x + (α/r)·B·A·x  ·  disable adapter → instant π_ref!</text>
+  </g>
+
+  <!-- RIGHT PANEL: Reward Hacking vs Frozen Prior KL Leash -->
+  <g transform="translate(488, 18)" filter="url(#p3-sh)">
+    <rect x="0" y="0" width="452" height="314" rx="14" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="44" rx="14" fill="#251c19"/><rect x="0" y="24" width="452" height="20" fill="#251c19"/>
+    <text x="18" y="27" fill="#fff" font-size="13.2" font-weight="800">B. Reward Hacking vs. KL Leash (ProteinRL)</text>
+
+    <!-- Axes -->
+    <line x1="56" y1="240" x2="416" y2="240" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="56" y1="240" x2="56" y2="70" stroke="#64748b" stroke-width="1.5"/>
+    <text x="236" y="258" text-anchor="middle" fill="#475569" font-size="9.8" font-weight="700">RL Optimization Steps (KL Drift from Pretrained Base →)</text>
+    <text x="24" y="156" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700" transform="rotate(-90 24 156)">Score / Validity</text>
+
+    <!-- Safe Zone Green Band -->
+    <rect x="132" y="74" width="108" height="164" fill="#ecfdf5" opacity="0.75"/>
+    <text x="186" y="88" text-anchor="middle" fill="#065f46" font-size="8.8" font-weight="800">KL-Leashed Zone ✓</text>
+
+    <!-- Proxy Reward Curve (monotonically rises) -->
+    <path d="M 64 214 Q 210 154, 404 82" fill="none" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="6,3"/>
+    <text x="308" y="80" fill="#ea580c" font-size="9.6" font-weight="800">Proxy Score ↑</text>
+
+    <!-- True Biological Validity Curve (rises then crashes!) -->
+    <path d="M 64 202 Q 190 100, 260 124 T 404 226" fill="none" stroke="#0f766e" stroke-width="3.2"/>
+    <text x="366" y="232" text-anchor="end" fill="#991b1b" font-size="9.3" font-weight="800">True Biology Crashes ↓</text>
+
+    <!-- Animated optimal point held by KL leash -->
+    <circle cx="192" cy="134" r="7" fill="#0f766e" stroke="#fff" stroke-width="2">
+      <animate attributeName="r" values="6;9;6" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="116" y="148" width="152" height="32" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="192" y="162" text-anchor="middle" fill="#0f766e" font-size="8.8" font-weight="800">β·KL(π_θ ‖ π_ref) stops drift</text>
+    <text x="192" y="174" text-anchor="middle" fill="#64748b" font-size="8">high property + folds natively</text>
+
+    <!-- Hacked point warning -->
+    <circle cx="384" cy="212" r="5.5" fill="#C84B31"/>
+    <rect x="314" y="130" width="124" height="32" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="376" y="144" text-anchor="middle" fill="#991b1b" font-size="8.2" font-weight="700">Gibberish sequences /</text>
+    <text x="376" y="156" text-anchor="middle" fill="#991b1b" font-size="8.2" font-weight="700">verbose wrong labels</text>
+
+    <rect x="18" y="268" width="416" height="32" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="226" y="288" text-anchor="middle" fill="#991b1b" font-size="9.3" font-weight="700">Always pair proxy rewards with an earlier retention task + orthogonal ground-truth eval.</text>
+  </g>
+
+  <rect x="20" y="346" width="920" height="36" rx="9" fill="#f8f2eb" stroke="#e5d5c5"/>
+  <text x="480" y="368" text-anchor="middle" fill="#251c19" font-size="11" font-weight="700">Trainee rule ("Fix the move, keep the voice"): <tspan fill="#a33e00" font-weight="800">LoRA</tspan> restricts parameter drift; <tspan fill="#0f766e" font-weight="800">KL regularization</tspan> restricts distribution drift.</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #69564b; text-align: center;">Left: LoRA and 4-bit QLoRA low-rank bypass (h = W₀x + (α/r)BAx), cutting trainable parameters &gt;96%. Right: Reward hacking vs. frozen-prior KL leash (ProteinRL) keeping RL inside valid biological space.</figcaption>
+            </figure>
+
+            <h3>3 · Reinforcement learning</h3>
+            <p>Read each result alongside its reward and evaluation unit. A high score on a proxy can conceal failure on the task of interest.</p>
             <div class="paper-grid">
                 <div class="paper-card" id="paper-proteinrl">
                     <h4>ProteinRL: Reinforcement Learning with Generative Protein Language Models for Property-Directed Sequence Design</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2023</span>
                         <span class="meta-badge journal-badge">NeurIPS GenBio</span>
-                        <span class="meta-badge type-badge">REINVENT-style RL</span>
+                        <span class="meta-badge type-badge">Prior-regularized RL</span>
                     </div>
-                    <p class="paper-description">Ports the REINVENT chemistry RL framework to ProGen2-764M for protein design. Dual-model architecture: a trainable Agent PLM and a fixed Prior PLM, regularised by a property-scaled prior-loss <span class="math-inline">L(θ) = [log P_Agent − log P_Augmented]²</span>. Multi-objective optimisation via weighted geometric mean of reward functions — first RL fine-tune of a generative PLM for full sequence design.</p>
+                    <p class="paper-description">ProteinRL uses a pretrained model as a prior during reward-based learning. A prior can discourage drift without guaranteeing that the reward captures the intended outcome.</p>
                     <ul class="key-contributions">
-                        <li>β-lactamase net charge pushed to +18 (positive) / −39 (negative) vs natural −2 — extreme values at distribution tails</li>
-                        <li>Multi-objective lysozyme: 85% identity + 89 pLDDT + 95% expression probability (vs 23% / 60 / 84% before FT)</li>
-                        <li>Active-site residues conserved; charged residues localise to surface — implicit structural awareness without an explicit structural reward</li>
+                        <li>A reference policy appears in several algorithms. Its presence alone does not identify a PPO update.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://openreview.net/forum?id=Ld8b14YfhI" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -713,14 +1321,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">arXiv</span>
-                        <span class="meta-badge type-badge">o1 distillation + GRPO</span>
+                        <span class="meta-badge type-badge">RL for annotation</span>
                     </div>
-                    <p class="paper-description">Reformulates cell annotation from cell-by-cell classification to <em>batch-level</em> reasoning: 8–15 cells must be jointly assigned to N unique candidate types under a one-to-one constraint, mirroring expert workflow. Two-stage post-training on Qwen2.5-7B: reasoning distillation from o1 (3,912 traces, 38.52% acceptance) → SFT cold-start, then GRPO with binary batch-level reward + format penalty.</p>
+                    <p class="paper-description">CellPuzzles asks the model to assign distinct labels jointly. The authors report 19.0% batch-level accuracy for the o1 baseline.</p>
                     <ul class="key-contributions">
-                        <li>Batch-level accuracy 32.9% vs OpenAI o1 19.0% — +73% relative gain on the harder constraint task</li>
-                        <li>Cell-level accuracy 68.5% improvement over baseline; format validity 98.26%</li>
-                        <li>Maintains 38.96% avg batch accuracy on 4 unseen diseases — OOD generalisation from a 7B model</li>
-                        <li>LoRA rank 256 on Qwen2.5-7B, 10 SFT epochs + 20 RL epochs, lr=5e-5 — full recipe public</li>
+                        <li>A single error can spoil a whole batch. The uniqueness constraint may fail when multiple clusters share a cell type.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2506.02911" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -732,14 +1337,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">arXiv</span>
-                        <span class="meta-badge type-badge">3-stage RL pipeline</span>
+                        <span class="meta-badge type-badge">Gene-set reasoning</span>
                     </div>
-                    <p class="paper-description">Systematises bio-domain R1-style post-training as a three-module pipeline on Llama-1B/3B/8B: <strong>Knowledge Warm-up</strong> (244,754 instances from GO, UniProtKB, CTD, Reactome, and more) → <strong>Reasoning Activation</strong> (9,873 sets, GPT-o1-distilled reasoning chains filtered at &gt;0.7 similarity) → <strong>Task Alignment</strong> via GRPO with dual semantic + exact-match reward.</p>
+                    <p class="paper-description">Gene-R1 studies lightweight models on 1,508 in-distribution gene sets and evaluates transfer to other sources.</p>
                     <ul class="key-contributions">
-                        <li>+133.1% ROUGE-L and +257.3% ROUGE-2 improvement over baseline Llama3 in-distribution; semantic-sim +5.9–18.3% vs Llama3, +2.9–8.4% vs GPT</li>
-                        <li>Gene-R1 (8B) matches or exceeds GPT-4 and GPT-o1 on semantic similarity — open-source closes the gap to proprietary reasoners</li>
-                        <li>Hallucination fix: base model called GHRHR an "ERAD regulator"; post-training correctly identifies growth-hormone signalling</li>
-                        <li>OOD (NeST, MSigDB): no significant difference (p&gt;0.05) vs GPT-4 / Llama3-70B — generalises across gene-set sources</li>
+                        <li>Treat a nonsignificant difference as inconclusive unless the study tests equivalence with a prespecified margin.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2509.10575" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -747,30 +1349,20 @@
                     </div>
                 </div>
             </div>
-            <figure class="module-figure">
-                <img src="../figures/posttraining/posttrain_custom_02_rl_and_antiforgetting.svg" alt="Critic-free bio-RL architectures and anti-forgetting anchors: Panel A shows ProteinRL REINVENT augmented-likelihood loss anchoring a trainable Agent PLM to a frozen Prior PLM; Panel B shows GRPO within-group rollout advantage normalization; Panel C summarizes the four anti-forgetting anchors across the post-training stack" loading="lazy">
-                <figcaption><strong>Critic-free bio-RL &amp; anti-forgetting anchors.</strong> Left: ProteinRL shifts a trainable Agent PLM toward computable property rewards via REINVENT augmented likelihood while anchored to a frozen Prior copy. Right: GRPO replaces PPO's value network with within-group rollout normalization plus a KL anchor. Bottom: the four recurring anti-forgetting mechanisms across biological post-training.</figcaption>
-            </figure>
 
-            <h3>4 · Multi-Agent Verification as Post-Training</h3>
-            <p>The base model is left untouched; the system wraps it with structured workflows, database lookups, self-critique, and confidence scoring. This is "post-training without gradient updates" — the recipe when you can't (or shouldn't) fine-tune the base model.</p>
-            <figure class="module-figure">
-                <img src="../figures/posttraining/posttrain_fig06_three_verifiers.svg" alt="Three multi-agent verification architectures: GeneAgent's 4-stage verify loop, CASSIA's calibrated 5-agent pipeline with quality score, CyteType's evidence-heavy comparator" loading="lazy">
-                <figcaption><strong>Three multi-agent verification architectures — GeneAgent · CASSIA · CyteType.</strong> Same problem (don't hallucinate), different shapes: simple verification loop, calibrated pipeline with quality score, evidence-heavy comparator. The architectural decision is what gets verified at each step.</figcaption>
-            </figure>
+            <h3>4 · Verification at inference</h3>
+            <p>A database search can expose a factual conflict. Agreement among agents can still reflect a shared error.</p>
             <div class="paper-grid">
                 <div class="paper-card" id="paper-geneagent">
                     <h4>GeneAgent: Self-Verification Language Agent for Gene-Set Analysis Using Domain Databases</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Nat Methods</span>
-                        <span class="meta-badge type-badge">DB-verified LLM</span>
+                        <span class="meta-badge type-badge">Database verification</span>
                     </div>
-                    <p class="paper-description">Wraps GPT-4 in a 4-stage pipeline — Generation → Self-verification (claims → DB query via 4 APIs to 18 biology databases) → Modification → Summarization. Returns Supported / Partially Supported / Refuted / Unknown labels, then revises. Pure prompt-engineering + tool-use, no gradient updates.</p>
+                    <p class="paper-description">GeneAgent checks claims about gene sets against domain databases and revises its summary. Among checked claims, the authors report 84% supported and 7% unknown.</p>
                     <ul class="key-contributions">
-                        <li>Hallucination drops from ~44% (GPT-4 baseline) to ~19%; 80.7% exact-match accuracy on enrichment terms (vs 56.0% without gene synopsis)</li>
-                        <li>15,903 claims verified — 84% supported, 8% refuted, 7% unknown; 92% accuracy on expert-validated random sample</li>
-                        <li>76.9% of process names rank in top 90th percentile vs 12,320 candidates; p = 3.1×10⁻⁵ across 9-fold CV</li>
+                        <li>Keep unknown claims separate from refuted claims. Database coverage limits what can be checked.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41592-025-02748-6" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -782,14 +1374,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Nat Commun</span>
-                        <span class="meta-badge type-badge">5-agent annotation</span>
+                        <span class="meta-badge type-badge">Annotation review</span>
                     </div>
-                    <p class="paper-description">Chains five agents (Annotation, Validation, Formatting, Quality Scoring, Reporting) plus optional RAG, Annotation Boost, Subclustering, and Uncertainty Quantification specialists. Self-reflective validation loop (up to 3 cycles) catches hallucinations; a 0–100 quality score with a &lt;75% threshold flags low-confidence annotations.</p>
+                    <p class="paper-description">CASSIA uses multiple agents to propose and review cell annotations. Repeated runs help reveal unstable labels.</p>
                     <ul class="key-contributions">
-                        <li>Fully Correct Rate +12–41%, Combined Correct Rate +9–20% over GPTCellType, CellTypist, SingleR on 970 cell types / 5 atlases</li>
-                        <li>Cancer detection: 72.5% vs 20% for GPTCellType, 88–100% with a cancer-specific prompt</li>
-                        <li>Quality-score calibration: scores &lt;75% predominantly wrong (20/29); scores &gt;90% strongly correct</li>
-                        <li>Identifies errors in gold standards: 11/15 (73.3%) high-confidence discrepancies validated as correct re-annotations</li>
+                        <li>A review score of 90 does not establish a 90% chance of correctness. Compare scores with independently reviewed labels.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41467-025-67084-x" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -801,14 +1390,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">bioRxiv</span>
-                        <span class="meta-badge type-badge">5-agent + 16-LLM</span>
+                        <span class="meta-badge type-badge">Evidence retrieval</span>
                     </div>
-                    <p class="paper-description">Extends the multi-agent annotation template with Contextualizer / Annotator / Reviewer / Literature-and-Clinical / Summarizer agents. Tools span Cell Ontology, CellGuide, CellMarker, PubMed, GTEx, Enrichr, Disease Ontology, Drug Ontology. Tested across 16 LLM backbones to prove the architecture, not the model, drives performance.</p>
+                    <p class="paper-description">CyteType brings retrieved evidence into cluster annotation and compares language models within a shared workflow.</p>
                     <ul class="key-contributions">
-                        <li>+388.52% vs GPTCellType (same GPT-5), +267.9% vs CellTypist, +100.67% vs SingleR — 252.36% average gain</li>
-                        <li>Open-weight Kimi K2 / DeepSeek R1 reach 95% of peak performance at a fraction of cost — architecture supersedes LLM</li>
-                        <li>977 clusters across 20 datasets: 41% functional enhancement, 29% subtype refinement, 30% major re-annotation</li>
-                        <li>Diabetic-kidney "leukocytes" → "activated CD45+DOCK2+ pro-inflammatory T cell" — disease-specific refinement</li>
+                        <li>To isolate the benefit of retrieval, hold the model fixed and remove retrieval. To compare models, hold the workflow fixed.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1101/2025.11.06.686964" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -820,13 +1406,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">bioRxiv</span>
-                        <span class="meta-badge type-badge">Autonomous spatial agent</span>
+                        <span class="meta-badge type-badge">Spatial analysis</span>
                     </div>
-                    <p class="paper-description">A three-module agent (Memory / Planning / Action) wrapping an LLM with 19 specialised tools for spatial transcriptomics: CZI CELLxGENE, PanglaoDB, CellMarker2, LIANA, PROGENy, Scanpy, Harmony, UTAG, factor analysis, pathway enrichment. Plan-template system for gene-panel design, cell annotation, and interaction analysis, with autonomous and human co-pilot modes.</p>
+                    <p class="paper-description">SpatialAgent coordinates tools for spatial biology. A plausible narrative can conceal an error in a tool call.</p>
                     <ul class="key-contributions">
-                        <li>2 million cells across human brain, heart, mouse colon under multiple conditions — full agentic workflow</li>
-                        <li>Outperforms 4 computational baselines and 10 human experts on gene-panel design; human+agent &gt; either alone</li>
-                        <li>Cell–cell interaction inference, factor analysis, multi-source aggregation in a single chain-of-thought pipeline</li>
+                        <li>Inspect intermediate outputs and check that the reported tissue region matches the underlying coordinates.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1101/2025.04.03.646459" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -838,14 +1422,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2026</span>
                         <span class="meta-badge journal-badge">Nat Med</span>
-                        <span class="meta-badge type-badge">crewAI + concept discovery</span>
+                        <span class="meta-badge type-badge">Pathology</span>
                     </div>
-                    <p class="paper-description">The largest-scale agentic post-training paper to date. A crewAI-style system links Idea Generation (o1) → Idea Refinement (o1) → Code Generation (Claude Sonnet 3.5) → Parameter Verification over a structured whole-slide-image object. Generates, codes, and verifies interpretable morphological concepts on routine H&amp;E across 5 cancer types and 5,400+ patients with no task-specific model training.</p>
+                    <p class="paper-description">SPARK connects pathology image findings to candidate concepts and supporting literature.</p>
                     <ul class="key-contributions">
-                        <li>500 unique ideas in 2h 19min for the prognosis use case; 75.8% pass-rate after filtering; 1,115 verified parameters from 475 ideas</li>
-                        <li>Predictive AUROCs: BRCA subtype 0.898, BRCA ER 0.863, HNSC HPV/p16 0.828, CRC MSI 0.933</li>
-                        <li>Identifies a cross-tumor "active tumor front" signature (neutrophils + eosinophils + fibroblasts at the stroma interface)</li>
-                        <li>Total compute cost ~€4,000 for full discovery + validation — agentic discovery is now financially viable for a single lab</li>
+                        <li>Check whether a visual association persists at a new site and whether the cited study supports the proposed interpretation.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41591-026-04357-y" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -853,26 +1434,130 @@
                     </div>
                 </div>
             </div>
-            <figure class="module-figure">
-                <img src="../figures/posttraining/posttrain_custom_04_scaffold_vs_model.svg" alt="CyteType 5-agent evidence scaffold (Contextualizer, Annotator, Reviewer, Literature and Clinical 8 DBs, Summarizer) comparing relative peak performance across GPT-5, Kimi K2, and DeepSeek R1 against single-pass GPT-5 prompting" loading="lazy">
-                <figcaption><strong>Architecture &gt; base model.</strong> Inside CyteType's 5-agent evidence scaffold, open-weight Kimi K2 and DeepSeek R1 reach ~95% of frontier GPT-5 peak performance — whereas stripping away the scaffold leaves single-pass GPT-5 far behind (+388.5% lift for CyteType over GPTCellType).</figcaption>
+
+
+            <figure style="margin: 24px auto 26px; max-width: 960px;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Animated two-panel diagram contrasting zero-gradient inference verification using domain databases and multi-agent review on the left against closed-loop wet-lab active learning on the right" style="width:100%;height:auto;display:block;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="p4-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="p4-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a33e00"/>
+    </marker>
+    <filter id="p4-sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#251c19" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="396" rx="18" fill="#fcfaf7" stroke="#e6d4c3" stroke-width="1.5"/>
+
+  <!-- LEFT PANEL: Zero-Gradient Inference Verification -->
+  <g transform="translate(20, 18)" filter="url(#p4-sh)">
+    <rect x="0" y="0" width="452" height="314" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="44" rx="14" fill="#0f766e"/><rect x="0" y="24" width="452" height="20" fill="#0f766e"/>
+    <text x="18" y="27" fill="#fff" font-size="13.2" font-weight="800">A. Verification at Inference (GeneAgent / CASSIA / AMIE)</text>
+
+    <!-- Top Draft -->
+    <rect x="136" y="58" width="180" height="38" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="226" y="75" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="800">Frozen Base Draft</text>
+    <text x="226" y="89" text-anchor="middle" fill="#64748b" font-size="8.4">0 parameter updates</text>
+
+    <line x1="176" y1="96" x2="122" y2="124" stroke="#0f766e" stroke-width="1.8" marker-end="url(#p4-arr-teal)"/>
+    <line x1="276" y1="96" x2="330" y2="124" stroke="#0f766e" stroke-width="1.8" marker-end="url(#p4-arr-teal)"/>
+
+    <!-- Check 1: Domain DB -->
+    <rect x="20" y="128" width="194" height="68" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="117" y="147" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="800">1. Domain DB Lookup</text>
+    <text x="117" y="163" text-anchor="middle" fill="#115e59" font-size="8.6">GeneAgent: 84% supported,</text>
+    <text x="117" y="176" text-anchor="middle" fill="#115e59" font-size="8.6">7% unknown (separate from</text>
+    <text x="117" y="189" text-anchor="middle" fill="#991b1b" font-size="8.4" font-weight="700">refuted claims!)</text>
+
+    <!-- Check 2: Multi-Agent / Retrieval -->
+    <rect x="238" y="128" width="194" height="68" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="335" y="147" text-anchor="middle" fill="#065f46" font-size="10" font-weight="800">2. Multi-Agent / RAG</text>
+    <text x="335" y="163" text-anchor="middle" fill="#047857" font-size="8.6">CASSIA · CyteType · SPARK</text>
+    <text x="335" y="176" text-anchor="middle" fill="#047857" font-size="8.6">Repeated runs expose unstable</text>
+    <text x="335" y="189" text-anchor="middle" fill="#047857" font-size="8.4">labels &amp; missing citations</text>
+
+    <line x1="122" y1="196" x2="180" y2="224" stroke="#0f766e" stroke-width="1.8" marker-end="url(#p4-arr-teal)"/>
+    <line x1="330" y1="196" x2="272" y2="224" stroke="#0f766e" stroke-width="1.8" marker-end="url(#p4-arr-teal)"/>
+    <circle r="3.6" fill="#34d399" stroke="#0f766e" stroke-width="1.1" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2s" repeatCount="indefinite" path="M 122 196 L 180 224"/></circle>
+    <circle r="3.6" fill="#34d399" stroke="#0f766e" stroke-width="1.1" opacity="0"><set attributeName="opacity" to="1" begin="0.5s"/><animateMotion dur="2s" begin="0.5s" repeatCount="indefinite" path="M 330 196 L 272 224"/></circle>
+
+    <!-- Revised Answer -->
+    <rect x="96" y="226" width="260" height="36" rx="8" fill="#0f766e"/>
+    <text x="226" y="248" text-anchor="middle" fill="#fff" font-size="10.4" font-weight="800">Revised, Evidence-Grounded Output ✓</text>
+
+    <text x="226" y="286" text-anchor="middle" fill="#64748b" font-size="8.8">Fixes today's answer immediately — base model weights remain unchanged.</text>
+  </g>
+
+  <!-- RIGHT PANEL: Active Wet-Lab Loop + Rare-Cell Eval Guardrail -->
+  <g transform="translate(488, 18)" filter="url(#p4-sh)">
+    <rect x="0" y="0" width="452" height="314" rx="14" fill="#ffffff" stroke="#fdba74" stroke-width="1.6"/>
+    <rect x="0" y="0" width="452" height="44" rx="14" fill="#a33e00"/><rect x="0" y="24" width="452" height="20" fill="#a33e00"/>
+    <text x="18" y="27" fill="#fff" font-size="13.2" font-weight="800">B. Active Wet-Lab Loop (DeMeo / DrugReflector)</text>
+
+    <!-- 4-Step Loop centered at (226, 162) -->
+    <rect x="130" y="60" width="192" height="42" rx="8" fill="#fff8f1" stroke="#a33e00" stroke-width="1.5"/>
+    <text x="226" y="78" text-anchor="middle" fill="#9a3412" font-size="10.2" font-weight="800">1. Foundation Model Score</text>
+    <text x="226" y="93" text-anchor="middle" fill="#7c2d12" font-size="8.4">Rank candidate compounds / genes</text>
+
+    <rect x="294" y="136" width="142" height="48" rx="8" fill="#a33e00"/>
+    <text x="365" y="156" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">2. Select Batch</text>
+    <text x="365" y="172" text-anchor="middle" fill="#fed7aa" font-size="8.2">fixed assay budget</text>
+
+    <rect x="130" y="216" width="192" height="42" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="226" y="234" text-anchor="middle" fill="#0f766e" font-size="10.2" font-weight="800">3. Wet-Lab Readout</text>
+    <text x="226" y="249" text-anchor="middle" fill="#115e59" font-size="8.4">True biological hits (not proxies!)</text>
+
+    <rect x="16" y="136" width="142" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="87" y="156" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">4. Update Weights</text>
+    <text x="87" y="172" text-anchor="middle" fill="#78350f" font-size="8.2">or log to Mem0</text>
+
+    <!-- Clockwise loop curves -->
+    <path d="M 322 82 Q 368 88, 368 132" fill="none" stroke="#a33e00" stroke-width="2.2" marker-end="url(#p4-arr-org)"/>
+    <path d="M 368 184 Q 368 232, 326 236" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#p4-arr-teal)"/>
+    <path d="M 130 236 Q 86 232, 86 188" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#p4-arr-teal)"/>
+    <path d="M 86 136 Q 86 88, 126 82" fill="none" stroke="#a33e00" stroke-width="2.2" marker-end="url(#p4-arr-org)"/>
+
+    <circle r="4" fill="#fbbf24" stroke="#a33e00" stroke-width="1.2" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.01s"/>
+      <animateMotion dur="4s" repeatCount="indefinite" path="M 322 82 Q 368 88, 368 132 M 368 184 Q 368 232, 326 236"/>
+    </circle>
+    <circle r="4" fill="#34d399" stroke="#0f766e" stroke-width="1.2" opacity="0">
+      <set attributeName="opacity" to="1" begin="2s"/>
+      <animateMotion dur="4s" begin="2s" repeatCount="indefinite" path="M 130 236 Q 86 232, 86 188 M 86 136 Q 86 88, 126 82"/>
+    </circle>
+
+    <!-- Center Round Pill -->
+    <circle cx="226" cy="160" r="34" fill="#fff8f1" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="226" y="156" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="800">Round t</text>
+    <text x="226" y="171" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a33e00" font-size="10.5" font-weight="800">→ t+1</text>
+
+    <rect x="18" y="270" width="416" height="32" rx="8" fill="#fff8f1" stroke="#e6c8ad"/>
+    <text x="226" y="290" text-anchor="middle" fill="#7c2d12" font-size="9.2" font-weight="700">Compare selection strategies at equal budgets &amp; hold out an independent test set.</text>
+  </g>
+
+  <rect x="20" y="346" width="920" height="36" rx="9" fill="#f8f2eb" stroke="#e5d5c5"/>
+  <text x="480" y="368" text-anchor="middle" fill="#251c19" font-size="11" font-weight="700">Choose <tspan fill="#0f766e" font-weight="800">Inference Verification</tspan> when facts live in databases; choose <tspan fill="#a33e00" font-weight="800">Active Wet-Lab Rounds</tspan> when only new assays settle truth.</text>
+</svg>
+                <figcaption style="margin-top: 10px; font-size: 0.9em; color: #69564b; text-align: center;">Left: zero-gradient verification at inference (GeneAgent DB lookup, CASSIA multi-agent review, CyteType/AMIE retrieval). Right: closed-loop active wet-lab learning (DeMeo / DrugReflector) feeding real assay readouts into the next round.</figcaption>
             </figure>
 
-            <h3>5 · Memory, Active Learning &amp; Online Refinement</h3>
-            <p>Post-training that runs <em>during</em> deployment — memory systems that consolidate facts across sessions, active learning loops that query the model for the next experiment, and review syntheses tying the agentic discovery pattern together. The bridge from offline fine-tune to a continually improving system.</p>
+            <h3>5 · Memory, active learning and reviews</h3>
+            <p>An agent can store a fact, select a new example or update its parameters. Each action changes a different part of the system.</p>
             <div class="paper-grid">
                 <div class="paper-card" id="paper-mem0">
                     <h4>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">arXiv</span>
-                        <span class="meta-badge type-badge">Memory architecture</span>
+                        <span class="meta-badge type-badge">External memory</span>
                     </div>
-                    <p class="paper-description">The production memory layer underneath long-running biomedical agents. Two-phase pipeline (extraction + update): an LLM extracts salient facts from each new message pair, then tool-calls ADD/UPDATE/DELETE/NOOP against a vector DB of consolidated facts. Mem0ᵍ adds a Neo4j graph layer with typed entities and conflict-detection for temporal reasoning.</p>
+                    <p class="paper-description">Mem0 stores and retrieves information from prior conversations. On LOCOMO the authors report a 26% relative improvement over the OpenAI memory baseline on an LLM judge metric.</p>
                     <ul class="key-contributions">
-                        <li>LOCOMO benchmark: Mem0 single-hop J=67.13, multi-hop J=51.15, Mem0ᵍ temporal J=58.13 — SOTA across query types</li>
-                        <li>91% p95 latency reduction vs full-context baseline; &gt;90% token cost reduction</li>
-                        <li>GPT-4o-mini backbone for extraction/update; dual retrieval (dense NL + graph triplets) supports entity and conceptual queries</li>
+                        <li>This is a conversational memory benchmark. Measure stale or misattributed evidence separately in scientific applications.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2504.19413" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -884,14 +1569,11 @@
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2025</span>
                         <span class="meta-badge journal-badge">Science</span>
-                        <span class="meta-badge type-badge">Closed-loop ARL</span>
+                        <span class="meta-badge type-badge">Active learning</span>
                     </div>
-                    <p class="paper-description">Wraps DrugReflector (ensemble of 3 MLPs on CMap L1000, 9,597 compounds × 52 cell lines) in a closed-loop Active Reinforcement Learning system. Each round: predict top compounds → wet-lab assay (flow cytometry) → refine the biological signature toward the experiment-derived embedding → repeat. The original signature is interpolated with the learned signature via a tunable step-size — first demonstration of post-training a drug-discovery FM via experimental feedback at scale.</p>
+                    <p class="paper-description">DrugReflector studies how new measurements inform the selection of later examples. The selected data distribution changes across rounds.</p>
                     <ul class="key-contributions">
-                        <li>17× hit-rate vs random for megakaryocyte differentiation (19.6% vs 1.1%); 13× for erythroid (16% vs 1.2%)</li>
-                        <li>Signature refinement adds 2× further hit-rate improvement; median rank improves 3.4× (463 → 138)</li>
-                        <li>+323% vs Dr.Insight, +73% vs SigCom on cancer lines; +194% / +30% on primary cells (out-of-training generalisation)</li>
-                        <li>v-score: novel cell-count-invariant signature metric enabling fair comparison across populations of different sizes</li>
+                        <li>Compare selection strategies at equal measurement budgets and reserve an independent evaluation set.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1126/science.adi8577" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -904,11 +1586,9 @@
                         <span class="meta-badge journal-badge">arXiv</span>
                         <span class="meta-badge type-badge">Review</span>
                     </div>
-                    <p class="paper-description">First systematic review of operational agentic AI in drug discovery — LLM-based agents coupled with Perception (ChEMBL, PubChem, STRING, Reactome), Computation (AlphaFold, QSAR, PK/PD, docking), Action (robotic pipetting, LIMS, NGS automation), and Memory (vector DB of SAR patterns) tools. Surveys ReAct / Reflection / Supervisor / Swarm architectures and seven case studies.</p>
+                    <p class="paper-description">This review surveys agent systems in drug discovery, including how they coordinate tools and evidence.</p>
                     <ul class="key-contributions">
-                        <li>Workflow compression: weeks → hours for 100+ molecular structure reviews; 13× IC50 inter-assay-variability detection (Acalabrutinib/BTK case)</li>
-                        <li>Architecture taxonomy: ReAct (lit triage), Reflection (synthesis route planning), Supervisor (autonomous HTS), Swarm (federated tox)</li>
-                        <li>Frames every other paper in this module — the canonical "what does post-training look like in industry?" reference</li>
+                        <li>Use the review to find primary evaluations. Check whether each study assessed tool execution, expert judgment or an independent outcome.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2510.27130" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -921,11 +1601,9 @@
                         <span class="meta-badge journal-badge">arXiv</span>
                         <span class="meta-badge type-badge">Review</span>
                     </div>
-                    <p class="paper-description">The field-level companion to Family 4 of this module: a systematic review of 58 foundation and agentic models for single-cell research, organised into six method families and mapped to eight analytical tasks. Where the AI Agents in Drug Discovery review above surveys the industry deployment pattern, LLM4Cell surveys the model landscape itself — directly relevant to reading GeneAgent, CASSIA, CyteType, SpatialAgent, and Cell-o1 in a shared taxonomy rather than as isolated papers.</p>
+                    <p class="paper-description">LLM4Cell surveys language models and agent systems for single-cell biology.</p>
                     <ul class="key-contributions">
-                        <li>Organises 58 single-cell foundation and agentic models into six families across eight downstream analytical tasks</li>
-                        <li>Evaluates models across 10 domain dimensions: biological grounding, multi-omics alignment, benchmark suitability, data diversity, fairness, privacy, scalability, and explainability</li>
-                        <li>Analyzes ethical and scalability constraints often left out of individual model papers — useful context before committing to a post-training recipe at atlas scale</li>
+                        <li>Group results by input type. Individual cells, cluster markers and natural-language questions expose different information.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://arxiv.org/abs/2510.07793" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -933,23 +1611,19 @@
                 </div>
             </div>
 
-            <h3>6 · Clinical / Translational Post-Training</h3>
-            <p>The hardest test: does the post-training recipe survive an RCT with real patients? AMIE is the first paper to clear this bar in a cardiology subspecialty.</p>
+            <h3>6 · Clinical evaluation</h3>
+            <p>Who was evaluated, who judged the outputs, and what endpoint did the study measure?</p>
             <div class="paper-grid">
                 <div class="paper-card" id="paper-amie">
-                    <h4>AMIE: A Large Language Model for Complex Cardiology Care (RCT)</h4>
+                    <h4>AMIE · Evaluating cardiology assessments</h4>
                     <div class="paper-meta">
                         <span class="meta-badge year-badge">2026</span>
                         <span class="meta-badge journal-badge">Nat Med</span>
-                        <span class="meta-badge type-badge">Inference-time post-training</span>
+                        <span class="meta-badge type-badge">Randomized reader study</span>
                     </div>
-                    <p class="paper-description">Gemini-2.0-Flash adapted to inherited cardiomyopathy <em>without any fine-tuning</em>. The post-training is entirely inference-time: a multistep inference procedure with web search, self-critique, and a conversational refinement interface that lets clinicians challenge and correct outputs. Evaluated in a real RCT of 107 referred cases with blinded subspecialist preference and a 10-domain assessment rubric (NCT06935253).</p>
+                    <p class="paper-description">Subspecialists compared responses from general cardiologists working with and without AMIE. For the entire response, they preferred assisted assessments in 46.7% of cases and unassisted assessments in 32.7% (P = 0.02).</p>
                     <ul class="key-contributions">
-                        <li>Entire response preferred 46.7% (AMIE-assisted) vs 32.7% (cardiologist alone), P=0.02; management plan preferred 45.8% vs 29.9%, P=0.008</li>
-                        <li>Clinically significant errors: 13.1% vs 24.3% (−46% relative, P=0.033); missing content: 17.8% vs 37.4% (−52% relative, P=0.0021)</li>
-                        <li>Hallucinations only in 6.5% of cases; 1.9% clinically significant; cardiologists could prompt self-correction in interactive mode</li>
-                        <li>57% of cardiologists rated AI helpful; time saved in 50.5% of cases; 93.5% no clinically significant omission</li>
-                        <li>First open-source real-world subspecialty cardiology RCT dataset on Redivis (CC 4.0)</li>
+                        <li>The endpoint was expert preference for an assessment. The study does not establish a change in patient outcomes or isolate the effect of weight updates.</li>
                     </ul>
                     <div class="paper-links">
                         <a href="https://doi.org/10.1038/s41591-025-04190-9" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-alt"></i> Paper</a>
@@ -957,51 +1631,38 @@
                     </div>
                 </div>
             </div>
-            <figure class="module-figure">
-                <img src="../figures/posttraining/posttrain_custom_03_wetlab_and_inference.svg" alt="Two deployment-time post-training paradigms side by side: DeMeo closed-loop wet-lab active learning raising megakaryocyte hit rates from 1.1 percent random to 19.6 percent and roughly 40 percent with signature refinement, and AMIE four-layer zero-gradient inference stack on frozen Gemini-2.0-Flash cutting clinically significant errors from 24.3 percent to 13.1 percent in a cardiology RCT" loading="lazy">
-                <figcaption><strong>Post-training in deployment — wet-lab loops &amp; zero-gradient inference stacks.</strong> Left: DeMeo / DrugReflector updates both model and target signature from real flow-cytometry readouts. Right: AMIE achieves RCT-level error reduction (−46%, P=0.033) through four inference-time layers on a completely frozen Gemini-2.0-Flash backbone.</figcaption>
-            </figure>
         </section>
 
         <!-- Selection -->
         <section class="content-section" id="table">
             <h2>🧭 Selection at a Glance</h2>
-            <p>Which post-training recipe to reach for, given your base model, data scale, compute budget, and downstream goal. <em>Scope: the table covers the 11 core recipes; the family cards above carry the full paper details.</em></p>
-            <figure class="module-figure">
-                <img src="../figures/posttraining/posttrain_fig08_decision_matrix.svg" alt="Post-training decision matrix by data regime and reward verifiability: full SFT or RL elicitation for high data with clean reward; PEFT + multi-agent verification for high data with noisy reward; RL with prior-regularised loss for low data with clean reward; inference-time post-training and memory for low data with no reward" loading="lazy">
-                <figcaption><strong>Post-training decision matrix — which recipe by data regime × reward verifiability.</strong> The master selection guide. Locate your task in the grid; the cell tells you what to build. Use this <em>before</em> picking a base model — the recipe constrains the model far more than the model constrains the recipe.</figcaption>
-            </figure>
+            <p>Start with the failure you can measure. Use the same held-out examples across comparisons.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Method selection table">
             <table class="comparison-table">
                 <thead>
-                    <tr><th>Recipe</th><th>Trainable</th><th>Compute</th><th>When to use</th><th>Anchor paper</th></tr>
+                    <tr><th>Available signal</th><th>First comparison</th><th>What changes?</th><th>Common failure</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Full SFT (CE / NLL)</td><td>100% of base</td><td>A100 80GB ×1–8</td><td>&gt;100K curated labels, well-defined task, base is in the right modality</td><td><a href="#paper-scgpt-protocol">scGPT-Protocol (Nat Protoc 2025)</a></td></tr>
-                    <tr><td>Frozen-base + linear/MLP head</td><td>~10⁵ params</td><td>Single GPU / CPU</td><td>Balanced binary task with strong frozen embeddings; inference-speed-critical screens</td><td><a href="#paper-peft-plm">PEFT-Proteomics MLP (PNAS 2024)</a></td></tr>
-                    <tr><td>LoRA (rank 4–256)</td><td>0.05–5% of base</td><td>32GB GPU</td><td>Multiclass / imbalanced / rare-class task with &lt;100K labels; forgetting-sensitive base</td><td><a href="#paper-scpeft">scPEFT (Nat Mach Intell 2025)</a></td></tr>
-                    <tr><td>4-bit QLoRA (NF4 + DQ)</td><td>0.1–3% adapters</td><td>24GB consumer GPU</td><td>Base is 300M+ params; need full-precision-equivalent embeddings on cheap hardware</td><td><a href="#paper-gf-scaling">Geneformer-Scaling (Nat Comput Sci 2026)</a></td></tr>
-                    <tr><td>Reprogramming (input/output head only)</td><td>~1% of base</td><td>Single A100</td><td>Cross-modality transfer (time-series → text, image → text); base is a general-purpose LLM</td><td><a href="#paper-timellm">TIME-LLM (ICLR 2024)</a></td></tr>
-                    <tr><td>Inference-time scaling (multistep + web search + self-critique; no FT)</td><td>0 base params</td><td>Inference-only</td><td>Closed base model (Gemini, GPT-4); need clinical-grade reliability; have a verified rubric</td><td><a href="#paper-amie">AMIE (Nat Med 2026)</a></td></tr>
-                    <tr><td>SFT distillation + GRPO</td><td>0.1–5% via LoRA</td><td>1–4× A100</td><td>Strong teacher (o1, GPT-4) + a verifiable reward (one-to-one, exact-match, computable property)</td><td><a href="#paper-cello1">Cell-o1 (arXiv 2025)</a>, <a href="#paper-gener1">Gene-R1 (arXiv 2025)</a></td></tr>
-                    <tr><td>Prior-regularised policy gradient</td><td>100% of agent</td><td>2–3× A6000</td><td>Generative task with computable property scores (charge, pLDDT, identity); want to avoid catastrophic forgetting</td><td><a href="#paper-proteinrl">ProteinRL (NeurIPS 2023)</a></td></tr>
-                    <tr><td>Multi-agent verification loop</td><td>0 base params</td><td>API calls only</td><td>Hallucination is the bottleneck; authoritative DBs to verify against; cost &lt; wet-lab</td><td><a href="#paper-geneagent">GeneAgent (Nat Methods 2025)</a>, <a href="#paper-cassia">CASSIA (Nat Commun 2025)</a></td></tr>
-                    <tr><td>Active learning / online refinement</td><td>0–100% of head</td><td>Wet-lab + GPU</td><td>You can run paired-omics + phenotypic assays; signature drifts across rounds; closed-loop discovery</td><td><a href="#paper-demeo">DeMeo / DrugReflector (Science 2025)</a></td></tr>
-                    <tr><td>Memory layer (Mem0 / Mem0ᵍ)</td><td>0 base params</td><td>Vector + graph DB</td><td>Production deployment with multi-session users; temporal reasoning at low latency/token cost</td><td><a href="#paper-mem0">Mem0 (arXiv 2025)</a></td></tr>
+                    <tr><td>Labels</td><td>Linear probe vs simple classifier</td><td>Prediction head</td><td>Donor leakage</td></tr>
+                    <tr><td>Demonstrations</td><td>SFT vs frozen baseline</td><td>Adapters or full model</td><td>Forgetting earlier tasks</td></tr>
+                    <tr><td>Limited memory</td><td>QLoRA vs LoRA</td><td>Base precision</td><td>Long inputs still use memory</td></tr>
+                    <tr><td>Ranked pairs</td><td>DPO vs starting policy</td><td>Policy or adapters</td><td>Preference for verbosity</td></tr>
+                    <tr><td>Scored responses</td><td>PPO vs starting policy</td><td>Policy and typically a critic</td><td>Exploiting the score</td></tr>
+                    <tr><td>Several scores per prompt</td><td>GRPO vs starting policy</td><td>Policy using relative rewards</td><td>Tied groups</td></tr>
+                    <tr><td>Reference documents</td><td>Retrieval on vs off</td><td>Context only</td><td>Irrelevant citations</td></tr>
                 </tbody>
             </table>
+            </div>
         </section>
 
         <!-- Reading Order -->
         <section class="content-section" id="reading-order">
             <h2>📚 Reading Order for Newcomers</h2>
             <ol class="timeline">
-                <li><strong>PEFT-Proteomics (2024, PNAS).</strong> The cleanest, most rigorous PEFT paper in biology. Read for LoRA mathematics, domain-specific hyperparameter tuning (r≥4, W_K+W_V), and the unsettling finding that frozen-MLP often beats both PEFT and full FT. Sets the right expectations.</li>
-                <li><strong>scPEFT (2025, Nat Mach Intell).</strong> The systematic extension to single-cell LLMs. Four adapter types, 96–99.95% parameter reduction, anti-forgetting argument. Read alongside PEFT-Proteomics to see how the recipe transfers across modalities.</li>
-                <li><strong>Cell-o1 (2025, arXiv).</strong> The clearest worked example of R1-style post-training in biology. Two-stage SFT distillation + GRPO with a verifiable batch-level reward. Read this before the more elaborate Gene-R1 pipeline; it makes the GRPO mechanics concrete.</li>
-                <li><strong>GeneAgent (2025, Nat Methods).</strong> The simplest, most effective multi-agent verification recipe. 4-stage Generate → Verify → Modify → Summarize loop with database queries. Hallucination 44% → 19% with zero gradient updates. The intro to "post-training without training."</li>
-                <li><strong>Geneformer-Scaling (2026, Nat Comput Sci).</strong> The synthesis paper. Defines transcriptomic scaling laws, then layers 4-bit QLoRA on the 316M model. Read for the quantization-preserves-contextual-embeddings argument (r=0.998 on GATA4 KO) — this is what makes scFM post-training economically viable.</li>
-                <li><strong>AMIE (2026, Nat Med).</strong> The clinical reality check. No fine-tuning, no PEFT — pure inference-time post-training via multistep inference + self-critique + web search + conversational refinement. First RCT-level evidence in a cardiology subspecialty. Read to recalibrate what "good enough" means in deployment.</li>
-                <li><strong>DeMeo / DrugReflector (2025, Science).</strong> The only paper in this module with a real wet-lab feedback loop: 17× hit-rate vs random for megakaryocyte differentiation, with the biological signature refined round-over-round by experimental data. Read last, to understand the gap between offline post-training — every other recipe above, however sophisticated — and a system that keeps improving from real experimental results after deployment.</li>
+                <li><a href="#paper-scgpt-protocol">scGPT</a> · Identify the input, label and evaluation unit.</li>
+                <li><a href="#paper-scpeft">scPEFT</a> and <a href="#paper-gf-scaling">Geneformer</a> · Separate parameter count from memory use.</li>
+                <li><a href="#paper-cello1">Cell-o1</a> · Ask how the benchmark defines a correct answer.</li>
+                <li><a href="#paper-geneagent">GeneAgent</a> and <a href="#paper-amie">AMIE</a> · Compare database support with expert preference.</li>
             </ol>
         </section>
 
@@ -1010,142 +1671,81 @@
             <h2>🧰 Practical Implementation Guide</h2>
 
             <div class="highlight-box">
-                <h4>If your goal is annotating a single-cell atlas with a known label set</h4>
-                <p>Start with <strong>frozen Geneformer / scGPT + MLP head</strong> on cell embeddings. If accuracy is &gt;90% and balanced, stop here — adding LoRA or full FT often <em>hurts</em> (PEFT-Proteomics, scPEFT). If it's a rare-class or disease-specific task, escalate to <strong>scPEFT</strong> with LoRA + Encoder adapters (rank 4–8, last 5–12 layers). For multi-batch / cross-platform deployment, follow the <strong>scGPT-Protocol</strong> full-FT recipe. For multi-agent quality scoring and disease-state refinement, wrap the result in <strong>CASSIA</strong> or <strong>CyteType</strong>.</p>
+                <h4>Worked example · A classifier with 95% accuracy misses every rare cell</h4>
+                <p>Imagine a test set with 95 common cells and 5 rare cells. Predicting “common” every time gives 95 correct predictions. Recall is 100% for the common class and 0% for the rare class, so balanced accuracy is (100% + 0%) / 2 = <strong>50%</strong>.</p>
+                <p>Before fine-tuning, ask whether the training donors even contain examples of the rare class. If the labels are missing, a larger model cannot settle how the study defines that class.</p>
             </div>
+            <h3>Design the comparison before training</h3>
+            <ol>
+                <li><strong>Define the population.</strong> For transfer to unseen donors, keep all samples from one donor in the same split. For transfer across sites, reserve an entire site. Fit learned preprocessing on training data only.</li>
+                <li><strong>Establish baselines.</strong> Compare a simple classifier on expression features, a frozen embedding probe and supervised adapters. Keep the label mapping and split fixed. Tune class weights and abstention thresholds on validation donors.</li>
+                <li><strong>Measure errors.</strong> Report macro-F1, per-class recall and support, a confusion matrix and performance by donor. If the model can abstain, report coverage alongside accuracy on answered cases.</li>
+                <li><strong>Check uncertainty.</strong> Resample donors together with all their cells for donor-level bootstrap intervals. With very few donors, show individual results and acknowledge the uncertainty.</li>
+                <li><strong>Test retention.</strong> Repeat an earlier task with and without the adapter. Record the base revision, label ontology, split, seed, peak memory and runtime. Keep the final test set out of model selection.</li>
+            </ol>
             <div class="highlight-box">
-                <h4>If your goal is designing a protein with specific properties</h4>
-                <p>Two paths. <strong>(a)</strong> If properties are computable (charge, pLDDT, expression probability), use <strong>ProteinRL</strong>: dual-model architecture (Agent + fixed Prior PLM), property-scaled prior-regularised loss, weighted geometric mean reward for multi-objective. Budget: 2–3× A6000, 3–6 hours per run. <strong>(b)</strong> If you need a community-shared starting point on structure-aware embeddings, fine-tune <strong>ColabSaprot</strong> via SaprotHub — one-click notebook, ~1% trainable parameters, ensemble multiple shared adapters for 5–10% gains. Always validate with ESMFold pLDDT and sequence identity to the natural distribution.</p>
-            </div>
-            <div class="highlight-box">
-                <h4>If your goal is R1-style reasoning on a biological task</h4>
-                <p>Follow the <strong>Gene-R1</strong> three-module recipe: (1) Knowledge Warm-up — continued pretraining on 200K+ domain instances so the model stops treating gene symbols as meaningless strings; (2) Reasoning Activation — distil 5–10K traces from a frontier reasoner and filter at &gt;0.7 similarity before SFT; (3) Task Alignment — GRPO with a dual reward (semantic similarity + exact-match/format compliance). Verifiable reward is non-negotiable: <em>Cell-o1's one-to-one batch constraint is what makes the recipe work</em>. Without it, the model reward-hacks.</p>
-            </div>
-            <div class="highlight-box">
-                <h4>If your goal is a deployable clinical or biomedical assistant</h4>
-                <p>The <strong>AMIE</strong> recipe is the strongest existing evidence: a strong base LLM (Gemini-2.0-Flash, GPT-4o, Claude Sonnet 3.5) + multistep inference + web search + self-critique + an interactive conversational refinement layer. <em>No fine-tuning</em> — adaptation entirely via prompt and inference engineering. Pair with a <strong>Mem0</strong> memory layer for session persistence (91% lower p95 latency). For high-stakes domains, add a <strong>GeneAgent</strong>-style database verification loop with a clear "supported / partially supported / refuted / unknown" decision schema. Always pre-register your evaluation rubric (AMIE used 10 domains).</p>
-            </div>
-
-            <div class="highlight-box">
-                <h4>If your label budget is under 1,000 examples</h4>
-                <p>This is the regime most wet-lab groups actually operate in, and it changes the recipe. Start with <strong>frozen embeddings + a linear/MLP head</strong> — PEFT-Proteomics showed this beats both PEFT and full FT on balanced binary tasks with an 88K-parameter head. If accuracy is still insufficient, apply <strong>scPEFT</strong>'s cross-species adapter transfer (+39.3% macaque, +144.5% <em>C. elegans</em>) rather than collecting more in-species labels. For protein tasks, aggregate community adapters from <strong>SaprotHub</strong> instead of training your own — ensemble gains of 5–10% come for free. Do <strong>not</strong> run full fine-tuning in this regime: at N &lt; 1,000 examples, full FT overwrites the pretrained priors that made the base model useful in the first place — catastrophic forgetting erases exactly the signal you were relying on the foundation model to provide.</p>
-            </div>
-
-            <div class="warning-box">
-                <h4>Common Pitfalls</h4>
-                <ul>
-                    <li><strong>PEFT is not always faster — context length dominates.</strong> For pairwise tasks (PPI, multi-cell context), storing two activation graphs eats most of the memory savings. PEFT-Proteomics could only add 1 extra adapted layer for PPI vs 4 for single-protein symmetry. Profile before assuming PEFT &gt; full FT.</li>
-                    <li><strong>RL elicitation needs verifiable rewards.</strong> ProteinRL works because charge and pLDDT are computable. Cell-o1 works because batch-level one-to-one assignment has a binary truth. The minute your reward is a neural model, the policy will reward-hack — see C2S-Scale's careful BioBERTScore + structured-format dual reward.</li>
-                    <li><strong>Multi-agent loops add latency × N.</strong> GeneAgent's 4-stage verify loop is 4× the GPT-4 calls of a single-pass baseline. Production systems must respect agent depth budgets. AMIE's clinician self-correction loop adds an interactive step that's only acceptable because it saves clinician time in 50.5% of cases.</li>
-                    <li><strong>Reward hacking with neural reward models.</strong> Any post-training step where the reward is itself a model (BERTScore, MedCPT similarity, an LLM judge) is vulnerable to the policy exploiting reward-model artefacts. Mitigate with format-compliance rewards (Gene-R1 dual reward), filtered teacher traces (Cell-o1 38.52% acceptance), and human spot-checks.</li>
-                    <li><strong>Forgetting during fine-tune.</strong> Full FT a 5K-cell disease atlas on a 33M-cell scGPT and you'll erase the pretrained gene–gene relationships that made it useful. Use LoRA + Encoder adapters, or ProteinRL's fixed prior model, or QLoRA's frozen base — always have an explicit anti-forgetting mechanism.</li>
-                    <li><strong>Pretrain + fine-tune on the same dataset = no gain.</strong> If your pretraining and downstream datasets overlap, the post-training "benefit" collapses. Always verify that your fine-tune data was held out of pretraining.</li>
-                    <li><strong>4-bit quantization can break in-silico perturbation.</strong> Geneformer-Scaling's r=0.998 on GATA4 KO is the well-engineered case (NF4 + double-quantization + calibration). Generic INT4/INT8 without those breaks contextual embedding geometry even when classification accuracy is preserved. Verify embedding fidelity, not just task accuracy.</li>
-                    <li><strong>Multi-agent verification's quality score must be calibrated.</strong> CASSIA's 75% threshold and CyteType's confidence intervals only work because they were calibrated against held-out labels. Shipping uncalibrated LLM-as-judge confidence scores is worse than no confidence score.</li>
-                    <li><strong>Alignment tax in biology.</strong> RLHF/DPO-style preference optimisation can improve instruction-following and general agreeableness while quietly degrading factual recall of rare disease presentations or low-frequency gene–disease associations — the model becomes easier to work with but less accurate on exactly the long-tail cases where correctness matters most. Always re-evaluate on the original factual benchmark after preference optimisation, not only on win-rate against the reference policy.</li>
-                </ul>
+                <h4>When would preferences help?</h4>
+                <p>If the output is a single known label, start with classification. If the model also writes an explanation, reviewers can rank two explanations for the same input by evidence quality. Evaluate label accuracy and unsupported claims separately on new donors.</p>
             </div>
         </section>
 
         <!-- Hands-on -->
         <section class="content-section" id="hands-on">
             <h2>🛠 Hands-On Practice</h2>
-            <p>
-                This walkthrough takes you from a raw base model to a preference-aligned checkpoint using the
-                <strong>trl</strong> library. The DPO path is the most accessible entry point into post-training: it
-                skips an explicit reward model and optimises directly on chosen/rejected pairs — a practical first
-                step before exploring online methods like PPO or GRPO.
-            </p>
-
-            <h3>Environment &amp; packages</h3>
-            <p>All packages below are available on PyPI. <code>vllm</code> is optional but strongly recommended for GRPO and PPO, where fast rollout generation is the main bottleneck.</p>
-            <pre><code># create a clean env first (Python 3.10+)
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-pip install transformers==4.45.0 datasets peft accelerate
-pip install "trl&gt;=0.14.0"         # SFTTrainer, DPOTrainer, GRPOTrainer, PPOTrainer
-pip install deepspeed             # multi-GPU ZeRO-2/3 for larger runs
-pip install vllm                  # fast rollout engine for online RL (PPO/GRPO)</code></pre>
-            <p><strong>Hardware.</strong> DPO on a 7B model with LoRA (rank 64) fits comfortably on a single 40 GB A100 or two 24 GB consumer GPUs with <code>accelerate</code>; full-parameter DPO needs 2–4× A100 80 GB. GRPO with vllm rollouts requires a separate GPU for the rollout engine (8+ GB) alongside the training GPU.</p>
-
-            <h3>Data structures &amp; formats</h3>
-            <ul>
-                <li><strong>Preference dataset</strong> — three columns: <code>prompt</code> (string), <code>chosen</code> (string or messages list), <code>rejected</code> (string or messages list). Standard hub example: <code>trl-lib/ultrafeedback_binarized</code>.</li>
-                <li><strong>SFT dataset</strong> — a <code>messages</code> column containing a list of <code>{"role": ..., "content": ...}</code> dicts; the tokenizer's chat template converts this to input IDs + labels. Alternatively a flat <code>text</code> column with the template already applied.</li>
-                <li><strong>LoRA adapter</strong> — a tiny <code>adapter_config.json</code> + <code>adapter_model.safetensors</code> written by <code>peft</code>; merged into base weights at inference with <code>model.merge_and_unload()</code>.</li>
-                <li><strong>Reward / verifiable signal</strong> (GRPO) — a Python function <code>reward_fn(completions, **kwargs) -&gt; list[float]</code> called on each group of rollouts; return scalars — no gradient required.</li>
-                <li><strong>GRPO group rollouts</strong> — for each prompt, <code>num_generations</code> completions are sampled (default 8); the per-group mean reward is subtracted as a baseline before computing the policy-gradient loss.</li>
-            </ul>
-
-            <h3>Minimal code walkthrough</h3>
-            <p>A complete DPO run: load a base model + LoRA, attach a preference dataset, configure DPOConfig, train for one epoch, and save the adapter.</p>
-            <pre><code>from datasets import load_dataset
-from peft import LoraConfig, TaskType
-from transformers import AutoModelForCausalLM, AutoTokenizer
+            <h3>Run two DPO steps on a CPU</h3>
+            <p>This wiring test uses two invented pairs and a randomly initialized miniature GPT-2. It checks whether a LoRA weight changes. It cannot measure scientific reasoning or generalization.</p>
+            <p>Use a fresh Python 3.12 environment. These versions match the <a href="https://huggingface.co/docs/trl/v0.15.2/dpo_trainer">TRL 0.15.2 DPO interface</a>. The example needs no external model or dataset.</p>
+            <pre><code>python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.2.2 numpy==1.26.4 pyarrow==18.1.0 \
+    transformers==4.49.0 trl==0.15.2 peft==0.14.0 datasets==3.3.2 accelerate==1.4.0</code></pre>
+            <h3>Save as toy_dpo.py and run with <code>python toy_dpo.py</code></h3>
+            <pre><code>from datasets import Dataset
+from peft import LoraConfig
+from tokenizers import Tokenizer
+from tokenizers.models import WordLevel
+from tokenizers.pre_tokenizers import WhitespaceSplit
+from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast, set_seed
 from trl import DPOConfig, DPOTrainer
 
-# 1. Load base model + tokenizer
-model_id = "Qwen/Qwen2.5-7B-Instruct"
-tokenizer = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(
-    model_id, torch_dtype="auto", device_map="auto"
-)
-
-# 2. LoRA config — keeps base frozen; ~0.5% trainable params
-peft_cfg = LoraConfig(
-    task_type=TaskType.CAUSAL_LM,
-    r=64, lora_alpha=128, lora_dropout=0.05,
-    target_modules=["q_proj", "v_proj", "k_proj", "o_proj"],
-)
-
-# 3. Preference dataset (prompt / chosen / rejected columns)
-dataset = load_dataset("trl-lib/ultrafeedback_binarized", split="train")
-
-# 4. DPO hyperparameters
-# beta controls KL penalty: higher beta = stay closer to reference policy
-training_args = DPOConfig(
-    output_dir="./dpo-out",
-    num_train_epochs=1,
-    per_device_train_batch_size=2,
-    gradient_accumulation_steps=8,
-    learning_rate=5e-5,
-    beta=0.1,                   # KL regularisation coefficient
-    max_length=1024,
-    max_prompt_length=512,
-    bf16=True,
-    logging_steps=10,
-    save_strategy="epoch",
-)
-
-# 5. DPOTrainer handles reference model internally (frozen copy of model)
-trainer = DPOTrainer(
-    model=model,
-    args=training_args,
-    train_dataset=dataset,
-    processing_class=tokenizer,
-    peft_config=peft_cfg,
-)
+set_seed(42)
+pairs = Dataset.from_dict({
+    &quot;prompt&quot;: [&quot;Correlation alone&quot;, &quot;Missing evidence&quot;],
+    &quot;chosen&quot;: [&quot;association&quot;, &quot;abstain&quot;],
+    &quot;rejected&quot;: [&quot;causation&quot;, &quot;guess&quot;],
+})
+words = &quot;&lt;pad&gt; &lt;unk&gt; &lt;eos&gt; &lt;bos&gt; Correlation alone Missing evidence association abstain causation guess&quot;
+backend = Tokenizer(WordLevel(dict(zip(words.split(), range(len(words.split())))), unk_token=&quot;&lt;unk&gt;&quot;))
+backend.pre_tokenizer = WhitespaceSplit()
+tok = PreTrainedTokenizerFast(tokenizer_object=backend, pad_token=&quot;&lt;pad&gt;&quot;,
+    unk_token=&quot;&lt;unk&gt;&quot;, eos_token=&quot;&lt;eos&gt;&quot;, bos_token=&quot;&lt;bos&gt;&quot;)
+model = GPT2LMHeadModel(GPT2Config(
+    vocab_size=len(tok), n_layer=1, n_head=2, n_embd=32, n_positions=64,
+    bos_token_id=tok.bos_token_id, eos_token_id=tok.eos_token_id,
+    pad_token_id=tok.pad_token_id, use_cache=False))
+args = DPOConfig(output_dir=&quot;toy-dpo&quot;, use_cpu=True, report_to=&quot;none&quot;,
+    max_steps=2, per_device_train_batch_size=2, learning_rate=1e-3,
+    beta=0.1, max_length=32, max_prompt_length=16,
+    save_strategy=&quot;no&quot;, logging_steps=1, disable_tqdm=True)
+adapter = LoraConfig(task_type=&quot;CAUSAL_LM&quot;, r=4, lora_alpha=8,
+    target_modules=[&quot;c_attn&quot;], fan_in_fan_out=True)
+trainer = DPOTrainer(model=model, args=args, train_dataset=pairs,
+    processing_class=tok, peft_config=adapter)
+weight = next(p for n, p in trainer.model.named_parameters() if &quot;lora_B&quot; in n)
+before = weight.detach().clone()
 trainer.train()
-trainer.save_model("./dpo-adapter")</code></pre>
-
-            <h3>Common pitfalls &amp; tips</h3>
-            <ul>
-                <li><strong>Always SFT before preference optimisation.</strong> DPO and GRPO assume the policy already generates coherent completions. Starting from a raw pretrained base (not instruction-tuned) causes extremely noisy gradients because the chosen/rejected distinction is meaningless relative to random outputs. Run at least a light SFT pass with <code>SFTTrainer</code> first.</li>
-                <li><strong>Chat-template / tokenization mismatch is the silent killer.</strong> The prompt in your preference dataset must be tokenized with the <em>same</em> chat template the model was trained with — including special tokens, role labels, and any BOS/EOS placement. A mismatched template shifts where labels start and produces near-zero DPO loss that looks like convergence but is not.</li>
-                <li><strong>Tune <code>beta</code> carefully in DPO.</strong> <code>beta</code> is the coefficient on the KL divergence term that keeps the trained policy close to the reference. Too low → reward hacking; too high → the model never moves from the reference. Start at 0.1 and sweep 0.05–0.5.</li>
-                <li><strong>Length bias inflates win-rate.</strong> DPO and GRPO reward models (including LLM judges) systematically prefer longer completions. Track response length alongside reward; add a length-penalty term to the reward function, or filter your preference dataset to be length-balanced before training.</li>
-                <li><strong>KL explosion in online RL (PPO/GRPO) kills training.</strong> Monitor <code>kl_coef</code> and the actual KL divergence at every logging step. If KL spikes sharply after a few hundred steps, reduce the rollout learning rate or increase <code>kl_coef</code>. vllm rollout speeds up generation 5–10× but requires keeping the rollout engine in sync with updated policy weights.</li>
-                <li><strong>Eval beyond loss: use win-rate and downstream benchmarks.</strong> DPO loss decreasing monotonically does not mean the model is improving. Run periodic win-rate evaluations (compare sampled completions against the reference model with an LLM judge or a rule-based verifier), and track a fixed held-out benchmark to catch regressions on general capability.</li>
-            </ul>
+assert trainer.state.global_step == 2 and not weight.equal(before)</code></pre>
+            <p><strong>Read the log.</strong> At initialization the new adapter has zero effect. Disabling it provides the reference model, so the first loss should be close to ln 2. The final assertion checks two optimizer steps and a changed adapter weight. No checkpoint is saved.</p>
+            <p>For a real comparison, reserve unseen prompts before collecting training pairs. Randomize response order during blinded review and report wins, ties, losses and factual errors against the starting model.</p>
         </section>
 
         <!-- Related Modules -->
         <section class="content-section" id="related">
             <h2>🔗 Related Modules in This Hub</h2>
             <ul>
-                <li><a href="fine-tuning.html">Fine-Tuning &amp; Adaptation</a> — the code-level deep-dive on LoRA/PEFT/adapters that this module surveys from above (the retrofit story: head tuning, LoRA packs, and load-bearing walls).</li>
-                <li><a href="../drafts/unverified/pretraining.html">Pretraining &amp; Foundation Models</a> — what comes before: the masked-LM and contrastive objectives that produce the substrate this module post-trains.</li>
-                <li><a href="../drafts/unverified/generative-models.html">Generative Models</a> — the VAE / diffusion / flow / GNN architectures that RL elicitation and ProteinRL fine-tune for design tasks.</li>
-                <li><a href="https://xqiu625.github.io/ai4bio-concepts/published/transformer-architecture.html">Transformer Architecture</a> — the power brick underneath everything on this page: attention, residuals, norms, and the encoder/decoder variants being adapted.</li>
+                <li><a href="fine-tuning.html">Fine-tuning</a> · Compare full updates and adapters.</li>
+                <li><a href="transformer-architecture.html">Transformer architecture</a> · Locate the attention projections used in the example.</li>
+                <li><a href="tokenization-strategies.html">Tokenization strategies</a> · Explore how input representations affect learning.</li>
             </ul>
         </section>
     </main>
@@ -1154,7 +1754,7 @@ trainer.save_model("./dpo-adapter")</code></pre>
     <footer style="text-align: center;">
         <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
         <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
-        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated September 2026</p>
+        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated December 2026</p>
         <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
     </footer>
 </body>

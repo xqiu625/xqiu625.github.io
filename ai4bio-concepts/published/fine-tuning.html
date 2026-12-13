@@ -216,6 +216,7 @@
                 <li><a href="https://xqiu625.github.io/ai4bio-concepts/" class="home-link"><i class="fas fa-book"></i> Back to Learning Hub</a></li>
                 <li><a href="https://xqiu625.github.io/"><i class="fas fa-home"></i> Homepage</a></li>
                 <li><a href="#rehearsal"><i class="fas fa-book-open"></i> Story</a></li>
+                <li><a href="#cheat-sheet"><i class="fas fa-th-large"></i> Cheat Sheet</a></li>
                 <li><a href="#concepts"><i class="fas fa-brain"></i> Concepts</a></li>
                 <li><a href="#papers"><i class="fas fa-layer-group"></i> Methods</a></li>
                 <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
@@ -336,6 +337,309 @@
         </div>
     </section>
 
+    <!-- ANIMATED MASTER SUMMARY CHEAT SHEET -->
+    <section class="content-section" id="cheat-sheet">
+        <h2><i class="fas fa-th-large"></i> Visual Cheat Sheet: 10 Core Principles of Biological Fine-Tuning</h2>
+        <p style="color:#475569; margin-bottom:18px;">
+            Before examining each adaptation mechanism in detail, here is the complete map of the plasticity–stability
+            spectrum — from full fine-tuning with LLRD and zero-overhead LoRA/QLoRA to bottleneck adapters, virtual
+            prefixes, zero-shot/ICL transfer, task heads, and the probe-first escalation ladder.
+        </p>
+        <figure style="margin:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1168" role="img" aria-label="10 Core Principles of Biological Fine-Tuning Cheat Sheet" style="width:100%;height:auto;display:block;border-radius:16px;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ft0_arr_or" markerWidth="6" markerHeight="6" refX="5" refY="3.0" orient="auto">
+      <polygon points="0 0, 6 3.0, 0 6" fill="#B44708"/>
+    </marker>
+    <marker id="ft0_arr_tl" markerWidth="6" markerHeight="6" refX="5" refY="3.0" orient="auto">
+      <polygon points="0 0, 6 3.0, 0 6" fill="#0F7A8A"/>
+    </marker>
+    <marker id="ft0_arr_pu" markerWidth="6" markerHeight="6" refX="5" refY="3.0" orient="auto">
+      <polygon points="0 0, 6 3.0, 0 6" fill="#5E469C"/>
+    </marker>
+    <marker id="ft0_arr_bl" markerWidth="6" markerHeight="6" refX="5" refY="3.0" orient="auto">
+      <polygon points="0 0, 6 3.0, 0 6" fill="#2457B8"/>
+    </marker>
+    <marker id="ft0_arr_gr" markerWidth="6" markerHeight="6" refX="5" refY="3.0" orient="auto">
+      <polygon points="0 0, 6 3.0, 0 6" fill="#256D43"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="1166" rx="16" fill="#FAF8F3" stroke="#E3DDD2" stroke-width="1.5"/>
+  <rect x="28" y="22" width="232" height="24" rx="12" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1.2"/>
+  <text x="144.0" y="37.8" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#B44708">ADAPTATION CHEAT SHEET</text>
+  <text x="28" y="76" font-size="25" font-weight="800" fill="#1E242B">10 Core Principles of Biological Fine-Tuning</text>
+  <text x="28" y="99" font-size="13.5" fill="#59636E">How to steer a pretrained foundation model toward your assay without erasing its biological prior.</text>
+  <g transform="translate(28,124)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#B44708">01</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">Plasticity vs. Stability</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#B44708">SPECTRUM</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">How much of the pretrained prior should move?</text>
+    
+    <rect x="18" y="74" width="406" height="72" rx="10" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1"/>
+    <line x1="42" y1="106" x2="400" y2="106" stroke="#B44708" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="52" cy="106" r="7" fill="#256D43"/>
+    <circle cx="165" cy="106" r="7" fill="#0F7A8A"/>
+    <circle cx="280" cy="106" r="7" fill="#5E469C"/>
+    <circle cx="390" cy="106" r="7" fill="#B44708"/>
+    <circle cx="280" cy="106" r="11" fill="none" stroke="#5E469C" stroke-width="1.5" opacity="0.6">
+      <animate attributeName="r" values="8;14;8" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="52" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#256D43">0%</text>
+    <text x="52" y="127" text-anchor="middle" font-size="9" fill="#475569">Zero-shot</text>
+    <text x="165" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#0F7A8A">&lt;0.1%</text>
+    <text x="165" y="127" text-anchor="middle" font-size="9" fill="#475569">Prefix</text>
+    <text x="280" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#5E469C">0.1–2%</text>
+    <text x="280" y="127" text-anchor="middle" font-size="9" font-weight="700" fill="#5E469C">LoRA / Adapter</text>
+    <text x="390" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#B44708">100%</text>
+    <text x="390" y="127" text-anchor="middle" font-size="9" fill="#475569">Full FT</text>
+    <text x="221" y="141" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" fill="#7A8490">← stability (no forgetting)   |   plasticity (max fit) →</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#B44708">Too much update forgets; too little underfits.</text>
+  </g>
+  <g transform="translate(490,124)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#B44708">02</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">Full Fine-Tuning &amp; LLRD</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#B44708">100% PARAMS</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Update 100% of weights θ → θ' plus task head</text>
+    
+    <rect x="18" y="70" width="124" height="76" rx="9" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1.1"/>
+    <text x="80" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0F7A8A">PRETRAINED θ</text>
+    <rect x="30" y="98" width="100" height="12" rx="3" fill="#0F7A8A" opacity="0.75"/>
+    <rect x="30" y="114" width="100" height="12" rx="3" fill="#0F7A8A" opacity="0.88"/>
+    <rect x="30" y="130" width="100" height="10" rx="3" fill="#CBD5E1"/>
+    <line x1="146" y1="108" x2="180" y2="108" stroke="#B44708" stroke-width="2" marker-end="url(#ft0_arr_or)"/>
+    <text x="163" y="99" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#B44708">LLRD</text>
+    <rect x="188" y="70" width="236" height="76" rx="9" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1.1"/>
+    <text x="306" y="88" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#B44708">ALL WEIGHTS UPDATED (θ → θ')</text>
+    <rect x="200" y="95" width="76" height="15" rx="4" fill="#B44708" opacity="0.45"/>
+    <text x="238" y="106" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" fill="#1E242B">Early 1e-6</text>
+    <rect x="282" y="95" width="66" height="15" rx="4" fill="#B44708" opacity="0.72"/>
+    <text x="315" y="106" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" fill="#FFF">Mid 1e-5</text>
+    <rect x="354" y="95" width="60" height="15" rx="4" fill="#B44708"/>
+    <text x="384" y="106" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" fill="#FFF">Head 1e-3</text>
+    <text x="306" y="128" text-anchor="middle" font-size="9.2" fill="#B83248" font-weight="700">⚠ Needs &gt;50k labels or early stopping</text>
+    <text x="306" y="140" text-anchor="middle" font-size="8.4" fill="#59636E">Geneformer · DNABERT-2 · BioBERT</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#B44708">Use small LR (1e-5), LLRD, and validation early-stop.</text>
+  </g>
+  <g transform="translate(28,326)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#5E469C">03</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">LoRA Low-Rank Adaptation</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#5E469C">0.1–1%</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Frozen W + trainable ΔW = (α/r)BA in attention</text>
+    
+    <rect x="20" y="72" width="78" height="72" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+    <text x="59" y="104" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="800" fill="#475569">W 🔒</text>
+    <text x="59" y="122" text-anchor="middle" font-size="8.5" fill="#59636E">d × d frozen</text>
+    <text x="112" y="113" text-anchor="middle" font-size="16" font-weight="800" fill="#5E469C">+</text>
+    <rect x="128" y="72" width="26" height="72" rx="5" fill="#5E469C"/>
+    <text x="141" y="111" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#FFF">B</text>
+    <rect x="160" y="96" width="74" height="24" rx="5" fill="#5E469C" opacity="0.82"/>
+    <text x="197" y="111.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#FFF">A (r×d)</text>
+    <text x="197" y="88" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" fill="#5E469C">rank r = 4–64</text>
+    <text x="197" y="135" text-anchor="middle" font-size="8.2" fill="#59636E">B=0 init · A rand</text>
+    <line x1="242" y1="108" x2="270" y2="108" stroke="#256D43" stroke-width="2" marker-end="url(#ft0_arr_gr)"/>
+    <rect x="278" y="72" width="146" height="72" rx="8" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1.2"/>
+    <text x="351" y="96" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#256D43">W' = W + (α/r)BA</text>
+    <text x="351" y="114" text-anchor="middle" font-size="9" fill="#475569">Merged at deploy</text>
+    <text x="351" y="131" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#256D43">0ms latency overhead</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#5E469C">Merge BA into W after training → zero latency cost.</text>
+  </g>
+  <g transform="translate(490,326)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#5E469C">04</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">QLoRA, DoRA &amp; rsLoRA</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#5E469C">VARIANTS</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">4-bit quantization and magnitude–direction splits</text>
+    
+    <rect x="18" y="72" width="196" height="74" rx="9" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1.2"/>
+    <text x="116" y="93" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#5E469C">QLoRA (Dettmers 2023)</text>
+    <text x="116" y="111" text-anchor="middle" font-size="9.2" fill="#475569">4-bit NF4 frozen backbone</text>
+    <text x="116" y="126" text-anchor="middle" font-size="9.2" fill="#475569">+ bf16 LoRA adapters</text>
+    <text x="116" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="700" fill="#5E469C">65B model on 1 GPU</text>
+    <rect x="228" y="72" width="196" height="74" rx="9" fill="#EEF4FC" stroke="#B8CEF0" stroke-width="1.2"/>
+    <text x="326" y="93" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#2457B8">DoRA &amp; rsLoRA (2024)</text>
+    <text x="326" y="111" text-anchor="middle" font-size="9.2" fill="#475569">DoRA: W = m · (V+ΔV)/‖·‖</text>
+    <text x="326" y="126" text-anchor="middle" font-size="9.2" fill="#475569">rsLoRA: scale by α / √r</text>
+    <text x="326" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.3" font-weight="700" fill="#2457B8">Stable on small bio data</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#5E469C">Fits 65B protein/DNA models on a single 24GB GPU.</text>
+  </g>
+  <g transform="translate(28,528)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0F7A8A">05</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">Bottleneck Adapters</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#0F7A8A">0.5–2%</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Insert d→m→GELU→d modules inside each block</text>
+    
+    <rect x="18" y="74" width="70" height="68" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+    <text x="53" y="105" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#475569">Frozen</text>
+    <text x="53" y="119" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#59636E">MHA/FFN</text>
+    <line x1="90" y1="108" x2="112" y2="108" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#ft0_arr_tl)"/>
+    <rect x="118" y="74" width="142" height="68" rx="8" fill="#EDF8FA" stroke="#0F7A8A" stroke-width="1.3"/>
+    <text x="189" y="95" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0F7A8A">Bottleneck + Skip</text>
+    <text x="189" y="113" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" fill="#1E242B">d → m → GELU → d</text>
+    <text x="189" y="130" text-anchor="middle" font-size="8.4" fill="#59636E">m = 64–256 (vs d = 768+)</text>
+    <line x1="262" y1="108" x2="284" y2="108" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#ft0_arr_tl)"/>
+    <rect x="290" y="74" width="134" height="68" rx="8" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1.1"/>
+    <text x="357" y="95" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#B44708">Pfeiffer (~1.8%)</text>
+    <text x="357" y="112" text-anchor="middle" font-size="8.8" fill="#475569">FFN-only · modular</text>
+    <text x="357" y="128" text-anchor="middle" font-size="8.5" fill="#59636E">scPEFT · AdapterFusion</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#0F7A8A">Modular &amp; composable; scPEFT beats Full FT on rare cells.</text>
+  </g>
+  <g transform="translate(490,528)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#5E469C">06</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">Prefix &amp; Prompt Tuning</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#5E469C">&lt;0.1%</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Prepend continuous virtual tokens; freeze backbone</text>
+    
+    <rect x="18" y="74" width="46" height="32" rx="6" fill="#5E469C"/>
+    <text x="41" y="94" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#FFF">P₁</text>
+    <rect x="70" y="74" width="46" height="32" rx="6" fill="#5E469C" opacity="0.82"/>
+    <text x="93" y="94" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#FFF">P₂</text>
+    <line x1="126" y1="74" x2="126" y2="106" stroke="#E3DDD2" stroke-width="2" stroke-dasharray="4,3"/>
+    <rect x="136" y="74" width="60" height="32" rx="6" fill="#0F7A8A"/>
+    <text x="166" y="94" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#FFF">Gene1</text>
+    <rect x="202" y="74" width="60" height="32" rx="6" fill="#0F7A8A" opacity="0.82"/>
+    <text x="232" y="94" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#FFF">Gene2</text>
+    <line x1="268" y1="90" x2="294" y2="90" stroke="#5E469C" stroke-width="1.8" marker-end="url(#ft0_arr_pu)"/>
+    <rect x="300" y="74" width="124" height="32" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.2"/>
+    <text x="362" y="94" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#475569">Frozen LLM 🔒</text>
+    <rect x="18" y="114" width="196" height="32" rx="6" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1"/>
+    <text x="116" y="133.5" text-anchor="middle" font-size="9" font-weight="700" fill="#5E469C">Prefix: K,V at EVERY layer</text>
+    <rect x="226" y="114" width="198" height="32" rx="6" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1"/>
+    <text x="325" y="133.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0F7A8A">Prompt: input layer only (≥10B)</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#5E469C">Zero architectural edits; ideal for regulatory freezes.</text>
+  </g>
+  <g transform="translate(28,730)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#256D43">07</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">Zero-Shot &amp; Log-Likelihood</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#256D43">0% UPDATE</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Score cells or mutations directly from pretraining</text>
+    
+    <rect x="18" y="72" width="196" height="74" rx="9" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1.2"/>
+    <text x="116" y="93" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#256D43">Embedding + kNN</text>
+    <text x="116" y="111" text-anchor="middle" font-size="9" fill="#475569">Query cell → frozen embed</text>
+    <text x="116" y="126" text-anchor="middle" font-size="9" fill="#475569">Match nearest atlas label</text>
+    <text x="116" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" fill="#256D43">Geneformer · scGPT</text>
+    <rect x="228" y="72" width="196" height="74" rx="9" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1.2"/>
+    <text x="326" y="93" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0F7A8A">Masked Log-Likelihood</text>
+    <text x="326" y="111" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#1E242B">log P(mut) − log P(WT)</text>
+    <text x="326" y="126" text-anchor="middle" font-size="9" fill="#475569">Zero-shot variant effect</text>
+    <text x="326" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" fill="#0F7A8A">ESM2 · DNABERT-2</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#256D43">No task labels needed for ESM2 variants or atlas kNN.</text>
+  </g>
+  <g transform="translate(490,730)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#EEF4FC" stroke="#B8CEF0" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#2457B8">08</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">In-Context Learning (ICL)</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#EEF4FC" stroke="#B8CEF0" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#2457B8">FEW-SHOT</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Read k reference cells + query in one forward pass</text>
+    
+    <rect x="18" y="72" width="248" height="74" rx="9" fill="#EEF4FC" stroke="#B8CEF0" stroke-width="1.2"/>
+    <text x="142" y="90" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#2457B8">SHARED CONTEXT WINDOW</text>
+    <rect x="28" y="98" width="70" height="18" rx="4" fill="#2457B8" opacity="0.82"/>
+    <text x="63" y="110" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" fill="#FFF">Cell₁: lbl₁</text>
+    <rect x="104" y="98" width="70" height="18" rx="4" fill="#2457B8" opacity="0.82"/>
+    <text x="139" y="110" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" fill="#FFF">Cell₂: lbl₂</text>
+    <rect x="180" y="98" width="76" height="18" rx="4" fill="#B44708" stroke="#B44708" stroke-width="1"/>
+    <text x="218" y="110" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" fill="#FFF">Query: ?</text>
+    <text x="142" y="135" text-anchor="middle" font-size="8.6" fill="#59636E">k=5–50 demo cells · 0 weight updates</text>
+    <line x1="270" y1="109" x2="296" y2="109" stroke="#2457B8" stroke-width="1.8" marker-end="url(#ft0_arr_bl)"/>
+    <rect x="302" y="72" width="122" height="74" rx="9" fill="#FFFFFF" stroke="#2457B8" stroke-width="1.3"/>
+    <text x="363" y="97" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#2457B8">STACK / C2S</text>
+    <text x="363" y="114" text-anchor="middle" font-size="8.8" fill="#475569">Predicted state</text>
+    <text x="363" y="131" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" fill="#256D43">Attention-only</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#2457B8">STACK &amp; C2S-Scale adapt via attention without gradients.</text>
+  </g>
+  <g transform="translate(28,932)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#FDF6EA" stroke="#E9CFA0" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#A8660F">09</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">Task Heads &amp; Pooling</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#FDF6EA" stroke="#E9CFA0" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#A8660F">OUTPUTS</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Match token pooling and loss to biological readout</text>
+    
+    <rect x="18" y="72" width="126" height="74" rx="8" fill="#FDF6EA" stroke="#E9CFA0" stroke-width="1.1"/>
+    <text x="81" y="93" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700" fill="#A8660F">[CLS] / Mean</text>
+    <text x="81" y="111" text-anchor="middle" font-size="8.8" fill="#475569">Linear(d→C)</text>
+    <text x="81" y="126" text-anchor="middle" font-size="8.4" fill="#59636E">Cell type · disease</text>
+    <text x="81" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" fill="#A8660F">Cross-entropy</text>
+    <rect x="158" y="72" width="126" height="74" rx="8" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1.1"/>
+    <text x="221" y="93" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700" fill="#0F7A8A">Per-Token</text>
+    <text x="221" y="111" text-anchor="middle" font-size="8.8" fill="#475569">Linear / Structure</text>
+    <text x="221" y="126" text-anchor="middle" font-size="8.4" fill="#59636E">Gene expr · 3D fold</text>
+    <text x="221" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" fill="#0F7A8A">MSE / NB / FAPE</text>
+    <rect x="298" y="72" width="126" height="74" rx="8" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1.1"/>
+    <text x="361" y="93" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700" fill="#5E469C">Pairwise</text>
+    <text x="361" y="111" text-anchor="middle" font-size="8.8" fill="#475569">Bilinear(gᵢ,gⱼ)</text>
+    <text x="361" y="126" text-anchor="middle" font-size="8.4" fill="#59636E">GRN edges · Δ-expr</text>
+    <text x="361" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.8" fill="#5E469C">BCE / DEG-MSE</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#A8660F">A mismatched head ruins even the strongest backbone.</text>
+  </g>
+  <g transform="translate(490,932)">
+    <rect width="442" height="186" rx="14" fill="#FFFFFF" stroke="#E3DDD2" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="22" rx="6" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1"/>
+    <text x="30" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#256D43">10</text>
+    <text x="55" y="29" font-size="14.5" font-weight="800" fill="#1E242B">Probe-First Escalation</text>
+    <rect x="338" y="13" width="90" height="22" rx="11" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1"/>
+    <text x="383" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#256D43">WORKFLOW</text>
+    <text x="14" y="53" font-size="11.5" fill="#59636E">Earn every trainable parameter on held-out donors</text>
+    
+    <rect x="18" y="76" width="114" height="66" rx="8" fill="#EEF8F2" stroke="#256D43" stroke-width="1.3"/>
+    <text x="75" y="97" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700" fill="#256D43">1. Probe First</text>
+    <text x="75" y="114" text-anchor="middle" font-size="8.5" fill="#475569">Frozen Linear/MLP</text>
+    <text x="75" y="130" text-anchor="middle" font-size="8" fill="#59636E">Fast sanity check</text>
+    <line x1="134" y1="109" x2="156" y2="109" stroke="#5E469C" stroke-width="1.8" marker-end="url(#ft0_arr_pu)"/>
+    <rect x="162" y="76" width="114" height="66" rx="8" fill="#F3EFFB" stroke="#5E469C" stroke-width="1.3"/>
+    <text x="219" y="97" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700" fill="#5E469C">2. LoRA / PEFT</text>
+    <text x="219" y="114" text-anchor="middle" font-size="8.5" fill="#475569">500–50k labels</text>
+    <text x="219" y="130" text-anchor="middle" font-size="8" fill="#59636E">Best multi-task</text>
+    <line x1="278" y1="109" x2="300" y2="109" stroke="#B44708" stroke-width="1.8" marker-end="url(#ft0_arr_or)"/>
+    <rect x="306" y="76" width="118" height="66" rx="8" fill="#FFF5EC" stroke="#B44708" stroke-width="1.3"/>
+    <text x="365" y="97" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700" fill="#B44708">3. Full FT+LLRD</text>
+    <text x="365" y="114" text-anchor="middle" font-size="8.5" fill="#475569">&gt;50k or big shift</text>
+    <text x="365" y="130" text-anchor="middle" font-size="8" fill="#59636E">Held-out donor test</text>
+    
+    <text x="14" y="172" font-size="11" font-weight="700" fill="#256D43">An 88K MLP on frozen ESM2 beats LoRA on balanced PPI.</text>
+  </g>
+  <text x="480" y="1148" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#7A8490">Fine-Tuning &amp; Adaptation Summary · K-Pop Rehearsal Lens (Probe → PEFT → Full FT · Zero-Shot &amp; Task Heads)</text>
+</svg>
+            <figcaption style="margin-top:10px; font-size:.86rem; color:#64748b;">
+                <strong>At-a-glance adaptation poster (10 principles).</strong> Every biological transfer workflow chooses where to sit along the trainable-parameter spectrum (01–08), pairs it with a matching task head &amp; pooling rule (09), and validates each step on held-out donors starting from a frozen probe (10).
+            </figcaption>
+        </figure>
+    </section>
+
     <!-- CONCEPTS -->
     <section class="content-section" id="concepts">
         <h2><i class="fas fa-cubes"></i> Visual Guide to Adaptation Strategies</h2>
@@ -349,60 +653,94 @@
                     <div class="concept-subtitle">Update all model parameters on task-specific data — maximum flexibility, maximum risk</div>
                 </div>
             </div>
-            <div class="adaptation-svg-wrapper">
-                <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;">
-                    <defs>
-                        <linearGradient id="ftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#f0fdfa"/><stop offset="100%" stop-color="#fff7ed"/>
-                        </linearGradient>
-                        <linearGradient id="trainedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#0f766e"/>
-                        </linearGradient>
-                        <linearGradient id="ftdGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#ea580c"/>
-                        </linearGradient>
-                        <marker id="arrowFT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                            <polygon points="0 0, 7 3.5, 0 7" fill="#0d9488"/>
-                        </marker>
-                        <marker id="arrowRed" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                            <polygon points="0 0, 7 3.5, 0 7" fill="#ef4444"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="680" height="210" fill="url(#ftGrad)" rx="10"/>
-                    <!-- Pretrained model (before) -->
-                    <text x="155" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Before: Pretrained Foundation Model</text>
-                    <rect x="30" y="32" width="250" height="130" rx="10" fill="rgba(13,148,136,0.08)" stroke="#0d9488" stroke-width="1.5"/>
-                    <!-- Layers (all teal = pretrained) -->
-                    <rect x="44" y="42" width="222" height="22" rx="5" fill="url(#trainedGrad)" opacity=".85"/>
-                    <text x="155" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="white">Layer 1 — Attention + FFN (frozen weights θ)</text>
-                    <rect x="44" y="70" width="222" height="22" rx="5" fill="url(#trainedGrad)" opacity=".85"/>
-                    <text x="155" y="85" text-anchor="middle" font-size="9" font-weight="700" fill="white">Layer 2 — Attention + FFN (frozen weights θ)</text>
-                    <rect x="44" y="98" width="222" height="22" rx="5" fill="url(#trainedGrad)" opacity=".85"/>
-                    <text x="155" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="white">Layer N — Attention + FFN (frozen weights θ)</text>
-                    <text x="155" y="136" text-anchor="middle" font-size="10" fill="#64748b">···</text>
-                    <rect x="44" y="144" width="222" height="22" rx="5" fill="rgba(200,200,200,0.6)" stroke="#9ca3af" stroke-width="1"/>
-                    <text x="155" y="159" text-anchor="middle" font-size="9" fill="#6b7280">No task head</text>
-                    <!-- Arrow -->
-                    <text x="310" y="90" text-anchor="middle" font-size="22" fill="#f97316">→</text>
-                    <text x="310" y="108" text-anchor="middle" font-size="9" fill="#c2410c" font-weight="700">train on</text>
-                    <text x="310" y="120" text-anchor="middle" font-size="9" fill="#c2410c" font-weight="700">task data</text>
-                    <!-- Fine-tuned model (after) -->
-                    <text x="530" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">After: Fine-Tuned Model</text>
-                    <rect x="380" y="32" width="282" height="130" rx="10" fill="rgba(249,115,22,0.08)" stroke="#f97316" stroke-width="1.5"/>
-                    <rect x="394" y="42" width="254" height="22" rx="5" fill="url(#ftdGrad)" opacity=".85"/>
-                    <text x="521" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="white">Layer 1 — ALL weights updated (θ → θ')</text>
-                    <rect x="394" y="70" width="254" height="22" rx="5" fill="url(#ftdGrad)" opacity=".85"/>
-                    <text x="521" y="85" text-anchor="middle" font-size="9" font-weight="700" fill="white">Layer 2 — ALL weights updated (θ → θ')</text>
-                    <rect x="394" y="98" width="254" height="22" rx="5" fill="url(#ftdGrad)" opacity=".85"/>
-                    <text x="521" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="white">Layer N — ALL weights updated (θ → θ')</text>
-                    <text x="521" y="136" text-anchor="middle" font-size="10" fill="#64748b">···</text>
-                    <rect x="394" y="144" width="254" height="22" rx="5" fill="#0d9488"/>
-                    <text x="521" y="159" text-anchor="middle" font-size="9" font-weight="700" fill="white">Task Head — Linear / MLP (new, trained from scratch)</text>
-                    <!-- Catastrophic forgetting warning -->
-                    <text x="340" y="185" text-anchor="middle" font-size="10" fill="#ef4444" font-weight="700">&#x26A0; Catastrophic forgetting risk: pretrained representations may be overwritten if training data is small</text>
-                    <text x="340" y="200" text-anchor="middle" font-size="9" fill="#475569">Mitigation: low learning rate (1e-5 to 1e-4), early stopping, layer-wise learning rate decay (LLRD)</text>
-                </svg>
-            </div>
+            <figure class="adaptation-svg-wrapper" style="margin:20px 0 22px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="Full Fine-Tuning and Layer-Wise Learning Rate Decay" style="width:100%;height:auto;display:block;border-radius:16px;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ft1_arr_or" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#B44708"/>
+    </marker>
+    <marker id="ft1_arr_tl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#0F7A8A"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="418" rx="16" fill="#FAF8F3" stroke="#E3DDD2" stroke-width="1.5"/>
+
+    <rect x="28" y="22" width="234" height="24" rx="12" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1.2"/>
+  <text x="145.0" y="37.8" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#B44708">STRATEGY 1 · 100% WEIGHTS</text>
+  <text x="28" y="74" font-size="23" font-weight="800" fill="#1E242B">Full Fine-Tuning &amp; Layer-Wise Learning Rate Decay (LLRD)</text>
+  <text x="28" y="96" font-size="13" fill="#59636E">Every pretrained parameter θ updates to θ' alongside a new task head — maximum plasticity, highest forgetting risk.</text>
+
+  <!-- Left panel: Pretrained Backbone -->
+  <rect x="28" y="116" width="268" height="202" rx="14" fill="#FFFFFF" stroke="#A7D9E2" stroke-width="1.4"/>
+  <text x="162" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0F7A8A">BEFORE: PRETRAINED MODEL (θ)</text>
+  <rect x="46" y="152" width="232" height="28" rx="7" fill="#0F7A8A" opacity="0.88"/>
+  <text x="162" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Layer 1 · General bio motifs (θ<tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5">)</tspan></text>
+  <rect x="46" y="187" width="232" height="28" rx="7" fill="#0F7A8A" opacity="0.88"/>
+  <text x="162" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Layer 2..k · Pathways / structure (θ<tspan dy="2.5" font-size="8">k</tspan><tspan dy="-2.5">)</tspan></text>
+  <rect x="46" y="222" width="232" height="28" rx="7" fill="#0F7A8A" opacity="0.88"/>
+  <text x="162" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Layer N · High-level cell state (θ<tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5">)</tspan></text>
+  <rect x="46" y="259" width="232" height="26" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="4,3"/>
+  <text x="162" y="276" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#59636E">No downstream task head yet</text>
+  <text x="162" y="305" text-anchor="middle" font-size="10.5" fill="#0F7A8A" font-weight="700">Pretrained on 30M–50M unlabeled cells</text>
+
+  <!-- Middle panel: LLRD Gradient Ladder -->
+  <rect x="320" y="116" width="276" height="202" rx="14" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1.4"/>
+  <text x="458" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#B44708">LLRD GRADIENT SCHEDULE</text>
+  <text x="458" y="156" text-anchor="middle" font-size="10.5" fill="#59636E">Protect early layers · adapt late layers</text>
+
+  <!-- 4 horizontal gradient bars showing LLRD decay -->
+  <text x="336" y="182" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#475569">Layer 1</text>
+  <rect x="398" y="171" width="52" height="15" rx="4" fill="#B44708" opacity="0.45"/>
+  <text x="458" y="182" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#B44708">lr = 1e-6</text>
+
+  <text x="336" y="214" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#475569">Mid L</text>
+  <rect x="398" y="203" width="96" height="15" rx="4" fill="#B44708" opacity="0.68"/>
+  <text x="502" y="214" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#B44708">lr = 1e-5</text>
+
+  <text x="336" y="246" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#475569">Top L</text>
+  <rect x="398" y="235" width="132" height="15" rx="4" fill="#B44708" opacity="0.88"/>
+  <text x="538" y="246" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#B44708">lr = 5e-5</text>
+
+  <text x="336" y="278" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#256D43">Head</text>
+  <rect x="398" y="267" width="152" height="15" rx="4" fill="#256D43"/>
+  <text x="556" y="278" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#256D43">1e-3</text>
+
+  <text x="458" y="305" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#B44708" font-weight="700">lr(l) = lr_top · ξ^(N − l),  ξ ≈ 0.85–0.95</text>
+
+  <!-- Arrows connecting panels -->
+  <line x1="296" y1="217" x2="316" y2="217" stroke="#B44708" stroke-width="2.2" marker-end="url(#ft1_arr_or)"/>
+  <line x1="596" y1="217" x2="616" y2="217" stroke="#B44708" stroke-width="2.2" marker-end="url(#ft1_arr_or)"/>
+    <circle r="3.8" fill="#B44708" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M 296 217 L 316 217"/>
+  </circle>
+    <circle r="3.8" fill="#B44708" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M 596 217 L 616 217"/>
+  </circle>
+
+  <!-- Right panel: Fine-Tuned Model -->
+  <rect x="622" y="116" width="310" height="202" rx="14" fill="#FFFFFF" stroke="#F1C39B" stroke-width="1.4"/>
+  <text x="777" y="140" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#B44708">AFTER: FINE-TUNED MODEL (θ')</text>
+  <rect x="640" y="152" width="274" height="28" rx="7" fill="#B44708" opacity="0.62"/>
+  <text x="777" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Layer 1 · Slightly nudged (θ<tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5"> → θ</tspan><tspan dy="2.5" font-size="8">1</tspan><tspan dy="-2.5">')</tspan></text>
+  <rect x="640" y="187" width="274" height="28" rx="7" fill="#B44708" opacity="0.80"/>
+  <text x="777" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Layer 2..k · Adapted features (θ<tspan dy="2.5" font-size="8">k</tspan><tspan dy="-2.5"> → θ</tspan><tspan dy="2.5" font-size="8">k</tspan><tspan dy="-2.5">')</tspan></text>
+  <rect x="640" y="222" width="274" height="28" rx="7" fill="#B44708"/>
+  <text x="777" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Layer N · Task-specialized (θ<tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5"> → θ</tspan><tspan dy="2.5" font-size="8">N</tspan><tspan dy="-2.5">')</tspan></text>
+  <rect x="640" y="259" width="274" height="26" rx="7" fill="#256D43"/>
+  <text x="777" y="276" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Task Head · Linear / MLP (trained from scratch)</text>
+  <text x="777" y="305" text-anchor="middle" font-size="10.5" fill="#B44708" font-weight="700">100% weights saved per task (full checkpoint)</text>
+
+  <!-- Bottom warning strip -->
+  <rect x="28" y="334" width="904" height="68" rx="12" fill="#FDF0F2" stroke="#ECBAC3" stroke-width="1.3"/>
+  <text x="48" y="357" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#B83248">⚠ CATASTROPHIC FORGETTING &amp; THREE STANDARD MITIGATIONS</text>
+  <text x="48" y="378" font-size="12" fill="#1E242B"><tspan font-weight="700" fill="#B83248">Risk:</tspan> Small labeled sets overwrite pretrained biology.  <tspan font-weight="700" fill="#B44708">Mitigate:</tspan> (1) Low LR (1e-5–1e-4)  ·  (2) LLRD  ·  (3) Early stop on held-out donor validation.</text>
+  <text x="48" y="394" font-size="11" fill="#59636E">Best when you have &gt;50k clean labels (Geneformer cell annotation, DNABERT-2) or severe domain shift (with unsupervised domain-adaptive FT first).</text>
+
+</svg>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Full fine-tuning &amp; LLRD gradient schedule.</strong> All weights move from &theta; to &theta;&prime; alongside a freshly initialized task head; Layer-Wise Learning Rate Decay uses smaller steps on early general biological motifs and larger steps near the output to prevent catastrophic forgetting.</figcaption>
+            </figure>
             <p class="concept-text">
                 Full fine-tuning updates <strong>all parameters</strong> of the pretrained model plus a newly
                 added task head, using labeled data from the target task. Every gradient step modifies the
@@ -441,68 +779,116 @@
                     <div class="concept-subtitle">Freeze all original weights; inject trainable low-rank matrix pairs ΔW = BA into each attention layer</div>
                 </div>
             </div>
-            <div class="adaptation-svg-wrapper">
-                <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;">
-                    <defs>
-                        <linearGradient id="loraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f5f3ff"/><stop offset="100%" stop-color="#f0fdfa"/>
-                        </linearGradient>
-                        <marker id="arrowL" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                            <polygon points="0 0, 6 3, 0 6" fill="#8b5cf6"/>
-                        </marker>
-                        <marker id="arrowLo" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                            <polygon points="0 0, 6 3, 0 6" fill="#0d9488"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="680" height="250" fill="url(#loraGrad)" rx="10"/>
-                    <!-- title -->
-                    <text x="200" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">LoRA modifies one weight matrix W (e.g., W_Q in self-attention)</text>
-                    <!-- W (frozen) -->
-                    <rect x="30" y="40" width="110" height="130" rx="8" fill="rgba(100,116,139,0.15)" stroke="#64748b" stroke-width="2"/>
-                    <text x="85" y="98" text-anchor="middle" font-size="22" font-weight="800" fill="#475569">W</text>
-                    <text x="85" y="120" text-anchor="middle" font-size="10" fill="#64748b">(d × d)</text>
-                    <text x="85" y="135" text-anchor="middle" font-size="9" fill="#64748b">frozen &#x1F512;</text>
-                    <text x="85" y="186" text-anchor="middle" font-size="9" fill="#475569">e.g. 768×768 = 590K params</text>
-                    <!-- plus -->
-                    <text x="162" y="112" text-anchor="middle" font-size="20" font-weight="800" fill="#0d9488">+</text>
-                    <!-- B matrix (narrow, vertical) -->
-                    <rect x="185" y="40" width="36" height="130" rx="6" fill="#8b5cf6"/>
-                    <text x="203" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="white">B</text>
-                    <text x="203" y="114" text-anchor="middle" font-size="8" fill="#ddd6fe">d×r</text>
-                    <!-- A matrix (wide, horizontal) -->
-                    <rect x="229" y="93" width="130" height="36" rx="6" fill="#8b5cf6"/>
-                    <text x="294" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="white">A  (r×d)</text>
-                    <!-- rank junction marker (no box, no overlap) -->
-                    <text x="225" y="87" text-anchor="middle" font-size="10" font-weight="800" fill="#6d28d9">r</text>
-                    <text x="203" y="186" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9">rank r = 4–64</text>
-                    <text x="294" y="142" text-anchor="middle" font-size="8" fill="#64748b">A random init · B zero init</text>
-                    <!-- equals -->
-                    <text x="383" y="112" text-anchor="middle" font-size="20" font-weight="800" fill="#475569">=</text>
-                    <!-- effective weight -->
-                    <rect x="408" y="40" width="110" height="130" rx="8" fill="rgba(13,148,136,0.15)" stroke="#0d9488" stroke-width="2"/>
-                    <text x="463" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">W + (α/r)BA</text>
-                    <text x="463" y="110" text-anchor="middle" font-size="10" fill="#64748b">effective weight</text>
-                    <text x="463" y="125" text-anchor="middle" font-size="9" fill="#64748b">same shape as W</text>
-                    <text x="463" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">merged at inference</text>
-                    <text x="463" y="156" text-anchor="middle" font-size="8" fill="#64748b">→ zero inference overhead</text>
-                    <text x="463" y="186" text-anchor="middle" font-size="9" fill="#0d9488">same 768×768, zero latency</text>
-                    <!-- scaling box -->
-                    <rect x="545" y="40" width="125" height="130" rx="8" fill="rgba(249,115,22,0.08)" stroke="rgba(249,115,22,0.3)"/>
-                    <text x="607" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">Scaling: α/r</text>
-                    <text x="607" y="82" text-anchor="middle" font-size="9" fill="#475569">h = Wx + (α/r)·BAx</text>
-                    <text x="607" y="98" text-anchor="middle" font-size="9" fill="#475569">α = scaling factor</text>
-                    <text x="607" y="114" text-anchor="middle" font-size="9" fill="#475569">larger r → more capacity</text>
-                    <text x="607" y="130" text-anchor="middle" font-size="9" fill="#475569">smaller r → more regularization</text>
-                    <text x="607" y="150" text-anchor="middle" font-size="9" font-weight="700" fill="#c2410c">Apply to: Q, V (minimal)</text>
-                    <text x="607" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#c2410c">or Q, K, V, O, FFN</text>
-                    <!-- trainable params box (below B/A, no overlap) -->
-                    <rect x="172" y="196" width="200" height="40" rx="8" fill="rgba(139,92,246,0.12)" stroke="rgba(139,92,246,0.3)"/>
-                    <text x="272" y="212" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9">e.g. r=8: 2·768·8 = 12,288 (vs 590K)</text>
-                    <text x="272" y="226" text-anchor="middle" font-size="8" fill="#64748b">~2.1% of W; merged after training</text>
-                    <!-- bottom note -->
-                    <text x="340" y="246" text-anchor="middle" font-size="9" fill="#64748b">LoRA storage: save only B, A per task — switch tasks by swapping ΔW = BA</text>
-                </svg>
-            </div>
+            <figure class="adaptation-svg-wrapper" style="margin:20px 0 22px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="LoRA Low-Rank Adaptation and Zero-Overhead Weight Merging" style="width:100%;height:auto;display:block;border-radius:16px;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ft2_arr_sl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="ft2_arr_pu" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#5E469C"/>
+    </marker>
+    <marker id="ft2_arr_gr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#256D43"/>
+    </marker>
+    <marker id="ft2_arr_or" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#B44708"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="428" rx="16" fill="#FAF8F3" stroke="#E3DDD2" stroke-width="1.5"/>
+
+    <rect x="28" y="22" width="240" height="24" rx="12" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1.2"/>
+  <text x="148.0" y="37.8" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#5E469C">STRATEGY 2 · 0.1–1% WEIGHTS</text>
+  <text x="28" y="74" font-size="23" font-weight="800" fill="#1E242B">LoRA: Frozen Backbone W + Low-Rank ΔW = (α/r)BA</text>
+  <text x="28" y="96" font-size="13" fill="#59636E">Freeze original attention matrices W; train a compact bottleneck pair A and B, then merge into W for zero inference latency.</text>
+
+  <!-- Main diagram container -->
+  <rect x="28" y="116" width="904" height="222" rx="14" fill="#FFFFFF" stroke="#C9BCEB" stroke-width="1.3"/>
+
+  <!-- Input x -->
+  <rect x="46" y="198" width="66" height="44" rx="10" fill="#2457B8" />
+  <text x="79" y="218" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="800" fill="#FFF">x</text>
+  <text x="79" y="233" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#DBEAFE">dim d</text>
+
+  <!-- Branch split lines -->
+  <path d="M 112 220 L 146 220 L 146 168 L 184 168" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ft2_arr_sl)"/>
+  <path d="M 112 220 L 146 220 L 146 276 L 184 276" fill="none" stroke="#5E469C" stroke-width="2.2" marker-end="url(#ft2_arr_pu)"/>
+    <circle r="3.8" fill="#475569" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M 112 220 L 146 220 L 146 168 L 184 168"/>
+  </circle>
+    <circle r="3.8" fill="#5E469C" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" begin="0.3s" repeatCount="indefinite" path="M 112 220 L 146 220 L 146 276 L 184 276"/>
+  </circle>
+
+  <!-- Top path: Frozen W -->
+  <rect x="190" y="132" width="268" height="72" rx="12" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/>
+  <text x="324" y="158" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" fill="#475569">Pretrained W  (d × d)  🔒</text>
+  <text x="324" y="177" text-anchor="middle" font-size="11" fill="#59636E">100% frozen · no gradients stored</text>
+  <text x="324" y="194" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" fill="#475569">e.g. 768 × 768 = 589,824 params</text>
+
+  <!-- Bottom path: Trainable A -> B -> (alpha/r) -->
+  <rect x="190" y="246" width="102" height="58" rx="10" fill="#5E469C"/>
+  <text x="241" y="271" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="800" fill="#FFF">A  (r × d)</text>
+  <text x="241" y="289" text-anchor="middle" font-size="9.5" fill="#EDE9FE">random init</text>
+
+  <line x1="292" y1="275" x2="322" y2="275" stroke="#5E469C" stroke-width="2.2" marker-end="url(#ft2_arr_pu)"/>
+  <text x="307" y="266" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#5E469C">r</text>
+
+  <rect x="328" y="246" width="102" height="58" rx="10" fill="#5E469C" opacity="0.88"/>
+  <text x="379" y="271" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="800" fill="#FFF">B  (d × r)</text>
+  <text x="379" y="289" text-anchor="middle" font-size="9.5" fill="#EDE9FE">zero init (ΔW=0)</text>
+
+  <text x="310" y="324" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700" fill="#5E469C">r = 8 → 2·768·8 = 12,288 trainable (~2.1% of W)</text>
+
+  <!-- Scale badge -->
+  <line x1="430" y1="275" x2="462" y2="275" stroke="#B44708" stroke-width="2.2" marker-end="url(#ft2_arr_or)"/>
+  <rect x="468" y="254" width="66" height="42" rx="9" fill="#FFF5EC" stroke="#B44708" stroke-width="1.4"/>
+  <text x="501" y="274" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="800" fill="#B44708">× α/r</text>
+  <text x="501" y="289" text-anchor="middle" font-size="8.5" fill="#59636E">scale</text>
+
+  <!-- Merge into + node -->
+  <path d="M 458 168 L 574 168 L 574 198" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ft2_arr_sl)"/>
+  <path d="M 534 275 L 574 275 L 574 242" fill="none" stroke="#5E469C" stroke-width="2.2" marker-end="url(#ft2_arr_pu)"/>
+    <circle r="3.8" fill="#475569" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" begin="1.0s" repeatCount="indefinite" path="M 458 168 L 574 168 L 574 198"/>
+  </circle>
+    <circle r="3.8" fill="#5E469C" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M 534 275 L 574 275 L 574 242"/>
+  </circle>
+
+  <circle cx="574" cy="220" r="18" fill="#EEF8F2" stroke="#256D43" stroke-width="2.2"/>
+  <text x="574" y="226" text-anchor="middle" font-size="20" font-weight="800" fill="#256D43">+</text>
+
+  <line x1="592" y1="220" x2="626" y2="220" stroke="#256D43" stroke-width="2.2" marker-end="url(#ft2_arr_gr)"/>
+    <circle r="3.8" fill="#256D43" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M 592 220 L 626 220"/>
+  </circle>
+
+  <!-- Right card: Merged effective weight -->
+  <rect x="632" y="132" width="280" height="176" rx="12" fill="#EEF8F2" stroke="#256D43" stroke-width="1.5"/>
+  <text x="772" y="158" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#256D43">DEPLOY: ZERO-OVERHEAD MERGE</text>
+  <rect x="652" y="170" width="240" height="36" rx="8" fill="#FFF" stroke="#B0D9C0" stroke-width="1.2"/>
+  <text x="772" y="193" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="800" fill="#256D43">W_eff = W + (α/r)·B·A</text>
+  <text x="772" y="225" text-anchor="middle" font-size="11" fill="#1E242B">• Same (d × d) matrix → <tspan font-weight="700" fill="#256D43">0 ms extra latency</tspan></text>
+  <text x="772" y="245" text-anchor="middle" font-size="11" fill="#1E242B">• Target: <tspan font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" fill="#5E469C">Q, V</tspan> (minimal) or Q,K,V,O,FFN</text>
+  <text x="772" y="265" text-anchor="middle" font-size="11" fill="#1E242B">• Multi-task: swap a few MB of (B, A) weights</text>
+  <text x="772" y="289" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#256D43">model.merge_and_unload()</text>
+
+  <!-- Bottom strip: Variants -->
+  <rect x="28" y="352" width="904" height="60" rx="12" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1.2"/>
+  <text x="48" y="374" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#5E469C">KEY LoRA EXTENSIONS IN BIOLOGY</text>
+  <text x="48" y="396" font-size="12" fill="#1E242B">
+    <tspan font-weight="800" fill="#5E469C">QLoRA</tspan> (4-bit NF4 backbone + bf16 LoRA → 65B on 1 GPU)  ·  <tspan font-weight="800" fill="#2457B8">DoRA</tspan> (magnitude + direction)  ·  <tspan font-weight="800" fill="#B44708">rsLoRA</tspan> (α/√r for large r)  ·  <tspan font-weight="800" fill="#0F7A8A">LoKr / LoHa</tspan>
+  </text>
+
+</svg>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>LoRA low-rank adaptation &amp; zero-overhead merge.</strong> Pretrained W stays completely frozen while compact matrices A (random init) and B (zero init) learn &Delta;W = (&alpha;/r)BA; after training, merging BA back into W eliminates all inference latency overhead.</figcaption>
+            </figure>
             <p class="concept-text">
                 LoRA (Hu et al., 2022) freezes all original model parameters and injects a pair of trainable
                 low-rank matrices <strong>B (d×r)</strong> and <strong>A (r×d)</strong> in parallel with each
@@ -543,62 +929,121 @@
                     <div class="concept-subtitle">Insert small bottleneck modules inside each transformer block — modular, composable, task-specific</div>
                 </div>
             </div>
-            <div class="adaptation-svg-wrapper">
-                <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;">
-                    <defs>
-                        <linearGradient id="adGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fff7ed"/><stop offset="100%" stop-color="#f0fdfa"/>
-                        </linearGradient>
-                        <marker id="arrowAD" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                            <polygon points="0 0, 6 3, 0 6" fill="#0d9488"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="680" height="220" fill="url(#adGrad)" rx="10"/>
-                    <!-- Standard transformer block (left) -->
-                    <text x="155" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Standard Transformer Block</text>
-                    <rect x="30" y="28" width="250" height="170" rx="10" fill="rgba(100,116,139,0.07)" stroke="#94a3b8" stroke-width="1.5"/>
-                    <!-- Attention -->
-                    <rect x="55" y="40" width="200" height="32" rx="6" fill="#64748b"/>
-                    <text x="155" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="white">Multi-Head Self-Attention (frozen)</text>
-                    <!-- Add & Norm -->
-                    <rect x="55" y="80" width="200" height="20" rx="4" fill="rgba(100,116,139,0.4)"/>
-                    <text x="155" y="94" text-anchor="middle" font-size="9" fill="white">Add &amp; Norm</text>
-                    <!-- FFN -->
-                    <rect x="55" y="108" width="200" height="32" rx="6" fill="#64748b"/>
-                    <text x="155" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="white">Feed-Forward Network (frozen)</text>
-                    <!-- Add & Norm 2 -->
-                    <rect x="55" y="148" width="200" height="20" rx="4" fill="rgba(100,116,139,0.4)"/>
-                    <text x="155" y="162" text-anchor="middle" font-size="9" fill="white">Add &amp; Norm</text>
-                    <!-- Arrow between blocks -->
-                    <text x="308" y="115" text-anchor="middle" font-size="22" fill="#f97316">→</text>
-                    <text x="308" y="133" text-anchor="middle" font-size="9" fill="#c2410c" font-weight="700">add adapter</text>
-                    <!-- Adapter block (right) — TRUE SERIAL insertion per Houlsby / Pfeiffer -->
-                    <text x="507" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">With Serial Adapters (Houlsby: A+B · Pfeiffer: B only)</text>
-                    <rect x="348" y="26" width="318" height="186" rx="10" fill="rgba(13,148,136,0.07)" stroke="#0d9488" stroke-width="1.5"/>
-                    <!-- Attention (frozen) -->
-                    <rect x="366" y="34" width="282" height="20" rx="5" fill="#64748b" opacity=".88"/>
-                    <text x="507" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="white">Multi-Head Self-Attention (frozen &#x1F512;)</text>
-                    <!-- Adapter A (in series before Add & Norm — Houlsby) -->
-                    <rect x="386" y="59" width="242" height="20" rx="5" fill="#0d9488"/>
-                    <text x="507" y="72" text-anchor="middle" font-size="8.5" font-weight="700" fill="white">Adapter A (Houlsby): d→m→GELU→d + skip</text>
-                    <!-- Add & Norm 1 -->
-                    <rect x="366" y="83" width="282" height="15" rx="3" fill="rgba(100,116,139,0.42)"/>
-                    <text x="507" y="94" text-anchor="middle" font-size="8" fill="white">Add &amp; Norm</text>
-                    <!-- FFN (frozen) -->
-                    <rect x="366" y="103" width="282" height="20" rx="5" fill="#64748b" opacity=".88"/>
-                    <text x="507" y="117" text-anchor="middle" font-size="9" font-weight="700" fill="white">Feed-Forward Network (frozen &#x1F512;)</text>
-                    <!-- Adapter B (in series — Houlsby + Pfeiffer) -->
-                    <rect x="386" y="128" width="242" height="20" rx="5" fill="#f97316"/>
-                    <text x="507" y="141" text-anchor="middle" font-size="8.5" font-weight="700" fill="white">Adapter B (Houlsby &amp; Pfeiffer): d→m→GELU→d</text>
-                    <!-- Add & Norm 2 -->
-                    <rect x="366" y="152" width="282" height="15" rx="3" fill="rgba(100,116,139,0.42)"/>
-                    <text x="507" y="163" text-anchor="middle" font-size="8" fill="white">Add &amp; Norm</text>
-                    <!-- Bottleneck detail -->
-                    <rect x="366" y="173" width="282" height="32" rx="6" fill="rgba(13,148,136,0.10)" stroke="rgba(13,148,136,0.3)"/>
-                    <text x="507" y="186" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">Bottleneck m ≈ 64–256 (vs d = 768–4096) ← trainable</text>
-                    <text x="507" y="199" text-anchor="middle" font-size="8" fill="#475569">Pfeiffer places only Adapter B after FFN's Add &amp; Norm (~1.8% params)</text>
-                </svg>
-            </div>
+            <figure class="adaptation-svg-wrapper" style="margin:20px 0 22px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Serial Adapter Layers Bottleneck and Multi-Task Composability" style="width:100%;height:auto;display:block;border-radius:16px;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ft3_arr_tl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#0F7A8A"/>
+    </marker>
+    <marker id="ft3_arr_or" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#B44708"/>
+    </marker>
+    <marker id="ft3_arr_sl" markerWidth="6" markerHeight="6" refX="5" refY="3.0" orient="auto">
+      <polygon points="0 0, 6 3.0, 0 6" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="428" rx="16" fill="#FAF8F3" stroke="#E3DDD2" stroke-width="1.5"/>
+
+    <rect x="28" y="22" width="240" height="24" rx="12" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1.2"/>
+  <text x="148.0" y="37.8" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#0F7A8A">STRATEGY 3 · 0.5–2% WEIGHTS</text>
+  <text x="28" y="74" font-size="23" font-weight="800" fill="#1E242B">Adapter Layers: Serial Bottleneck Modules Inside Frozen Blocks</text>
+  <text x="28" y="96" font-size="13" fill="#59636E">Insert compact d→m→GELU→d modules with residual skips — modular, stackable, and swappable across biological tasks.</text>
+
+  <!-- Left panel: Serial Insertion inside Transformer Block -->
+  <rect x="28" y="116" width="440" height="296" rx="14" fill="#FFFFFF" stroke="#A7D9E2" stroke-width="1.4"/>
+  <text x="48" y="142" font-size="14.5" font-weight="800" fill="#0F7A8A">1. Where Serial Adapters Sit (Frozen Block)</text>
+  <text x="48" y="160" font-size="11.2" fill="#59636E">Houlsby inserts A + B (~3.6%); Pfeiffer keeps B only (~1.8%).</text>
+
+  <!-- Vertical block stack -->
+  <rect x="56" y="176" width="384" height="30" rx="7" fill="#475569" opacity="0.9"/>
+  <text x="248" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Multi-Head Self-Attention (frozen 🔒)</text>
+
+  <!-- Adapter A (Houlsby) -->
+  <rect x="84" y="213" width="328" height="28" rx="7" fill="#0F7A8A"/>
+  <text x="248" y="231" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" fill="#FFF">Adapter A (Houlsby): d → m → GELU → d + skip</text>
+
+  <!-- Add & Norm 1 -->
+  <rect x="56" y="248" width="384" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="248" y="263" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700" fill="#475569">Add &amp; LayerNorm (frozen)</text>
+
+  <!-- FFN -->
+  <rect x="56" y="277" width="384" height="30" rx="7" fill="#475569" opacity="0.9"/>
+  <text x="248" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Feed-Forward Network / MLP (frozen 🔒)</text>
+
+  <!-- Adapter B (Houlsby + Pfeiffer) -->
+  <rect x="84" y="314" width="328" height="28" rx="7" fill="#B44708"/>
+  <text x="248" y="332" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" fill="#FFF">Adapter B (Houlsby + Pfeiffer): d → m → GELU → d</text>
+
+  <!-- Add & Norm 2 -->
+  <rect x="56" y="349" width="384" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="248" y="364" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700" fill="#475569">Add &amp; LayerNorm (frozen)</text>
+
+  <!-- Animated flow pulse down the left rail -->
+  <line x1="42" y1="184" x2="42" y2="366" stroke="#0F7A8A" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <circle r="3.8" fill="#0F7A8A" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="M 42 184 L 42 366"/>
+  </circle>
+
+  <text x="248" y="396" text-anchor="middle" font-size="11" font-weight="700" fill="#0F7A8A">Only Adapter A/B weights train — small &lt;5 ms serial latency</text>
+
+  <!-- Right panel: Inside Bottleneck + Composability -->
+  <rect x="492" y="116" width="440" height="296" rx="14" fill="#FFFFFF" stroke="#F1C39B" stroke-width="1.4"/>
+  <text x="512" y="142" font-size="14.5" font-weight="800" fill="#B44708">2. Inside One Bottleneck + Task Composability</text>
+  <text x="512" y="160" font-size="11.2" fill="#59636E">Squeeze d (768–4096) down to m (64–256), transform, expand back.</text>
+
+  <!-- Bottleneck schematic -->
+  <rect x="512" y="174" width="400" height="114" rx="10" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1.2"/>
+  <!-- Residual skip arc over the top -->
+  <path d="M 544 234 L 544 192 L 882 192 L 882 220" fill="none" stroke="#0F7A8A" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#ft3_arr_tl)"/>
+  <rect x="658" y="182" width="110" height="18" rx="9" fill="#FFF" stroke="#A7D9E2"/>
+  <text x="713" y="194.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" fill="#0F7A8A">Residual Skip</text>
+
+  <rect x="524" y="224" width="42" height="36" rx="7" fill="#475569"/>
+  <text x="545" y="246" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#FFF">h (d)</text>
+  <line x1="566" y1="242" x2="584" y2="242" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#ft3_arr_tl)"/>
+
+  <rect x="590" y="220" width="72" height="44" rx="7" fill="#0F7A8A"/>
+  <text x="626" y="239" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700" fill="#FFF">Down</text>
+  <text x="626" y="253" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#CCFBF1">d → m</text>
+  <line x1="662" y1="242" x2="680" y2="242" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#ft3_arr_tl)"/>
+
+  <rect x="686" y="226" width="56" height="32" rx="7" fill="#B44708"/>
+  <text x="714" y="246" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#FFF">GELU</text>
+  <line x1="742" y1="242" x2="760" y2="242" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#ft3_arr_tl)"/>
+
+  <rect x="766" y="220" width="72" height="44" rx="7" fill="#0F7A8A"/>
+  <text x="802" y="239" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700" fill="#FFF">Up</text>
+  <text x="802" y="253" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#CCFBF1">m → d</text>
+  <line x1="838" y1="242" x2="862" y2="242" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#ft3_arr_tl)"/>
+
+  <circle cx="882" cy="242" r="14" fill="#FFF" stroke="#0F7A8A" stroke-width="2"/>
+  <text x="882" y="247" text-anchor="middle" font-size="16" font-weight="800" fill="#0F7A8A">+</text>
+    <circle r="3.8" fill="#B44708" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M 566 242 L 868 242"/>
+  </circle>
+
+  <!-- Composability box -->
+  <rect x="512" y="300" width="400" height="80" rx="10" fill="#FFF5EC" stroke="#F1C39B" stroke-width="1.2"/>
+  <text x="712" y="320" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" fill="#B44708">COMPOSABLE MULTI-TASK ADAPTERS</text>
+  <rect x="528" y="330" width="110" height="34" rx="7" fill="#FFF" stroke="#0F7A8A" stroke-width="1.2"/>
+  <text x="583" y="346" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F7A8A">Cell-Type</text>
+  <text x="583" y="359" text-anchor="middle" font-size="8.3" fill="#59636E">scPEFT rare cells</text>
+  <text x="650" y="352" text-anchor="middle" font-size="14" font-weight="800" fill="#B44708">+</text>
+  <rect x="662" y="330" width="110" height="34" rx="7" fill="#FFF" stroke="#5E469C" stroke-width="1.2"/>
+  <text x="717" y="346" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5E469C">Disease / Drug</text>
+  <text x="717" y="359" text-anchor="middle" font-size="8.3" fill="#59636E">scFoundation</text>
+  <text x="784" y="352" text-anchor="middle" font-size="14" font-weight="800" fill="#B44708">→</text>
+  <rect x="796" y="330" width="102" height="34" rx="7" fill="#B44708"/>
+  <text x="847" y="346" text-anchor="middle" font-size="9.6" font-weight="700" fill="#FFF">AdapterFusion</text>
+  <text x="847" y="359" text-anchor="middle" font-size="8.2" fill="#FFEDD5">MAD-X species</text>
+
+  <text x="712" y="396" text-anchor="middle" font-size="11" font-weight="700" fill="#B44708">Mix, stack, or unplug task modules without touching θ</text>
+
+</svg>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Serial adapter insertion &amp; bottleneck composability.</strong> Houlsby places bottleneck adapters after both attention and FFN (~3.6% params), while Pfeiffer keeps only Adapter B after FFN (~1.8% params); separate biological task adapters can be mixed via AdapterFusion or stacked cross-species.</figcaption>
+            </figure>
             <p class="concept-text">
                 Adapter layers (Houlsby et al., 2019) insert small <strong>bottleneck modules</strong>
                 inside each transformer block: a down-projection Linear(d→m), a nonlinearity (GELU),
@@ -637,59 +1082,123 @@
                     <div class="concept-subtitle">Prepend learnable virtual tokens — backbone completely frozen, zero architectural change</div>
                 </div>
             </div>
-            <div class="adaptation-svg-wrapper">
-                <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;">
-                    <defs>
-                        <linearGradient id="prGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fdf4ff"/><stop offset="100%" stop-color="#f0fdf4"/>
-                        </linearGradient>
-                        <marker id="arrowPR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                            <polygon points="0 0, 6 3, 0 6" fill="#8b5cf6"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="680" height="200" fill="url(#prGrad)" rx="10"/>
-                    <!-- Input sequence -->
-                    <text x="340" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Input to frozen transformer</text>
-                    <!-- Prefix tokens (learnable) -->
-                    <rect x="20" y="28" width="72" height="38" rx="7" fill="#8b5cf6"/>
-                    <text x="56" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="white">P&#x2081;</text>
-                    <text x="56" y="58" text-anchor="middle" font-size="8" fill="#ddd6fe">virtual</text>
-                    <rect x="96" y="28" width="72" height="38" rx="7" fill="#8b5cf6"/>
-                    <text x="132" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="white">P&#x2082;</text>
-                    <text x="132" y="58" text-anchor="middle" font-size="8" fill="#ddd6fe">virtual</text>
-                    <rect x="172" y="28" width="72" height="38" rx="7" fill="#7c3aed" opacity=".75"/>
-                    <text x="208" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="white">P&#x2083;</text>
-                    <text x="208" y="58" text-anchor="middle" font-size="8" fill="#ddd6fe">virtual</text>
-                    <!-- Separator -->
-                    <line x1="252" y1="28" x2="252" y2="66" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="5,3"/>
-                    <!-- Real tokens -->
-                    <rect x="260" y="28" width="72" height="38" rx="7" fill="#0d9488"/>
-                    <text x="296" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="white">Gene1</text>
-                    <text x="296" y="58" text-anchor="middle" font-size="8" fill="#ccfbf1">real token</text>
-                    <rect x="336" y="28" width="72" height="38" rx="7" fill="#0d9488"/>
-                    <text x="372" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="white">Gene2</text>
-                    <text x="372" y="58" text-anchor="middle" font-size="8" fill="#ccfbf1">real token</text>
-                    <rect x="412" y="28" width="72" height="38" rx="7" fill="#0d9488" opacity=".75"/>
-                    <text x="448" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="white">GeneN</text>
-                    <text x="448" y="58" text-anchor="middle" font-size="8" fill="#ccfbf1">real token</text>
-                    <text x="502" y="50" text-anchor="middle" font-size="14" fill="#9ca3af">···</text>
-                    <!-- Annotations -->
-                    <rect x="20" y="74" width="224" height="22" rx="5" fill="rgba(139,92,246,0.12)" stroke="rgba(139,92,246,0.3)"/>
-                    <text x="132" y="89" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9">Prefix (learnable; ~10–200 virtual tokens)</text>
-                    <rect x="260" y="74" width="310" height="22" rx="5" fill="rgba(13,148,136,0.10)" stroke="rgba(13,148,136,0.3)"/>
-                    <text x="415" y="89" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">Real input tokens (unchanged)</text>
-                    <!-- Difference between prefix and prompt tuning -->
-                    <text x="340" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Prefix Tuning vs. Prompt Tuning</text>
-                    <rect x="20" y="124" width="300" height="60" rx="8" fill="rgba(139,92,246,0.07)" stroke="rgba(139,92,246,0.25)"/>
-                    <text x="170" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9">Prefix Tuning (Li &amp; Liang 2021)</text>
-                    <text x="170" y="158" text-anchor="middle" font-size="8.5" fill="#475569">Virtual prefix prepended at EVERY layer's K, V</text>
-                    <text x="170" y="173" text-anchor="middle" font-size="8.5" fill="#475569">Reparameterized via MLP (more stable); more expressive</text>
-                    <rect x="340" y="124" width="320" height="60" rx="8" fill="rgba(13,148,136,0.07)" stroke="rgba(13,148,136,0.25)"/>
-                    <text x="500" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">Prompt Tuning (Lester 2021)</text>
-                    <text x="500" y="158" text-anchor="middle" font-size="8.5" fill="#475569">Virtual tokens prepended at INPUT layer only</text>
-                    <text x="500" y="173" text-anchor="middle" font-size="8.5" fill="#475569">Simpler; works best at model scale ≥ 10B</text>
-                </svg>
-            </div>
+            <figure class="adaptation-svg-wrapper" style="margin:20px 0 22px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 418" role="img" aria-label="Prefix Tuning versus Prompt Tuning with Virtual Tokens" style="width:100%;height:auto;display:block;border-radius:16px;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ft4_arr_pu" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#5E469C"/>
+    </marker>
+    <marker id="ft4_arr_tl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#0F7A8A"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="416" rx="16" fill="#FAF8F3" stroke="#E3DDD2" stroke-width="1.5"/>
+
+    <rect x="28" y="22" width="236" height="24" rx="12" fill="#F3EFFB" stroke="#C9BCEB" stroke-width="1.2"/>
+  <text x="146.0" y="37.8" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#5E469C">STRATEGY 4 · &lt;0.1% WEIGHTS</text>
+  <text x="28" y="74" font-size="23" font-weight="800" fill="#1E242B">Prefix Tuning vs. Prompt Tuning: Steer via Virtual Tokens</text>
+  <text x="28" y="96" font-size="13" fill="#59636E">Zero architectural edits and 100% frozen weights — continuous virtual vectors guide the backbone through its own attention.</text>
+
+  <!-- Top sequence strip -->
+  <rect x="28" y="114" width="904" height="108" rx="14" fill="#FFFFFF" stroke="#C9BCEB" stroke-width="1.3"/>
+  <text x="480" y="136" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#475569">PREPENDED VIRTUAL TOKENS ENTERING A 100% FROZEN TRANSFORMER</text>
+
+  <!-- Learnable virtual tokens -->
+  <rect x="48" y="148" width="76" height="40" rx="8" fill="#5E469C"/>
+  <text x="86" y="167" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#FFF">P₁</text>
+  <text x="86" y="181" text-anchor="middle" font-size="8.8" fill="#EDE9FE">learnable</text>
+
+  <rect x="132" y="148" width="76" height="40" rx="8" fill="#5E469C" opacity="0.88"/>
+  <text x="170" y="167" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#FFF">P₂</text>
+  <text x="170" y="181" text-anchor="middle" font-size="8.8" fill="#EDE9FE">learnable</text>
+
+  <rect x="216" y="148" width="76" height="40" rx="8" fill="#5E469C" opacity="0.76"/>
+  <text x="254" y="167" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800" fill="#FFF">P<tspan dy="2.5" font-size="8">k</tspan></text>
+  <text x="254" y="181" text-anchor="middle" font-size="8.8" fill="#EDE9FE">10–200 tok</text>
+
+  <line x1="306" y1="146" x2="306" y2="192" stroke="#E3DDD2" stroke-width="2" stroke-dasharray="5,3"/>
+
+  <!-- Real biological tokens -->
+  <rect x="320" y="148" width="84" height="40" rx="8" fill="#0F7A8A"/>
+  <text x="362" y="167" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">Gene 1</text>
+  <text x="362" y="181" text-anchor="middle" font-size="8.8" fill="#CCFBF1">real token</text>
+
+  <rect x="412" y="148" width="84" height="40" rx="8" fill="#0F7A8A" opacity="0.88"/>
+  <text x="454" y="167" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">Gene 2</text>
+  <text x="454" y="181" text-anchor="middle" font-size="8.8" fill="#CCFBF1">real token</text>
+
+  <rect x="504" y="148" width="84" height="40" rx="8" fill="#0F7A8A" opacity="0.76"/>
+  <text x="546" y="167" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFF">Gene N</text>
+  <text x="546" y="181" text-anchor="middle" font-size="8.8" fill="#CCFBF1">unchanged</text>
+
+  <line x1="598" y1="168" x2="640" y2="168" stroke="#5E469C" stroke-width="2.2" marker-end="url(#ft4_arr_pu)"/>
+    <circle r="3.8" fill="#5E469C" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M 598 168 L 640 168"/>
+  </circle>
+
+  <rect x="648" y="146" width="264" height="44" rx="9" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="780" y="166" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="800" fill="#475569">Frozen Backbone 🔒 (0 edits)</text>
+  <text x="780" y="182" text-anchor="middle" font-size="9.5" fill="#59636E">Attention reads [P<tspan dy="2" font-size="7.5">1</tspan><tspan dy="-2">..P</tspan><tspan dy="2" font-size="7.5">k</tspan><tspan dy="-2">] to condition every token</tspan></text>
+
+  <text x="170" y="210" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#5E469C">▲ Trainable virtual count-in</text>
+  <text x="454" y="210" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0F7A8A">▲ Untouched biological sequence</text>
+
+  <!-- Bottom Left: Prefix Tuning (Every Layer) -->
+  <rect x="28" y="238" width="440" height="162" rx="14" fill="#FFFFFF" stroke="#5E469C" stroke-width="1.4"/>
+  <text x="48" y="264" font-size="14.5" font-weight="800" fill="#5E469C">Prefix Tuning (Li &amp; Liang 2021)</text>
+  <text x="48" y="282" font-size="11.2" fill="#59636E">Prepends trainable P_K, P_V at EVERY transformer layer.</text>
+
+  <!-- 3 stacked layers with purple prefix tabs -->
+  <rect x="48" y="294" width="60" height="20" rx="5" fill="#5E469C"/>
+  <text x="78" y="307.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#FFF">P_K,V (L3)</text>
+  <rect x="114" y="294" width="112" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="170" y="307.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#475569">Layer 3 K, V 🔒</text>
+
+  <rect x="48" y="320" width="60" height="20" rx="5" fill="#5E469C"/>
+  <text x="78" y="333.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#FFF">P_K,V (L2)</text>
+  <rect x="114" y="320" width="112" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="170" y="333.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#475569">Layer 2 K, V 🔒</text>
+
+  <rect x="48" y="346" width="60" height="20" rx="5" fill="#5E469C"/>
+  <text x="78" y="359.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#FFF">P_K,V (L1)</text>
+  <rect x="114" y="346" width="112" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="170" y="359.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#475569">Layer 1 K, V 🔒</text>
+
+  <text x="242" y="309" font-size="10.8" fill="#1E242B">• <tspan font-weight="700" fill="#5E469C">&lt;0.1%</tspan> trainable params</text>
+  <text x="242" y="328" font-size="10.8" fill="#1E242B">• MLP reparameterized (stable)</text>
+  <text x="242" y="347" font-size="10.8" fill="#1E242B">• Stronger on small bio data</text>
+  <text x="242" y="365" font-size="10.5" font-weight="700" fill="#5E469C">P-Tuning v2: per-token tasks</text>
+
+  <text x="48" y="388" font-size="11" font-weight="700" fill="#5E469C">Each layer gets its own task-specific key–value steering signal.</text>
+
+  <!-- Bottom Right: Prompt Tuning (Input Layer Only) -->
+  <rect x="492" y="238" width="440" height="162" rx="14" fill="#FFFFFF" stroke="#0F7A8A" stroke-width="1.4"/>
+  <text x="512" y="264" font-size="14.5" font-weight="800" fill="#0F7A8A">Prompt Tuning (Lester 2021)</text>
+  <text x="512" y="282" font-size="11.2" fill="#59636E">Prepends soft prompt ONLY at the input embedding layer.</text>
+
+  <!-- 3 stacked layers: only L1 has prefix -->
+  <rect x="578" y="294" width="112" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="634" y="307.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#475569">Layer 3 🔒 (no P)</text>
+
+  <rect x="578" y="320" width="112" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="634" y="333.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#475569">Layer 2 🔒 (no P)</text>
+
+  <rect x="512" y="346" width="60" height="20" rx="5" fill="#0F7A8A"/>
+  <text x="542" y="359.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700" fill="#FFF">Soft P</text>
+  <rect x="578" y="346" width="112" height="20" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="634" y="359.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#475569">Input Emb 🔒</text>
+
+  <text x="706" y="309" font-size="10.8" fill="#1E242B">• <tspan font-weight="700" fill="#0F7A8A">&lt;0.01%</tspan> trainable params</text>
+  <text x="706" y="328" font-size="10.8" fill="#1E242B">• Simplest multi-task batching</text>
+  <text x="706" y="347" font-size="10.8" fill="#1E242B">• Matches FT only at <tspan font-weight="700">≥10B</tspan></text>
+  <text x="706" y="365" font-size="10.5" font-weight="700" fill="#0F7A8A">Tiny cost: extra sequence length</text>
+
+  <text x="512" y="388" font-size="11" font-weight="700" fill="#0F7A8A">Best when backbone is huge or strictly frozen for compliance.</text>
+
+</svg>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Prefix tuning vs. prompt tuning.</strong> Both prepend learnable virtual vectors without touching frozen backbone weights: Prefix Tuning injects trainable K, V pairs at every transformer layer (stronger on small biological datasets), whereas Prompt Tuning prepends only at the input layer.</figcaption>
+            </figure>
             <p class="concept-text">
                 Prefix and prompt tuning make <strong>zero changes to the model architecture or weights</strong>.
                 Instead, they prepend a small set of learnable "virtual token" embeddings to the input sequence.
@@ -727,52 +1236,110 @@
                     <div class="concept-subtitle">No weight update — read the task from input context (in-context learning) or from pretraining knowledge</div>
                 </div>
             </div>
-            <div class="adaptation-svg-wrapper">
-                <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;">
-                    <defs>
-                        <linearGradient id="zsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ecfdf5"/><stop offset="100%" stop-color="#eff6ff"/>
-                        </linearGradient>
-                        <marker id="arrowZS" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                            <polygon points="0 0, 6 3, 0 6" fill="#0d9488"/>
-                        </marker>
-                    </defs>
-                    <rect x="0" y="0" width="680" height="200" fill="url(#zsGrad)" rx="10"/>
-                    <!-- Left: Zero-Shot -->
-                    <rect x="18" y="16" width="290" height="170" rx="10" fill="rgba(13,148,136,0.06)" stroke="#0d9488" stroke-width="1.5"/>
-                    <text x="163" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Zero-Shot</text>
-                    <!-- Frozen model -->
-                    <rect x="36" y="46" width="256" height="40" rx="7" fill="#64748b"/>
-                    <text x="164" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="white">Frozen Foundation Model</text>
-                    <text x="164" y="78" text-anchor="middle" font-size="8" fill="#e2e8f0">no gradient, no task labels, no update</text>
-                    <!-- Input -->
-                    <rect x="36" y="96" width="256" height="32" rx="6" fill="rgba(13,148,136,0.15)" stroke="#0d9488"/>
-                    <text x="164" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">Query cell / sequence only</text>
-                    <text x="164" y="123" text-anchor="middle" font-size="8" fill="#475569">[rank-ordered gene tokens]</text>
-                    <!-- Output -->
-                    <line x1="164" y1="128" x2="164" y2="148" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arrowZS)"/>
-                    <rect x="36" y="148" width="256" height="28" rx="6" fill="#0d9488"/>
-                    <text x="164" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="white">Embedding / prediction from pretraining</text>
-                    <text x="164" y="174" text-anchor="middle" font-size="8" fill="#ccfbf1">Geneformer V1: mean-pooled gene embeddings (kNN)</text>
-                    <!-- Right: Few-Shot / ICL -->
-                    <rect x="374" y="16" width="290" height="170" rx="10" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="519" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Few-Shot / In-Context Learning (ICL)</text>
-                    <!-- Frozen model -->
-                    <rect x="392" y="46" width="254" height="40" rx="7" fill="#64748b"/>
-                    <text x="519" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="white">Frozen Foundation Model</text>
-                    <text x="519" y="78" text-anchor="middle" font-size="8" fill="#e2e8f0">STACK (multi-cell tabular) / C2S-Scale (LLM)</text>
-                    <!-- ICL input -->
-                    <rect x="392" y="96" width="254" height="44" rx="6" fill="rgba(59,130,246,0.12)" stroke="#3b82f6"/>
-                    <text x="519" y="111" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Context: k labeled examples + query</text>
-                    <text x="519" y="123" text-anchor="middle" font-size="8" fill="#475569">[cell₁,label₁], [cell₂,label₂], ..., [query, ?]</text>
-                    <text x="519" y="134" text-anchor="middle" font-size="8" fill="#475569">STACK: treats each cell as a row of tabular data</text>
-                    <!-- Output -->
-                    <line x1="519" y1="140" x2="519" y2="148" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrowZS)"/>
-                    <rect x="392" y="148" width="254" height="28" rx="6" fill="#3b82f6"/>
-                    <text x="519" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="white">Predicted label for query cell</text>
-                    <text x="519" y="174" text-anchor="middle" font-size="8" fill="#bfdbfe">no gradient — pattern from context only</text>
-                </svg>
-            </div>
+            <figure class="adaptation-svg-wrapper" style="margin:20px 0 22px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" role="img" aria-label="Zero-Shot Transfer and Few-Shot In-Context Learning" style="width:100%;height:auto;display:block;border-radius:16px;font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <defs>
+    <marker id="ft5_arr_gr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#256D43"/>
+    </marker>
+    <marker id="ft5_arr_bl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#2457B8"/>
+    </marker>
+    <marker id="ft5_arr_tl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#0F7A8A"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="422" rx="16" fill="#FAF8F3" stroke="#E3DDD2" stroke-width="1.5"/>
+
+    <rect x="28" y="22" width="232" height="24" rx="12" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1.2"/>
+  <text x="144.0" y="37.8" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#256D43">STRATEGY 5 · 0% GRADIENTS</text>
+  <text x="28" y="74" font-size="23" font-weight="800" fill="#1E242B">Zero-Shot Transfer &amp; In-Context Learning (ICL)</text>
+  <text x="28" y="96" font-size="13" fill="#59636E">No backprop, no checkpoints — extract biology straight from pretrained embeddings, likelihoods, or multi-cell context.</text>
+
+  <!-- Left panel: Zero-Shot Transfer -->
+  <rect x="28" y="116" width="440" height="288" rx="14" fill="#FFFFFF" stroke="#256D43" stroke-width="1.4"/>
+  <text x="48" y="142" font-size="14.5" font-weight="800" fill="#256D43">1. Zero-Shot (Query Only · 0 Task Labels)</text>
+  <text x="48" y="160" font-size="11.2" fill="#59636E">Two workhorse recipes using a completely frozen model:</text>
+
+  <!-- Path A: Embedding + kNN -->
+  <rect x="46" y="174" width="404" height="92" rx="10" fill="#EEF8F2" stroke="#B0D9C0" stroke-width="1.2"/>
+  <text x="60" y="194" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#256D43">A. EMBEDDING + kNN ATLAS LOOKUP (Geneformer / scGPT)</text>
+  <rect x="60" y="206" width="96" height="44" rx="7" fill="#FFF" stroke="#256D43" stroke-width="1.2"/>
+  <text x="108" y="226" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E242B">Query Cell</text>
+  <text x="108" y="241" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#59636E">rank genes</text>
+  <line x1="156" y1="228" x2="180" y2="228" stroke="#256D43" stroke-width="1.8" marker-end="url(#ft5_arr_gr)"/>
+  <rect x="186" y="206" width="114" height="44" rx="7" fill="#475569"/>
+  <text x="243" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#FFF">Frozen FM 🔒</text>
+  <text x="243" y="241" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#E2E8F0">mean / [CLS]</text>
+  <line x1="300" y1="228" x2="324" y2="228" stroke="#256D43" stroke-width="1.8" marker-end="url(#ft5_arr_gr)"/>
+  <rect x="330" y="206" width="108" height="44" rx="7" fill="#256D43"/>
+  <text x="384" y="226" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFF">kNN Match</text>
+  <text x="384" y="241" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#DCFCE7">cell type</text>
+    <circle r="3.8" fill="#256D43" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M 156 228 L 328 228"/>
+  </circle>
+
+  <!-- Path B: Masked Log-Likelihood -->
+  <rect x="46" y="278" width="404" height="92" rx="10" fill="#EDF8FA" stroke="#A7D9E2" stroke-width="1.2"/>
+  <text x="60" y="298" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#0F7A8A">B. MASKED LOG-LIKELIHOOD SCORING (ESM2 / DNABERT-2)</text>
+  <rect x="60" y="310" width="102" height="44" rx="7" fill="#FFF" stroke="#0F7A8A" stroke-width="1.2"/>
+  <text x="111" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#1E242B">WT vs. Mut</text>
+  <text x="111" y="345" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.4" fill="#59636E">mask site i</text>
+  <line x1="162" y1="332" x2="186" y2="332" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#ft5_arr_tl)"/>
+  <rect x="192" y="310" width="246" height="44" rx="7" fill="#0F7A8A"/>
+  <text x="315" y="329" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" fill="#FFF">Δ = log P(mut|ctx) − log P(WT|ctx)</text>
+  <text x="315" y="345" text-anchor="middle" font-size="9" fill="#CCFBF1">Negative Δ → deleterious / pathogenic variant</text>
+    <circle r="3.8" fill="#0F7A8A" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M 162 332 L 190 332"/>
+  </circle>
+
+  <text x="248" y="391" text-anchor="middle" font-size="11" font-weight="700" fill="#256D43">Always run zero-shot + frozen linear probe before fine-tuning!</text>
+
+  <!-- Right panel: Few-Shot In-Context Learning -->
+  <rect x="492" y="116" width="440" height="288" rx="14" fill="#FFFFFF" stroke="#2457B8" stroke-width="1.4"/>
+  <text x="512" y="142" font-size="14.5" font-weight="800" fill="#2457B8">2. Few-Shot In-Context Learning (STACK / C2S-Scale)</text>
+  <text x="512" y="160" font-size="11.2" fill="#59636E">Pack k=5–50 labeled/treated cells + query into ONE context window.</text>
+
+  <!-- Context Table Box -->
+  <rect x="510" y="174" width="404" height="104" rx="10" fill="#EEF4FC" stroke="#B8CEF0" stroke-width="1.2"/>
+  <text x="712" y="193" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#2457B8">MULTI-CELL CONTEXT WINDOW (TABULAR / PROMPT)</text>
+  <rect x="526" y="202" width="114" height="30" rx="6" fill="#2457B8" opacity="0.88"/>
+  <text x="583" y="221" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#FFF">Cell₁ · Drug A</text>
+  <rect x="648" y="202" width="114" height="30" rx="6" fill="#2457B8" opacity="0.88"/>
+  <text x="705" y="221" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="700" fill="#FFF">Cell₂ · Drug A</text>
+  <rect x="770" y="202" width="128" height="30" rx="6" fill="#FFF5EC" stroke="#B44708" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <text x="834" y="221" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="800" fill="#B44708">Query Cell · ?</text>
+  <text x="712" y="253" text-anchor="middle" font-size="10.2" fill="#475569">STACK (149M cells): treats each cell as a row in shared attention</text>
+  <text x="712" y="269" text-anchor="middle" font-size="9.6" fill="#59636E">C2S-Scale: encodes cells + examples as natural-language prompts</text>
+
+  <!-- Arrow down to Frozen Transformer -->
+  <line x1="712" y1="278" x2="712" y2="300" stroke="#2457B8" stroke-width="2" marker-end="url(#ft5_arr_bl)"/>
+    <circle r="3.8" fill="#2457B8" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M 712 278 L 712 300"/>
+  </circle>
+
+  <rect x="510" y="305" width="194" height="62" rx="9" fill="#475569"/>
+  <text x="607" y="331" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Frozen Transformer 🔒</text>
+  <text x="607" y="349" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#E2E8F0">inter-cell attention only</text>
+
+  <line x1="704" y1="336" x2="730" y2="336" stroke="#2457B8" stroke-width="2" marker-end="url(#ft5_arr_bl)"/>
+    <circle r="3.8" fill="#2457B8" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="1.6s" begin="0.6s" repeatCount="indefinite" path="M 704 336 L 730 336"/>
+  </circle>
+
+  <rect x="736" y="305" width="178" height="62" rx="9" fill="#2457B8"/>
+  <text x="825" y="331" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF">Predicted Query State</text>
+  <text x="825" y="349" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#DBEAFE">counterfactual / label</text>
+
+  <text x="712" y="391" text-anchor="middle" font-size="11" font-weight="700" fill="#2457B8">Instant new-task transfer with zero gradient or training pipeline</text>
+
+</svg>
+                <figcaption style="margin-top:10px;font-size:.86rem;color:#64748b;text-align:left;"><strong>Zero-shot transfer vs. few-shot in-context learning.</strong> Zero-shot extracts predictions directly via frozen embeddings + kNN or masked mutation log-likelihood ratios; ICL (STACK, C2S-Scale) reads k reference examples and the query in a single forward pass with zero gradient updates.</figcaption>
+            </figure>
             <p class="concept-text">
                 Zero-shot and few-shot transfer require <strong>no weight updates at all</strong>.
                 In <strong>zero-shot</strong>, a pretrained model is directly applied to a new task, relying on

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Decision theory for science — expected utility, Bayesian decisions, value of information, and explore/exploit — the layer that turns a scientific judgement into the next experiment">
+    <meta name="description" content="Decision theory for science — expected utility, Bayesian decisions, value of information, and exploration — the layer that turns a scientific judgement into the next experiment">
     <title>Decision Theory for Science - Single-Cell &amp; AI Notes</title>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSMFMG4TD5"></script>
@@ -576,6 +576,21 @@
         svg.concept-svg .warn-tint { fill: #FDEBD3; }
         svg.concept-svg .ink-3, svg.concept-svg path.ink-3, svg.concept-svg polyline.ink-3 { stroke: #9a8a80; fill: none; }
         svg.concept-svg text.ink-3 { fill: #8A6A5E; stroke: none; }
+        body[data-sport] section[id], #decision-demo { scroll-margin-top: 155px; }
+        .content-section, .paper-card, .library-card { min-width: 0; overflow-wrap: anywhere; }
+        .scroll-x, #hands-on pre { overflow-x: auto; }
+        .comparison-table, .concept-svg { min-width: 610px; }
+        #hands-on pre { padding: 16px; border-radius: 10px; background: #251d1b; color: #fff4eb; }
+        #hands-on pre code { color: inherit; background: transparent; }
+        #decision-demo { padding: clamp(14px,3vw,28px); }
+        .checks { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 18px; }
+        .checks label { display:block; font-weight:700; }
+        .checks input { width:100%; margin:14px 0; accent-color:#b64b2a; }
+        #decision-demo output { font-variant-numeric: tabular-nums; font-weight:700; }
+        #decision-demo button { border:1px solid currentColor; border-radius:20px; color:inherit; background:transparent; padding:7px 16px; cursor:pointer; }
+        #decision-demo button:hover { background:rgba(210,110,65,.13); }
+        .decision-result { border-top: 1px solid currentColor; padding-top:12px; }
+        @media (max-width: 768px) { body[data-sport] .content-section :is(.glossary-grid, .library-grid) { grid-template-columns:1fr; } }
     </style>
     <link rel="stylesheet" href="../../theme.css" data-theme-asset="css">
     <script src="../../theme.js" data-theme-asset="js"></script>
@@ -590,8 +605,10 @@
                 <li><a href="https://xqiu625.github.io/ai4bio-concepts/" class="home-link"><i class="fas fa-book"></i> Back to Learning Hub</a></li>
                 <li><a href="https://xqiu625.github.io/"><i class="fas fa-home"></i> Homepage</a></li>
                 <li><a href="#course-strategy"><i class="fas fa-book-open"></i> Story</a></li>
+                <li><a href="#cheat-sheet"><i class="fas fa-th-large"></i> Cheat Sheet</a></li>
                 <li><a href="#core-concepts"><i class="fas fa-brain"></i> Concepts</a></li>
                 <li><a href="#building-blocks"><i class="fas fa-layer-group"></i> Methods</a></li>
+                <li><a href="#decision-demo">Calculator</a></li>
                 <li><a href="#hands-on"><i class="fas fa-wrench"></i> Hands-on</a></li>
             </ul>
         </div>
@@ -604,10 +621,10 @@
             <div style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 18px;">Single-Cell &amp; AI Notes · Field Guide</div>
             <h1>Decision Theory for Science</h1>
             <div class="subtitle">
-                A model gives you a belief; decision theory gives you an action
+                When should you act, wait or pay for better evidence?
             </div>
             <p class="description">
-                Which gene to perturb, which assay to run, which target to back — score every choice against an explicit utility and the cost of staying uncertain. A foundation model can predict a phenotype and a GRN method can score a regulator, but none of them tell you <em>what to do next</em>. This module builds from expected utility through Bayesian decisions and value of information to explore/exploit — the engine of active learning and closed-loop, lab-in-the-loop science.
+                Imagine a research team deciding whether to process a dataset now or pay for an independent quality check. Follow the decision from an uncertain forecast to an explicit threshold, then <a href="#decision-demo" style="color:inherit">try the calculator</a>.
             </p>
         </header>
 
@@ -619,7 +636,7 @@
             </div>
             <div class="stat-item">
                 <span class="stat-number">EVPI</span>
-                <span class="stat-label">Ceiling on any experiment's worth</span>
+                <span class="stat-label">Value of perfect information</span>
             </div>
             <div class="stat-item">
                 <span class="stat-number">1933</span>
@@ -631,7 +648,7 @@
             </div>
         </div>
 
-        <p class="curation-note">Last reviewed: September 2026 · Scope: expected utility, Bayesian decisions, value of information, explore/exploit — the layer that turns a posterior into the next experiment · Found an issue? <a href="https://github.com/xqiu625" target="_blank" rel="noopener noreferrer">Suggest a fix on GitHub</a></p>
+        <p class="curation-note">Last reviewed: December 2026 · Scope: expected utility, Bayesian decisions, value of information, explore/exploit — the layer that turns a posterior into the next experiment · Found an issue? <a href="https://github.com/xqiu625" target="_blank" rel="noopener noreferrer">Suggest a fix on GitHub</a></p>
 
         <!-- CASEWORK BANNER (Design · Golf course-strategy lens) -->
         <section class="casework-banner" aria-label="Golf course strategy inspired decision casework">
@@ -641,7 +658,7 @@
             <div class="casework-copy">
                 <div class="kicker">Golf lens · course strategy</div>
                 <h2>球场上的每一杆，都是一次下注。</h2>
-                <p>A scorecard is a sequence of bets placed under uncertainty: go for the green or lay up, trust the read or hit another practice ball first. The swing model (your posterior) only says what is likely; course strategy (decision theory) says what to <em>do</em> — maximize expected utility, price the information that would change your shot, and spend practice time where uncertainty is highest.</p>
+                <p>Healshu has one shot left. A wind reading might change the choice of club. How much would that reading be worth before the shot?</p>
             </div>
         </section>
 
@@ -652,43 +669,43 @@
             </figure>
             <h2>Course Management: Decision Theory in Six Shots</h2>
             <p class="story-quote">「挥杆是模型的事，策略是决策的事。」</p>
-            <p class="story-intro">A predictive model answers "what is true?"; a decision answers "what should we do?" Conflating them is the most expensive mistake in scientific AI. Six strategy moments from a round of golf, re-read as the rules that turn a belief into an action.</p>
+            <p class="story-intro">A forecast describes what might happen. A decision also depends on the consequences. The same forecast can favor a cautious shot when defending a lead and a long shot when chasing a win.</p>
             <div class="library-grid">
                 <div class="library-card">
                     <div class="book-meta">Shot 1 · 每一杆的期望值 Expected value</div>
-                    <h4>Play the shot with the best average</h4>
-                    <p class="plot">Carry the water and you might make birdie; lay up and you almost surely make par. The strategist doesn't ask "which shot could be best?" but "which shot is best on average, over everything I believe about my game today?"</p>
+                    <h4>Compare expected utility</h4>
+                    <p class="plot">A long shot offers a chance at birdie but risks a penalty. A layup makes par more likely. Are you trying to minimize strokes or maximize the chance of winning?</p>
                     <p class="echo"><strong>a* = argmax E[U(a)].</strong> Given a belief over unknown states and a utility over (action, outcome) pairs, pick the action whose expected utility — averaged over what you believe — is highest. <a href="#core-concepts">The principle ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Shot 2 · 过渡一杆还是直攻 Layup vs the hero shot</div>
                     <h4>Risk lives in the curvature</h4>
-                    <p class="plot">Up one stroke on the 18th, the hero shot over water gains little and can lose the tournament; the layup banks the win. Losing your last $10k hurts more than gaining another $10k — that bend is risk aversion.</p>
-                    <p class="echo"><strong>Concave utility → prefer the sure modest win.</strong> A safety-critical program uses a sharply concave utility; a high-throughput campaign that can absorb failures plays closer to linear. <a href="#core-concepts">The curve ↓</a></p>
+                    <p class="plot">A guaranteed score can be preferable to a gamble with the same average score. Imagine how much a bad outcome would cost relative to a good one.</p>
+                    <p class="echo"><strong>Risk aversion.</strong> For a payoff where higher is better, an increasing concave utility favors the sure mean over a fair gamble. The size of the preference depends on the utility curve.</p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Shot 3 · 先试风向再选杆 Check the wind first</div>
                     <h4>Only pay for information that changes the shot</h4>
                     <p class="plot">Tossing grass is worth the seconds only if the read could change your club. If you'd hit 7-iron no matter what the wind says, checking it is ceremony, not strategy.</p>
-                    <p class="echo"><strong>Value of information.</strong> EVPI caps what any experiment could be worth; EVSI prices a specific noisy assay. Run the experiment only when its EVSI beats its cost — i.e. when a result could change your next action. <a href="#applications">Two argmaxes ↓</a></p>
+                    <p class="echo"><strong>Value of information.</strong> A different choice after the wind reading is only part of the story. Its expected benefit must cover the cost of the reading. <a href="#decision-demo">Try a noisy check ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Shot 4 · 练习场与正式赛 The range vs the tournament</div>
                     <h4>Explore on the range, exploit on the course</h4>
                     <p class="plot">On the range you spread balls across every club; in the tournament you lean on the 7-iron you trust — but a player who never practices new clubs plateaus, and one who experiments on the 18th tee blows the round.</p>
-                    <p class="echo"><strong>Explore vs. exploit.</strong> Thompson sampling draws one plausible world from the posterior and acts optimally in it — options are tried in proportion to their probability of being best. The engine of active learning. <a href="#hands-on">Run it ↓</a></p>
+                    <p class="echo"><strong>Exploration.</strong> Learning about a less familiar club can pay off over later holes. With one shot left, future learning has no value unless it affects another decision. <a href="#hands-on">See sequential choices ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Shot 5 · 按最坏天气做计划 Plan for the worst weather</div>
                     <h4>When the downside is unacceptable</h4>
                     <p class="plot">With a one-shot lead and storm clouds gathering, you don't plan for the average breeze — you plan for the gust that could arrive. Some rounds must survive the worst case, not win the average case.</p>
-                    <p class="echo"><strong>Minimax / robust rules.</strong> Optimize against the worst θ, not the average one — the rule for safety-critical and adversarial settings. <a href="#table">The rules ↓</a></p>
+                    <p class="echo"><strong>Robust decisions.</strong> Compare the worst loss over a stated set of plausible winds. Changing that set can change the preferred shot. <a href="#table">Compare rules ↓</a></p>
                 </div>
                 <div class="library-card">
                     <div class="book-meta">Shot 6 · 距离与准头不可兼得 Distance vs accuracy</div>
                     <h4>Show the trade-off before you pick</h4>
                     <p class="plot">Driver goes longest and wildest; the 3-wood is shorter and straighter. No club wins both axes — the honest move is to lay the whole frontier on the table before collapsing it to one "best club."</p>
-                    <p class="echo"><strong>Multi-objective / Pareto.</strong> Efficacy, safety, novelty, tractability: report the non-dominated set first; scalarize with explicit, auditable weights only after the trade-offs are visible. <a href="#practical">Guidance ↓</a></p>
+                    <p class="echo"><strong>Pareto dominance.</strong> Remove a club if another is at least as good on every relevant measure and better on one. Choosing among the survivors requires preferences. <a href="#practical">See examples ↓</a></p>
                 </div>
             </div>
             <figure class="content-figure comic-figure">
@@ -698,128 +715,718 @@
             <p class="library-footnote">Course strategy is a metaphor for decision rules — the math below is the real yardage book.</p>
         </section>
 
+        <!-- VISUAL SUMMARY CHEAT SHEET -->
+        <section class="content-section" id="cheat-sheet">
+            <h2>Decision Theory at a Glance · 10 Core Mechanisms</h2>
+            <p>Read this poster as a map of the whole guide: cards <strong>01–04</strong> turn beliefs and payoffs into expected utility, risk aversion, and go/no-go thresholds; <strong>05–06</strong> price information (EVSI vs. EVPI and EIG); and <strong>07–10</strong> cover closed-loop exploration, Bayesian optimization, Pareto trade-offs, and pre-outcome decision audits.</p>
+            <figure class="content-figure" id="dec-cheatsheet-fig">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1168" role="img" aria-labelledby="dc0_title dc0_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="dc0_title">10 Core Mechanisms of Scientific Decision Theory</title>
+  <desc id="dc0_desc">Ten-card animated cheat sheet covering expected utility, Bayes loss versus frequentist risk, concave utility, the L over G plus L threshold, value of information, EIG versus EVSI, Thompson sampling, Bayesian optimization, minimax and Pareto frontiers, and calibration and audit rules.</desc>
+  <defs>
+    <marker id="dc0_arr_cor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#C74A36"/></marker>
+    <marker id="dc0_arr_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#A8660F"/></marker>
+    <marker id="dc0_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+    <marker id="dc0_arr_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#256D43"/></marker>
+    <marker id="dc0_arr_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#5E469C"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="1166.5" rx="18" fill="#FAF8F3" stroke="#DFD4C8" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="22" width="212" height="24" rx="12" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="134" y="38" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#C74A36">DECISION THEORY CHEAT SHEET</text>
+    <text x="28" y="76" font-size="25" font-weight="800" fill="#221D1B" letter-spacing="-0.4">10 Core Mechanisms of Scientific Decision Theory</text>
+    <text x="28" y="99" font-size="13" fill="#5C524D">Turning uncertain beliefs into explicit actions, experiment pricing (EVSI/EVPI), sequential exploration, and Pareto trade-offs.</text>
+    <line x1="28" y1="114" x2="932" y2="114" stroke="#DFD4C8" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(28,128)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#C74A36">01</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Expected Utility (argmax)</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#C74A36">FOUNDATION</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">Combine posterior p(θ|D) with utility U(a,θ)</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <rect x="8" y="14" width="102" height="48" rx="7" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1.1"/>
+      <text x="59" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F7A8A">p(θ | D)</text>
+      <text x="59" y="49" text-anchor="middle" font-size="8.5" fill="#5C524D">belief</text>
+      <text x="122" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#5C524D">×</text>
+      <rect x="134" y="14" width="102" height="48" rx="7" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1.1"/>
+      <text x="185" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#A8660F">U(a, θ)</text>
+      <text x="185" y="49" text-anchor="middle" font-size="8.5" fill="#5C524D">payoff</text>
+      <line x1="242" y1="38" x2="274" y2="38" stroke="#C74A36" stroke-width="1.6" marker-end="url(#dc0_arr_cor)"/>
+      <circle r="3.0" fill="#C74A36" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.0s" begin="0.01s" repeatCount="indefinite" path="M242,38 L272,38"/></circle>
+      <rect x="282" y="14" width="124" height="48" rx="7" fill="#C74A36" opacity="0.92"/>
+      <text x="344" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#FFFFFF">a* = argmax</text>
+      <text x="344" y="49" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#FFE7E2">E[U(a,θ) | D]</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#C74A36">A probability forecast alone cannot pick an action without U.</text>
+  </g>
+
+  <g transform="translate(490,128)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E469C">02</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Bayes Loss vs. Freq. Risk</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#5E469C">RISK</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">Average loss over θ|D vs. over datasets D|θ</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <rect x="8" y="10" width="190" height="56" rx="7" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1.2"/>
+      <text x="103" y="27" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#5E469C">Posterior Expected Loss</text>
+      <text x="103" y="43" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#221D1B">E_θ|D [ L(a, θ) ]</text>
+      <text x="103" y="57" text-anchor="middle" font-size="8" fill="#5C524D">data D fixed · θ random</text>
+
+      <rect x="210" y="10" width="196" height="56" rx="7" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1.2"/>
+      <text x="308" y="27" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">Frequentist Risk R(θ, δ)</text>
+      <text x="308" y="43" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#221D1B">E_D|θ [ L(δ(D), θ) ]</text>
+      <text x="308" y="57" text-anchor="middle" font-size="8" fill="#5C524D">state θ fixed · data D random</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#5E469C">State what is random before comparing Bayes and minimax rules.</text>
+  </g>
+
+  <g transform="translate(28,332)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A8660F">03</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Concave Utility &amp; Risk</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#A8660F">CURVATURE</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">E[U(X)] &lt; U(E[X]) favors a sure mean over gamble</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <line x1="20" y1="62" x2="180" y2="62" stroke="#DACFC3" stroke-width="1.2"/>
+      <line x1="20" y1="12" x2="20" y2="62" stroke="#DACFC3" stroke-width="1.2"/>
+      <path d="M20,62 Q68,18 172,14" fill="none" stroke="#C74A36" stroke-width="2"/>
+      <line x1="42" y1="45" x2="154" y2="16" stroke="#A8660F" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <circle cx="98" cy="24" r="3.5" fill="#C74A36"/>
+      <circle cx="98" cy="31" r="3.5" fill="#A8660F"/>
+      <line x1="72" y1="31" x2="98" y2="31" stroke="#5C524D" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <text x="72" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#5C524D">CE</text>
+      <text x="106" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#5C524D">E[X]</text>
+
+      <rect x="200" y="10" width="206" height="56" rx="7" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1.2"/>
+      <text x="303" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#A8660F">U(CE) = E[U(X)] &lt; U(E[X])</text>
+      <text x="303" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#221D1B">Risk Premium = E[X] − CE</text>
+      <text x="303" y="58" text-anchor="middle" font-size="8" fill="#5C524D">Strict concavity ⇒ prefer sure layup</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#A8660F">Risk premium E[X] − CE prices avoiding catastrophic downside.</text>
+  </g>
+
+  <g transform="translate(490,332)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#256D43">04</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Threshold Rule L/(G+L)</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#256D43">GO / NO-GO</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">Gain +6, loss −4, skip 0 ⇒ act iff p &gt; 40%</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <line x1="18" y1="44" x2="220" y2="44" stroke="#DACFC3" stroke-width="2"/>
+      <rect x="18" y="35" width="80" height="18" rx="4" fill="#EEEAE4"/>
+      <text x="58" y="47" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#5C524D">SKIP (0)</text>
+      <rect x="102" y="35" width="118" height="18" rx="4" fill="#ECF6F0" stroke="#256D43" stroke-width="1.2"/>
+      <text x="161" y="47" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#256D43">PROCESS (+)</text>
+      <line x1="100" y1="16" x2="100" y2="62" stroke="#C74A36" stroke-width="2"/>
+      <text x="100" y="13" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="800" fill="#C74A36">p* = 40%</text>
+      <circle cx="100" cy="44" r="4" fill="#C74A36">
+        <animate attributeName="cx" values="100;120;100" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+
+      <rect x="234" y="10" width="172" height="56" rx="7" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1.2"/>
+      <text x="320" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#256D43">p* = L / (G + L)</text>
+      <text x="320" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#221D1B">4/(6+4)=40% → 6/(6+6)=50%</text>
+      <text x="320" y="58" text-anchor="middle" font-size="8" fill="#5C524D">Reversal cutoff for decision</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#256D43">Raising failure cost 4→6 shifts the cutoff from 40% to 50%.</text>
+  </g>
+
+  <g transform="translate(28,536)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#C74A36">05</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Value of Information</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#C74A36">EVSI / EVPI</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">0 ≤ EVSI ≤ EVPI; net gain = EVSI − check cost</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <rect x="8" y="14" width="122" height="48" rx="7" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1.2"/>
+      <text x="69" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#C74A36">EVSI = 0.88</text>
+      <text x="69" y="49" text-anchor="middle" font-size="8.5" fill="#5C524D">noisy QC check</text>
+
+      <text x="142" y="42" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="800" fill="#221D1B">−</text>
+      <rect x="154" y="14" width="84" height="48" rx="7" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1.2"/>
+      <text x="196" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#A8660F">Cost 0.50</text>
+      <text x="196" y="49" text-anchor="middle" font-size="8.5" fill="#5C524D">assay fee</text>
+
+      <line x1="242" y1="38" x2="268" y2="38" stroke="#256D43" stroke-width="1.6" marker-end="url(#dc0_arr_grn)"/>
+      <circle r="3.0" fill="#256D43" opacity="0"><set attributeName="opacity" to="1" begin="0.3s"/><animateMotion dur="2.0s" begin="0.3s" repeatCount="indefinite" path="M242,38 L266,38"/></circle>
+      <rect x="274" y="14" width="132" height="48" rx="7" fill="#ECF6F0" stroke="#256D43" stroke-width="1.4"/>
+      <text x="340" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#256D43">Net = +0.38 ✓</text>
+      <text x="340" y="49" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#5C524D">EVPI ceiling = 1.80</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#C74A36">Only pay for an assay that can flip the decision and beat cost.</text>
+  </g>
+
+  <g transform="translate(490,536)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F7A8A">06</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">EIG vs. Decision Value</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F7A8A">CONTRAST</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">Information gain narrows beliefs; EVSI needs a flip</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <rect x="8" y="10" width="186" height="56" rx="7" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1.2"/>
+      <text x="101" y="27" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">Prior p = 80% (high)</text>
+      <text x="101" y="43" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#221D1B">Pass → 94% (process)</text>
+      <text x="101" y="57" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#221D1B">Fail → 50% (process!)</text>
+
+      <line x1="198" y1="38" x2="224" y2="38" stroke="#0F7A8A" stroke-width="1.6" marker-end="url(#dc0_arr_teal)"/>
+      <rect x="230" y="10" width="176" height="56" rx="7" fill="#FDF1EE" stroke="#C74A36" stroke-width="1.2"/>
+      <text x="318" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#C74A36">EIG &gt; 0 · EVSI = 0.00</text>
+      <text x="318" y="45" text-anchor="middle" font-size="8.5" fill="#221D1B">Belief moves, action never flips</text>
+      <text x="318" y="58" text-anchor="middle" font-size="8" fill="#5C524D">Lindley EIG ≠ Howard EVSI</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#0F7A8A">At p=80%, pass &amp; fail both process ⇒ EIG &gt; 0 but EVSI = 0.</text>
+  </g>
+
+  <g transform="translate(28,740)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5E469C">07</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Thompson Sampling (1933)</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#5E469C">EXPLORE</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">Sample θ̃ from posterior; take best action in draw</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <rect x="8" y="12" width="144" height="52" rx="7" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1.2"/>
+      <text x="80" y="27" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#5E469C">Beta Posteriors</text>
+      <path d="M22,56 Q44,28 66,56" fill="#0F7A8A" opacity="0.35" stroke="#0F7A8A" stroke-width="1.3"/>
+      <path d="M56,56 Q96,34 136,56" fill="#C74A36" opacity="0.35" stroke="#C74A36" stroke-width="1.3"/>
+      <circle cx="102" cy="46" r="3.5" fill="#C74A36">
+        <animate attributeName="cx" values="76;112;76" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+
+      <line x1="156" y1="38" x2="188" y2="38" stroke="#5E469C" stroke-width="1.6" marker-end="url(#dc0_arr_purp)"/>
+      <rect x="196" y="12" width="210" height="52" rx="7" fill="#F8F7FC" stroke="#5E469C" stroke-width="1.2"/>
+      <text x="301" y="30" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#5E469C">θ̃ ~ Beta(1+w, 1+l)</text>
+      <text x="301" y="45" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#221D1B">Play argmax θ̃ → Update</text>
+      <text x="301" y="58" text-anchor="middle" font-size="8" fill="#5C524D">Probability matching (Thompson 1933)</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#5E469C">Balances range exploration &amp; tournament exploitation naturally.</text>
+  </g>
+
+  <g transform="translate(490,740)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F7A8A">08</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Bayesian Opt &amp; Self-Driving</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F7A8A">CLOSED-LOOP</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">GP surrogate + Expected Improvement picks next run</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <rect x="8" y="10" width="180" height="56" rx="7" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1.2"/>
+      <text x="98" y="25" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0F7A8A">GP Surrogate (μ ± σ)</text>
+      <path d="M20,48 Q62,24 104,44 T176,34" fill="none" stroke="#0F7A8A" stroke-width="1.8"/>
+      <circle cx="56" cy="36" r="3" fill="#221D1B"/><circle cx="104" cy="44" r="3" fill="#221D1B"/>
+      <circle cx="152" cy="36" r="4" fill="#C74A36">
+        <animate attributeName="r" values="3;5.5;3" dur="2.0s" repeatCount="indefinite"/>
+      </circle>
+
+      <line x1="192" y1="38" x2="218" y2="38" stroke="#0F7A8A" stroke-width="1.6" marker-end="url(#dc0_arr_teal)"/>
+      <rect x="224" y="10" width="182" height="56" rx="7" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1.2"/>
+      <text x="315" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#256D43">EI = E[max(f(x)−f*, 0)]</text>
+      <text x="315" y="44" text-anchor="middle" font-size="8.5" fill="#221D1B">Run assay → refit GP</text>
+      <text x="315" y="57" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#5C524D">Snoek · MacLeod · GAUCHE</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#0F7A8A">Evaluates max(f(x) − incumbent, 0) under a physical lab budget.</text>
+  </g>
+
+  <g transform="translate(28,944)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A8660F">09</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Minimax &amp; Pareto Frontier</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#A8660F">ROBUSTNESS</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">Guard worst-case loss; drop dominated options first</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <line x1="22" y1="58" x2="174" y2="58" stroke="#DACFC3" stroke-width="1.2"/>
+      <line x1="22" y1="12" x2="22" y2="58" stroke="#DACFC3" stroke-width="1.2"/>
+      <line x1="68" y1="30" x2="138" y2="18" stroke="#256D43" stroke-width="1.6" stroke-dasharray="3,2"/>
+      <circle cx="68" cy="30" r="5" fill="#256D43"/><text x="56" y="25" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#256D43">A</text>
+      <circle cx="138" cy="18" r="5" fill="#0F7A8A"/><text x="148" y="21" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#0F7A8A">B</text>
+      <circle cx="96" cy="46" r="4.5" fill="#C74A36" opacity="0.65"/><text x="108" y="49" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#C74A36">C ✗</text>
+      <text x="98" y="70" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="7.5" fill="#5C524D">Time (lower better) →</text>
+
+      <rect x="192" y="10" width="214" height="56" rx="7" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1.2"/>
+      <text x="299" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#A8660F">A (5h,90%) dominates C (6h,85%)</text>
+      <text x="299" y="44" text-anchor="middle" font-size="8.5" fill="#221D1B">A &amp; B survive on Pareto frontier</text>
+      <text x="299" y="57" text-anchor="middle" font-size="8" fill="#5C524D">Minimax guards worst-case state</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#A8660F">Check hard deadlines before collapsing trade-offs to weights.</text>
+  </g>
+
+  <g transform="translate(490,944)">
+    <rect x="0" y="0" width="442" height="190" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.3"/>
+    <rect x="14" y="13" width="32" height="24" rx="6" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="30" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#256D43">10</text>
+    <text x="56" y="29" font-size="14.5" font-weight="800" fill="#221D1B">Calibration, Portfolio, Audit</text>
+    <rect x="338" y="14" width="90" height="21" rx="10" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="383" y="28" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#256D43">PRACTICE</text>
+    <text x="14" y="55" font-size="11.5" fill="#5C524D">Verify probabilities, shared failure modes &amp; cutoffs</text>
+    <line x1="14" y1="65" x2="428" y2="65" stroke="#EAE4DC" stroke-width="1"/>
+    <g transform="translate(14,72)">
+      
+      <rect x="8" y="12" width="124" height="52" rx="7" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1.2"/>
+      <text x="70" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">1. Calibrate</text>
+      <text x="70" y="44" text-anchor="middle" font-size="8.5" fill="#221D1B">0.70 ≈ 70% real</text>
+      <text x="70" y="57" text-anchor="middle" font-size="8" fill="#5C524D">held-out check</text>
+
+      <rect x="142" y="12" width="124" height="52" rx="7" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1.2"/>
+      <text x="204" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#A8660F">2. Portfolio</text>
+      <text x="204" y="44" text-anchor="middle" font-size="8.5" fill="#221D1B">Shared failures</text>
+      <text x="204" y="57" text-anchor="middle" font-size="8" fill="#5C524D">raise joint risk</text>
+
+      <rect x="276" y="12" width="130" height="52" rx="7" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1.2"/>
+      <text x="341" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#C74A36">3. Audit Trail</text>
+      <text x="341" y="44" text-anchor="middle" font-size="8.5" fill="#221D1B">Pre-outcome log</text>
+      <text x="341" y="57" text-anchor="middle" font-size="8" fill="#5C524D">reversal cutoff</text>
+    </g>
+    <line x1="14" y1="154" x2="428" y2="154" stroke="#EAE4DC" stroke-width="1"/>
+    <text x="14" y="175" font-size="11" font-weight="600" fill="#256D43">Log prior, payoff &amp; reversal cutoff before seeing the outcome.</text>
+  </g>
+  <text x="480" y="1156" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#7D716B">Decision Theory Summary · Golf Course-Strategy Lens (Expected Utility · Risk · EVSI/EVPI · Bandits · Pareto)</text>
+</svg>
+                <figcaption><strong>Visual Cheat Sheet. Ten mechanisms that turn scientific beliefs into decisions.</strong> Jump to <a href="#core-concepts">core concepts</a>, <a href="#decision-demo">the EVSI calculator</a>, <a href="#table">decision rules table</a>, or <a href="#hands-on">Python simulations</a>.</figcaption>
+            </figure>
+        </section>
+
         <!-- CORE CONCEPTS -->
         <section class="content-section" id="core-concepts">
             <h2>Core Concepts — From a Belief to an Action</h2>
-            <p>A predictive model answers "what is true?" A decision answers "what should we do?" These are different questions, and conflating them is the most expensive mistake in scientific AI. Decision theory supplies the missing half: given a <strong>belief</strong> (a probability distribution over the unknown state of the world) and a <strong>utility</strong> (how much each outcome is worth to you), it picks the action that does best <em>on average</em>. Everything in this module is an elaboration of one equation:</p>
+            <p>Let D denote the evidence available now, θ an unknown state, and a a feasible action. Assign a utility U(a, θ) to each possible consequence. If the action still has random outcomes given θ, average over those outcomes as well.</p>
             <div class="theorem-box">
-                <h4>The expected-utility principle (von Neumann–Morgenstern; Savage)</h4>
-                <p style="text-align:center; font-size:1.2em; margin:10px 0;"><span class="math-inline">a* = argmax_a  E_{θ∼p(θ)}[ U(a, θ) ]</span></p>
-                <p style="margin:0;">— pick the action whose expected utility, averaged over what you believe, is highest.</p>
+                <h4>Expected utility given the evidence</h4>
+                <p style="text-align:center; font-size:1.2em; margin:10px 0;"><span class="math-inline">a* ∈ argmax<sub>a</sub> E[U(a, θ) | D]</span></p>
+                <p style="margin:0;">Choose any feasible action attaining the largest expected utility. Ties can have more than one solution.</p>
             </div>
-            <p>The three ingredients — a <strong>belief</strong> over unknown states, a <strong>set of actions</strong>, and a <strong>utility</strong> over (action, outcome) pairs — are the whole framework. Change the belief and the best action changes; change the utility and it changes again. Most scientific disagreements about "what to do next" are really disagreements about one of these three, and decision theory's discipline is to make all three explicit.</p>
+            <p>Probabilities describe uncertainty. Utilities express how much the consequences matter. A probability of success alone cannot tell you which action to take.</p>
 
-            <figure class="content-figure">
-<svg class="concept-svg" viewBox="0 0 720 230" role="img" aria-label="A pipeline from data to a posterior belief, combined with a utility function over actions, producing expected utilities and the argmax action.">
-                <rect class="node" x="20" y="80" width="92" height="46" rx="6"/>
-                <text x="66" y="100" text-anchor="middle" class="mono" font-size="11">data /</text>
-                <text x="66" y="116" text-anchor="middle" class="mono" font-size="11">evidence</text>
-                <line class="accent" x1="112" y1="103" x2="156" y2="103" stroke-width="2"/><polygon class="accent" points="160,103 151,99 151,107"/>
-                <rect class="node" x="160" y="80" width="100" height="46" rx="6"/>
-                <text x="210" y="100" text-anchor="middle" class="mono" font-size="11">posterior</text>
-                <text x="210" y="116" text-anchor="middle" class="mono" font-size="11">p(&theta;|data)</text>
-                <rect class="warn-tint" x="160" y="158" width="100" height="40" rx="6" stroke="#D9BBA3"/>
-                <text x="210" y="183" text-anchor="middle" class="fig-label" font-size="10">utility U(a,&theta;)</text>
-                <line class="accent" x1="260" y1="103" x2="320" y2="103" stroke-width="2"/>
-                <line class="warn" x1="260" y1="178" x2="320" y2="120" stroke-width="2" stroke-dasharray="4 3"/>
-                <polygon class="accent" points="324,103 315,99 315,107"/>
-                <rect class="accent" x="324" y="78" width="120" height="50" rx="6"/>
-                <text x="384" y="99" text-anchor="middle" class="mono" font-size="10" fill="#fff">E[U(a)] for</text>
-                <text x="384" y="114" text-anchor="middle" class="mono" font-size="10" fill="#fff">every action a</text>
-                <line class="accent" x1="444" y1="103" x2="500" y2="103" stroke-width="2"/><polygon class="accent" points="504,103 495,99 495,107"/>
-                <g>
-                    <rect class="node" x="540" y="62" width="150" height="22" rx="3"/><text x="615" y="78" text-anchor="middle" class="fig-label" font-size="10">perturb gene A &nbsp; E=0.4</text>
-                    <rect class="accent" x="540" y="90" width="150" height="22" rx="3"/><text x="615" y="106" text-anchor="middle" class="mono" font-size="10" fill="#fff">perturb gene B &nbsp; E=0.7</text>
-                    <rect class="node" x="540" y="118" width="150" height="22" rx="3"/><text x="615" y="134" text-anchor="middle" class="fig-label" font-size="10">do nothing &nbsp; E=0.0</text>
-                </g>
-                <text x="615" y="158" text-anchor="middle" class="mono" font-size="10">a* = argmax &rarr; gene B</text>
-            </svg>
-                <figcaption><strong>Figure 1.</strong> The decision pipeline: data → belief → expected utility → action. <strong>The model is only the first box.</strong> A posterior belief becomes a decision only when combined with a utility and reduced to one number per action. The recommended action is the argmax of expected utility — here, perturb gene B not because it is most likely to be a hit, but because it has the highest expected payoff once benefit, cost, and uncertainty are weighed.</figcaption>
+            <figure class="content-figure" id="posterior-to-action-fig">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" role="img" aria-labelledby="dc1_title dc1_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="dc1_title">Expected Utility Pipeline from Evidence to Optimal Action</title>
+  <desc id="dc1_desc">Animated diagram showing how observed data yields a posterior belief that combines with a utility function to compute expected utilities for each action and select the argmax decision.</desc>
+  <defs>
+    <marker id="dc1_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+    <marker id="dc1_arr_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#A8660F"/></marker>
+    <marker id="dc1_arr_cor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#C74A36"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="410.5" rx="18" fill="#FAF8F3" stroke="#DFD4C8" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="218" height="22" rx="11" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="137" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#C74A36">EXPECTED UTILITY PIPELINE</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#221D1B" letter-spacing="-0.3">From Evidence D to Optimal Action a* = argmax E[U(a, θ) | D]</text>
+    <text x="28" y="86" font-size="12.5" fill="#5C524D">A model outputs a belief p(θ|D); adding a consequence utility U(a,θ) produces an explicit action ranking.</text>
+  </g>
+
+  <!-- Main pipeline canvas -->
+  <rect x="28" y="104" width="904" height="218" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.4"/>
+
+  <!-- Stage 1: Data / Evidence -->
+  <rect x="46" y="148" width="128" height="72" rx="10" fill="#EAF6F8" stroke="#0F7A8A" stroke-width="1.4"/>
+  <text x="110" y="176" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F7A8A">Evidence D</text>
+  <text x="110" y="196" text-anchor="middle" font-size="10.5" fill="#221D1B">Observed data</text>
+  <text x="110" y="211" text-anchor="middle" font-size="9.5" fill="#5C524D">&amp; prior context</text>
+
+  <line x1="176" y1="184" x2="218" y2="184" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#dc1_arr_teal)"/>
+  <circle r="3.2" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.0s" begin="0.01s" repeatCount="indefinite" path="M176,184 L216,184"/></circle>
+
+  <!-- Stage 2A: Posterior Belief -->
+  <rect x="226" y="128" width="152" height="70" rx="10" fill="#EAF6F8" stroke="#0F7A8A" stroke-width="1.4"/>
+  <text x="302" y="152" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#0F7A8A">Posterior p(θ | D)</text>
+  <text x="302" y="170" text-anchor="middle" font-size="10.5" fill="#221D1B">Uncertainty over</text>
+  <text x="302" y="185" text-anchor="middle" font-size="10.5" fill="#221D1B">unknown state θ</text>
+
+  <!-- Stage 2B: Utility Function -->
+  <rect x="226" y="220" width="152" height="76" rx="10" fill="#FCF6EA" stroke="#A8660F" stroke-width="1.4"/>
+  <text x="302" y="244" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#A8660F">Utility U(a, θ)</text>
+  <text x="302" y="262" text-anchor="middle" font-size="10.5" fill="#221D1B">How much each</text>
+  <text x="302" y="278" text-anchor="middle" font-size="10.5" fill="#221D1B">consequence matters</text>
+
+  <!-- Merging arrows into Expected Utility box -->
+  <path d="M380,163 C416,163 416,192 454,198" fill="none" stroke="#0F7A8A" stroke-width="1.8" marker-end="url(#dc1_arr_teal)"/>
+  <path d="M380,258 C416,258 416,226 454,220" fill="none" stroke="#A8660F" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#dc1_arr_amb)"/>
+  <circle r="3.2" fill="#0F7A8A" opacity="0"><set attributeName="opacity" to="1" begin="0.4s"/><animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite" path="M380,163 C416,163 416,192 452,198"/></circle>
+  <circle r="3.2" fill="#A8660F" opacity="0"><set attributeName="opacity" to="1" begin="0.8s"/><animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite" path="M380,258 C416,258 416,226 452,220"/></circle>
+
+  <!-- Stage 3: Integrator -->
+  <rect x="462" y="162" width="166" height="94" rx="11" fill="#C74A36" opacity="0.95"/>
+  <text x="545" y="191" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">E[ U(a, θ) | D ]</text>
+  <text x="545" y="212" text-anchor="middle" font-size="10.5" fill="#FFEBE6">Average utility over</text>
+  <text x="545" y="228" text-anchor="middle" font-size="10.5" fill="#FFEBE6">posterior for every</text>
+  <text x="545" y="244" text-anchor="middle" font-size="10.5" fill="#FFEBE6">feasible action a</text>
+
+  <line x1="630" y1="209" x2="672" y2="209" stroke="#C74A36" stroke-width="1.8" marker-end="url(#dc1_arr_cor)"/>
+  <circle r="3.2" fill="#C74A36" opacity="0"><set attributeName="opacity" to="1" begin="1.1s"/><animateMotion dur="2.0s" begin="1.1s" repeatCount="indefinite" path="M630,209 L670,209"/></circle>
+
+  <!-- Stage 4: Ranked Action Scores -->
+  <rect x="680" y="122" width="234" height="178" rx="10" fill="#FDFBF8" stroke="#EDBEB5" stroke-width="1.3"/>
+  <text x="797" y="144" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#C74A36">EXPECTED UTILITY POINTS</text>
+
+  <!-- Action A -->
+  <rect x="696" y="156" width="202" height="32" rx="6" fill="#F2EFEA" stroke="#DACFC3" stroke-width="1"/>
+  <text x="708" y="176" font-size="11" font-weight="700" fill="#221D1B">Analysis A</text>
+  <text x="886" y="176" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5C524D">E = +0.4</text>
+
+  <!-- Action B (Winner!) -->
+  <rect x="696" y="196" width="202" height="36" rx="6" fill="#C74A36" opacity="0.95"/>
+  <text x="708" y="218" font-size="11.5" font-weight="800" fill="#FFFFFF">★ Analysis B</text>
+  <text x="886" y="218" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="800" fill="#FFFFFF">E = +0.7</text>
+
+  <!-- Do nothing -->
+  <rect x="696" y="240" width="202" height="32" rx="6" fill="#F2EFEA" stroke="#DACFC3" stroke-width="1"/>
+  <text x="708" y="260" font-size="11" font-weight="700" fill="#5C524D">Do nothing</text>
+  <text x="886" y="260" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5C524D">E = 0.0</text>
+
+  <text x="797" y="290" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#C74A36">a* = argmax → Analysis B</text>
+
+  <!-- Bottom note: When is posterior mean enough? -->
+  <g transform="translate(28,336)">
+    <rect x="0" y="0" width="904" height="58" rx="10" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1.2"/>
+    <text x="16" y="21" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#256D43">WHEN IS THE POSTERIOR MEAN ENOUGH?</text>
+    <text x="16" y="40" font-size="11.5" fill="#221D1B">Affine utility (U = 10θ − 4): E[U] = 10·E[θ|D] − 4 (plug-in mean is exact).  Nonlinear utility (U = θ²): variance also matters!  L2 loss → mean; L1 loss → median.</text>
+  </g>
+</svg>
+                <figcaption><strong>Figure 1. Expected utility pipeline (animated).</strong> With all payoffs on the same scale, analysis B has expected utility +0.7, compared with +0.4 for A and 0 for doing nothing. These are utility points, not probabilities.</figcaption>
             </figure>
 
             <h3>Utility, loss, and risk — what "best" even means</h3>
-            <p>A <strong>utility function</strong> <span class="math-inline">U(a,θ)</span> assigns a number to each (action, outcome) pair; a <strong>loss function</strong> <span class="math-inline">L = −U</span> is its mirror, and Bayesian statisticians usually minimize expected loss. The subtlety is that utility is rarely linear in the underlying quantity. Losing your last $10k of budget hurts far more than losing the first $10k of a flush program — that <em>curvature</em> is <strong>risk aversion</strong>, and it is why a concave utility makes you prefer a sure modest win over a coin-flip for double. Every honest decision also carries an <strong>opportunity cost</strong>: backing target A means <em>not</em> backing target B, so the relevant comparison is never "is A good?" but "is A better than the best alternative use of the same assay slot?"</p>
+            <p>Writing loss as L = −U turns maximization into minimization. Posterior expected loss averages over θ after observing data. In contrast, frequentist risk R(θ, δ) averages the loss of a rule δ(D) over possible datasets at a fixed θ. State what is random before comparing the two.</p>
 
-            <figure class="content-figure">
-<svg class="concept-svg" viewBox="0 0 720 250" role="img" aria-label="A concave utility curve showing that the utility of an expected outcome exceeds the expected utility of a gamble, illustrating risk aversion and the certainty equivalent.">
-                <line class="rule" x1="70" y1="200" x2="660" y2="200"/>
-                <line class="rule" x1="70" y1="40" x2="70" y2="200"/>
-                <text x="660" y="222" text-anchor="end" class="fig-label" font-size="11">outcome (e.g. $ value of a hit)</text>
-                <text x="58" y="48" text-anchor="end" class="fig-label" font-size="11">utility U</text>
-                <path class="accent" d="M70,200 Q260,70 640,55" stroke-width="2.5" fill="none"/>
-                <text x="430" y="80" class="accent" font-size="11" font-weight="700">concave U → risk-averse</text>
-                <!-- two gamble outcomes -->
-                <line class="rule" x1="150" y1="200" x2="150" y2="158" stroke-dasharray="3 3"/>
-                <circle class="accent" cx="150" cy="158" r="3.5"/>
-                <text x="150" y="216" text-anchor="middle" class="fig-label" font-size="10">low x₁</text>
-                <line class="rule" x1="560" y1="200" x2="560" y2="62" stroke-dasharray="3 3"/>
-                <circle class="accent" cx="560" cy="62" r="3.5"/>
-                <text x="560" y="216" text-anchor="middle" class="fig-label" font-size="10">high x₂</text>
-                <!-- chord = expected utility of gamble -->
-                <line class="warn" x1="150" y1="158" x2="560" y2="62" stroke-width="2"/>
-                <circle class="warn" cx="355" cy="110" r="4"/>
-                <text x="365" y="106" class="warn" font-size="10">E[U(gamble)]</text>
-                <!-- expected outcome on curve -->
-                <line class="rule" x1="355" y1="200" x2="355" y2="86" stroke-dasharray="3 3"/>
-                <circle class="accent" cx="355" cy="86" r="4"/>
-                <text x="335" y="78" text-anchor="end" class="accent" font-size="10">U(E[x])</text>
-                <text x="355" y="216" text-anchor="middle" class="fig-label" font-size="10">E[x] = ½x₁+½x₂</text>
-                <!-- certainty equivalent & horizontal risk premium -->
-                <line class="rule" x1="267" y1="110" x2="355" y2="110" stroke-dasharray="3 3"/>
-                <line class="rule" x1="267" y1="200" x2="267" y2="110" stroke-dasharray="3 3"/>
-                <circle class="accent" cx="267" cy="110" r="3.5"/>
-                <text x="267" y="216" text-anchor="middle" class="fig-label" font-size="10">CE</text>
-                <line class="ink-3" x1="267" y1="188" x2="355" y2="188" stroke-width="5"/>
-                <text x="311" y="180" text-anchor="middle" class="fig-label" font-size="9.5">risk premium</text>
-            </svg>
-                <figcaption><strong>Figure 2.</strong> Risk attitude lives in the curvature of the utility function. <strong>A 50/50 gamble vs. its average.</strong> Because the utility curve bends down, the expected utility of the gamble (point on the chord) sits below the utility of the average outcome (point on the curve). The sure outcome with that same utility is the <em>certainty equivalent</em> (CE), and the horizontal gap along the x-axis from <strong>CE</strong> to <strong>E[x]</strong> is the <strong>risk premium</strong> — how much sure value you would give up to avoid the bet.</figcaption>
+            <figure class="content-figure" id="risk-threshold-fig">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 436" role="img" aria-labelledby="dc2_title dc2_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="dc2_title">Concave Utility Risk Aversion and Linear Payoff Decision Threshold</title>
+  <desc id="dc2_desc">Animated two-panel diagram illustrating concave utility and risk premium on the left, and the linear expected-utility action threshold p star equals L over G plus L on the right.</desc>
+  <defs>
+    <marker id="dc2_arr_cor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#C74A36"/></marker>
+    <marker id="dc2_arr_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#A8660F"/></marker>
+    <marker id="dc2_arr_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#256D43"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="434.5" rx="18" fill="#FAF8F3" stroke="#DFD4C8" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="224" height="22" rx="11" fill="#FCF6EA" stroke="#E6CB9A" stroke-width="1"/>
+    <text x="140" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A8660F">CURVATURE &amp; CUTOFF THRESHOLD</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#221D1B" letter-spacing="-0.3">Risk Aversion (Concave U) &amp; The Go / No-Go Cutoff p* = L/(G+L)</text>
+    <text x="28" y="86" font-size="12.5" fill="#5C524D">Curved utility explains preferring a guaranteed layup over a fair gamble; linear payoffs set an exact decision probability cutoff.</text>
+  </g>
+
+  <!-- LEFT PANEL: Concave Utility Curve -->
+  <g transform="translate(28,104)">
+    <rect x="0" y="0" width="440" height="308" rx="12" fill="#FFFFFF" stroke="#EDBEB5" stroke-width="1.5"/>
+    <text x="18" y="26" font-size="13.5" font-weight="800" fill="#C74A36">1. Concave Utility → Risk Aversion</text>
+    <text x="18" y="44" font-size="11" fill="#5C524D">Jensen's inequality: E[U(gamble)] &lt; U(E[X]) for concave U.</text>
+
+    <!-- Plot axes (origin 54,242; x to 412; y to 66) -->
+    <line x1="54" y1="242" x2="412" y2="242" stroke="#221D1B" stroke-width="1.4"/>
+    <line x1="54" y1="66" x2="54" y2="242" stroke="#221D1B" stroke-width="1.4"/>
+    <text x="412" y="234" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#5C524D">Payoff X →</text>
+    <text x="46" y="74" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#5C524D">U(X)</text>
+
+    <!-- Concave curve: M54,242 Q170,96 396,78 -->
+    <path d="M54,242 Q170,96 396,78" fill="none" stroke="#C74A36" stroke-width="2.6"/>
+    <text x="316" y="72" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#C74A36">concave U(x)</text>
+
+    <!-- Two gamble points on curve:
+         t=0.22 -> x=112, y=181; t=0.84 -> x=346, y=88
+         midpoint chord: x=229, y=134.5; curve at x=229 (t=0.58) is y=114.5 -->
+    <line x1="112" y1="242" x2="112" y2="181" stroke="#DACFC3" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <circle cx="112" cy="181" r="4.5" fill="#C74A36"/>
+    <text x="112" y="258" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#5C524D">x₁</text>
+
+    <line x1="346" y1="242" x2="346" y2="88" stroke="#DACFC3" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <circle cx="346" cy="88" r="4.5" fill="#C74A36"/>
+    <text x="346" y="258" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#5C524D">x₂</text>
+
+    <!-- Chord -->
+    <line x1="112" y1="181" x2="346" y2="88" stroke="#A8660F" stroke-width="2"/>
+    <circle cx="229" cy="134.5" r="5" fill="#A8660F"/>
+    <text x="240" y="143" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#A8660F">E[U(gamble)]</text>
+
+    <!-- Curve at E[X] -->
+    <line x1="229" y1="242" x2="229" y2="114.5" stroke="#DACFC3" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <circle cx="229" cy="114.5" r="5" fill="#C74A36"/>
+    <text x="220" y="105" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#C74A36">U(E[X])</text>
+    <text x="229" y="258" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#221D1B">E[X]</text>
+
+    <!-- Certainty Equivalent CE (exact curve intersection at y=134.5 -> x=184.5) -->
+    <line x1="184.5" y1="134.5" x2="229" y2="134.5" stroke="#0F7A8A" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="184.5" y1="242" x2="184.5" y2="134.5" stroke="#0F7A8A" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <circle cx="184.5" cy="134.5" r="4.5" fill="#0F7A8A"/>
+    <text x="184.5" y="258" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0F7A8A">CE</text>
+
+    <!-- Risk premium bar -->
+    <rect x="184.5" y="218" width="44.5" height="8" rx="3" fill="#0F7A8A" opacity="0.85">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="207" y="211" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0F7A8A">Risk prem.</text>
+
+    <rect x="18" y="270" width="404" height="26" rx="6" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="220" y="287" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#C74A36">U(CE) = E[U(X)]   ·   Risk Premium = E[X] − CE &gt; 0</text>
+  </g>
+
+  <!-- RIGHT PANEL: Linear Payoff Threshold (Dataset QC Example) -->
+  <g transform="translate(486,104)">
+    <rect x="0" y="0" width="446" height="308" rx="12" fill="#FFFFFF" stroke="#AED4BE" stroke-width="1.5"/>
+    <text x="18" y="26" font-size="13.5" font-weight="800" fill="#256D43">2. Action Threshold: Process (+6 / −4) vs. Skip (0)</text>
+    <text x="18" y="44" font-size="11" fill="#5C524D">Expected utility 6p − 4(1−p) = 10p − 4 crosses zero at p* = 40%.</text>
+
+    <!-- Plot axes: x from 60 (p=0%) to 410 (p=100%), width 350px
+         y from 74 (+6) to 238 (-6), y_zero = 156 (scale 13.67 px per unit) -->
+    <!-- Shaded decision zones -->
+    <rect x="60" y="74" width="140" height="164" fill="#F4F2EE" opacity="0.7"/>
+    <rect x="200" y="74" width="210" height="164" fill="#ECF6F0" opacity="0.55"/>
+
+    <!-- Zero line (Skip = 0) -->
+    <line x1="60" y1="156" x2="410" y2="156" stroke="#221D1B" stroke-width="1.5"/>
+    <line x1="60" y1="74" x2="60" y2="238" stroke="#221D1B" stroke-width="1.4"/>
+    <text x="52" y="79" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#256D43">+6</text>
+    <text x="52" y="159" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#221D1B">0</text>
+    <text x="52" y="213" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#C74A36">−4</text>
+    <text x="52" y="241" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">−6</text>
+
+    <!-- X ticks -->
+    <text x="60" y="254" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">0%</text>
+    <text x="165" y="254" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#C74A36">30%</text>
+    <text x="200" y="254" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="800" fill="#256D43">40%</text>
+    <text x="235" y="254" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#A8660F">50%</text>
+    <text x="410" y="254" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">100%</text>
+
+    <!-- Main Process line: (0%, -4) = (60, 210.7) -> (40%, 0) = (200, 156) -> (100%, +6) = (410, 74) -->
+    <line x1="60" y1="210.7" x2="410" y2="74" stroke="#256D43" stroke-width="2.6"/>
+    <text x="234" y="114" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">L=4: 10p−4</text>
+
+    <!-- Sensitivity line (L=6): (0%, -6) = (60, 238) -> (50%, 0) = (235, 156) -> (100%, +6) = (410, 74) -->
+    <line x1="60" y1="238" x2="410" y2="74" stroke="#A8660F" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <text x="326" y="144" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#A8660F">L=6 → p*=50%</text>
+
+    <!-- Cutoff marker at p*=40% and Prior marker at p=30% -->
+    <line x1="200" y1="74" x2="200" y2="238" stroke="#256D43" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="200" cy="156" r="5" fill="#256D43"/>
+    <circle cx="235" cy="156" r="4" fill="#A8660F"/>
+
+    <!-- Prior p=30% dot (x=165, y=169.7 -> Skip wins with 0 > -1) -->
+    <circle cx="165" cy="169.7" r="4.5" fill="#C74A36"/>
+    <text x="128" y="92" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#5C524D">Skip wins (0)</text>
+    <text x="274" y="88" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#256D43">Process wins (+)</text>
+
+    <rect x="18" y="270" width="410" height="26" rx="6" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="223" y="287" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">Cutoff p* = L/(G+L)  ·  At p=30% skip now, or check if EVSI &gt; cost</text>
+  </g>
+</svg>
+                <figcaption><strong>Figure 2. Concave risk aversion &amp; linear cutoff threshold (animated).</strong> Left: for strictly increasing, strictly concave utility, E[U(X)] &lt; U(E[X]) with risk premium E[X] − CE. Right: for linear gain G = 6 and loss L = 4, processing beats skipping above p* = L/(G+L) = 40% (shifting to 50% if L rises to 6).</figcaption>
             </figure>
 
-            <h3>Bayesian decisions — act on the posterior, not the point estimate</h3>
-            <p>The cleanest decisions integrate over <em>all</em> your uncertainty rather than collapsing it to a single best guess. A <strong>Bayesian decision rule</strong> chooses <span class="math-inline">a* = argmin_a ∫ L(a,θ) p(θ|data) dθ</span> — the action minimizing expected loss under the full posterior. This matters because two targets with the same <em>mean</em> predicted efficacy can demand opposite actions once you look at the <em>spread</em>: a wide posterior near a go/no-go threshold may be worth a confirmatory assay, while a tight one is ready to advance. The decision often reduces to a <strong>threshold</strong> — "advance if P(efficacy &gt; e) &gt; 0.8" — and the threshold itself is determined by the ratio of the costs of the two error types, not pulled from the air.</p>
+            <h3>When is the posterior mean enough?</h3>
+            <p>If expected utility for each action is affine in θ, averaging utility and plugging in the posterior mean agree. For U = 10θ − 4, the expected utility is exactly 10E[θ | D] − 4. For U = θ², the expectation also depends on variance. Under squared-error loss the optimal point estimate is a posterior mean, while absolute-error loss selects a posterior median.</p>
 
-            <h3>Value of information — when the best action is to run an experiment</h3>
-            <p>Sometimes acting now is wrong and acting <em>later, after you learn something</em> is right. The <strong>value of information</strong> prices that learning. The <strong>expected value of perfect information (EVPI)</strong> is the gap between the utility you would get if an oracle revealed θ before you chose, and the utility of your best action under current uncertainty — it is the most any experiment could conceivably be worth, and it caps what you should pay. The <strong>expected value of sample information (EVSI)</strong> is the realistic version: how much a <em>specific, imperfect</em> assay improves your expected decision, accounting for measurement noise. An experiment is worth running only when its EVSI exceeds its cost. This single calculation is what separates curiosity-driven from decision-driven experimentation, and it is the formal backbone of active learning and closed-loop science.</p>
+            <h3>Value of information before a decision</h3>
+            <p>Let V(D) = max<sub>a</sub> E[U(a, θ) | D]. A check e produces a result Y whose probability depends on θ. After observing Y, update the belief and choose again. The outer expectation weights the possible results by their predictive probabilities.</p>
+            <ul>
+                <li><strong>Perfect information.</strong> EVPI = E<sub>θ|D</sub>[max<sub>a</sub> U(a, θ)] − V(D). You learn the state before choosing.</li>
+                <li><strong>Sample information.</strong> EVSI(e) = E<sub>Y|D,e</sub>[V(D, Y, e)] − V(D). You see only the check result.</li>
+                <li><strong>Net gain.</strong> Subtract the check cost once if it is additive in the same utility units. If money has nonlinear utility, include the payment in each outcome before averaging.</li>
+            </ul>
+            <p>With the same feasible actions, an optional signal and no direct effects of observation, <strong>0 ≤ EVSI ≤ EVPI</strong> for information about the same state. You can ignore the signal. A costly check can still have negative net value. See the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7612319/">value-of-information guide</a>.</p>
+            <h3>Example · Should we process a dataset?</h3>
+            <p>Processing a usable dataset yields +6 points. Processing an unusable one yields −4. Skipping earns 0. If p is the probability it is usable, processing is worth 6p − 4(1 − p) = 10p − 4. Process above <strong>40%</strong>, skip below it and accept either action at equality.</p>
+            <p>Start at p = 30%. A check passes 80% of usable datasets and 20% of unusable ones. Among 100 comparable cases, expect 24 usable and 14 unusable passes. A pass therefore raises the probability to 24/38. A failure lowers it to 6/62.</p>
 
-            <figure class="content-figure">
-<svg class="concept-svg" viewBox="0 0 720 250" role="img" aria-label="A decision tree comparing acting now under uncertainty against first running an experiment that resolves uncertainty before choosing, with EVPI as the difference.">
-                <!-- act now branch -->
-                <circle class="accent" cx="70" cy="125" r="6"/>
-                <text x="70" y="40" text-anchor="middle" class="mono" font-size="11">choose</text>
-                <line class="accent" x1="76" y1="120" x2="150" y2="78" stroke-width="2"/>
-                <text x="144" y="66" text-anchor="end" class="fig-label" font-size="10">act now</text>
-                <rect class="node" x="150" y="60" width="150" height="40" rx="5"/>
-                <text x="225" y="78" text-anchor="middle" class="fig-label" font-size="10">best a* under p(&theta;)</text>
-                <text x="225" y="92" text-anchor="middle" class="mono" font-size="10">E[U] = 0.55</text>
-                <!-- experiment branch -->
-                <line class="warn" x1="76" y1="130" x2="150" y2="178" stroke-width="2"/>
-                <text x="144" y="184" text-anchor="end" class="fig-label" font-size="10">run experiment</text>
-                <rect class="warn-tint" x="150" y="150" width="120" height="56" rx="5" stroke="#D9BBA3"/>
-                <text x="210" y="172" text-anchor="middle" class="fig-label" font-size="10">observe result,</text>
-                <text x="210" y="186" text-anchor="middle" class="fig-label" font-size="10">then choose a*</text>
-                <!-- outcomes after experiment -->
-                <circle class="warn" cx="270" cy="178" r="5"/>
-                <line class="warn" x1="275" y1="173" x2="360" y2="150" stroke-width="1.6"/>
-                <line class="warn" x1="275" y1="183" x2="360" y2="206" stroke-width="1.6"/>
-                <rect class="node" x="360" y="135" width="170" height="30" rx="4"/>
-                <text x="445" y="154" text-anchor="middle" class="fig-label" font-size="10">result+ → pick A &nbsp; U=0.9</text>
-                <rect class="node" x="360" y="191" width="170" height="30" rx="4"/>
-                <text x="445" y="210" text-anchor="middle" class="fig-label" font-size="10">result− → pick B &nbsp; U=0.6</text>
-                <text x="445" y="180" text-anchor="middle" class="mono" font-size="10">E[U | experiment] = 0.75</text>
-                <!-- EVPI annotation -->
-                <line class="accent" x1="600" y1="78" x2="600" y2="178" stroke-width="2" stroke-dasharray="4 3"/>
-                <text x="715" y="120" text-anchor="end" class="accent" font-size="11" font-weight="700">VOI = 0.75 − 0.55</text>
-                <text x="715" y="138" text-anchor="end" class="fig-label" font-size="10">= 0.20 → run it only</text>
-                <text x="715" y="152" text-anchor="end" class="fig-label" font-size="10">if cost &lt; 0.20</text>
-            </svg>
-                <figcaption><strong>Figure 3.</strong> Value of information: pay to learn only when learning changes the action. <strong>An experiment is worth its cost only if it would change what you do.</strong> If you would advance the same target whatever the assay says, the information has zero value — do not run it.</figcaption>
+            <figure class="content-figure" id="voi-tree-fig">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" role="img" aria-labelledby="dc3_title dc3_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="dc3_title">Preposterior Decision Tree for Value of Sample Information</title>
+  <desc id="dc3_desc">Animated decision tree at 30 percent prior showing act-now skip versus checking first, posterior updates after pass or fail, and the value ladder comparing EVPI 1.80, gross EVSI 0.88, and net gain 0.38 at check cost 0.50.</desc>
+  <defs>
+    <marker id="dc3_arr_cor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#C74A36"/></marker>
+    <marker id="dc3_arr_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#A8660F"/></marker>
+    <marker id="dc3_arr_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#256D43"/></marker>
+    <marker id="dc3_arr_teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0F7A8A"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="454.5" rx="18" fill="#FAF8F3" stroke="#DFD4C8" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="246" height="22" rx="11" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="151" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#C74A36">PREPOSTERIOR DECISION TREE</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#221D1B" letter-spacing="-0.3">Pricing a Noisy QC Check: EVSI = 0.88 vs. Cost = 0.50 (p = 30%)</text>
+    <text x="28" y="86" font-size="12.5" fill="#5C524D">Check passes 80% of usable &amp; 20% of unusable datasets (24 usable + 14 unusable = 38 passes out of 100 cases).</text>
+  </g>
+
+  <!-- LEFT: Decision Tree Canvas -->
+  <rect x="28" y="104" width="620" height="328" rx="12" fill="#FFFFFF" stroke="#DACFC3" stroke-width="1.4"/>
+
+  <!-- Root decision square node -->
+  <rect x="46" y="218" width="44" height="44" rx="7" fill="#C74A36"/>
+  <text x="68" y="238" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="800" fill="#FFFFFF">DECIDE</text>
+  <text x="68" y="252" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#FFE7E2">p=30%</text>
+
+  <!-- TOP BRANCH: Act Now -->
+  <path d="M90,232 L176,162" fill="none" stroke="#5C524D" stroke-width="2" marker-end="url(#dc3_arr_cor)"/>
+  <text x="122" y="180" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#5C524D">Act now</text>
+
+  <rect x="184" y="132" width="222" height="62" rx="9" fill="#F6F3EE" stroke="#DACFC3" stroke-width="1.2"/>
+  <text x="295" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#221D1B">Skip Dataset (beats −1.00)</text>
+  <text x="295" y="170" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#5C524D">V(D) = max(0, −1) = 0.000</text>
+  <text x="295" y="185" text-anchor="middle" font-size="9" fill="#7D716B">30% &lt; 40% threshold</text>
+
+  <!-- BOTTOM BRANCH: Pay for Check First -->
+  <path d="M90,248 L176,316" fill="none" stroke="#A8660F" stroke-width="2.2" marker-end="url(#dc3_arr_amb)"/>
+  <circle r="3.4" fill="#A8660F" opacity="0"><set attributeName="opacity" to="1" begin="0.01s"/><animateMotion dur="2.2s" begin="0.01s" repeatCount="indefinite" path="M90,248 L174,314"/></circle>
+  <text x="118" y="302" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#A8660F">Check</text>
+
+  <!-- Chance node (circle) -->
+  <circle cx="204" cy="318" r="24" fill="#FCF6EA" stroke="#A8660F" stroke-width="2"/>
+  <text x="204" y="315" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="800" fill="#A8660F">CHECK</text>
+  <text x="204" y="328" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#5C524D">Y ∈ P/F</text>
+
+  <!-- Pass sub-branch -->
+  <path d="M228,308 L334,254" fill="none" stroke="#256D43" stroke-width="2.2" marker-end="url(#dc3_arr_grn)"/>
+  <circle r="3.4" fill="#256D43" opacity="0"><set attributeName="opacity" to="1" begin="0.7s"/><animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="M228,308 L332,255"/></circle>
+  <text x="274" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">Pass 38%</text>
+
+  <rect x="342" y="220" width="286" height="68" rx="9" fill="#ECF6F0" stroke="#256D43" stroke-width="1.5"/>
+  <text x="356" y="240" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#256D43">Posterior: 24/38 = 63.2% &gt; 40%</text>
+  <text x="356" y="258" font-size="11" font-weight="700" fill="#221D1B">Action flips → PROCESS dataset!</text>
+  <text x="356" y="276" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#256D43">E[U | Pass] = 10(24/38) − 4 = +2.316</text>
+
+  <!-- Fail sub-branch -->
+  <path d="M228,328 L334,376" fill="none" stroke="#5C524D" stroke-width="1.8" marker-end="url(#dc3_arr_cor)"/>
+  <text x="274" y="368" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#5C524D">Fail 62%</text>
+
+  <rect x="342" y="344" width="286" height="68" rx="9" fill="#F6F3EE" stroke="#DACFC3" stroke-width="1.2"/>
+  <text x="356" y="364" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5C524D">Posterior: 6/62 = 9.7% &lt; 40%</text>
+  <text x="356" y="382" font-size="11" font-weight="700" fill="#221D1B">Action stays → SKIP dataset</text>
+  <text x="356" y="400" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#5C524D">E[U | Fail] = 0.000</text>
+
+  <!-- RIGHT: Value-of-Information Scoreboard -->
+  <g transform="translate(664,104)">
+    <rect x="0" y="0" width="268" height="328" rx="12" fill="#FFFFFF" stroke="#C74A36" stroke-width="1.6"/>
+    <rect x="0" y="0" width="268" height="40" rx="12" fill="#FDF1EE"/>
+    <rect x="0" y="28" width="268" height="12" fill="#FDF1EE"/>
+    <line x1="0" y1="40" x2="268" y2="40" stroke="#EDBEB5" stroke-width="1"/>
+    <text x="134" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#C74A36">Value Ladder (0 ≤ EVSI ≤ EVPI)</text>
+
+    <!-- EVPI ceiling -->
+    <rect x="16" y="54" width="236" height="52" rx="8" fill="#EAF6F8" stroke="#A7D4DC" stroke-width="1.1"/>
+    <text x="28" y="73" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F7A8A">EVPI (Perfect Info) = 1.800</text>
+    <text x="28" y="92" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#221D1B">0.30 × (+6) + 0.70 × 0 − 0</text>
+
+    <!-- Gross EVSI -->
+    <rect x="16" y="116" width="236" height="54" rx="8" fill="#FCF6EA" stroke="#A8660F" stroke-width="1.2"/>
+    <text x="28" y="135" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#A8660F">Gross EVSI = 0.880</text>
+    <text x="28" y="154" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#221D1B">0.38 × 2.316 + 0.62 × 0 − 0</text>
+
+    <!-- Net Gain -->
+    <rect x="16" y="180" width="236" height="60" rx="8" fill="#ECF6F0" stroke="#256D43" stroke-width="1.6"/>
+    <text x="28" y="200" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#256D43">Net Gain = +0.380 ✓</text>
+    <text x="28" y="218" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#221D1B">0.880 − 0.500 (check cost)</text>
+    <text x="28" y="232" font-size="9" font-weight="700" fill="#256D43">Recommendation: Check first</text>
+
+    <!-- Zero-EVSI counterexample -->
+    <rect x="16" y="252" width="236" height="62" rx="8" fill="#FDF1EE" stroke="#EDBEB5" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <text x="28" y="270" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#C74A36">TRY p = 80% IN CALCULATOR:</text>
+    <text x="28" y="287" font-size="9.5" fill="#221D1B">Pass (94%) &amp; Fail (50%) both &gt; 40%</text>
+    <text x="28" y="302" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#C74A36">⇒ EVSI = 0 (skip the check!)</text>
+  </g>
+</svg>
+                <figcaption><strong>Figure 3. Preposterior decision tree at p = 30% (animated).</strong> Passing raises the usable probability to 24/38 (earning +2.316 points), giving gross EVSI = 0.880 and net gain +0.380 at check cost 0.50 (below the EVPI ceiling of 1.800). Test p = 80% in the <a href="#decision-demo">calculator below</a> to see EVSI drop to zero.</figcaption>
             </figure>
+            <div class="highlight-box" id="decision-demo" hidden>
+                <h4>How much is the check worth?</h4>
+                <div class="checks">
+                    <label>Chance of usable data · <output id="prior-label" for="prior">30%</output>
+                        <input type="range" id="prior" aria-label="Chance of usable data in percent" min="0" max="100" value="30">
+                    </label>
+                    <label>Check cost · <output id="cost-label" for="cost">0.50</output> points
+                        <input type="range" id="cost" aria-label="Check cost in hundredths of a point" min="0" max="250" value="50">
+                    </label>
+                </div>
+                <p id="branches"></p>
+                <p id="values"></p>
+                <p class="decision-result"><output id="recommendation" for="prior cost"></output></p>
+                <button type="button" id="restore">Reset example</button>
+                <p>Try 80% with the same check. Both outcomes favor processing, so the signal changes beliefs but earns no extra decision value.</p>
+            </div>
+            <script>
+            (() => {
+                const demo = document.getElementById('decision-demo');
+                const prior = demo.querySelector('#prior');
+                const cost = demo.querySelector('#cost');
+                function update() {
+                    const p = prior.valueAsNumber / 100;
+                    const fee = cost.valueAsNumber / 100;
+                    const pass = 0.8*p + 0.2*(1-p);
+                    const afterPass = 0.8*p / pass;
+                    const afterFail = 0.2*p / (1-pass);
+                    const value = q => Math.max(0, 10*q - 4);
+                    const action = q => Math.abs(q-0.4) < 1e-10 ? 'either action' : q > 0.4 ? 'process' : 'skip';
+                    const gross = pass*value(afterPass) + (1-pass)*value(afterFail) - value(p);
+                    const net = Math.round((gross-fee)*1e10) / 1e10;
+                    const percent = q => (100*q).toFixed(1) + '%';
+                    demo.querySelector('#prior-label').textContent = prior.value + '%';
+                    demo.querySelector('#cost-label').textContent = fee.toFixed(2);
+                    demo.querySelector('#branches').textContent =
+                        `Without a check → ${action(p)}. A pass (${percent(pass)} chance) gives ${percent(afterPass)} usable probability → ${action(afterPass)}. A failure gives ${percent(afterFail)} → ${action(afterFail)}.`;
+                    demo.querySelector('#values').textContent =
+                        `Act now ${value(p).toFixed(2)} · EVSI ${Math.max(0,gross).toFixed(3)} · EVPI ${(6*p-value(p)).toFixed(2)}`;
+                    const choice = net > 0 ? 'Check first' : net < 0 ? 'Decide now' : 'Equal expected utility';
+                    demo.querySelector('#recommendation').textContent = `${choice}. Net gain from checking = ${net.toFixed(3)} points.`;
+                }
+                demo.addEventListener('input', update);
+                demo.querySelector('#restore').addEventListener('click', () => {
+                    prior.value = prior.defaultValue;
+                    cost.value = cost.defaultValue;
+                    update();
+                });
+                update();
+                demo.hidden = false;
+            })();
+            </script>
 
             <h3>Explore vs. exploit — the engine of closed-loop science</h3>
-            <p>When you choose experiments sequentially and each result updates your beliefs, you face the <strong>explore/exploit dilemma</strong>: spend the next assay confirming your current best candidate (<em>exploit</em>) or probing an uncertain region that might be even better (<em>explore</em>). Pure exploitation gets stuck on a local winner; pure exploration wastes budget. The elegant resolutions all use the posterior's <em>uncertainty</em> to allocate trials: <strong>Thompson sampling</strong> draws one plausible world from the posterior and acts optimally in it, so options are tried in proportion to their probability of being best; <strong>upper-confidence-bound (UCB)</strong> picks the option with the highest optimistic estimate, <span class="math-inline">mean + κ·uncertainty</span>; and <strong>Bayesian optimization</strong> wraps these into an acquisition function over a surrogate model of an expensive lab assay. This is exactly how active learning chooses the next gene to perturb or compound to test.</p>
+            <p>If each choice generates a reward and teaches you something, the best immediate reward can conflict with better choices later. Thompson sampling draws a plausible state from the joint posterior and takes an optimal action in that draw. Its selection probabilities match posterior probabilities of optimality under the same tie rule. It does not always select the most probable winner.</p>
 
-            <h3>Why this matters in biology &amp; AI</h3>
-            <p>Every expensive scientific decision is a decision-theory problem wearing a domain costume. <strong>Target recommendation</strong> is a multi-objective expected-utility maximization over efficacy, safety, novelty, and tractability. <strong>Experiment design</strong> — which assay, which dose, which validation path — is value-of-information in disguise. <strong>AI drug discovery</strong> pipelines that rank thousands of molecules are computing posteriors that are useless until a utility and a budget turn them into a shortlist. And <strong>lab-in-the-loop, closed-loop science</strong> — the autonomous cycle of predict, choose, run, update — is just Bayesian decision theory plus explore/exploit run on a robot. The model gives the belief; this layer turns it into the next action, and the <strong>decision audit</strong> — why this, what evidence, what would change it — is what makes that action trustworthy enough to spend real reagents on.</p>
+            <h3>Which outcome will count as success?</h3>
+            <p>A research team may want many useful results during a study, a single excellent final recommendation, or a more accurate model. These goals correspond to different evaluation criteria. A policy that maximizes predictions per hour could leave rare cases poorly understood.</p>
         </section>
 
         <!-- TIMELINE -->
@@ -840,7 +1447,7 @@
                 <div class="concept-card">
                     <span class="concept-tag">1950s</span>
                     <h4>Wald &amp; statistical decision theory</h4>
-                    <p>Abraham Wald reframes all of statistics as a decision problem: estimators and tests are <em>actions</em> chosen to minimize risk against a loss function. Inference and decision stop being separate subjects.</p>
+                    <p>Abraham Wald studies statistical rules through their risks over possible states, including minimax comparisons.</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">1954</span>
@@ -850,22 +1457,22 @@
                 <div class="concept-card">
                     <span class="concept-tag">1956</span>
                     <h4>Lindley's expected information from experiments</h4>
-                    <p>Dennis Lindley measures the expected information an experiment provides about a parameter, founding <em>Bayesian experimental design</em> — run the experiment expected to teach us the most, the ancestor of modern active learning.</p>
+                    <p>Dennis Lindley studies expected information about a parameter. A reduction in uncertainty can be valuable for learning even when it has no effect on a specific decision.</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">1961</span>
                     <h4>Raiffa &amp; Schlaifer, Applied Statistical Decision Theory</h4>
-                    <p>Raiffa &amp; Schlaifer make Bayesian decision analysis operational for business and science, introducing conjugate priors for tractable updating and the working machinery of preposterior (value-of-information) analysis.</p>
+                    <p>Raiffa and Schlaifer develop practical methods for Bayesian updating and evaluating a decision before seeing the next observation.</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">1966</span>
                     <h4>Howard's Information Value Theory</h4>
-                    <p>Ronald A. Howard formalizes the <em>value of information</em>: the dollar amount by which resolving an uncertainty improves your best decision. EVPI and EVSI give experiments a price — the formal answer to "is this assay worth running?"</p>
+                    <p>Ronald Howard connects the worth of additional information to the consequences of acting under uncertainty.</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">2010s–2020s</span>
                     <h4>Bayesian optimization &amp; the self-driving lab</h4>
-                    <p>Gaussian-process Bayesian optimization (Snoek et al. 2012) and Russo et al.'s 2018 Thompson-sampling tutorial bring principled explore/exploit to hyperparameter tuning and then to autonomous, closed-loop experimentation — decision theory driving robotic chemistry and biology.</p>
+                    <p>Snoek and colleagues study Bayesian optimization of machine learning algorithms. MacLeod and colleagues later report a materials-science application in an automated laboratory.</p>
                 </div>
             </div>
         </section>
@@ -873,74 +1480,74 @@
         <!-- BUILDING BLOCKS -->
         <section class="content-section" id="building-blocks">
             <h2>The Nine Building Blocks</h2>
-            <p>Each card is one rung from "what is a utility" to "audit the recommendation," and each ends at the method or workflow it unlocks. Read top to bottom and you can take a raw model output and produce a defensible "do this next."</p>
+            <p>Use these nine questions to review a recommendation before seeing its outcome.</p>
             <div class="glossary-grid">
                 <div class="concept-card">
                     <span class="concept-tag">1 · value</span>
                     <h4>Utility</h4>
-                    <p><strong>Expected utility · cost · benefit · risk · opportunity cost.</strong> A scalar score for each (action, outcome), curved for risk and net of what you give up elsewhere. Making it explicit is what unlocks any principled <em>ranking of actions</em> — the input to every recommendation.</p>
+                    <p>What does success earn, what does failure cost, and which alternative sets the zero point?</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">2 · uncertainty</span>
                     <h4>Decision under uncertainty</h4>
-                    <p><strong>Expected value · expected loss · risk tolerance · posterior decision.</strong> Integrate utility over what you believe, then compare actions by their averages and spreads. This is the move that powers a <em>posterior-based go/no-go decision</em> instead of acting on a point estimate.</p>
+                    <p>Which uncertainties could reverse the ranking of the available actions?</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">3 · information</span>
                     <h4>Value of information</h4>
-                    <p><strong>Information gain · experiment value · EVPI · EVSI.</strong> Price the act of learning by how much it improves your best decision. This is the formal trigger that unlocks <em>experiment selection</em> — run the assay only when its EVSI beats its cost.</p>
+                    <p>Would an observation yield a better policy on average? How much does it cost to obtain?</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">4 · bayesian</span>
                     <h4>Bayesian decision theory</h4>
-                    <p><strong>Posterior belief · loss function · optimal action · threshold decision.</strong> Minimize expected loss under the full posterior; the optimum collapses to a threshold set by the cost ratio of the two error types. This unlocks the <em>principled go/no-go rule</em> behind advancing a target.</p>
+                    <p>Which prior and likelihood led to the current posterior? Does a plausible alternative change the decision?</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">5 · prioritization</span>
                     <h4>Experimental prioritization</h4>
-                    <p><strong>Which gene to perturb · which assay · which model to trust · which validation path.</strong> Rank the queue of possible next moves by expected utility under finite budget. This is what unlocks an <em>experiment-prioritization shortlist</em> for a wet lab from a model's raw scores.</p>
+                    <p>How does each information source compare with acting immediately after accounting for cost and delay?</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">6 · multi-objective</span>
                     <h4>Multi-objective decision</h4>
-                    <p><strong>Efficacy · safety · novelty · tractability · tissue specificity · commercial value.</strong> Combine competing axes via a scalarized utility or a Pareto front, surfacing the non-dominated set. This unlocks defensible <em>target recommendation</em> that no single score can produce.</p>
+                    <p>Which options are dominated? Which trade-offs still need a choice of priorities?</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">7 · explore/exploit</span>
                     <h4>Explore vs. exploit</h4>
-                    <p><strong>Active learning · Bayesian optimization · Thompson sampling · UCB.</strong> Use posterior uncertainty to balance confirming the leader against probing the unknown. This is the engine that unlocks <em>active learning and the closed-loop, self-driving lab</em>.</p>
+                    <p>Is the score based on rewards earned along the way or on the quality of the final recommendation?</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">8 · portfolio</span>
                     <h4>Portfolio thinking</h4>
-                    <p><strong>High-risk/high-reward vs. safe incremental · diversified experiment design.</strong> Choose a <em>set</em> of bets whose joint expected value and correlation matter, not one in isolation. This unlocks <em>portfolio-balanced program design</em> across many targets and assays.</p>
+                    <p>Which failures are shared? Correlation changes portfolio risk even when the expected sum is unchanged.</p>
                 </div>
                 <div class="concept-card">
                     <span class="concept-tag">9 · audit</span>
                     <h4>Decision audit</h4>
-                    <p><strong>Why this recommendation · what evidence supports it · what would change it · what is the failure mode.</strong> Trace each action back to its drivers and its sensitivity. This unlocks <em>auditable, trustworthy AI recommendations</em> a scientist can act on and defend.</p>
+                    <p>Could a reader reconstruct the decision from the information available at the time?</p>
                 </div>
             </div>
         </section>
 
         <!-- TWO ARGMAXES -->
         <section class="content-section" id="applications">
-            <h2>Two Argmaxes: Maximize Utility vs. Maximize Value of Information</h2>
-            <p>The same machinery answers two different questions, and confusing them wastes budget. <em>"What should we do?"</em> picks the action with the highest expected utility — advance the best target <em>now</em>. <em>"What should we learn?"</em> picks the experiment that most reduces uncertainty — run the assay that most improves the <em>next</em> decision. A closed-loop lab alternates between the two: it exploits when beliefs are sharp and explores when value-of-information is high.</p>
+            <h2>Act now or learn first?</h2>
+            <p>A decision can be urgent even when uncertainty is high. The question is how much an observation can improve the achievable outcome before the deadline.</p>
+                <div class="scroll-x" tabindex="0" role="region" aria-label="Information choices">
             <table class="comparison-table">
                 <thead>
-                    <tr><th></th><th>Maximize expected utility — pick the best action now</th><th>Maximize value of information — pick the experiment that most cuts uncertainty</th></tr>
+                    <tr><th>Question</th><th>Choose an action now</th><th>Choose whether to buy information</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td><strong>Step 1</strong></td><td>Score each action a: integrate utility over the current posterior</td><td>Score each experiment e: simulate the posterior it would produce</td></tr>
-                    <tr><td><strong>Step 2</strong></td><td><span class="math-inline">a* = argmax E[U(a)]</span> — advance the target, commit the resource</td><td><span class="math-inline">e* = argmax EVSI(e) − cost(e)</span> — run the assay only if it changes the next decision</td></tr>
-                    <tr><td><strong>Mode</strong></td><td>exploit · commit budget</td><td>explore · design experiment</td></tr>
-                    <tr><td><strong>Ranges over</strong></td><td>actions</td><td>experiments</td></tr>
-                    <tr><td><strong>Best when</strong></td><td>beliefs are sharp</td><td>a decision threshold is close</td></tr>
-                    <tr><td><strong>Output</strong></td><td>a target recommendation</td><td>the next assay to run</td></tr>
+                    <tr><td>Compare</td><td>Feasible actions, including doing nothing</td><td>Available checks and the option to skip all checks</td></tr>
+                    <tr><td>Calculate</td><td>Expected utility for each action</td><td>Average the best conditional utility over possible results, then subtract current value and cost</td></tr>
+                    <tr><td>Decision</td><td>Choose a maximizer</td><td>Choose the largest positive net gain. Zero is a tie with deciding now.</td></tr>
+                    <tr><td>Default example</td><td>Skip for 0 rather than process for −1</td><td>Check first for a net gain of 0.38 points</td></tr>
                 </tbody>
             </table>
-            <p>One root question — <em>am I deciding or am I learning?</em> — tells you which argmax to run. Both share the posterior and the utility; they differ only in whether the maximization ranges over actions or over experiments. A lab-in-the-loop controller chains them: maximize value of information until the leading candidate clears its go threshold with margin, then switch to maximizing utility and advance it. Get the two confused and you either advance on flimsy evidence or run endless assays that never change the call.</p>
+                </div>
+            <p><strong>Information gain and decision value can disagree.</strong> Expected information gain measures the average divergence between posterior and prior beliefs. A signal can narrow the range of plausible values without changing which action wins. Its EVSI for that decision is then zero. If learning is itself a goal, specify that goal in the utility.</p>
         </section>
 
         <!-- REFERENCES -->
@@ -957,9 +1564,9 @@
                     <ul class="key-contributions">
                         <li>Axiomatic basis for subjective probability</li>
                         <li>Unifies belief and utility from preferences</li>
-                        <li>Justifies acting on a posterior, not a point estimate</li>
+                        <li>Separates the probability of a state from the value of its consequences</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=The+Foundations+of+Statistics+Savage+1954" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://books.google.com/books/about/The_Foundations_of_Statistics.html?id=AGkoAAAAMAAJ" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Book</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>Statistical Decision Theory and Bayesian Analysis — James O. Berger</h4>
@@ -970,7 +1577,7 @@
                         <li>Posterior expected loss as the operational criterion</li>
                         <li>Connects decisions to estimation and testing</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Statistical+Decision+Theory+and+Bayesian+Analysis+Berger" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://doi.org/10.1007/978-1-4757-4286-2" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Book</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>Applied Statistical Decision Theory — Raiffa &amp; Schlaifer</h4>
@@ -981,7 +1588,7 @@
                         <li>Decision trees and preposterior analysis</li>
                         <li>Operationalizes value of sample information</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Applied+Statistical+Decision+Theory+Raiffa+Schlaifer" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://books.google.com/books/about/Applied_Statistical_Decision_Theory.html?id=T_hQAAAAMAAJ" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Book</a></div>
                 </div>
             </div>
 
@@ -990,24 +1597,24 @@
                 <div class="paper-card">
                     <h4>Information Value Theory — Ronald A. Howard</h4>
                     <div class="paper-meta"><span class="meta-badge year-badge">1966</span><span class="meta-badge type-badge">value of info</span></div>
-                    <p class="paper-description">Defines the value of information as the increase in expected utility from resolving an uncertainty before acting, introducing EVPI and EVSI. This is the formal answer to "is this experiment worth running?"</p>
+                    <p class="paper-description">Howard relates the value of resolving uncertainty to the improvement in the decision that follows.</p>
                     <ul class="key-contributions">
-                        <li>EVPI as the ceiling on any experiment's worth</li>
-                        <li>EVSI for realistic, noisy assays</li>
+                        <li>Perfect information bounds the value of a noisy signal about the same state</li>
+                        <li>The bound depends on the available actions</li>
                         <li>Prices information against decision improvement</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Information+Value+Theory+Howard+1966" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://doi.org/10.1109/TSSC.1966.300074" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Paper</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>On a Measure of the Information Provided by an Experiment — D. V. Lindley</h4>
                     <div class="paper-meta"><span class="meta-badge year-badge">1956</span><span class="meta-badge type-badge">experimental design</span></div>
-                    <p class="paper-description">Quantifies the expected information an experiment yields about a parameter, founding Bayesian experimental design — the principle to run the experiment that teaches the most, and the direct ancestor of active learning.</p>
+                    <p class="paper-description">Lindley measures the expected information about an unknown parameter provided by an experiment. This offers an objective for learning even in the absence of a specific downstream action.</p>
                     <ul class="key-contributions">
                         <li>Expected information gain of an experiment</li>
                         <li>Foundation of Bayesian optimal design</li>
                         <li>Basis for active, information-driven sampling</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Lindley+1956+measure+of+the+information+provided+by+an+experiment" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://doi.org/10.1214/aoms/1177728069" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Paper</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>On the Likelihood that One Unknown Probability Exceeds Another — W. R. Thompson</h4>
@@ -1015,10 +1622,10 @@
                     <p class="paper-description">The original posterior-sampling rule: choose each option in proportion to its probability of being best, applied to deciding the next patient's treatment. The seed of every modern explore/exploit method.</p>
                     <ul class="key-contributions">
                         <li>Acts in proportion to posterior probability of optimality</li>
-                        <li>Natural, parameter-free explore/exploit balance</li>
+                        <li>Sampling depends on the prior, likelihood and reward definition</li>
                         <li>Now central to bandits and active learning</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Thompson+1933+likelihood+one+unknown+probability+exceeds+another" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://doi.org/10.1093/biomet/25.3-4.285" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Paper</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>A Tutorial on Thompson Sampling — Russo, Van Roy, Kazerouni, Osband &amp; Wen</h4>
@@ -1029,7 +1636,7 @@
                         <li>Information-theoretic regret intuition</li>
                         <li>Bridge from 1933 idea to deployed active learning</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=A+Tutorial+on+Thompson+Sampling+Russo+Van+Roy+2018" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://doi.org/10.1561/2200000070" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Paper</a></div>
                 </div>
             </div>
 
@@ -1038,35 +1645,35 @@
                 <div class="paper-card">
                     <h4>Practical Bayesian Optimization of Machine Learning Algorithms — Snoek, Larochelle &amp; Adams</h4>
                     <div class="paper-meta"><span class="meta-badge year-badge">2012</span><span class="meta-badge journal-badge">NeurIPS</span><span class="meta-badge type-badge">Bayesian optimization</span></div>
-                    <p class="paper-description">The foundational practical Bayesian optimization paper: a Gaussian process surrogate fits the expensive objective, expected improvement <span class="math-inline">EI(x) = E[max(f(x) − f*, 0)]</span> selects the next query by balancing exploration and exploitation, and a Matérn kernel handles the non-smooth objectives common in real lab readouts. Turned the theoretical VOI framework into a deployable loop — now the backbone of hyperparameter search, wet-lab optimization, and self-driving labs.</p>
+                    <p class="paper-description">Snoek and colleagues study how to choose machine learning hyperparameters when each evaluation is expensive. They examine uncertainty in the surrogate model and variation in evaluation time.</p>
                     <ul class="key-contributions">
-                        <li>Expected improvement acquisition: one integral that turns a GP posterior into an experiment policy — pick the x that maximizes E[max(0, improvement over best seen)]</li>
-                        <li>Scales to 10–20 dimensions, the typical parameter space of a dosing or formulation experiment; the limit is GP cubic cost <span class="math-inline">O(n³)</span> before sparse approximations</li>
-                        <li>Shows that Bayesian optimization consistently beats random search and grid search on real ML benchmarks — evidence that a principled decision rule pays off in finite budgets</li>
+                        <li>For maximization, expected improvement averages max(f(x) − incumbent, 0) over predicted outcomes.</li>
+                        <li>The incumbent must be defined carefully when observations are noisy.</li>
+                        <li>Benchmark gains depend on the task and evaluation budget.</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=Snoek+Larochelle+Adams+2012+Practical+Bayesian+Optimization" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://proceedings.neurips.cc/paper/2012/hash/05311655a15b75fab86956663e1819cd-Abstract.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Paper</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>Self-Driving Laboratory for Accelerated Discovery of Thin-Film Materials — MacLeod et al.</h4>
                     <div class="paper-meta"><span class="meta-badge year-badge">2020</span><span class="meta-badge journal-badge">Science Advances</span><span class="meta-badge type-badge">closed-loop lab</span></div>
-                    <p class="paper-description">A fully autonomous robotic platform integrates Bayesian optimization with a physical chemistry laboratory: the loop selects synthesis parameters, executes the experiment, measures the result, updates the surrogate, and proposes the next point — all without human intervention. Demonstrates that decision theory running on a robot reduces the number of experiments needed to find optimum thin-film conditions by 2–10× over random sampling and grid search. The clearest existence proof that argmax EVSI → act → update → repeat is a practical scientific strategy.</p>
+                    <p class="paper-description">MacLeod and colleagues report a thin-film materials study in which measurements inform subsequent choices. It illustrates sequential decisions under a physical budget.</p>
                     <ul class="key-contributions">
-                        <li>Closes the predict–act–measure–update loop in a real physical lab — the theoretical decision cycle made hardware</li>
-                        <li>Expected improvement outperforms random baseline by 2–10× on the same reagent budget — the utility of information in a finite experiment budget</li>
-                        <li>Decision audit built in: every proposed experiment is traceable to the posterior's shape and the acquisition function's evaluation — auditable recommendation by design</li>
+                        <li>Distinguish the scientific objective from the measured proxy.</li>
+                        <li>Compare outcomes at a fixed number of evaluations or a fixed time budget.</li>
+                        <li>A result on one materials system does not establish a universal speedup.</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=MacLeod+self-driving+laboratory+thin+film+2020+Science+Advances" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://doi.org/10.1126/sciadv.aaz8867" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Paper</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>GAUCHE: A Library for Gaussian Processes in Chemistry — Griffiths et al.</h4>
                     <div class="paper-meta"><span class="meta-badge year-badge">2023</span><span class="meta-badge journal-badge">NeurIPS</span><span class="meta-badge type-badge">molecular BO</span></div>
-                    <p class="paper-description">Extends Bayesian optimization to molecular and biological sequences by building GP kernels that operate directly on SMILES, molecular graphs, and protein sequences — the missing piece that makes Snoek 2012 apply to drug discovery. A surrogate over chemical space, combined with expected improvement, converts a posterior over molecular properties into a principled experiment selection policy for compound screening.</p>
+                    <p class="paper-description">GAUCHE provides Gaussian process models for chemistry. It illustrates how the representation of similarity affects predictions and estimated uncertainty.</p>
                     <ul class="key-contributions">
-                        <li>String, graph, and fingerprint kernels for GPs over molecules and sequences — enabling BO where Euclidean structure does not exist</li>
-                        <li>Benchmarks on real drug-discovery tasks: property prediction, reaction optimization, and hit expansion — all outperform random baselines with the same assay budget</li>
-                        <li>Open source (Python, GPyTorch): plug in any molecular representation, define a property utility, get a ranked next-experiment list — the decision theory layer in a box</li>
+                        <li>Different kernels encode different notions of similarity.</li>
+                        <li>Predictive accuracy and the quality of a sequence of decisions are separate evaluations.</li>
+                        <li>Assess uncertainty on cases distinct from those used to select a model.</li>
                     </ul>
-                    <div class="paper-links"><a href="https://scholar.google.com/scholar?q=GAUCHE+library+Gaussian+processes+chemistry+Griffiths+2023" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Scholar</a></div>
+                    <div class="paper-links"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/f2b1b2e974fa5ea622dd87f22815f423-Abstract-Conference.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap"></i> Paper</a></div>
                 </div>
             </div>
         </section>
@@ -1074,35 +1681,36 @@
         <!-- DECISION RULES TABLE -->
         <section class="content-section" id="table">
             <h2>Decision Rules at a Glance</h2>
-            <p>The working set of rules for turning a belief into an action. Each row says what the rule assumes, what it optimizes, and where it shows up in a scientific workflow.</p>
+            <p>Some entries define objectives. Others are policies or tests. Their guarantees depend on different assumptions.</p>
+                <div class="scroll-x" tabindex="0" role="region" aria-label="Decision rules">
             <table class="comparison-table">
                 <thead>
-                    <tr><th>Rule</th><th>Optimizes</th><th>Needs</th><th>Handles uncertainty by</th><th>Where it shows up</th></tr>
+                    <tr><th>Rule</th><th>Criterion or action</th><th>Required inputs</th><th>Interpretation</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Maximize expected utility</td><td>E[U(a)]</td><td>Belief + utility</td><td>Averaging over the posterior</td><td>Target recommendation, go/no-go</td></tr>
-                    <tr><td>Bayes (min expected loss)</td><td>∫L(a,θ)p(θ|D)</td><td>Posterior + loss</td><td>Integrating loss over full posterior</td><td>Threshold decisions, advance/kill</td></tr>
-                    <tr><td>Minimax / robust</td><td>worst-case loss</td><td>Loss + action set</td><td>Optimizing against the worst θ</td><td>Safety-critical, adversarial settings</td></tr>
-                    <tr><td>Value of information (EVSI)</td><td>E[Δdecision] − cost</td><td>Belief + assay model</td><td>Simulating the post-experiment posterior</td><td>Experiment design, which assay to run</td></tr>
-                    <tr><td>Thompson sampling</td><td>P(a is best)</td><td>Posterior you can sample</td><td>Sampling one plausible world, act greedily</td><td>Sequential perturbation/compound selection</td></tr>
-                    <tr><td>Upper confidence bound</td><td>mean + κ·σ</td><td>Mean &amp; uncertainty estimate</td><td>Optimism in the face of uncertainty</td><td>Bayesian optimization, hit expansion</td></tr>
-                    <tr><td>Optimal stopping (SPRT)</td><td>E[hits] − E[wasted assays]</td><td>Error cost ratio + evidence model</td><td>Stopping when cumulative likelihood ratio exceeds a threshold</td><td>Adaptive trials, sequential CRISPR screen termination</td></tr>
-                    <tr><td>Multi-objective / Pareto</td><td>non-dominated set</td><td>Multiple utilities + weights</td><td>Trade-off surface, not collapse to scalar</td><td>Efficacy vs. safety vs. tractability ranking</td></tr>
+                    <tr><td>Expected utility</td><td>Maximize E[U(a, θ) | D]</td><td>Beliefs, payoffs and feasible actions</td><td>Average consequences under current beliefs.</td></tr>
+                    <tr><td>Bayes action</td><td>Minimize posterior expected loss</td><td>Posterior and loss</td><td>Equivalent to maximizing expected utility when L = −U.</td></tr>
+                    <tr><td>Minimax</td><td>Minimize worst-case loss or risk</td><td>Loss and a stated uncertainty set</td><td>Results depend on which states are included.</td></tr>
+                    <tr><td>Sample information</td><td>Compare EVSI − cost with zero</td><td>Predictive distribution and a decision model</td><td>EVSI is gross. Net gain can be negative.</td></tr>
+                    <tr><td>Thompson sampling</td><td>Draw a state and act optimally in it</td><td>Joint posterior and reward model</td><td>Probability matching is a randomized policy.</td></tr>
+                    <tr><td>Upper confidence bound</td><td>Choose the highest upper bound</td><td>Estimates and exploration bonus</td><td>Mean + κ × SD is one version. The bonus depends on the model and time horizon.</td></tr>
+                    <tr><td>Sequential probability ratio test</td><td>Compare a likelihood ratio with two boundaries</td><td>Two simple hypotheses and error constraints</td><td>Stop at a boundary or continue between them. <a href="https://doi.org/10.1214/aoms/1177730197">Wald and Wolfowitz</a> establish optimality under specific conditions.</td></tr>
+                    <tr><td>Pareto frontier</td><td>Keep nondominated alternatives</td><td>Objectives and their directions</td><td>No weights are required to find the frontier. A weighted sum can miss efficient points on a nonconvex frontier.</td></tr>
                 </tbody>
             </table>
+                </div>
         </section>
 
         <!-- READING ORDER -->
         <section class="content-section" id="reading-order">
             <h2>Suggested Reading Order</h2>
             <ol>
-                <li><strong>Anchor the principle.</strong> Read the expected-utility chapters of Berger to see argmax E[U] as the one idea everything else specializes — loss, risk, and Bayes rules are all elaborations of it.</li>
-                <li><strong>Ground it philosophically.</strong> Skim Savage's <em>Foundations of Statistics</em> to understand <em>why</em> you should act on a posterior × utility at all — belief and value both come from coherent preferences.</li>
+                <li><strong>Start with Berger.</strong> Compare posterior expected loss with frequentist risk. Then read Savage for the assumptions behind subjective expected utility.</li>
                 <li><strong>Make it operational.</strong> Work through Raiffa &amp; Schlaifer for decision trees, conjugate updating, and preposterior analysis — the bridge from theory to a spreadsheet a program team can actually use.</li>
-                <li><strong>Learn to price experiments.</strong> Read Howard's <em>Information Value Theory</em> for EVPI/EVSI, then Lindley 1956 for expected information gain — together they tell you when to act versus when to run an assay.</li>
-                <li><strong>Master explore/exploit.</strong> Start with Thompson 1933 for the original idea, then Russo et al. 2018 for the practical algorithm — the engine of active learning and closed-loop labs.</li>
-                <li><strong>Connect to your workflow.</strong> Finish by mapping each rule onto a real decision — target recommendation, assay selection, candidate ranking — and writing the decision audit (why, evidence, what would flip it) for one real call you face.</li>
-                <li><strong>See it run on a robot.</strong> Read Snoek et al. 2012 for expected improvement as a deployable acquisition function, then MacLeod et al. 2020 for the same machinery closing the loop in a physical laboratory. For molecular applications, try GAUCHE — it applies GP Bayesian optimization directly to SMILES and protein sequences with the same EI acquisition, and runs in under 50 lines of Python.</li>
+                <li><strong>Compare Howard and Lindley.</strong> List a case in which learning a parameter more precisely leaves the preferred action unchanged.</li>
+                <li><strong>Read Thompson and Russo et al.</strong> Compare actions sampled in proportion to posterior probabilities with always choosing the current leader.</li>
+                <li><strong>Write a decision record.</strong> State what was known at the time, the alternatives and the result that would reverse the choice.</li>
+                <li><strong>Compare applications.</strong> Read Snoek et al. on machine learning and MacLeod et al. on thin films. Identify how each defines the cost of an evaluation.</li>
             </ol>
         </section>
 
@@ -1110,112 +1718,206 @@
         <section class="content-section" id="practical">
             <h2>Practical Guidance &amp; Pitfalls</h2>
             <div class="highlight-box">
-                <h4>If your goal is: recommend a target to advance</h4>
-                <p>Write down the multi-objective utility <em>explicitly</em> — efficacy, safety, novelty, tractability, tissue specificity, commercial value — with weights you can defend, and integrate it over the model's posterior rather than its point prediction. Report the Pareto front, not just the scalarized winner, so reviewers can see the trade-offs. The recommendation is the argmax of expected utility, and every weight should be a deliberate, auditable choice.</p>
+                <h4>Which review policy should the team choose?</h4>
+                <p>Suppose policy A catches 90% of errors in 5 hours, B catches 95% in 8 hours and C catches 85% in 6 hours. A dominates C. A and B remain on the frontier. Moving from A to B costs three hours for five additional percentage points of detection.</p>
+                <p>If a six-hour deadline is binding, B is infeasible. If time is flexible, the team must decide how much the improvement is worth. Document constraints before applying weights.</p>
             </div>
+            <figure class="content-figure" id="explore-pareto-fig">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 434" role="img" aria-labelledby="dc4_title dc4_desc" style="width:100%;height:auto;display:block;font-family:Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+  <title id="dc4_title">Thompson Sampling Exploration Loop and Multi-Objective Pareto Frontier</title>
+  <desc id="dc4_desc">Animated two-panel diagram showing Thompson sampling from Beta posteriors on the left and the Policy A, B, and C Pareto frontier with a six-hour deadline constraint on the right.</desc>
+  <defs>
+    <marker id="dc4_arr_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#5E469C"/></marker>
+    <marker id="dc4_arr_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#256D43"/></marker>
+    <marker id="dc4_arr_cor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#C74A36"/></marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="432.5" rx="18" fill="#FAF8F3" stroke="#DFD4C8" stroke-width="1.5"/>
+
+  <g>
+    <rect x="28" y="18" width="246" height="22" rx="11" fill="#F3F0FA" stroke="#C9BFE6" stroke-width="1"/>
+    <text x="151" y="33" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#5E469C">SEQUENTIAL &amp; MULTI-OBJECTIVE</text>
+    <text x="28" y="66" font-size="21" font-weight="800" fill="#221D1B" letter-spacing="-0.3">Closed-Loop Exploration (Thompson) &amp; Multi-Objective Pareto Frontier</text>
+    <text x="28" y="86" font-size="12.5" fill="#5C524D">Two workhorse tools when decisions span multiple rounds or trade off competing objectives like speed vs. accuracy.</text>
+  </g>
+
+  <!-- LEFT PANEL: Thompson Sampling Closed Loop -->
+  <g transform="translate(28,104)">
+    <rect x="0" y="0" width="442" height="306" rx="12" fill="#FFFFFF" stroke="#C9BFE6" stroke-width="1.5"/>
+    <text x="18" y="26" font-size="13.5" font-weight="800" fill="#5E469C">1. Thompson Sampling (Explore / Exploit Loop)</text>
+    <text x="18" y="44" font-size="11" fill="#5C524D">Sample a plausible state from each Beta posterior; play the winner.</text>
+
+    <!-- 3 Beta posterior curves -->
+    <rect x="18" y="58" width="406" height="122" rx="9" fill="#F9F7FD" stroke="#C9BFE6" stroke-width="1"/>
+    <line x1="36" y1="158" x2="404" y2="158" stroke="#DACFC3" stroke-width="1.3"/>
+    <text x="36" y="172" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">0.0</text>
+    <text x="220" y="172" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">Success rate θ</text>
+    <text x="404" y="172" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">1.0</text>
+
+    <!-- Arm 1 (low, narrow) -->
+    <path d="M52,158 Q96,92 140,158" fill="#5C524D" opacity="0.22" stroke="#5C524D" stroke-width="1.5"/>
+    <text x="96" y="106" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">Arm 1 (low)</text>
+
+    <!-- Arm 2 (medium, narrow - tested often) -->
+    <path d="M168,158 Q218,74 268,158" fill="#0F7A8A" opacity="0.24" stroke="#0F7A8A" stroke-width="1.8"/>
+    <text x="218" y="84" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0F7A8A">Arm 2 (known)</text>
+
+    <!-- Arm 3 (uncertain, wide right tail!) -->
+    <path d="M150,158 Q266,94 382,158" fill="#C74A36" opacity="0.22" stroke="#C74A36" stroke-width="2"/>
+    <text x="328" y="102" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#C74A36">Arm 3 (uncertain)</text>
+
+    <!-- Animated random draw from Arm 3 right tail -->
+    <circle cx="295" cy="144" r="5" fill="#C74A36">
+      <animate attributeName="cx" values="232;332;270;332;232" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="348" y="144" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="800" fill="#C74A36">draw θ̃₃</text>
+
+    <!-- Loop steps -->
+    <rect x="18" y="192" width="124" height="52" rx="8" fill="#F3F0FA" stroke="#5E469C" stroke-width="1.2"/>
+    <text x="80" y="212" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#5E469C">1. Draw θ̃</text>
+    <text x="80" y="229" text-anchor="middle" font-size="8.5" fill="#221D1B">from Beta(α, β)</text>
+
+    <line x1="144" y1="218" x2="164" y2="218" stroke="#5E469C" stroke-width="1.5" marker-end="url(#dc4_arr_purp)"/>
+
+    <rect x="168" y="192" width="118" height="52" rx="8" fill="#FDF1EE" stroke="#C74A36" stroke-width="1.2"/>
+    <text x="227" y="212" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#C74A36">2. Play max</text>
+    <text x="227" y="229" text-anchor="middle" font-size="8.5" fill="#221D1B">argmax_k θ̃_k</text>
+
+    <line x1="288" y1="218" x2="308" y2="218" stroke="#256D43" stroke-width="1.5" marker-end="url(#dc4_arr_grn)"/>
+
+    <rect x="312" y="192" width="112" height="52" rx="8" fill="#ECF6F0" stroke="#256D43" stroke-width="1.2"/>
+    <text x="368" y="212" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">3. Update</text>
+    <text x="368" y="229" text-anchor="middle" font-size="8.5" fill="#221D1B">wins &amp; plays</text>
+
+    <text x="221" y="272" text-anchor="middle" font-size="10.5" fill="#221D1B">Wide tails get explored automatically; poor arms fade out.</text>
+    <text x="221" y="291" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#5E469C">Check: cumulative reward vs. final-choice accuracy</text>
+  </g>
+
+  <!-- RIGHT PANEL: Multi-Objective Pareto Frontier (Policy A/B/C) -->
+  <g transform="translate(486,104)">
+    <rect x="0" y="0" width="446" height="306" rx="12" fill="#FFFFFF" stroke="#AED4BE" stroke-width="1.5"/>
+    <text x="18" y="26" font-size="13.5" font-weight="800" fill="#256D43">2. Pareto Frontier &amp; Hard Constraints (Policy A/B/C)</text>
+    <text x="18" y="44" font-size="11" fill="#5C524D">Eliminate dominated options first; document binding deadlines.</text>
+
+    <!-- Plot axes:
+         X = Hours (4h..9h -> x=70..390, 64px per hour)
+         Y = Detection % (80%..100% -> y=230..76, 7.7px per %) -->
+    <!-- Infeasible region (> 6h) -->
+    <rect x="198" y="70" width="204" height="162" fill="#FDF1EE" opacity="0.55"/>
+    <line x1="198" y1="70" x2="198" y2="232" stroke="#C74A36" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="206" y="86" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#C74A36">6h deadline cap →</text>
+    <text x="300" y="220" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#C74A36">Infeasible if 6h binds</text>
+
+    <line x1="66" y1="232" x2="404" y2="232" stroke="#221D1B" stroke-width="1.4"/>
+    <line x1="66" y1="70" x2="66" y2="232" stroke="#221D1B" stroke-width="1.4"/>
+
+    <!-- Y labels -->
+    <text x="58" y="80" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">100%</text>
+    <text x="58" y="118" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">95%</text>
+    <text x="58" y="156" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">90%</text>
+    <text x="58" y="194" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">85%</text>
+    <text x="58" y="234" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">80%</text>
+
+    <!-- X labels -->
+    <text x="70" y="248" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">4h</text>
+    <text x="134" y="248" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#256D43">5h</text>
+    <text x="198" y="248" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#C74A36">6h</text>
+    <text x="262" y="248" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">7h</text>
+    <text x="326" y="248" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="700" fill="#0F7A8A">8h</text>
+    <text x="390" y="248" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#5C524D">9h</text>
+
+    <!-- Pareto Frontier line A(5h,90% = 134,153) to B(8h,95% = 326,114.5) -->
+    <line x1="134" y1="153" x2="326" y2="114.5" stroke="#256D43" stroke-width="2.4"/>
+    <circle r="3.4" fill="#256D43" opacity="0"><set attributeName="opacity" to="1" begin="0.2s"/><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite" path="M134,153 L326,114.5"/></circle>
+    <text x="242" y="121" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#256D43">+3h for +5%</text>
+
+    <!-- Dominance arrow A -> C(6h,85% = 198,191.5) -->
+    <line x1="142" y1="159" x2="190" y2="186" stroke="#C74A36" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#dc4_arr_cor)"/>
+
+    <!-- Points -->
+    <circle cx="134" cy="153" r="8" fill="#256D43" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="134" y="139" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#256D43">A (5h, 90%)</text>
+
+    <circle cx="326" cy="114.5" r="8" fill="#0F7A8A" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="326" y="101" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="800" fill="#0F7A8A">B (8h, 95%)</text>
+
+    <circle cx="198" cy="191.5" r="7" fill="#C74A36" opacity="0.7"/>
+    <text x="212" y="195" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#C74A36">C (6h, 85%) ✗ dominated</text>
+
+    <rect x="18" y="264" width="410" height="30" rx="6" fill="#ECF6F0" stroke="#AED4BE" stroke-width="1"/>
+    <text x="223" y="283" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#256D43">Frontier = {A, B}  ·  Drop C unconditionally; choose A vs B by preference</text>
+  </g>
+</svg>
+                <figcaption><strong>Figure 4. Sequential exploration &amp; Pareto trade-offs (animated).</strong> Left: Thompson sampling draws from each arm’s Beta posterior to explore uncertain right tails automatically. Right: Policy A (5h, 90%) strictly dominates C (6h, 85%); A and B (8h, 95%) form the Pareto frontier, with a 6h deadline eliminating B.</figcaption>
+            </figure>
             <div class="highlight-box">
-                <h4>If your goal is: decide which experiment to run next</h4>
-                <p>Compute value of information, not just predicted effect size. An assay is worth running only if its EVSI exceeds its cost — which means it must be capable of <em>changing</em> your next decision. If you would advance the same candidate regardless of the result, skip the assay and act now; the information is free of value.</p>
-            </div>
-            <div class="highlight-box">
-                <h4>If your goal is: run a closed-loop, lab-in-the-loop campaign</h4>
-                <p>Use a posterior-aware acquisition rule — Thompson sampling or UCB over a surrogate of your assay — so the loop explores uncertain regions early and exploits as beliefs sharpen. Re-fit the posterior after every batch, and tune the exploration weight to your remaining budget: explore more when you have many cycles left, exploit as the campaign closes.</p>
-            </div>
-            <div class="highlight-box">
-                <h4>If your goal is: run an active learning loop on a CRISPR perturbation screen</h4>
-                <p>Model each guide's hit rate with a Beta posterior (successes + 1, failures + 1). At each round, use Thompson sampling to allocate the next batch: draw one plausible hit rate per guide from its Beta posterior and test the apparent best-in-sample. Successful guides attract more assays automatically; uncertain ones stay in the mix. As beliefs sharpen, shift from exploration to exploitation: stop adding new guides when the EVPI for the screen's current leader drops below the cost of one more sequencing plate. Log every round's sampled world and the resulting allocation — that log is the decision audit.</p>
-            </div>
-            <div class="warning-box">
-                <h4>⚠️ Common Pitfalls</h4>
-                <ol>
-                    <li><strong>Acting on the point estimate.</strong> Advancing on the posterior <em>mean</em> ignores the spread; two candidates with equal means but different variances often warrant opposite actions. Integrate over the full posterior.</li>
-                    <li><strong>Maximizing probability-of-being-best instead of expected utility.</strong> The most-likely-to-be-a-hit option can have low expected value once cost, risk, and opportunity cost enter. Rank by E[U], not by P(hit).</li>
-                    <li><strong>Computing information value with no action attached.</strong> An experiment has zero value if no result would change your decision. If you cannot name the action each outcome would trigger, the assay is not worth costing.</li>
-                    <li><strong>A hidden, undocumented utility.</strong> "The model said so" smuggles in implicit weights on efficacy vs. safety. Make the utility explicit and signed by a human, or the decision cannot be audited or contested.</li>
-                    <li><strong>Collapsing a multi-objective problem too early.</strong> Scalarizing efficacy, safety, and tractability into one number before anyone sees the trade-offs hides dominated choices and false precision. Show the Pareto front first.</li>
-                    <li><strong>Pure exploitation in a sequential campaign.</strong> Always advancing the current leader starves exploration and locks onto a local optimum; the genuinely best target may never get an assay. Keep an exploration bonus.</li>
-                    <li><strong>Ignoring correlated risk in the portfolio.</strong> Ten high-reward bets that all fail under the same biological assumption are one bet, not ten. Diversify across mechanisms, not just across targets.</li>
-                </ol>
+                <h4>Does the recommendation survive plausible changes?</h4>
+                <ul>
+                    <li><strong>Payoffs.</strong> For a gain G and a failure loss L, both positive, the threshold against a zero fallback is L/(G + L). Raising L from 4 to 6 with G = 6 moves it from 40% to 50%.</li>
+                    <li><strong>Calibration.</strong> A score of 0.7 can stand in for a 70% probability only if that interpretation holds in the population of interest. Examine reliability on held-out cases.</li>
+                    <li><strong>Budget.</strong> A check with positive net gain may still lose to another use of the same time. Avoid counting that opportunity cost twice.</li>
+                    <li><strong>Portfolio.</strong> For additive payoffs, expected totals add even when errors are correlated. A shared failure mode matters for variance, downside constraints and nonlinear utility.</li>
+                    <li><strong>Audit.</strong> Record the evidence version, predicted probabilities, payoff assumptions, feasible alternatives, chosen action and reversal threshold before observing the outcome.</li>
+                </ul>
             </div>
         </section>
 
         <!-- HANDS-ON -->
         <section class="content-section" id="hands-on">
             <h2>Hands-On Practice</h2>
-            <p>The fastest way to internalize this layer is to <em>run the argmax</em>: compute an expected utility, then watch Thompson sampling allocate a finite assay budget across candidate genes by balancing exploration and exploitation. Twenty lines of NumPy makes the abstraction concrete.</p>
+            <p>The first example prices information about an unknown success rate. The second follows a sequence of choices in a simulated environment. Both use synthetic data.</p>
 
             <h3>Environment &amp; packages</h3>
-            <p>Nothing exotic — NumPy for the posteriors and expected utilities, SciPy for Beta distributions, and Matplotlib only if you want to plot the regret curve.</p>
-            <pre><code>conda create -n decide_env python=3.11 -y
-conda activate decide_env
-pip install numpy scipy
-pip install matplotlib  # optional, for the regret plot</code></pre>
+            <p>Use Python 3.11 or newer with NumPy and SciPy. Each example runs independently.</p>
+            <pre><code>python -m pip install numpy scipy</code></pre>
 
-            <h3>Expected utility &amp; value of information for a go/no-go call</h3>
-            <p>A target has an uncertain efficacy θ with a Beta posterior. We must choose to <em>advance</em> (utility = benefit if a true hit, −cost otherwise) or <em>drop</em> (utility 0). Then we ask: how much is a perfect confirmatory assay worth?</p>
-            <pre><code>import numpy as np
+            <h3>How much is one additional observation worth?</h3>
+            <p>Suppose a file converter has succeeded five times and failed three times. A uniform Beta(1, 1) prior gives a Beta(6, 4) posterior for its success probability θ under trials that are independent given θ. For one future file, success earns 10 and failure loses 4. Skipping earns zero. This example uses a different payoff scale from the calculator.</p>
+            <pre><code>from math import isclose
+from scipy.integrate import quad
+from scipy.stats import beta
 
-rng = np.random.default_rng(0)
-# Posterior belief over the target's true hit rate theta: Beta(a, b)
-a, b = 6, 4                              # e.g. 5 hits in 8 prior assays, +Beta(1,1)
-samples = rng.beta(a, b, size=200_000)   # draws of theta from the posterior
+a, b = 6, 4
+cutoff = 4 / 14
+def value(q):
+    return max(0, 10*q - 4*(1-q))
 
-BENEFIT, COST = 10.0, 4.0                # advancing a real hit vs. a dud
-# Expected payoff of advancing given each posterior draw of theta:
-payoff_advance = BENEFIT * samples - COST * (1.0 - samples)
-EU_advance = payoff_advance.mean()
-EU_drop    = 0.0
-best = "ADVANCE" if EU_advance &gt; EU_drop else "DROP"
-print(f"E[U|advance] = {EU_advance:.3f}   E[U|drop] = {EU_drop:.3f}  -&gt; {best}")
+p = a / (a+b)
+now = value(p)
+after_success = (a+1) / (a+b+1)
+after_failure = a / (a+b+1)
+evsi = p*value(after_success) + (1-p)*value(after_failure) - now
 
-# --- Value of perfect information about the continuous parameter theta ---
-# If an oracle revealed the true hit rate theta before we choose, we advance only
-# in worlds where payoff_advance(theta) &gt; 0 and drop otherwise. Unlike a linear
-# point-estimate plug-in (which gives EVPI = 0 here!), this depends on the FULL
-# posterior spread — tighter posteriors with the same mean yield smaller EVPI.
-EU_with_perfect_info = np.maximum(payoff_advance, 0.0).mean()
-EU_best_now          = max(EU_advance, EU_drop)
-EVPI = EU_with_perfect_info - EU_best_now
-print(f"EVPI(theta) = {EVPI:.3f}  -&gt; run a confirmatory assay only if it costs &lt; this")</code></pre>
-            <p>The EVPI is the ceiling on what any experiment about this target could be worth. If a confirmatory assay costs more than EVPI, the rational move is to decide now — the assay cannot pay for itself.</p>
+# Perfect information reveals the rate, not the next outcome.
+perfect, _ = quad(lambda q: value(q)*beta.pdf(q, a, b), cutoff, 1)
+evpi = perfect - now
+assert isclose(now, 4.4) and isclose(evsi, 0, abs_tol=1e-12)
+assert evpi &gt; 0 and after_failure &gt; cutoff
+print(f&quot;Act now {now:.2f} | EVSI {abs(evsi):.2f} | EVPI {evpi:.5f}&quot;)</code></pre>
+            <p><strong>Expected output</strong> · Act now 4.40 | EVSI 0.00 | EVPI 0.01277. Both posterior means, 7/11 and 6/11, exceed the 2/7 threshold. A single extra result cannot change the decision. Knowing θ exactly can, because a small part of the posterior lies below 2/7. Knowing the next outcome itself would be a different and more valuable signal.</p>
 
-            <h3>Thompson sampling allocates a finite assay budget</h3>
-            <p>Five candidate genes have unknown perturbation hit-rates. Each "assay" is one Bernoulli draw. Thompson sampling draws one plausible hit-rate per gene from its posterior and tests the apparent best — concentrating budget on winners while still occasionally probing the uncertain.</p>
+            <h3>Thompson sampling in a simulated game</h3>
+            <p>Five buttons pay either one point or zero. Each has a fixed hidden probability of paying. The player wants to earn points over 400 turns. Only the simulator knows the true probabilities.</p>
             <pre><code>import numpy as np
 
 rng = np.random.default_rng(1)
-true_rates = np.array([0.15, 0.30, 0.55, 0.40, 0.10])   # unknown to the agent
-K, BUDGET  = len(true_rates), 400
+rates = np.array([0.15, 0.30, 0.55, 0.40, 0.10])
+wins = np.zeros(len(rates), dtype=int)
+plays = np.zeros_like(wins)
+for _ in range(400):
+    draw = rng.beta(1 + wins, 1 + plays - wins)
+    button = draw.argmax()
+    wins[button] += int(rng.random() &lt; rates[button])
+    plays[button] += 1
 
-alpha = np.ones(K)          # Beta(1,1) prior per gene: successes + 1
-beta  = np.ones(K)          # failures + 1
-pulls = np.zeros(K, int)
-
-for t in range(BUDGET):
-    theta = rng.beta(alpha, beta)        # one plausible hit-rate per gene
-    g = int(np.argmax(theta))            # act greedily in that sampled world
-    reward = int(rng.random() &lt; true_rates[g])   # run the assay
-    alpha[g] += reward                   # Bayesian update
-    beta[g]  += 1 - reward
-    pulls[g] += 1
-
-best = int(np.argmax(true_rates))
-print("assays spent per gene:", pulls)
-print(f"true best = gene {best} (rate {true_rates[best]:.2f}); "
-      f"got {pulls[best]}/{BUDGET} = {pulls[best]/BUDGET:.0%} of the budget")
-print("posterior mean hit-rate:", np.round(alpha/(alpha+beta), 2))</code></pre>
-            <p>Most of the budget flows to the true best gene, yet every gene gets enough assays to rule it out — exploration and exploitation balanced automatically, with no tuning knob. Swap the Bernoulli assay for a real wet-lab readout and this loop <em>is</em> a lab-in-the-loop campaign.</p>
+assert plays.sum() == 400 and np.all(wins &lt;= plays)
+print(&quot;Plays per button&quot;, plays)
+print(&quot;Total points&quot;, wins.sum())
+print(&quot;Pseudo-regret&quot;, round(float(plays @ (rates.max() - rates)), 2))</code></pre>
+            <p><strong>Pseudo-regret</strong> adds the difference between the best true mean and the mean of each selected button. It uses information available to the simulator only. Realized points also include chance variation.</p>
 
             <div class="warning-box">
-                <h4>⚠️ Common pitfalls &amp; tips</h4>
-                <ol>
-                    <li><strong>Use the full posterior, not its mean.</strong> Sampling <code>theta</code> and averaging utility (above) is correct; plugging in <code>E[theta]</code> and computing one utility throws away exactly the uncertainty that decisions hinge on.</li>
-                    <li><strong>EVPI must be non-negative.</strong> If your value-of-information comes out negative, you computed the "act now" baseline wrong — information can never hurt a rational decider, so it bounds below at zero.</li>
-                    <li><strong>Re-fit the posterior every batch.</strong> In Thompson sampling, forgetting the <code>alpha/beta</code> update freezes beliefs and turns the loop into blind random search.</li>
-                    <li><strong>Match the prior to real prior knowledge.</strong> A flat Beta(1,1) is fine for a demo; in a real campaign, an informative prior from historical assays both speeds convergence and exposes your assumptions to audit.</li>
-                    <li><strong>Tie exploration to remaining budget.</strong> Explore aggressively when many cycles remain; tighten toward exploitation as the campaign closes, or you waste your last assays on already-settled questions.</li>
-                    <li><strong>Log the decision, not just the result.</strong> Record which world was sampled and why each gene was chosen — that log is the decision audit that lets a scientist trust and contest the recommendation.</li>
-                </ol>
+                <h4>What one run cannot establish</h4>
+                <p>A finite run need not identify the best button or visit every alternative enough to exclude it. Compare repeated seeds and the distribution of regret against a baseline such as uniform random play. If only the final choice matters, evaluate its gap from the best true rate separately.</p>
             </div>
         </section>
 
@@ -1225,12 +1927,12 @@ print("posterior mean hit-rate:", np.round(alpha/(alpha+beta), 2))</code></pre>
             <div class="paper-grid">
                 <div class="paper-card">
                     <h4>Quality Control &amp; Preprocessing</h4>
-                    <p class="paper-description">The value-of-information calculation only means something if your measurements are clean — filtering noise, doublets, and batch artifacts before beliefs enter a decision.</p>
+                    <p class="paper-description">Measurement errors affect the likelihood of each possible check result, and therefore the value of the check.</p>
                     <div class="paper-links"><a href="sc-quality-control-preprocessing.html">Open module →</a></div>
                 </div>
                 <div class="paper-card">
                     <h4>Perturbation Modeling</h4>
-                    <p class="paper-description">Which gene to perturb next is the canonical explore/exploit problem — posterior over effects, Thompson-style allocation of the next screen.</p>
+                    <p class="paper-description">See how different evaluation metrics can favor different predictions for the same observations.</p>
                     <div class="paper-links"><a href="perturbation-prediction_modeling.html">Open module →</a></div>
                 </div>
                 <div class="paper-card">
@@ -1240,7 +1942,7 @@ print("posterior mean hit-rate:", np.round(alpha/(alpha+beta), 2))</code></pre>
                 </div>
                 <div class="paper-card">
                     <h4>Drug Response Prediction</h4>
-                    <p class="paper-description">Ranking compounds is a posterior until a utility and a budget turn it into a shortlist — multi-objective target recommendation in practice.</p>
+                    <p class="paper-description">Distinguish a forecast of response from the utility of acting on that forecast.</p>
                     <div class="paper-links"><a href="sc_drug_prediction_methods_updated.html">Open module →</a></div>
                 </div>
             </div>
@@ -1250,8 +1952,8 @@ print("posterior mean hit-rate:", np.round(alpha/(alpha+beta), 2))</code></pre>
     <footer style="text-align: center;">
         <p style="font-size: 1.1em;">Part of the <a href="https://xqiu625.github.io/ai4bio-concepts/">Single-Cell &amp; AI Notes</a> by Xinru Qiu</p>
         <p style="margin-top: 10px;"><a href="https://github.com/xqiu625">GitHub</a> | <a href="https://www.linkedin.com/in/xinru-qiu">LinkedIn</a> | <a href="mailto:xinru.qiu42@gmail.com">Email</a></p>
-        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated September 2026</p>
-        <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content. No personal data is collected.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
+        <p style="font-size: 0.85em; margin-top: 12px; opacity: 0.7;">Created 2026 · Updated December 2026</p>
+        <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.75;">🔒 Privacy: This site uses Google Analytics to improve content.<br>© 2026 Xinru Qiu. Educational text, illustrations, animations, and the Healshu character are all rights reserved. Brief quotations with attribution are welcome — see <a href="https://xqiu625.github.io/licensing.html" style="color:inherit;">licensing</a>.</p>
     </footer>
 </body>
 </html>
