@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>First-Author Publications | Xinru Qiu</title>
+    <title>Research &amp; Publications | Xinru Qiu</title>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSMFMG4TD5"></script>
     <script>
@@ -116,6 +116,22 @@
             background-color: #f5f7fa;
             margin-top: 40px;
         }
+        #vision, #publications { scroll-margin-top: 120px; }
+        #vision { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4%; margin:32px 0 50px; padding:4%; background:#f6fbff; border-radius:24px; }
+        #vision header > p:first-child { font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:.16em; }
+        #vision h2 { font:normal clamp(30px,3.4vw,50px)/1.1 Georgia,serif; margin:16px 0; }
+        #vision figure { margin:0; }
+        #vision img { display:block; width:100%; height:auto; border-radius:12px; }
+        #vision figcaption { margin-top:12px; font-size:14px; }
+        [data-theme=dark] #vision { background:#16293c; }
+        @media(max-width:760px) {
+            #vision { grid-template-columns:1fr; gap:24px; }
+            .navbar-nav { flex-wrap:wrap; gap:4px 12px; }
+            .navbar-nav li { margin:0; }
+            .navbar-nav a { font-size:14px; }
+            .paper-content { min-width:0; flex-basis:100%; overflow-wrap:anywhere; }
+            .paper-figure { max-width:100%; height:auto; }
+        }
     </style>
     <link rel="stylesheet" href="../theme.css" data-theme-asset="css">
     <script src="../theme.js" data-theme-asset="js"></script>
@@ -124,17 +140,34 @@
     <nav class="navbar">
         <div class="container">
             <ul class="navbar-nav">
-                <li><a href="/">Home</a></li>
-                <li><a href="/publication/">Research</a></li>
-                <li><a href="/talk/">Talks</a></li>
-                <li><a href="/teaching/">Teaching</a></li>
-                <li><a href="/ai4bio-concepts/">Single-Cell &amp; AI Notes</a></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../publication/index.html">Research</a></li>
+                <li><a href="../talk/index.html">Talks</a></li>
+                <li><a href="../teaching/index.html">Teaching</a></li>
+                <li><a href="../ai4bio-concepts/index.html">Single-Cell &amp; AI Notes</a></li>
             </ul>
         </div>
     </nav>
 
     <main>
-        <h1>First-Author Publications</h1>
+        <h1>Research</h1>
+        <a href="#publications">Skip to first-author publications ↓</a>
+        <section id="vision" aria-labelledby="vision-title">
+            <header>
+                <p>Research vision</p>
+                <h2 id="vision-title">Which signals point to a therapeutic target?</h2>
+                <p>A gene may be more active in diseased tissue because more immune cells have arrived there. It may also be more active within each cell. Those explanations lead to different experiments.</p>
+                <p>I want to compare single-cell and spatial measurements with gene perturbations, model predictions and clinical observations. If the evidence points to the same pathway, I’d prioritize it for testing. If the results disagree, I’d first ask which cells or tissue regions account for the difference.</p>
+                <a href="../Multi-omics_Convergence_Map.jpeg">Open the full-size map ↗</a>
+            </header>
+            <figure>
+                <a href="../Multi-omics_Convergence_Map.jpeg">
+                    <img src="../Multi-omics_Convergence_Map.jpeg" width="960" height="1104" alt="Five inputs feed into evidence alignment. Pathways supported across all five form a candidate signature for identifying intervention points.">
+                </a>
+                <figcaption>Proposed framework for comparing evidence across data types. Agreement alone does not establish causality.</figcaption>
+            </figure>
+        </section>
+        <h2 id="publications">First-Author Publications</h2>
         <p>
             My research uses single-cell analysis to study immune-cell states
             in infection, inflammation, and metabolic disease. An asterisk (*)
