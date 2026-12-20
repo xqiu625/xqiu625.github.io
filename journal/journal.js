@@ -27,12 +27,12 @@
     const current = byId('news').querySelector('.posters');
     for (const poster of Array.from(current.children)) {
       const {start, end} = poster.dataset;
+      const invite = poster.querySelector('.team-invite');
+      if (invite) invite.hidden = today >= start;
       if (today > end) {
-        poster.querySelector('strong').textContent = start ? 'Event details ↗' : 'View special issue ↗';
+        if (!start) poster.querySelector('strong').textContent = 'View special issue ↗';
         archive.hidden = false;
         archive.querySelector('.posters').append(poster);
-      } else if (start && today >= start) {
-        poster.querySelector('strong').textContent = 'Event details ↗';
       }
     }
     if (!current.children.length) {
